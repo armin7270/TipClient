@@ -48,8 +48,8 @@ jobs:
           {
             echo "## TipClient ${{ inputs.tag }}"
             echo
-            echo "First TipClient release: the TipsTopNetwork panel client for Android and Windows."
-            echo "No free servers; import your panel subscription. The hiddify:// deep link from the TipUI panel keeps working."
+            echo "TipClient: the TipsTopNetwork panel client for Android and Windows."
+            echo "No free servers; import your panel subscription with a tipstop:// link (hiddify:// links from the panel keep working too)."
             echo
             echo "Based on Hiddify (GPL-3.0): https://github.com/hiddify/hiddify-app — source of this build is this repository."
             echo "Windows packages are self-signed, so SmartScreen may warn on first run."

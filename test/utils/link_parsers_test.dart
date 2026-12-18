@@ -46,6 +46,40 @@ void main() {
     });
   });
 
+  group("LinkParser.deep - tipstop scheme", () {
+    test("path form uses the fragment as the name", () {
+      final link = LinkParser.deep("tipstop://import/https://sub.com/x#MyProfile");
+      expect(link, isNotNull);
+      expect(link!.url, equals("https://sub.com/x"));
+      expect(link.name, equals("MyProfile"));
+    });
+
+    test("path form keeps the inner query string", () {
+      final link = LinkParser.deep("tipstop://import/https://sub.com/x?token=abc#Name");
+      expect(link, isNotNull);
+      expect(link!.url, equals("https://sub.com/x?token=abc"));
+      expect(link.name, equals("Name"));
+    });
+
+    test("url-param form falls back to the fragment for the name", () {
+      final link = LinkParser.deep("tipstop://install-config?url=https%3A%2F%2Fsub.com%2Fx#MyProfile");
+      expect(link, isNotNull);
+      expect(link!.url, equals("https://sub.com/x"));
+      expect(link.name, equals("MyProfile"));
+    });
+
+    test("url-param form prefers an explicit name= over the fragment", () {
+      final link = LinkParser.deep("tipstop://install-config?url=https%3A%2F%2Fsub.com%2Fx&name=Explicit#Fragment");
+      expect(link, isNotNull);
+      expect(link!.url, equals("https://sub.com/x"));
+      expect(link.name, equals("Explicit"));
+    });
+
+    test("both schemes are registered protocols", () {
+      expect(LinkParser.protocols, containsAll(<String>["tipstop", "hiddify"]));
+    });
+  });
+
   group("LinkParser.deep - other panel schemes", () {
     test("v2ray with a url param", () {
       final link = LinkParser.deep("v2ray://install?url=https%3A%2F%2Fsub.com%2Fx&name=Sub");

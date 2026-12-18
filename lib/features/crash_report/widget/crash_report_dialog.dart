@@ -410,7 +410,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
           options: [
             (channel: ReportChannel.telegram, icon: Icons.send_rounded, label: 'Telegram'),
             if (DiagnosticsSender.available)
-              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_outlined, label: 'Hiddify'),
+              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_outlined, label: 'TipClient'),
             (channel: ReportChannel.email, icon: Icons.mail_outline_rounded, label: r.email),
             (channel: ReportChannel.github, icon: Icons.code_rounded, label: 'GitHub'),
             (channel: ReportChannel.local, icon: Icons.devices_rounded, label: r.localOnly),

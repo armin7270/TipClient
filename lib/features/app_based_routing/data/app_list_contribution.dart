@@ -54,8 +54,8 @@ class AppListContribution {
   final String osVersion;
   final DateTime createdAt;
 
-  /// `hiddify-apps-ir-exclude.json`: the bot also knows the file by this prefix.
-  String get fileName => 'hiddify-apps-${region.name}-${mode.name}.json';
+  /// `tipclient-apps-ir-exclude.json`: the bot also knows the file by this prefix.
+  String get fileName => 'tipclient-apps-${region.name}-${mode.name}.json';
 
   Map<String, Object?> toJson() {
     final addedPkgs = ({...added}.toList()..sort());
@@ -89,6 +89,6 @@ class AppListContribution {
     ].join(' · ');
     return '#apps App list for auto selection: ${region.name} · ${mode.name}\n'
         '$counts\n'
-        'Hiddify $appVersion ($build) · $os $osVersion';
+        'TipClient $appVersion ($build) · $os $osVersion';
   }
 }

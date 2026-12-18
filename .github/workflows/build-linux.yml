@@ -83,14 +83,14 @@ jobs:
         run: |
           ls -R dist
           mkdir out
-          mv dist/*/*.AppImage "out/Hiddify-Linux-$ARCH.AppImage"
-          mv dist/*/*.gz       "out/Hiddify-Linux-$ARCH.AppImage.tar.gz"
-          mv dist/*/*.deb      "out/Hiddify-Debian-$ARCH.deb"
-          mv dist/*/*.rpm      "out/Hiddify-rpm-$ARCH.rpm"
+          mv dist/*/*.AppImage "out/TipClient-Linux-$ARCH.AppImage"
+          mv dist/*/*.gz       "out/TipClient-Linux-$ARCH.AppImage.tar.gz"
+          mv dist/*/*.deb      "out/TipClient-Debian-$ARCH.deb"
+          mv dist/*/*.rpm      "out/TipClient-rpm-$ARCH.rpm"
           # For AppImageUpdate: the update information in the image (repackage.sh) names this file.
           # Made after the rename, so the file name inside it is the published one.
-          (cd out && zsyncmake -u "Hiddify-Linux-$ARCH.AppImage" -o "Hiddify-Linux-$ARCH.AppImage.zsync" \
-            "Hiddify-Linux-$ARCH.AppImage")
+          (cd out && zsyncmake -u "TipClient-Linux-$ARCH.AppImage" -o "TipClient-Linux-$ARCH.AppImage.zsync" \
+            "TipClient-Linux-$ARCH.AppImage")
 
       - name: Upload the artifact
         if: inputs.release

@@ -26,7 +26,7 @@ connected.
 ## Adding
 
 Every way in ends in `AddProfileNotifier.addClipboard(raw)`: the paste button, a file, a QR code,
-a deep link (`hiddify://import/…`, after a confirmation dialog that names the host), and the import
+a deep link (`tipstop://import/…`, or `hiddify://import/…` for panel compatibility, after a confirmation dialog that names the host), and the import
 from another device on the local network (below). The manual form calls `addManual`.
 
 ### From another device on the local network
@@ -49,7 +49,7 @@ not send. Any browser on the network can also open the address and send through 
    one asks for its password.
 2. A link encrypted with the app key (`isEncryptedLink`, then the core's `ConfigInspect`) →
    `upsertRemote`.
-3. A subscription link (`LinkParser.parse`: http(s), or `hiddify://`, `clash://`, `sing-box://`, …
+3. A subscription link (`LinkParser.parse`: http(s), or `tipstop://`, `hiddify://`, `clash://`, `sing-box://`, …
    with `?url=`) → `upsertRemote`, with the name from the link's fragment.
 4. Anything else is content → `addLocal`.
 
