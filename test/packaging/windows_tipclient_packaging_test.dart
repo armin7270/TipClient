@@ -77,7 +77,11 @@ void main() {
       final publish = read('.github/workflows/publish-tipclient-release.yml');
       expect(publish, contains('TipPro-Windows-Setup-x64.exe'));
       expect(publish, contains('TipPro-Windows-Portable-x64.zip'));
-      expect(publish, isNot(contains('TipClient-Windows')));
+      expect(publish, isNot(contains('cp out/TipPro-Windows')));
+      // windows-only replacement also removes the old-named assets.
+      expect(publish, contains('windows-only'));
+      expect(publish, contains('delete-asset'));
+      expect(publish, contains('TipClient-Windows-Setup-x64.exe'));
     });
 
     test('tray status icons are distinct brand icons', () {
