@@ -46,9 +46,9 @@ void main() {
     expect(await readSystemColorSchemes(), isNull);
   });
 
-  // bootstrap waits for the provider before runApp: the app's first build must then read the system's
-  // colors at once, not the default blue that DynamicColorBuilder gave until the platform answered (#2862)
-  test('once awaited, the first build already has the system colors', () async {
+  // TipClient keeps the fixed TipsTopNetwork brand palette: system dynamic colors must not
+  // repaint the app, so the first build already has the brand blue primary.
+  test('once awaited, the first build already has the brand colors', () async {
     answer((call) => call.method == DynamicColorPlugin.methodName ? _palette : null);
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -58,9 +58,8 @@ void main() {
 
     final systemColors = container.read(systemColorSchemesProvider).value;
     final theme = AppTheme(AppThemeMode.light, 'Roboto').lightTheme(systemColors?.light);
-    final palette = CorePalette.fromList(_palette);
-    expect(theme.colorScheme.primary, palette.toColorScheme().primary);
+    expect(theme.colorScheme.primary, const Color(0xFF2196F3));
     final blue = AppTheme(AppThemeMode.light, 'Roboto').lightTheme(null).colorScheme.primary;
-    expect(theme.colorScheme.primary, isNot(blue));
+    expect(theme.colorScheme.primary, blue);
   });
 }
