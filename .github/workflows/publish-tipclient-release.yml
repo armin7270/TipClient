@@ -38,12 +38,12 @@ jobs:
           cp apk/TipPro-Android-arm64.apk out/
           cp windows/TipPro-Windows-Setup-x64.exe out/
           cp windows/TipPro-Windows-Portable-x64.zip out/
-          # Transition copies under the old names: the 1.0.3 in-app updater
-          # looks for TipClient-* assets exactly, so without these it could
-          # not update to the renamed release. Drop once 1.0.3 is history.
+          # Transition copy under the old name, Android only: the 1.0.3
+          # in-app updater looks for TipClient-* assets exactly, so without
+          # this it could not update to the renamed release. Windows ships
+          # under the TipPro name only (no customer-facing TipClient trace);
+          # a 1.0.3 Windows copy falls back to the release page.
           cp out/TipPro-Android-arm64.apk out/TipClient-Android-arm64.apk
-          cp out/TipPro-Windows-Setup-x64.exe out/TipClient-Windows-Setup-x64.exe
-          cp out/TipPro-Windows-Portable-x64.zip out/TipClient-Windows-Portable-x64.zip
           ls -la out
           (cd out && sha256sum * | tee ../SHA256SUMS.txt)
       - name: Create release
