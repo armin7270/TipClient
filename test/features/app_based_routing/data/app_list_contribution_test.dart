@@ -39,7 +39,7 @@ void main() {
 
   test('file name and caption', () {
     final c = contribution();
-    expect(c.fileName, 'hiddify-apps-ir-exclude.json');
+    expect(c.fileName, 'tipclient-apps-ir-exclude.json');
     expect(
       c.caption(),
       '#apps App list for auto selection: ir · exclude\n2 added · 1 removed\nTipClient 5.9.15 (50915) · android 16',
