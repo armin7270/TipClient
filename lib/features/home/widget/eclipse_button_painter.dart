@@ -188,21 +188,16 @@ void _paintLook(_Ctx x) {
 // ---------------------------------------------------------------------------------------------
 // The looks
 
-/// The bars brighten one after another, left to right; [backwards], as while disconnecting, from the
-/// i back to the short bar, the starting wave played in reverse.
+/// The peaks brighten one after another, small then big; [backwards], as while disconnecting, the
+/// starting wave played in reverse.
 void _barsWave(_Ctx x, {bool backwards = false}) {
   if (!x.p.drawLogo) return;
   final color = _alpha(x.col, x.p.logoOpacity);
   double rank(int part) => backwards ? _PeakLogo.rank.last - _PeakLogo.rank[part] : _PeakLogo.rank[part];
-  final shade = [for (var i = 0; i < 4; i++) _alpha(color, .4 + .6 * _bump((x.f.time - rank(i) * .3) % 1.6))];
+  final shade = [for (var i = 0; i < 2; i++) _alpha(color, .4 + .6 * _bump((x.f.time - rank(i) * .3) % 1.6))];
   x.logoSpace((c) {
-    // the H stays one piece: its crossbar fades from the short bar's shade into the tall bar's
-    c.drawPath(
-      _PeakLogo.h,
-      Paint()..shader = ui.Gradient.linear(const Offset(16.84, 0), const Offset(23.58, 0), [shade[0], shade[1]]),
-    );
-    c.drawPath(_PeakLogo.stem, Paint()..color = shade[2]);
-    c.drawPath(_PeakLogo.dot, Paint()..color = shade[3]);
+    c.drawPath(_PeakLogo.smallPeak, Paint()..color = shade[0]);
+    c.drawPath(_PeakLogo.bigPeak, Paint()..color = shade[1]);
   });
 }
 
