@@ -1,0 +1,243 @@
+# Release gate for the Windows packages: prove the exact Setup.exe and portable
+# zip that ship actually install and extract whole, before they are uploaded.
+#
+# Why: the 1.0.3 Setup died on a user's PC mid-extraction on hiddify-core.dll
+# ("source file is corrupted"). The published file itself turned out intact
+# (its SHA-256 matched the release and a full extraction reproduced every
+# file), so the failure was local to that PC -- but nothing in CI would have
+# caught a genuinely broken installer either. This gate closes that hole:
+#
+#   * silent install to the default folder, beside a fake Hiddify install
+#     that must survive install, upgrade and uninstall untouched;
+#   * every installed file compared with the portable tree: same file list,
+#     same sizes, same SHA-256 for non-PE files (PE files are re-signed
+#     between the two packagings, so they are checked for a signature and
+#     size instead; data/app.so differs by the portable build flag);
+#   * the core DLL really loads (LoadLibrary in a child process, so the
+#     Restart Manager cannot close this gate when it later force-closes
+#     applications holding the DLL);
+#   * upgrade install over the running copy's locked DLL
+#     (CloseApplications=force must close the holder, not corrupt the copy);
+#   * registry entry, shortcuts and version info say TipPro, with our own
+#     AppId, and no customer-facing Hiddify/TipClient file names beyond the
+#     core binaries that import hiddify-core.dll by that exact name;
+#   * clean uninstall: program folder, registry entry and shortcuts gone.
+#
+# Usage (repo root, Windows):
+#   pwsh -File windows/scripts/verify_windows_packages.ps1 `
+#     -SetupPath out/TipPro-Windows-Setup-x64.exe `
+#     -PortablePath out/TipPro-Windows-Portable-x64.zip
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true)][string]$SetupPath,
+    [Parameter(Mandatory = $true)][string]$PortablePath
+)
+
+$ErrorActionPreference = 'Stop'
+
+# Our own Inno AppId (windows/packaging/exe/make_config.yaml); reusing the
+# upstream one would upgrade a customer's Hiddify in place.
+$AppId = '{7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0}'
+$InstallDir = Join-Path $env:ProgramFiles 'TipPro'
+$UninstallKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1"
+# The core binaries import hiddify-core.dll by that exact name (checked in
+# their import tables), so these four names cannot be renamed without
+# rebuilding the core. Anything else carrying the old names is a leak.
+$CoreNameAllowlist = @('hiddify-core.dll', 'HiddifyCore.exe', 'HiddifyAdmin.exe', 'HiddifyCoreEngine.exe')
+
+function Assert-True {
+    param([bool]$Condition, [string]$Message)
+    if (-not $Condition) { throw "verify_windows_packages: $Message" }
+    Write-Host "OK: $Message"
+}
+
+function Get-TreeManifest {
+    param([string]$Root)
+    $manifest = @{}
+    foreach ($file in Get-ChildItem -LiteralPath $Root -Recurse -File) {
+        $relative = $file.FullName.Substring($Root.Length).TrimStart('\', '/').Replace('\', '/')
+        $manifest[$relative] = @{
+            Size = $file.Length
+            Hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        }
+    }
+    return $manifest
+}
+
+function Test-PeSigned {
+    param([string]$Path)
+    $signature = Get-AuthenticodeSignature -LiteralPath $Path
+    return $signature.Status -ne 'NotSigned'
+}
+
+# Same files, same sizes; identical hashes except PE files (re-signed between
+# packagings) and data/app.so (portable build flag). PE files must be signed.
+function Compare-Trees {
+    param([string]$InstalledRoot, [string]$PortableRoot, [string]$Label)
+    $installed = Get-TreeManifest $InstalledRoot
+    $portable = Get-TreeManifest $PortableRoot
+    Assert-True ($installed.Count -eq $portable.Count) `
+        "$Label file count matches portable ($($installed.Count) files)"
+    foreach ($relative in $portable.Keys) {
+        Assert-True $installed.ContainsKey($relative) "$Label contains $relative"
+        Assert-True ($installed[$relative].Size -eq $portable[$relative].Size) `
+            "$Label $relative size $($installed[$relative].Size) matches portable"
+        Assert-True ($installed[$relative].Size -gt 0) "$Label $relative is not empty"
+        if ($relative -match '\.(exe|dll)$') {
+            Assert-True (Test-PeSigned (Join-Path $InstalledRoot $relative)) `
+                "$Label $relative carries a signature"
+        }
+        elseif ($relative -ne 'data/app.so') {
+            Assert-True ($installed[$relative].Hash -eq $portable[$relative].Hash) `
+                "$Label $relative SHA-256 matches portable"
+        }
+    }
+    foreach ($relative in $installed.Keys) {
+        $name = Split-Path $relative -Leaf
+        if ($name -match 'hiddify|tipclient') {
+            Assert-True ($CoreNameAllowlist -contains $name) `
+                "$Label $relative is an allowlisted core binary name"
+        }
+    }
+    return $installed
+}
+
+function Invoke-Setup {
+    param([string]$Label)
+    $proc = Start-Process -FilePath $script:SetupFullPath -Wait -PassThru -ArgumentList @(
+        '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=desktopicon'
+    )
+    Assert-True ($proc.ExitCode -eq 0) "$Label silent install exit code 0 (got $($proc.ExitCode))"
+}
+
+$script:SetupFullPath = (Resolve-Path -LiteralPath $SetupPath).Path
+$portableFullPath = (Resolve-Path -LiteralPath $PortablePath).Path
+Write-Host "Setup: $script:SetupFullPath ($((Get-Item $script:SetupFullPath).Length) bytes)"
+Write-Host "Portable: $portableFullPath ($((Get-Item $portableFullPath).Length) bytes)"
+Assert-True (Test-PeSigned $script:SetupFullPath) 'Setup.exe carries a signature'
+
+# A customer's Hiddify next door: install, upgrade and uninstall must not
+# touch it (separate AppId, separate folder).
+$fakeHiddifyDir = Join-Path $env:ProgramFiles 'Hiddify'
+Assert-True (-not (Test-Path -LiteralPath $fakeHiddifyDir)) 'no pre-existing Hiddify folder on this runner'
+New-Item -ItemType Directory -Path $fakeHiddifyDir | Out-Null
+$fakeMarker = Join-Path $fakeHiddifyDir 'Hiddify.exe'
+Set-Content -LiteralPath $fakeMarker -Value 'fake hiddify install - must survive TipPro' -NoNewline
+$fakeMarkerHash = (Get-FileHash -LiteralPath $fakeMarker -Algorithm SHA256).Hash
+
+try {
+    Assert-True (-not (Test-Path -LiteralPath $InstallDir)) 'no pre-existing TipPro install on this runner'
+
+    Invoke-Setup 'fresh'
+    Assert-True (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe')) `
+        "installed to the default folder $InstallDir"
+
+    $entry = Get-ItemProperty -LiteralPath $UninstallKey
+    Assert-True ($entry.DisplayName -eq 'TipPro') "uninstall entry DisplayName is TipPro (got $($entry.DisplayName))"
+    Assert-True ($entry.Publisher -eq 'TipsTopNetwork') "uninstall entry Publisher is TipsTopNetwork (got $($entry.Publisher))"
+
+    $versionInfo = (Get-Item -LiteralPath (Join-Path $InstallDir 'TipPro.exe')).VersionInfo
+    Assert-True ($versionInfo.ProductName -eq 'TipPro') "TipPro.exe ProductName is TipPro (got $($versionInfo.ProductName))"
+
+    $shell = New-Object -ComObject WScript.Shell
+    $startMenu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs'
+    $desktop = [Environment]::GetFolderPath('CommonDesktopDirectory')
+    foreach ($shortcutDir in @($startMenu, $desktop)) {
+        $shortcut = Join-Path $shortcutDir 'TipPro.lnk'
+        Assert-True (Test-Path -LiteralPath $shortcut) "shortcut exists: $shortcut"
+        $target = $shell.CreateShortcut($shortcut).TargetPath
+        Assert-True ($target -eq (Join-Path $InstallDir 'TipPro.exe')) "shortcut target is TipPro.exe (got $target)"
+        Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'TipClient.lnk'))) `
+            "no stale TipClient shortcut in $shortcutDir"
+        Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'Hiddify.lnk'))) `
+            "no Hiddify shortcut created in $shortcutDir"
+    }
+
+    # Portable extraction, then the full tree comparison.
+    $tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
+    $portableDir = Join-Path $tempRoot 'tippro-portable-check'
+    Remove-Item -LiteralPath $portableDir -Recurse -Force -ErrorAction SilentlyContinue
+    Expand-Archive -LiteralPath $portableFullPath -DestinationPath $portableDir -Force
+    Assert-True (Test-Path -LiteralPath (Join-Path $portableDir 'TipPro\TipPro.exe')) 'portable launcher TipPro\TipPro.exe exists'
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $portableDir 'Hiddify'))) 'portable does not unpack to a Hiddify folder'
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $portableDir 'TipClient'))) 'portable does not unpack to a TipClient folder'
+    $portableApp = Join-Path $portableDir 'TipPro\app'
+    $manifest = Compare-Trees $InstallDir $portableApp 'installed'
+
+    # The core DLL really loads, in a child process (see header).
+    $pwsh = (Get-Process -Id $PID).Path
+    $loadScript = Join-Path ([IO.Path]::GetTempPath()) 'tippro-load-core.ps1'
+    @'
+param([string]$DllPath, [string]$ReadyFile, [int]$HoldSeconds = 0)
+Add-Type -Namespace TipProGate -Name Kernel32 -MemberDefinition @"
+[DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+public static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, uint dwFlags);
+[DllImport("kernel32.dll", SetLastError = true)]
+public static extern bool FreeLibrary(IntPtr hModule);
+"@
+# LOAD_WITH_ALTERED_SEARCH_PATH: libcronet.dll resolves beside the core DLL.
+$handle = [TipProGate.Kernel32]::LoadLibraryEx($DllPath, [IntPtr]::Zero, 0x00000008)
+if ($handle -eq [IntPtr]::Zero) {
+    $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+    throw "LoadLibraryEx($DllPath) failed with Win32 error $code"
+}
+if ($ReadyFile) { Set-Content -LiteralPath $ReadyFile -Value 'loaded' }
+if ($HoldSeconds -gt 0) { Start-Sleep -Seconds $HoldSeconds }
+[void][TipProGate.Kernel32]::FreeLibrary($handle)
+'@ | Set-Content -LiteralPath $loadScript
+    $coreDll = Join-Path $InstallDir 'hiddify-core.dll'
+    & $pwsh -NoProfile -File $loadScript -DllPath $coreDll
+    Assert-True ($LASTEXITCODE -eq 0) 'hiddify-core.dll loads with LoadLibraryEx'
+
+    # Upgrade over a copy whose core DLL is locked by a running process:
+    # CloseApplications=force must close the holder and replace the files,
+    # never die mid-copy the way the 1.0.3 install did on the user's PC.
+    $readyFile = Join-Path ([IO.Path]::GetTempPath()) 'tippro-core-locked.txt'
+    Remove-Item -LiteralPath $readyFile -Force -ErrorAction SilentlyContinue
+    # Quoted by hand: the DLL path lives under Program Files.
+    $holder = Start-Process -FilePath $pwsh -PassThru -ArgumentList @(
+        '-NoProfile', '-File', "`"$loadScript`"", '-DllPath', "`"$coreDll`"",
+        '-ReadyFile', "`"$readyFile`"", '-HoldSeconds', '180'
+    )
+    $deadline = (Get-Date).AddSeconds(60)
+    while (-not (Test-Path -LiteralPath $readyFile)) {
+        if ($holder.HasExited) { throw 'DLL holder process exited before locking the core DLL' }
+        if ((Get-Date) -gt $deadline) { throw 'DLL holder process did not load the core DLL in 60s' }
+        Start-Sleep -Milliseconds 250
+    }
+    Write-Host 'core DLL is locked by a running process; upgrading over it'
+    try {
+        Invoke-Setup 'upgrade over locked DLL'
+    }
+    finally {
+        if (-not $holder.HasExited) { Stop-Process -Id $holder.Id -Force -ErrorAction SilentlyContinue }
+    }
+    $upgraded = Compare-Trees $InstallDir $portableApp 'upgraded'
+    foreach ($relative in $manifest.Keys) {
+        Assert-True ($upgraded[$relative].Hash -eq $manifest[$relative].Hash) `
+            "upgraded $relative SHA-256 identical to the fresh install"
+    }
+
+    # Clean uninstall.
+    $uninstaller = Join-Path $InstallDir 'unins000.exe'
+    Assert-True (Test-Path -LiteralPath $uninstaller) 'uninstaller exists'
+    $proc = Start-Process -FilePath $uninstaller -Wait -PassThru -ArgumentList @(
+        '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+    )
+    Assert-True ($proc.ExitCode -eq 0) "silent uninstall exit code 0 (got $($proc.ExitCode))"
+    Start-Sleep -Seconds 2
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe'))) 'TipPro.exe removed by uninstall'
+    Assert-True (-not (Test-Path -LiteralPath $UninstallKey)) 'uninstall registry entry removed'
+    foreach ($shortcutDir in @($startMenu, $desktop)) {
+        Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'TipPro.lnk'))) `
+            "TipPro shortcut removed from $shortcutDir"
+    }
+
+    Assert-True ((Get-FileHash -LiteralPath $fakeMarker -Algorithm SHA256).Hash -eq $fakeMarkerHash) `
+        'the neighbouring Hiddify install is untouched'
+    Write-Host 'verify_windows_packages: all checks passed'
+}
+finally {
+    Remove-Item -LiteralPath $fakeHiddifyDir -Recurse -Force -ErrorAction SilentlyContinue
+}
