@@ -216,6 +216,23 @@ jobs:
           }
           Get-ChildItem -Path out
 
+      # Regression guard (1.0.1 shipped a portable launcher pointing at the old
+      # Hiddify.exe): the zip must unpack to TipClient\TipClient.exe launching
+      # TipClient\app\TipClient.exe, with no Hiddify folder at the top.
+      - name: Verify the portable zip layout
+        if: inputs.release
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path 'out/TipClient-Windows-Portable-x64.zip'))
+          try {
+            $names = @($zip.Entries | ForEach-Object { $_.FullName.Replace('\\', '/') })
+          } finally { $zip.Dispose() }
+          foreach ($required in @('TipClient/TipClient.exe', 'TipClient/app/TipClient.exe', 'TipClient/app/data/app.so', 'TipClient/app/flutter_windows.dll')) {
+            if ($names -notcontains $required) { throw "portable zip is missing $required" }
+          }
+          if ($names | Where-Object { $_ -like 'Hiddify/*' }) { throw 'portable zip still unpacks to a Hiddify folder' }
+          Write-Host "portable zip layout OK: $($names.Count) entries"
+
       - name: Upload the unsigned Setup.exe
         id: signpath-setup-upload
         if: env.USE_SIGNPATH == 'true'

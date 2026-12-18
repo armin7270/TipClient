@@ -25,7 +25,7 @@ param(
     [string]$Stage = $env:SIGNPATH_STAGE_DIR,
     [string]$Signed = $env:SIGNPATH_SIGNED_DIR,
     [string]$Manifest = $env:SIGNPATH_MANIFEST,
-    [string[]]$Extra = @('build\windows\x64\launcher\Release\HiddifyPortableLauncher.exe')
+    [string[]]$Extra = @('build\windows\x64\launcher\Release\TipClientPortableLauncher.exe')
 )
 
 $ErrorActionPreference = 'Stop'

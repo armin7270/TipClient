@@ -2,7 +2,7 @@
 display_name: TipClient
 publisher_display_name: TipsTopNetwork
 identity_name: TipClient.App.Win
-msix_version: 1.0.1.0
+msix_version: 1.0.2.0
 logo_path: windows\runner\resources\app_icon.ico
 capabilities: internetClient, internetClientServer, privateNetworkClientServer
 languages: ar, en-us, es-es, fa-ir, fr-fr, id-id, pt-br, ru-ru, tr-tr, zh-cn, zh-tw
