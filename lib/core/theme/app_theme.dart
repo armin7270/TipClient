@@ -4,7 +4,7 @@ import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/gen/fonts.gen.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// TipClient theme: the TipsTopNetwork brand palette (deep navy dark, clean
+/// TipVPN theme: the TipsTopNetwork brand palette (deep navy dark, clean
 /// light, brand blue accent) instead of the upstream seed color.
 class AppTheme {
   AppTheme(this.mode, this.fontFamily);

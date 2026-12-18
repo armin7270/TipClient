@@ -11,7 +11,7 @@
 namespace {
 
 constexpr wchar_t kWindowClass[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
-constexpr wchar_t kWindowTitle[] = L"TipClient";
+constexpr wchar_t kWindowTitle[] = L"TipVPN";
 // A copy that started a moment before has the mutex but no window yet.
 constexpr int kWaitForWindowMs = 10000;
 

@@ -9,7 +9,7 @@ part 'my_app_links.g.dart';
 Stream<String> myAppLinks(Ref ref) async* {
   if (PlatformUtils.isWindows) {
     // Only our own scheme: registering hiddify:// (or v2ray/clash) here would
-    // steal the handler from a Hiddify install sitting next to TipClient.
+    // steal the handler from a Hiddify install sitting next to TipVPN.
     // hiddify:// links still parse when they reach the app (LinkParser).
     registerProtocolHandler('tipstop');
   }

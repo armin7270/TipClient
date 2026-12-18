@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "TipClient",
+    "appTitle": "TipVPN",
     "start": "Comenzar",
     "version": "Versión",
     "ok": "Aceptar",
@@ -98,7 +98,7 @@
   "intro": {
     "banner": "Todo lo que necesitas para un internet sin restricciones",
     "termsAndPolicyCaution(rich)": "Al continuar, aceptas los ${tap(@:pages.about.termsAndConditions)}",
-    "info(rich)": "Hecho con ❤️ por TipClient. ${tap_source(Código abierto)} y ${tap_license(Licencia)}"
+    "info(rich)": "Hecho con ❤️ por TipVPN. ${tap_source(Código abierto)} y ${tap_license(Licencia)}"
   },
   "pages": {
     "home": {
@@ -218,7 +218,7 @@
         "share": "Compartir",
         "edit": "Editar",
         "shareTitle": "Compartir proxy",
-        "configHint": "Solo este proxy y los proxies por los que se conecta. TipClient lo importa como cualquier configuración.",
+        "configHint": "Solo este proxy y los proxies por los que se conecta. TipVPN lo importa como cualquier configuración.",
         "editTitle": "Editar como perfil nuevo",
         "editMsg": "“${name}” se copia en un perfil nuevo que puedes editar. El original no cambia, porque una suscripción reemplaza sus proxies en cada actualización.",
         "editConfirm": "Copiar y editar",
@@ -238,7 +238,7 @@
         "received": "Recibido desde tu teléfono",
         "from": "Desde $address",
         "page": {
-          "title": "Enviar a TipClient en tu televisor",
+          "title": "Enviar a TipVPN en tu televisor",
           "intro": "Añade una suscripción al televisor en cuatro pasos, sin escribirla con el mando.",
           "steps": {
             "network": {
@@ -282,7 +282,7 @@
         "failed": "No se pudo capturar la pantalla",
         "permission": {
           "title": "Permitir grabación de pantalla",
-          "message": "Activa TipClient en Ajustes del Sistema.",
+          "message": "Activa TipVPN en Ajustes del Sistema.",
           "openSettings": "Abrir Ajustes"
         }
       },
@@ -303,7 +303,7 @@
       "updateSubscriptions": "Actualizar suscripciones",
       "share": {
         "title": "Compartir perfil",
-        "scanHint": "Escanéalo con TipClient en otro dispositivo para añadir este perfil",
+        "scanHint": "Escanéalo con TipVPN en otro dispositivo para añadir este perfil",
         "link": "Enlace de suscripción",
         "config": "Configuración",
         "configHint": "El JSON completo con el que funciona este perfil, con tus ajustes incluidos",
@@ -952,7 +952,7 @@
       "updateNow": "Actualizar ahora",
       "downloading": "Descargando…",
       "installing": "Iniciando el instalador…",
-      "allowInstall": "Permite que TipClient instale aplicaciones en los ajustes que se abrieron y vuelve a intentarlo.",
+      "allowInstall": "Permite que TipVPN instale aplicaciones en los ajustes que se abrieron y vuelve a intentarlo.",
       "failed": "No se pudo instalar la actualización.",
       "openPage": "Abrir la página de la versión",
       "tryAgain": "Reintentar",
@@ -1000,7 +1000,7 @@
         "someApps": "Navegadores y la mayoría de las apps",
         "switched": "Se cambió al modo de proxy del sistema. Puedes cambiarlo en Ajustes.",
         "waitingTitle": "Esperando el permiso de administrador",
-        "waitingMsg": "TipClient está esperando que permitas el modo VPN.",
+        "waitingMsg": "TipVPN está esperando que permitas el modo VPN.",
         "waitingWhere": "En la ventana que se abrió:",
         "waitingWindows": "Haz clic en «Sí».",
         "waitingMac": "Escribe la contraseña de tu Mac y confirma.",
@@ -1017,22 +1017,22 @@
         "helpProsTitle": "Ventajas",
         "helpConsTitle": "Ten en cuenta",
         "helpVpn": {
-          "what": "TipClient añade una red virtual a tu ordenador y el tráfico de internet de cada app pasa por ella por sí solo: navegadores, Telegram, juegos, actualizaciones y el resto. No hay que configurar nada en cada app.",
+          "what": "TipVPN añade una red virtual a tu ordenador y el tráfico de internet de cada app pasa por ella por sí solo: navegadores, Telegram, juegos, actualizaciones y el resto. No hay que configurar nada en cada app.",
           "pros": [
-            "Todas las apps pasan por TipClient, sin ajustes en cada una.",
+            "Todas las apps pasan por TipVPN, sin ajustes en cada una.",
             "También funcionan las apps que ignoran el proxy, como Telegram y los juegos.",
-            "Las búsquedas de nombres (DNS) también pasan por TipClient, así que se abren los sitios bloqueados de ese modo."
+            "Las búsquedas de nombres (DNS) también pasan por TipVPN, así que se abren los sitios bloqueados de ese modo."
           ],
           "cons": [
-            "La primera vez, tu ordenador pide permiso de administrador para instalar el servicio en segundo plano de TipClient. Después se conecta sin preguntar.",
+            "La primera vez, tu ordenador pide permiso de administrador para instalar el servicio en segundo plano de TipVPN. Después se conecta sin preguntar.",
             "Desactiva otras apps de VPN mientras lo uses: dos a la vez se estorban."
           ]
         },
         "helpSystemProxy": {
-          "what": "TipClient cambia el ajuste de proxy de tu ordenador. Las apps que respetan ese ajuste, como los navegadores web, envían su tráfico por TipClient; el resto se conecta directamente, como si TipClient estuviera desactivado.",
+          "what": "TipVPN cambia el ajuste de proxy de tu ordenador. Las apps que respetan ese ajuste, como los navegadores web, envían su tráfico por TipVPN; el resto se conecta directamente, como si TipVPN estuviera desactivado.",
           "pros": [
             "No requiere permiso de administrador.",
-            "Se activa y desactiva rápido, y TipClient restaura el ajuste al desconectarte.",
+            "Se activa y desactiva rápido, y TipVPN restaura el ajuste al desconectarte.",
             "Funciona junto con otras herramientas de red de tu ordenador."
           ],
           "cons": [
@@ -1133,18 +1133,18 @@
       "scrubSecrets": "Quitando IP, dominios y claves",
       "encryptingLogs": "Cifrando los registros",
       "notEncrypted": "Los registros no están cifrados",
-      "title": "TipClient se cerró por un fallo la última vez",
+      "title": "TipVPN se cerró por un fallo la última vez",
       "msg": "Envía un informe para que lo arreglemos. Los registros van incluidos.",
-      "sendHiddify": "Enviar a TipClient",
+      "sendHiddify": "Enviar a TipVPN",
       "sendHiddifyMsg": "La app sube el informe por sí sola",
       "sent": "Informe enviado. ¡Gracias!",
       "sendFailed": "No se pudo enviar el informe. Prueba con el correo o Telegram.",
-      "subject": "Informe de fallo de TipClient",
+      "subject": "Informe de fallo de TipVPN",
       "problemTitle": "Informar de un problema",
       "problemMsg": "Cuéntanos qué falló. Los registros van incluidos.",
       "description": "¿Qué pasó? (opcional)",
       "descriptionHint": "Qué hiciste, qué esperabas y qué viste en su lugar",
-      "problemSubject": "Informe de problema de TipClient",
+      "problemSubject": "Informe de problema de TipVPN",
       "back": "Atrás",
       "chooseHow": "¿Cómo quieres enviarlo?",
       "steps": {
@@ -1164,8 +1164,8 @@
         "openGithubMsg": "Inicia sesión en GitHub. Tu descripción, plataforma, versión y sistema ya están rellenados.",
         "openGithubButton": "Abrir GitHub",
         "dropInIssue": "Adjunta el informe y pulsa Create",
-        "telegramPrivate": "Privado: solo el equipo de soporte de TipClient ve el informe.",
-        "emailPrivate": "Privado: solo el equipo de TipClient lee el informe.",
+        "telegramPrivate": "Privado: solo el equipo de soporte de TipVPN ve el informe.",
+        "emailPrivate": "Privado: solo el equipo de TipVPN lee el informe.",
         "attachInChat": "Adjunta el informe en el chat del bot y envíalo",
         "attachHow": "Arrastra el archivo o usa el clip",
         "dropInIssueHow": "Arrastra el archivo a Additional Context o toca la barra bajo ese cuadro",
@@ -1179,7 +1179,7 @@
         "step1Msg": "Después se desactivan solos",
         "step2": "Conecta de nuevo y haz que ocurra el problema",
         "step2Msg": "Haz exactamente lo que hiciste cuando falló",
-        "step2Connected": "TipClient se reconecta solo para empezar a registrar. Ahora repite lo que falló antes.",
+        "step2Connected": "TipVPN se reconecta solo para empezar a registrar. Ahora repite lo que falló antes.",
         "step3": "Vuelve aquí y envía tu informe",
         "step3Msg": "Abre de nuevo «Informar de un problema» y describe lo que viste",
         "privacy": "Las IP, dominios y claves se quitan antes de que nada salga de tu dispositivo. Los registros vuelven a la normalidad tras $minutes minutos.",
@@ -1255,7 +1255,7 @@
         "Abre los ajustes de proxy de la app",
         "Elige SOCKS5 o HTTP",
         "Introduce los valores de abajo · toca para copiar",
-        "Mantén TipClient conectado"
+        "Mantén TipVPN conectado"
       ],
       "hint": "Modo proxy · cómo usarlo",
       "setPassword": "Poner contraseña",
@@ -1276,21 +1276,21 @@
     },
     "dbNewerThanApp": {
       "title": "Los datos guardados son de una versión más reciente",
-      "msg": "Tus perfiles y ajustes los guardó una versión más reciente de TipClient y esta versión anterior no puede leerlos. Instala la última versión para conservarlos o bórralos para usar esta versión.",
+      "msg": "Tus perfiles y ajustes los guardó una versión más reciente de TipVPN y esta versión anterior no puede leerlos. Instala la última versión para conservarlos o bórralos para usar esta versión.",
       "deleteData": "Borrar datos",
       "deleteConfirm": "Se borran los datos guardados. Tus suscripciones y perfiles locales se vuelven a añadir cuando es posible; todo lo demás que guardó la versión más reciente se pierde.",
       "downloadLatest": "Descargar la última versión"
     },
     "dbBroken": {
       "title": "No se pueden abrir los datos guardados",
-      "msg": "TipClient no pudo abrir sus perfiles guardados. Borra los datos guardados para empezar de nuevo: tus suscripciones y perfiles locales se vuelven a añadir cuando es posible, y tus ajustes se conservan.",
+      "msg": "TipVPN no pudo abrir sus perfiles guardados. Borra los datos guardados para empezar de nuevo: tus suscripciones y perfiles locales se vuelven a añadir cuando es posible, y tus ajustes se conservan.",
       "wipeData": "Borrar datos",
-      "wipeConfirm": "Se borran los datos guardados y TipClient empieza de nuevo. Los perfiles que aún se pueden leer se vuelven a añadir; el resto no se puede recuperar.",
+      "wipeConfirm": "Se borran los datos guardados y TipVPN empieza de nuevo. Los perfiles que aún se pueden leer se vuelven a añadir; el resto no se puede recuperar.",
       "copyError": "Copiar error"
     },
     "telegramChannel": {
-      "title": "Únete a TipClient en Telegram",
-      "msg": "Sigue el canal oficial de TipClient para ver noticias, nuevas versiones y consejos para mantenerte conectado.",
+      "title": "Únete a TipVPN en Telegram",
+      "msg": "Sigue el canal oficial de TipVPN para ver noticias, nuevas versiones y consejos para mantenerte conectado.",
       "join": "Unirme al canal"
     }
   },

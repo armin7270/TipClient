@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/core/http_client/dio_http_client.dart';
 
-const _appAgent = 'TipClient/9.9.9 (android) like ClashMeta v2ray sing-box';
+const _appAgent = 'TipVPN/9.9.9 (android) like ClashMeta v2ray sing-box';
 
 void main() {
   late HttpServer server;
@@ -41,9 +41,9 @@ void main() {
   });
 
   test('a user agent given for the request is the one sent', () async {
-    await client().get('$base/plain', userAgent: 'TipClientX/9.9.9');
+    await client().get('$base/plain', userAgent: 'TipVPNX/9.9.9');
 
-    expect(seen, ['TipClientX/9.9.9']);
+    expect(seen, ['TipVPNX/9.9.9']);
   });
 
   test('a redirect is followed with the same user agent', () async {

@@ -492,7 +492,7 @@ enum AddProfilePages { options, manual }
 class FreeProfilesNotifier extends _$FreeProfilesNotifier with AppLogger {
   @override
   Future<List<FreeProfile>> build() async {
-    // TipClient has no free servers: never download the upstream free profile list.
+    // TipVPN has no free servers: never download the upstream free profile list.
     return <FreeProfile>[];
   }
 }

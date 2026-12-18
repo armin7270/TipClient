@@ -46,7 +46,7 @@ void main() {
     expect(await readSystemColorSchemes(), isNull);
   });
 
-  // TipClient keeps the fixed TipsTopNetwork brand palette: system dynamic colors must not
+  // TipVPN keeps the fixed TipsTopNetwork brand palette: system dynamic colors must not
   // repaint the app, so the first build already has the brand blue primary.
   test('once awaited, the first build already has the brand colors', () async {
     answer((call) => call.method == DynamicColorPlugin.methodName ? _palette : null);

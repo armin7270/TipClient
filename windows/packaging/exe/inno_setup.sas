@@ -95,6 +95,12 @@ Name: "launchAtStartup"; Description: "{cm:AutoStartProgram,{{DISPLAY_NAME}}}"; 
 Type: filesandordirs; Name: "{app}\core"
 ; The console launcher was HiddifyCli.exe before HiddifyCore.exe (a core that still ships it puts it back).
 Type: files; Name: "{app}\HiddifyCli.exe"
+; The app was TipClient before 1.0.4: drop its executable and shortcuts so the
+; renamed TipVPN install (same AppId, same folder) leaves no stale entry.
+Type: files; Name: "{app}\TipClient.exe"
+Type: files; Name: "{autoprograms}\TipClient.lnk"
+Type: files; Name: "{autodesktop}\TipClient.lnk"
+Type: files; Name: "{userstartup}\TipClient.lnk"
 
 [Files]
 Source: "{{SOURCE_DIR}}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -119,12 +125,12 @@ Root: HKLM; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags
 ; Hiddify.exe with the file's path, and the app asks before adding it as a profile
 ; (windows/runner/opened_files.cpp). Only offered, never made the default: .conf and .zip belong to
 ; many programs, and an OpenVPN client may own .ovpn. The user makes Hiddify the default in Explorer.
-Root: HKA; Subkey: "Software\Classes\TipClient.Profile"; ValueType: string; ValueName: ""; ValueData: "TipClient profile"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\TipClient.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
-Root: HKA; Subkey: "Software\Classes\TipClient.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "TipClient.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "TipClient.Profile"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "TipClient.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\TipVPN.Profile"; ValueType: string; ValueName: ""; ValueData: "TipVPN profile"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\TipVPN.Profile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{{EXECUTABLE_NAME}},0"
+Root: HKA; Subkey: "Software\Classes\TipVPN.Profile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{{EXECUTABLE_NAME}}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.ovpn\OpenWithProgids"; ValueType: string; ValueName: "TipVPN.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.conf\OpenWithProgids"; ValueType: string; ValueName: "TipVPN.Profile"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.zip\OpenWithProgids"; ValueType: string; ValueName: "TipVPN.Profile"; ValueData: ""; Flags: uninsdeletevalue
 
 [Run]
 ; shellexec: the app starts through ShellExecuteEx, as from Explorer. Should the app still need

@@ -1,5 +1,5 @@
 # Must equal a name reserved for the product in Partner Center (Product identity).
-display_name: TipClient
+display_name: TipVPN
 publisher_display_name: TipsTopNetwork
 identity_name: TipClient.App.Win
 msix_version: 1.0.3.0

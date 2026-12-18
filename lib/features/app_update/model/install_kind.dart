@@ -56,20 +56,26 @@ enum InstallKind {
   /// supported ABI ([abis]), else the universal one; on Linux, the one for the CPU ([arm64]), never
   /// the other CPU's.
   ReleaseAsset? assetIn(RemoteVersionEntity release, {List<String> abis = const [], bool arm64 = false}) =>
+      _assetIn(release, abis: abis, arm64: arm64) ??
+      // Releases before the TipVPN rename named their files TipClient-*.
+      _assetIn(release, abis: abis, arm64: arm64, prefix: 'TipClient');
+
+  ReleaseAsset? _assetIn(RemoteVersionEntity release,
+          {List<String> abis = const [], bool arm64 = false, String prefix = 'TipVPN'}) =>
       switch (this) {
         androidApk =>
           release.asset(switch (abis.firstOrNull) {
-                'arm64-v8a' => 'TipClient-Android-arm64.apk',
-                'armeabi-v7a' => 'TipClient-Android-arm7.apk',
-                'x86_64' => 'TipClient-Android-x86_64.apk',
-                _ => 'TipClient-Android-universal.apk',
+                'arm64-v8a' => '$prefix-Android-arm64.apk',
+                'armeabi-v7a' => '$prefix-Android-arm7.apk',
+                'x86_64' => '$prefix-Android-x86_64.apk',
+                _ => '$prefix-Android-universal.apk',
               }) ??
-              release.asset('TipClient-Android-universal.apk'),
-        windowsSetup => release.asset('TipClient-Windows-Setup-x64.exe'),
-        windowsPortable => release.asset('TipClient-Windows-Portable-x64.zip'),
-        linuxAppImage => release.asset('TipClient-Linux-${arm64 ? 'arm64' : 'x64'}.AppImage'),
-        linuxDeb => release.asset('TipClient-Debian-${arm64 ? 'arm64' : 'x64'}.deb'),
-        macOS => release.asset('TipClient-MacOS.dmg'),
+              release.asset('$prefix-Android-universal.apk'),
+        windowsSetup => release.asset('$prefix-Windows-Setup-x64.exe'),
+        windowsPortable => release.asset('$prefix-Windows-Portable-x64.zip'),
+        linuxAppImage => release.asset('$prefix-Linux-${arm64 ? 'arm64' : 'x64'}.AppImage'),
+        linuxDeb => release.asset('$prefix-Debian-${arm64 ? 'arm64' : 'x64'}.deb'),
+        macOS => release.asset('$prefix-MacOS.dmg'),
         store || linuxOther => null,
       };
 }

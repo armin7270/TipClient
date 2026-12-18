@@ -159,7 +159,7 @@ elseif (-not $SkipInnoSignTool) {
     if (-not $pwsh) { $pwsh = (Get-Command powershell).Source }
     $script = (Resolve-Path -LiteralPath $SignScript).Path
     # $f is replaced by Inno Setup with the quoted path of the file to sign.
-    $command = "`"$pwsh`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$script`" -Path `$f -Description TipClient"
+    $command = "`"$pwsh`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$script`" -Path `$f -Description TipVPN"
     $key = 'HKCU:\Software\Jordan Russell\Inno Setup\SignTools'
     New-Item -Path $key -Force | Out-Null
     Set-ItemProperty -Path $key -Name 'SignTool0' -Value "hiddifysign=$command"

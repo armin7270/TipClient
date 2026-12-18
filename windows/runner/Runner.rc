@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "TipsTopNetwork" "\0"
-            VALUE "FileDescription", "TipClient" "\0"
+            VALUE "FileDescription", "TipVPN" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "TipClient" "\0"
+            VALUE "InternalName", "TipVPN" "\0"
             VALUE "LegalCopyright", "Copyright (C) TipsTopNetwork. Based on Hiddify (GPL-3.0)." "\0"
-            VALUE "OriginalFilename", "TipClient.exe" "\0"
-            VALUE "ProductName", "TipClient" "\0"
+            VALUE "OriginalFilename", "TipVPN.exe" "\0"
+            VALUE "ProductName", "TipVPN" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

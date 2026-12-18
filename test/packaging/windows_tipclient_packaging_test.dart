@@ -3,40 +3,40 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('Windows TipClient packaging parity', () {
+  group('Windows TipVPN packaging parity', () {
     String read(String path) => File(path).readAsStringSync();
 
     test('portable launcher starts the renamed app executable', () {
       final launcher = read('windows/launcher/main.cpp');
-      expect(launcher, contains(r'app\TipClient.exe'));
+      expect(launcher, contains(r'app\TipVPN.exe'));
       expect(launcher, isNot(contains(r'app\Hiddify.exe')));
-      expect(launcher, contains('TipClient could not be started'));
+      expect(launcher, contains('TipVPN could not be started'));
 
       final makefile = read('Makefile');
-      expect(makefile, contains('TipClient/TipClient.exe'));
-      expect(makefile, contains('TipClientPortableLauncher.exe'));
+      expect(makefile, contains('TipVPN/TipVPN.exe'));
+      expect(makefile, contains('TipVPNPortableLauncher.exe'));
       expect(makefile, isNot(contains('Hiddify/Hiddify.exe')));
     });
 
-    test('opened files find the TipClient window and mutex', () {
+    test('opened files find the TipVPN window and mutex', () {
       final openedFiles = read('windows/runner/opened_files.cpp');
-      expect(openedFiles, contains('kWindowTitle[] = L"TipClient"'));
+      expect(openedFiles, contains('kWindowTitle[] = L"TipVPN"'));
       expect(openedFiles, contains('L"TipClientMutex"'));
     });
 
     test('windows identity and deep links match Android', () {
-      expect(read('windows/CMakeLists.txt'), contains('set(BINARY_NAME "TipClient")'));
+      expect(read('windows/CMakeLists.txt'), contains('set(BINARY_NAME "TipVPN")'));
       final runner = read('windows/runner/Runner.rc');
       expect(runner, contains('"CompanyName", "TipsTopNetwork"'));
-      expect(runner, contains('"ProductName", "TipClient"'));
-      expect(runner, contains('"OriginalFilename", "TipClient.exe"'));
+      expect(runner, contains('"ProductName", "TipVPN"'));
+      expect(runner, contains('"OriginalFilename", "TipVPN.exe"'));
 
       final msix = read('windows/packaging/msix/make_config.yaml');
-      expect(msix, contains('display_name: TipClient'));
+      expect(msix, contains('display_name: TipVPN'));
       expect(msix, contains('protocol_activation: tipstop\n'));
 
       final inno = read('windows/packaging/exe/make_config.yaml');
-      expect(inno, contains('display_name: TipClient'));
+      expect(inno, contains('display_name: TipVPN'));
       expect(inno, contains('publisher_name: TipsTopNetwork'));
       // A fresh AppId: reusing the upstream one makes Inno upgrade an old
       // Hiddify install in place and leave its shortcut opening the old app.

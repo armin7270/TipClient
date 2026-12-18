@@ -2,7 +2,7 @@
 # `draft` release, TestFlight and Google Play (open testing for .dev tags, production for releases). See build.yml.
 name: Release
 
-# TipClient fork: releases are published manually (publish-tipclient-release.yml)
+# TipVPN fork: releases are published manually (publish-tipclient-release.yml)
 # with only the Android arm64 APK and Windows Setup/Portable, so a version tag
 # must not start the upstream all-platform release build.
 on:

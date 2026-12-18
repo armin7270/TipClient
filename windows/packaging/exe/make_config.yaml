@@ -1,9 +1,9 @@
 app_id: 7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0
 publisher_name: TipsTopNetwork
 publisher_url: https://tipstopnetwork.ir
-display_name: TipClient
+display_name: TipVPN
 create_desktop_icon: true
-install_dir_name: "{autopf64}\\TipClient"
+install_dir_name: "{autopf64}\\TipVPN"
 setup_icon_file: windows\runner\resources\app_icon.ico
 # The first locale is the setup's language when Windows' UI language matches none.
 locales:

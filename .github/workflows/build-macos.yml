@@ -121,8 +121,8 @@ jobs:
         run: |
           ls -R dist
           mkdir out
-          mv dist/*/*.dmg out/TipClient-MacOS.dmg
-          mv dist/*/*.pkg out/TipClient-MacOS-Installer.pkg
+          mv dist/*/*.dmg out/TipVPN-MacOS.dmg
+          mv dist/*/*.pkg out/TipVPN-MacOS-Installer.pkg
 
       # The names must match testflight.yml.
       - name: Collect the App Store packages
@@ -136,7 +136,7 @@ jobs:
               echo "::error::macos-appstore $ext not found under dist/"
               exit 1
             fi
-            cp "$file" "out/TipClient-MacOS-AppStore.$ext"
+            cp "$file" "out/TipVPN-MacOS-AppStore.$ext"
           done
           ls -la out
 
@@ -147,7 +147,7 @@ jobs:
           APPLE_NOTARIZATION_APPLE_ID: ${{ secrets.APPLE_NOTARIZATION_APPLE_ID }}
           APPLE_NOTARIZATION_TEAM_ID: ${{ secrets.APPLE_NOTARIZATION_TEAM_ID }}
           APPLE_NOTARIZATION_PASSWORD: ${{ secrets.APPLE_NOTARIZATION_PASSWORD }}
-        run: bash macos/scripts/notarize-release.sh out/TipClient-MacOS.dmg out/TipClient-MacOS-Installer.pkg
+        run: bash macos/scripts/notarize-release.sh out/TipVPN-MacOS.dmg out/TipVPN-MacOS-Installer.pkg
 
       - name: Upload the artifact
         if: inputs.release

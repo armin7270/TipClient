@@ -312,9 +312,9 @@ windows-release: windows-zip-release windows-exe-release windows-msix-release
 windows-validate:
 	flutter build windows --release --target $(TARGET) $(BUILD_ARGS)
 
-# The portable zip unpacks to TipClient\TipClient.exe (windows/launcher) and TipClient\app\ (the
-# Release tree); the app keeps its data in TipClient\data, so a new release replaces only app\.
-WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/TipClientPortableLauncher.exe
+# The portable zip unpacks to TipVPN\TipVPN.exe (windows/launcher) and TipVPN\app\ (the
+# Release tree); the app keeps its data in TipVPN\data, so a new release replaces only app\.
+WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/TipVPNPortableLauncher.exe
 
 windows-zip-release:
 	fastforge package \
@@ -335,16 +335,16 @@ windows-zip-release:
 	$(YELLOW)Post-processing Windows portable$(DONE); \
 	cd "$$ZIP_DIR"; \
 	$(BLUE)Extracting and Repacking...$(DONE); \
-	mkdir -p TipClient/app; \
-	unzip -q "$$ZIP_FILE" -d TipClient/app/; \
+	mkdir -p TipVPN/app; \
+	unzip -q "$$ZIP_FILE" -d TipVPN/app/; \
 	rm "$$ZIP_FILE"; \
-	cp "$$LAUNCHER" TipClient/TipClient.exe; \
+	cp "$$LAUNCHER" TipVPN/TipVPN.exe; \
 	if command -v 7z > /dev/null 2>&1; then \
-	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" TipClient; \
+	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" TipVPN; \
 	else \
-	  pwsh -NoProfile -Command "Compress-Archive -Path TipClient -DestinationPath '$$FILE_NAME.zip' -Force"; \
+	  pwsh -NoProfile -Command "Compress-Archive -Path TipVPN -DestinationPath '$$FILE_NAME.zip' -Force"; \
 	fi; \
-	rm -rf TipClient; \
+	rm -rf TipVPN; \
 	$(GREEN)Successful$(DONE)
 
 windows-exe-release:
