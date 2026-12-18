@@ -200,9 +200,9 @@ jobs:
           Get-ChildItem -Path dist -Recurse | Select-Object FullName
           New-Item -ItemType Directory -Path out -Force | Out-Null
           $names = [ordered]@{
-            exe  = 'Hiddify-Windows-Setup-x64.exe'
-            msix = 'Hiddify-Windows-Setup-x64.Msix'
-            zip  = 'Hiddify-Windows-Portable-x64.zip'
+            exe  = 'TipClient-Windows-Setup-x64.exe'
+            msix = 'TipClient-Windows-Setup-x64.Msix'
+            zip  = 'TipClient-Windows-Portable-x64.zip'
           }
           foreach ($ext in $names.Keys) {
             $name = $names[$ext]
@@ -222,7 +222,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows-unsigned-setup
-          path: out/Hiddify-Windows-Setup-x64.exe
+          path: out/TipClient-Windows-Setup-x64.exe
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
@@ -243,11 +243,11 @@ jobs:
       - name: Replace Setup.exe with the signed one
         if: env.USE_SIGNPATH == 'true'
         run: |
-          $signed = Join-Path $env:RUNNER_TEMP 'signpath\setup\Hiddify-Windows-Setup-x64.exe'
+          $signed = Join-Path $env:RUNNER_TEMP 'signpath\setup\TipClient-Windows-Setup-x64.exe'
           $sig = Get-AuthenticodeSignature -LiteralPath $signed
           if ($sig.Status -eq 'NotSigned') { throw 'SignPath returned Setup.exe unsigned' }
           Write-Host "Setup.exe signer: $($sig.SignerCertificate.Subject) ($($sig.Status))"
-          Move-Item -LiteralPath $signed -Destination out\Hiddify-Windows-Setup-x64.exe -Force
+          Move-Item -LiteralPath $signed -Destination out\TipClient-Windows-Setup-x64.exe -Force
 
       # SLSA build provenance for the Windows assets (verifiable with
       # `gh attestation verify <file> --repo hiddify/hiddify-app`). Lets users and AV vendors
