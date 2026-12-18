@@ -3,7 +3,7 @@ import 'package:hiddify/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract class Constants {
-  static const appName = "TipVPN";
+  static const appName = "TipPro";
   static const githubUrl = "https://github.com/armin7270/TipClient";
   /// Upstream source this fork is based on (GPL-3.0 credit, shown in About).
   static const upstreamUrl = "https://github.com/hiddify/hiddify-app";

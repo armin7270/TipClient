@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/gen/fonts.gen.dart';
 import 'package:material_ui/material_ui.dart';
 
-// TipVPN brand fonts: Vazirmatn UI FD for Persian, Rubik for Latin, flag font after both.
+// TipPro brand fonts: Vazirmatn UI FD for Persian, Rubik for Latin, flag font after both.
 const _size = 20.0;
 const _de = '\u{1F1E9}\u{1F1EA}';
 const _ir = '\u{1F1EE}\u{1F1F7}';

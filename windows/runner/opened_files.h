@@ -9,7 +9,7 @@
 
 // Files the system opens with the app: a double click on a .ovpn file, "Open with" on a .conf
 // or .zip (the keys are written by windows/packaging/exe/inno_setup.sas and the MSIX manifest).
-// Explorer starts one TipVPN.exe per file with its path; a copy that finds the app running
+// Explorer starts one TipPro.exe per file with its path; a copy that finds the app running
 // hands the path to it and leaves. The app keeps the paths until Dart takes them over the
 // com.hiddify.app/opened_files channel (lib/features/profile/add/opened_files.dart).
 

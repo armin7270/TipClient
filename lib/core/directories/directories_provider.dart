@@ -87,7 +87,7 @@ class AppDirectories extends _$AppDirectories with InfraLogger {
     return await checkDirectoryAccess(dir) ? dir : null;
   }
 
-  /// The portable zip unpacks to `TipVPN\app\TipVPN.exe` and keeps its data in `TipVPN\data`,
+  /// The portable zip unpacks to `TipPro\app\TipPro.exe` and keeps its data in `TipPro\data`,
   /// beside the app folder, so a new release replaces `app` and keeps the data. Zips before that
   /// held the executable at the top, with the data in `hiddify_portable_data` next to it; such a
   /// folder is still used as it is, and one beside a new `app` folder (the new zip unpacked over

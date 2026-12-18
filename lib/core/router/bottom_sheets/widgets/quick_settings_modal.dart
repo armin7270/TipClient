@@ -9,7 +9,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The rows the user can add to or remove from the quick settings, in the order they show.
-const _rowKeys = ['mode', 'lan', 'ipv6', 'apps', 'killswitch']; // no ready-made WARP/Psiphon chain in TipVPN
+const _rowKeys = ['mode', 'lan', 'ipv6', 'apps', 'killswitch']; // no ready-made WARP/Psiphon chain in TipPro
 
 class QuickSettingsModal extends HookConsumerWidget {
   const QuickSettingsModal({super.key});

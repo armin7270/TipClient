@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "TipVPN",
+    "appTitle": "TipPro",
     "start": "Boshlash",
     "version": "Versiya",
     "ok": "OK",
@@ -98,7 +98,7 @@
   "intro": {
     "banner": "Cheklovsiz internet uchun kerak bo‘lgan hamma narsa",
     "termsAndPolicyCaution(rich)": "Davom etish orqali siz ${tap(@:pages.about.termsAndConditions)} bilan rozi bo‘lasiz",
-    "info(rich)": "TipVPN tomonidan ❤️ bilan yaratilgan. ${tap_source(Ochiq manba)} va ${tap_license(Litsenziya)}"
+    "info(rich)": "TipPro tomonidan ❤️ bilan yaratilgan. ${tap_source(Ochiq manba)} va ${tap_license(Litsenziya)}"
   },
   "pages": {
     "home": {
@@ -218,7 +218,7 @@
         "share": "Ulashish",
         "edit": "Tahrirlash",
         "shareTitle": "Proksini ulashish",
-        "configHint": "Faqat shu proksi va u ulanadigan boshqa proksilar. TipVPN uni oddiy konfiguratsiya kabi import qiladi.",
+        "configHint": "Faqat shu proksi va u ulanadigan boshqa proksilar. TipPro uni oddiy konfiguratsiya kabi import qiladi.",
         "editTitle": "Yangi profil sifatida tahrirlash",
         "editMsg": "“${name}” tahrirlash mumkin bo‘lgan yangi profilga nusxalanadi. Asl profil o‘zgarmaydi, chunki obuna har safar yangilanganda proksilarini almashtiradi.",
         "editConfirm": "Nusxalash va tahrirlash",
@@ -238,7 +238,7 @@
         "received": "Telefoningizdan qabul qilindi",
         "from": "$address manzilidan",
         "page": {
-          "title": "Televizoringizdagi TipVPN’ga yuborish",
+          "title": "Televizoringizdagi TipPro’ga yuborish",
           "intro": "Obunani pult bilan yozib o‘tirmasdan, televizoringizga to‘rt oddiy qadamda qo‘shing.",
           "steps": {
             "network": {
@@ -277,7 +277,7 @@
       "updateSubscriptions": "Obunalarni yangilash",
       "share": {
         "title": "Profilni ulashish",
-        "scanHint": "Bu profilni qo‘shish uchun uni boshqa qurilmadagi TipVPN bilan skanerlang",
+        "scanHint": "Bu profilni qo‘shish uchun uni boshqa qurilmadagi TipPro bilan skanerlang",
         "link": "Obuna havolasi",
         "config": "Konfiguratsiya",
         "configHint": "Bu profil ishlaydigan to‘liq JSON, sozlamalaringiz bilan birga",
@@ -926,7 +926,7 @@
       "updateNow": "Hozir yangilash",
       "downloading": "Yuklab olinmoqda…",
       "installing": "O‘rnatuvchi ishga tushmoqda…",
-      "allowInstall": "Ochilgan sozlamalarda TipVPN’ga ilovalarni o‘rnatishga ruxsat bering, so‘ng qayta urinib ko‘ring.",
+      "allowInstall": "Ochilgan sozlamalarda TipPro’ga ilovalarni o‘rnatishga ruxsat bering, so‘ng qayta urinib ko‘ring.",
       "failed": "Yangilanishni o‘rnatib bo‘lmadi.",
       "openPage": "Reliz sahifasini ochish",
       "tryAgain": "Qayta urinib ko‘rish",
@@ -974,7 +974,7 @@
         "someApps": "Brauzerlar va ko‘pchilik ilovalar",
         "switched": "Tizim proksisi rejimiga o‘tildi. Buni Sozlamalarda o‘zgartirishingiz mumkin.",
         "waitingTitle": "Administrator ruxsati kutilmoqda",
-        "waitingMsg": "TipVPN VPN rejimiga ruxsat berishingizni kutmoqda.",
+        "waitingMsg": "TipPro VPN rejimiga ruxsat berishingizni kutmoqda.",
         "waitingWhere": "Ochilgan oynada:",
         "waitingWindows": "“Yes” tugmasini bosing.",
         "waitingMac": "Mac parolingizni kiriting va tasdiqlang.",
@@ -991,22 +991,22 @@
         "helpProsTitle": "Yaxshi tomonlari",
         "helpConsTitle": "Esda tuting",
         "helpVpn": {
-          "what": "TipVPN kompyuteringizga virtual tarmoq qo‘shadi va har bir ilovaning internet trafigi o‘z-o‘zidan u orqali o‘tadi: brauzerlar, Telegram, o‘yinlar, yangilanishlar va boshqalar. Har bir ilovada hech narsa sozlash shart emas.",
+          "what": "TipPro kompyuteringizga virtual tarmoq qo‘shadi va har bir ilovaning internet trafigi o‘z-o‘zidan u orqali o‘tadi: brauzerlar, Telegram, o‘yinlar, yangilanishlar va boshqalar. Har bir ilovada hech narsa sozlash shart emas.",
           "pros": [
-            "Har bir ilova TipVPN orqali o‘tadi, har bir ilovada sozlash shart emas.",
+            "Har bir ilova TipPro orqali o‘tadi, har bir ilovada sozlash shart emas.",
             "Proksi sozlamalariga e’tibor bermaydigan ilovalar, masalan Telegram va o‘yinlar ham ishlaydi.",
-            "Nomlarni aniqlash (DNS) ham TipVPN orqali o‘tadi, shuning uchun shu yo‘l bilan bloklangan saytlar ham ochiladi."
+            "Nomlarni aniqlash (DNS) ham TipPro orqali o‘tadi, shuning uchun shu yo‘l bilan bloklangan saytlar ham ochiladi."
           ],
           "cons": [
-            "Birinchi marta kompyuteringiz TipVPN’ning fon xizmatini o‘rnatish uchun administrator ruxsatini so‘raydi. Shundan keyin so‘ramasdan ulanadi.",
+            "Birinchi marta kompyuteringiz TipPro’ning fon xizmatini o‘rnatish uchun administrator ruxsatini so‘raydi. Shundan keyin so‘ramasdan ulanadi.",
             "Undan foydalanayotganda boshqa VPN ilovalarini o‘chiring: ikkitasi birga bir-biriga xalaqit beradi."
           ]
         },
         "helpSystemProxy": {
-          "what": "TipVPN kompyuteringizdagi proksi sozlamasini o‘zgartiradi. Shu sozlamaga amal qiladigan ilovalar, masalan veb-brauzerlar, trafigini TipVPN orqali yuboradi; qolganlari TipVPN o‘chiqdagidek to‘g‘ridan-to‘g‘ri ulanadi.",
+          "what": "TipPro kompyuteringizdagi proksi sozlamasini o‘zgartiradi. Shu sozlamaga amal qiladigan ilovalar, masalan veb-brauzerlar, trafigini TipPro orqali yuboradi; qolganlari TipPro o‘chiqdagidek to‘g‘ridan-to‘g‘ri ulanadi.",
           "pros": [
             "Administrator ruxsati kerak emas.",
-            "Tez yoqiladi va o‘chadi, ulanishni uzganingizda TipVPN sozlamani joyiga qaytaradi.",
+            "Tez yoqiladi va o‘chadi, ulanishni uzganingizda TipPro sozlamani joyiga qaytaradi.",
             "Kompyuteringizdagi boshqa tarmoq vositalari bilan birga ishlaydi."
           ],
           "cons": [
@@ -1107,18 +1107,18 @@
       "scrubSecrets": "IP, domen va kalitlar olib tashlanmoqda",
       "encryptingLogs": "Loglar shifrlanmoqda",
       "notEncrypted": "Loglar shifrlanmagan",
-      "title": "TipVPN oxirgi safar ishdan chiqdi",
+      "title": "TipPro oxirgi safar ishdan chiqdi",
       "msg": "Tuzatishimiz uchun hisobot yuboring. Loglar ham qoʻshiladi.",
-      "sendHiddify": "TipVPN'ga yuborish",
+      "sendHiddify": "TipPro'ga yuborish",
       "sendHiddifyMsg": "Ilova hisobotni oʻzi yuklaydi",
       "sent": "Hisobot yuborildi. Rahmat!",
       "sendFailed": "Hisobotni yuborib boʻlmadi. Uning oʻrniga email yoki Telegram'ni sinab koʻring.",
-      "subject": "TipVPN ishdan chiqish hisoboti",
+      "subject": "TipPro ishdan chiqish hisoboti",
       "problemTitle": "Muammo haqida xabar berish",
       "problemMsg": "Nima notoʻgʻri ketganini ayting. Loglar ham qoʻshiladi.",
       "description": "Nima boʻldi? (ixtiyoriy)",
       "descriptionHint": "Nima qildingiz, nimani kutgandingiz, uning oʻrniga nimani koʻrdingiz",
-      "problemSubject": "TipVPN muammo hisoboti",
+      "problemSubject": "TipPro muammo hisoboti",
       "back": "Orqaga",
       "chooseHow": "Qanday yubormoqchisiz?",
       "steps": {
@@ -1138,8 +1138,8 @@
         "openGithubMsg": "GitHub'ga kiring. Tavsifingiz, platforma, versiya va tizim maʼlumotlari toʻldirilgan.",
         "openGithubButton": "GitHub'ni ochish",
         "dropInIssue": "Hisobotni biriktirib, Create ni bosing",
-        "telegramPrivate": "Maxfiy: hisobotni faqat TipVPN yordam jamoasi koʻradi.",
-        "emailPrivate": "Maxfiy: hisobotni faqat TipVPN jamoasi oʻqiydi.",
+        "telegramPrivate": "Maxfiy: hisobotni faqat TipPro yordam jamoasi koʻradi.",
+        "emailPrivate": "Maxfiy: hisobotni faqat TipPro jamoasi oʻqiydi.",
         "attachInChat": "Hisobotni bot chatiga biriktirib, yuboring",
         "attachHow": "Faylni ichiga torting yoki skrepka belgisidan foydalaning",
         "dropInIssueHow": "Faylni Additional Context maydoniga torting yoki shu maydon ostidagi chiziqni bosing",
@@ -1153,7 +1153,7 @@
         "step1Msg": "Keyin oʻzi oʻchadi",
         "step2": "Qayta ulaning va muammoni takrorlang",
         "step2Msg": "Xato boʻlgan paytdagidek aynan shuni qiling",
-        "step2Connected": "Yozishni boshlash uchun TipVPN oʻzi qayta ulanadi. Endi avval xato boʻlgan amalni takrorlang.",
+        "step2Connected": "Yozishni boshlash uchun TipPro oʻzi qayta ulanadi. Endi avval xato boʻlgan amalni takrorlang.",
         "step3": "Bu yerga qaytib, hisobotni yuboring",
         "step3Msg": "«Muammo haqida xabar berish»ni yana oching va nimani koʻrganingizni yozing",
         "privacy": "Qurilmangizdan biror narsa chiqishidan oldin IP, domen va kalitlar olib tashlanadi. $minutes daqiqadan soʻng loglar odatiy holatga qaytadi.",
@@ -1229,7 +1229,7 @@
         "Ilovaning proksi sozlamalarini oching",
         "SOCKS5 yoki HTTP’ni tanlang",
         "Quyidagi qiymatlarni kiriting · nusxalash uchun bosing",
-        "TipVPN’ni ulangan holda qoldiring"
+        "TipPro’ni ulangan holda qoldiring"
       ],
       "hint": "Proksi rejimi · qanday foydalanish",
       "setPassword": "Parol o‘rnatish",
@@ -1250,21 +1250,21 @@
     },
     "dbNewerThanApp": {
       "title": "Saqlangan ma’lumotlar yangiroq versiyadan",
-      "msg": "Profillaringiz va sozlamalaringiz TipVPN’ning yangiroq versiyasi tomonidan saqlangan, bu eski versiya ularni o‘qiy olmaydi. Ularni saqlab qolish uchun eng so‘nggi versiyani o‘rnating yoki bu versiyadan foydalanish uchun ularni o‘chirib tashlang.",
+      "msg": "Profillaringiz va sozlamalaringiz TipPro’ning yangiroq versiyasi tomonidan saqlangan, bu eski versiya ularni o‘qiy olmaydi. Ularni saqlab qolish uchun eng so‘nggi versiyani o‘rnating yoki bu versiyadan foydalanish uchun ularni o‘chirib tashlang.",
       "deleteData": "Ma’lumotlarni tozalash",
       "deleteConfirm": "Saqlangan ma’lumotlar tozalanadi. Obunalaringiz va mahalliy profillaringiz imkon qadar qayta qo‘shiladi; yangiroq versiya saqlagan boshqa hamma narsa yo‘qoladi.",
       "downloadLatest": "Eng so‘nggi versiyani yuklab olish"
     },
     "dbBroken": {
       "title": "Saqlangan ma’lumotlarni ochib bo‘lmadi",
-      "msg": "TipVPN saqlangan profillarini ocha olmadi. Qaytadan boshlash uchun saqlangan ma’lumotlarni tozalang: obunalaringiz va mahalliy profillaringiz imkon qadar qayta qo‘shiladi, sozlamalaringiz saqlanadi.",
+      "msg": "TipPro saqlangan profillarini ocha olmadi. Qaytadan boshlash uchun saqlangan ma’lumotlarni tozalang: obunalaringiz va mahalliy profillaringiz imkon qadar qayta qo‘shiladi, sozlamalaringiz saqlanadi.",
       "wipeData": "Ma’lumotlarni tozalash",
-      "wipeConfirm": "Saqlangan ma’lumotlar tozalanadi va TipVPN qaytadan boshlanadi. O‘qib bo‘ladigan profillar qayta qo‘shiladi; qolganini tiklab bo‘lmaydi.",
+      "wipeConfirm": "Saqlangan ma’lumotlar tozalanadi va TipPro qaytadan boshlanadi. O‘qib bo‘ladigan profillar qayta qo‘shiladi; qolganini tiklab bo‘lmaydi.",
       "copyError": "Xatoni nusxalash"
     },
     "telegramChannel": {
-      "title": "Telegram’da TipVPN’ga qo‘shiling",
-      "msg": "Yangiliklar, yangi versiyalar va aloqada qolish bo‘yicha maslahatlar uchun TipVPN’ning rasmiy kanaliga obuna bo‘ling.",
+      "title": "Telegram’da TipPro’ga qo‘shiling",
+      "msg": "Yangiliklar, yangi versiyalar va aloqada qolish bo‘yicha maslahatlar uchun TipPro’ning rasmiy kanaliga obuna bo‘ling.",
       "join": "Kanalga qo‘shilish"
     }
   },

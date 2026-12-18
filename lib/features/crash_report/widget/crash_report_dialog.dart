@@ -410,7 +410,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
           options: [
             (channel: ReportChannel.telegram, icon: Icons.send_rounded, label: 'Telegram'),
             if (DiagnosticsSender.available)
-              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_outlined, label: 'TipVPN'),
+              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_outlined, label: 'TipPro'),
             (channel: ReportChannel.email, icon: Icons.mail_outline_rounded, label: r.email),
             (channel: ReportChannel.github, icon: Icons.code_rounded, label: 'GitHub'),
             (channel: ReportChannel.local, icon: Icons.devices_rounded, label: r.localOnly),
@@ -1400,7 +1400,7 @@ Uri githubIssueUrl({
       if (text.isNotEmpty)
         'problem': text.length > 1500 ? '${text.substring(0, 1500)}…' : text
       else if (crash != null)
-        'problem': 'TipVPN crashed: ${crash.headline}',
+        'problem': 'TipPro crashed: ${crash.headline}',
       if (crash != null) 'logs': crash.text,
       'additional': 'Diagnostics report:\n',
     },

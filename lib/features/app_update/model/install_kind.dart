@@ -57,11 +57,11 @@ enum InstallKind {
   /// the other CPU's.
   ReleaseAsset? assetIn(RemoteVersionEntity release, {List<String> abis = const [], bool arm64 = false}) =>
       _assetIn(release, abis: abis, arm64: arm64) ??
-      // Releases before the TipVPN rename named their files TipClient-*.
+      // Releases before the TipPro rename named their files TipClient-*.
       _assetIn(release, abis: abis, arm64: arm64, prefix: 'TipClient');
 
   ReleaseAsset? _assetIn(RemoteVersionEntity release,
-          {List<String> abis = const [], bool arm64 = false, String prefix = 'TipVPN'}) =>
+          {List<String> abis = const [], bool arm64 = false, String prefix = 'TipPro'}) =>
       switch (this) {
         androidApk =>
           release.asset(switch (abis.firstOrNull) {

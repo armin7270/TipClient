@@ -83,14 +83,14 @@ jobs:
         run: |
           ls -R dist
           mkdir out
-          mv dist/*/*.AppImage "out/TipVPN-Linux-$ARCH.AppImage"
-          mv dist/*/*.gz       "out/TipVPN-Linux-$ARCH.AppImage.tar.gz"
-          mv dist/*/*.deb      "out/TipVPN-Debian-$ARCH.deb"
-          mv dist/*/*.rpm      "out/TipVPN-rpm-$ARCH.rpm"
+          mv dist/*/*.AppImage "out/TipPro-Linux-$ARCH.AppImage"
+          mv dist/*/*.gz       "out/TipPro-Linux-$ARCH.AppImage.tar.gz"
+          mv dist/*/*.deb      "out/TipPro-Debian-$ARCH.deb"
+          mv dist/*/*.rpm      "out/TipPro-rpm-$ARCH.rpm"
           # For AppImageUpdate: the update information in the image (repackage.sh) names this file.
           # Made after the rename, so the file name inside it is the published one.
-          (cd out && zsyncmake -u "TipVPN-Linux-$ARCH.AppImage" -o "TipVPN-Linux-$ARCH.AppImage.zsync" \
-            "TipVPN-Linux-$ARCH.AppImage")
+          (cd out && zsyncmake -u "TipPro-Linux-$ARCH.AppImage" -o "TipPro-Linux-$ARCH.AppImage.zsync" \
+            "TipPro-Linux-$ARCH.AppImage")
 
       - name: Upload the artifact
         if: inputs.release

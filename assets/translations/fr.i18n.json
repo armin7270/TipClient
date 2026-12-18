@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "TipVPN",
+    "appTitle": "TipPro",
     "start": "Commencer",
     "version": "Version",
     "ok": "OK",
@@ -98,7 +98,7 @@
   "intro": {
     "banner": "Tout ce dont vous avez besoin pour un internet sans restrictions",
     "termsAndPolicyCaution(rich)": "En continuant, vous acceptez les ${tap(@:pages.about.termsAndConditions)}",
-    "info(rich)": "Fait avec ❤️ par TipVPN. ${tap_source(Open source)} et ${tap_license(Licence)}"
+    "info(rich)": "Fait avec ❤️ par TipPro. ${tap_source(Open source)} et ${tap_license(Licence)}"
   },
   "pages": {
     "home": {
@@ -218,7 +218,7 @@
         "share": "Partager",
         "edit": "Modifier",
         "shareTitle": "Partager le proxy",
-        "configHint": "Ce proxy seul, et chaque proxy par lequel il passe. TipVPN l'importe comme n'importe quelle configuration.",
+        "configHint": "Ce proxy seul, et chaque proxy par lequel il passe. TipPro l'importe comme n'importe quelle configuration.",
         "editTitle": "Modifier comme nouveau profil",
         "editMsg": "« ${name} » est copié dans un nouveau profil que vous pouvez modifier. L'original reste inchangé, car un abonnement remplace ses proxys à chaque mise à jour.",
         "editConfirm": "Copier et modifier",
@@ -238,7 +238,7 @@
         "received": "Reçu depuis votre téléphone",
         "from": "Depuis $address",
         "page": {
-          "title": "Envoyer à TipVPN sur votre téléviseur",
+          "title": "Envoyer à TipPro sur votre téléviseur",
           "intro": "Ajoutez un abonnement au téléviseur en quatre étapes, sans le saisir à la télécommande.",
           "steps": {
             "network": {
@@ -282,7 +282,7 @@
         "failed": "Impossible de capturer l’écran",
         "permission": {
           "title": "Autoriser l’enregistrement de l’écran",
-          "message": "Activez TipVPN dans Réglages Système.",
+          "message": "Activez TipPro dans Réglages Système.",
           "openSettings": "Ouvrir les Réglages"
         }
       },
@@ -303,7 +303,7 @@
       "updateSubscriptions": "Mettre à jour les abonnements",
       "share": {
         "title": "Partager le profil",
-        "scanHint": "Scannez-le avec TipVPN sur un autre appareil pour ajouter ce profil",
+        "scanHint": "Scannez-le avec TipPro sur un autre appareil pour ajouter ce profil",
         "link": "Lien d'abonnement",
         "config": "Configuration",
         "configHint": "Le JSON complet avec lequel ce profil fonctionne, vos réglages inclus",
@@ -952,7 +952,7 @@
       "updateNow": "Mettre à jour",
       "downloading": "Téléchargement…",
       "installing": "Lancement de l'installateur…",
-      "allowInstall": "Autorisez TipVPN à installer des applications dans les réglages ouverts, puis réessayez.",
+      "allowInstall": "Autorisez TipPro à installer des applications dans les réglages ouverts, puis réessayez.",
       "failed": "La mise à jour n'a pas pu être installée.",
       "openPage": "Ouvrir la page de la version",
       "tryAgain": "Réessayer",
@@ -1000,7 +1000,7 @@
         "someApps": "Navigateurs et la plupart des apps",
         "switched": "Passage en mode proxy système. Vous pouvez le changer dans les Paramètres.",
         "waitingTitle": "En attente de l’autorisation administrateur",
-        "waitingMsg": "TipVPN attend que vous autorisiez le mode VPN.",
+        "waitingMsg": "TipPro attend que vous autorisiez le mode VPN.",
         "waitingWhere": "Dans la fenêtre qui s'est ouverte :",
         "waitingWindows": "Cliquez sur « Oui ».",
         "waitingMac": "Saisissez le mot de passe de votre Mac et confirmez.",
@@ -1017,22 +1017,22 @@
         "helpProsTitle": "Points forts",
         "helpConsTitle": "À savoir",
         "helpVpn": {
-          "what": "TipVPN ajoute un réseau virtuel à votre ordinateur, et le trafic internet de chaque app y passe tout seul : navigateurs, Telegram, jeux, mises à jour et le reste. Rien à régler dans chaque app.",
+          "what": "TipPro ajoute un réseau virtuel à votre ordinateur, et le trafic internet de chaque app y passe tout seul : navigateurs, Telegram, jeux, mises à jour et le reste. Rien à régler dans chaque app.",
           "pros": [
-            "Chaque app passe par TipVPN, sans réglage dans chaque app.",
+            "Chaque app passe par TipPro, sans réglage dans chaque app.",
             "Les apps qui ignorent les réglages de proxy, comme Telegram et les jeux, fonctionnent aussi.",
-            "Les résolutions de noms (DNS) passent aussi par TipVPN, donc les sites bloqués de cette façon s'ouvrent aussi."
+            "Les résolutions de noms (DNS) passent aussi par TipPro, donc les sites bloqués de cette façon s'ouvrent aussi."
           ],
           "cons": [
-            "La première fois, votre ordinateur demande l'autorisation administrateur pour installer le service d'arrière-plan de TipVPN. Ensuite, la connexion se fait sans demande.",
+            "La première fois, votre ordinateur demande l'autorisation administrateur pour installer le service d'arrière-plan de TipPro. Ensuite, la connexion se fait sans demande.",
             "Désactivez les autres apps VPN pendant l'utilisation : deux à la fois se gênent."
           ]
         },
         "helpSystemProxy": {
-          "what": "TipVPN modifie le réglage de proxy de votre ordinateur. Les apps qui suivent ce réglage, comme les navigateurs web, envoient leur trafic par TipVPN ; les autres se connectent directement, comme si TipVPN était désactivé.",
+          "what": "TipPro modifie le réglage de proxy de votre ordinateur. Les apps qui suivent ce réglage, comme les navigateurs web, envoient leur trafic par TipPro ; les autres se connectent directement, comme si TipPro était désactivé.",
           "pros": [
             "Aucune autorisation administrateur nécessaire.",
-            "Rapide à activer et à désactiver, et TipVPN rétablit le réglage à la déconnexion.",
+            "Rapide à activer et à désactiver, et TipPro rétablit le réglage à la déconnexion.",
             "Fonctionne à côté d'autres outils réseau de votre ordinateur."
           ],
           "cons": [
@@ -1133,18 +1133,18 @@
       "scrubSecrets": "Retrait des IP, domaines et clés",
       "encryptingLogs": "Chiffrement des journaux",
       "notEncrypted": "Les journaux ne sont pas chiffrés",
-      "title": "TipVPN a planté la dernière fois",
+      "title": "TipPro a planté la dernière fois",
       "msg": "Envoyez un rapport pour qu'on corrige ça. Les journaux sont joints.",
-      "sendHiddify": "Envoyer à TipVPN",
+      "sendHiddify": "Envoyer à TipPro",
       "sendHiddifyMsg": "L'app envoie elle-même le rapport",
       "sent": "Rapport envoyé. Merci !",
       "sendFailed": "Impossible d'envoyer le rapport. Essayez plutôt l'e-mail ou Telegram.",
-      "subject": "Rapport de plantage TipVPN",
+      "subject": "Rapport de plantage TipPro",
       "problemTitle": "Signaler un problème",
       "problemMsg": "Dites-nous ce qui n'a pas marché. Les journaux sont joints.",
       "description": "Que s'est-il passé ? (facultatif)",
       "descriptionHint": "Ce que vous avez fait, ce que vous attendiez, ce que vous avez vu à la place",
-      "problemSubject": "Rapport de problème TipVPN",
+      "problemSubject": "Rapport de problème TipPro",
       "back": "Retour",
       "chooseHow": "Comment voulez-vous l'envoyer ?",
       "steps": {
@@ -1164,8 +1164,8 @@
         "openGithubMsg": "Connectez-vous à GitHub. Votre description, la plateforme, la version et le système sont déjà remplis.",
         "openGithubButton": "Ouvrir GitHub",
         "dropInIssue": "Joignez le rapport et appuyez sur Create",
-        "telegramPrivate": "Privé : seule l'équipe d'assistance de TipVPN voit le rapport.",
-        "emailPrivate": "Privé : seule l'équipe TipVPN lit le rapport.",
+        "telegramPrivate": "Privé : seule l'équipe d'assistance de TipPro voit le rapport.",
+        "emailPrivate": "Privé : seule l'équipe TipPro lit le rapport.",
         "attachInChat": "Joignez le rapport dans la discussion avec le bot et envoyez-le",
         "attachHow": "Glissez le fichier ici ou utilisez le trombone",
         "dropInIssueHow": "Glissez le fichier dans Additional Context ou appuyez sur la barre sous ce champ",
@@ -1179,7 +1179,7 @@
         "step1Msg": "Ils se désactivent tout seuls ensuite",
         "step2": "Connectez-vous à nouveau et reproduisez le problème",
         "step2Msg": "Faites exactement ce que vous faisiez quand ça a mal tourné",
-        "step2Connected": "TipVPN se reconnecte tout seul pour enregistrer. Refaites maintenant ce qui n’a pas marché.",
+        "step2Connected": "TipPro se reconnecte tout seul pour enregistrer. Refaites maintenant ce qui n’a pas marché.",
         "step3": "Revenez ici et envoyez votre rapport",
         "step3Msg": "Ouvrez à nouveau « Signaler un problème » et décrivez ce que vous avez vu",
         "privacy": "Les IP, domaines et clés sont retirés avant que quoi que ce soit ne quitte votre appareil. Les journaux redeviennent normaux après $minutes minutes.",
@@ -1255,7 +1255,7 @@
         "Ouvrez les réglages proxy de l'app",
         "Choisissez SOCKS5 ou HTTP",
         "Saisissez les valeurs ci-dessous · touchez pour copier",
-        "Gardez TipVPN connecté"
+        "Gardez TipPro connecté"
       ],
       "hint": "Mode proxy · mode d'emploi",
       "setPassword": "Définir un mot de passe",
@@ -1276,21 +1276,21 @@
     },
     "dbNewerThanApp": {
       "title": "Les données enregistrées viennent d'une version plus récente",
-      "msg": "Vos profils et réglages ont été enregistrés par une version plus récente de TipVPN, et cette version plus ancienne ne peut pas les lire. Installez la dernière version pour les garder, ou effacez-les pour utiliser cette version.",
+      "msg": "Vos profils et réglages ont été enregistrés par une version plus récente de TipPro, et cette version plus ancienne ne peut pas les lire. Installez la dernière version pour les garder, ou effacez-les pour utiliser cette version.",
       "deleteData": "Effacer les données",
       "deleteConfirm": "Les données enregistrées sont effacées. Vos abonnements et profils locaux sont rajoutés quand c'est possible ; tout le reste enregistré par la version plus récente est perdu.",
       "downloadLatest": "Télécharger la dernière version"
     },
     "dbBroken": {
       "title": "Impossible d'ouvrir les données enregistrées",
-      "msg": "TipVPN n'a pas pu ouvrir ses profils enregistrés. Effacez les données enregistrées pour repartir de zéro : vos abonnements et profils locaux sont rajoutés quand c'est possible, et vos réglages sont conservés.",
+      "msg": "TipPro n'a pas pu ouvrir ses profils enregistrés. Effacez les données enregistrées pour repartir de zéro : vos abonnements et profils locaux sont rajoutés quand c'est possible, et vos réglages sont conservés.",
       "wipeData": "Effacer les données",
-      "wipeConfirm": "Les données enregistrées sont effacées et TipVPN redémarre. Les profils encore lisibles sont rajoutés ; le reste ne peut pas être récupéré.",
+      "wipeConfirm": "Les données enregistrées sont effacées et TipPro redémarre. Les profils encore lisibles sont rajoutés ; le reste ne peut pas être récupéré.",
       "copyError": "Copier l'erreur"
     },
     "telegramChannel": {
-      "title": "Rejoignez TipVPN sur Telegram",
-      "msg": "Suivez la chaîne officielle de TipVPN pour les actualités, les nouvelles versions et les astuces pour rester connecté.",
+      "title": "Rejoignez TipPro sur Telegram",
+      "msg": "Suivez la chaîne officielle de TipPro pour les actualités, les nouvelles versions et les astuces pour rester connecté.",
       "join": "Rejoindre la chaîne"
     }
   },

@@ -1,6 +1,6 @@
-# TipVPN manual release: takes the signed artifacts of two finished CI runs
+# TipPro manual release: takes the signed artifacts of two finished CI runs
 # (Android apk + Windows) and publishes them as one GitHub release.
-name: Publish TipVPN Release
+name: Publish TipPro Release
 
 on:
   workflow_dispatch:
@@ -35,15 +35,15 @@ jobs:
           mkdir -p out apk windows
           gh run download "${{ inputs.apk-run }}" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
           gh run download "${{ inputs.windows-run }}" --repo "$GITHUB_REPOSITORY" --name windows --dir windows
-          cp apk/TipVPN-Android-arm64.apk out/
-          cp windows/TipVPN-Windows-Setup-x64.exe out/
-          cp windows/TipVPN-Windows-Portable-x64.zip out/
+          cp apk/TipPro-Android-arm64.apk out/
+          cp windows/TipPro-Windows-Setup-x64.exe out/
+          cp windows/TipPro-Windows-Portable-x64.zip out/
           # Transition copies under the old names: the 1.0.3 in-app updater
           # looks for TipClient-* assets exactly, so without these it could
           # not update to the renamed release. Drop once 1.0.3 is history.
-          cp out/TipVPN-Android-arm64.apk out/TipClient-Android-arm64.apk
-          cp out/TipVPN-Windows-Setup-x64.exe out/TipClient-Windows-Setup-x64.exe
-          cp out/TipVPN-Windows-Portable-x64.zip out/TipClient-Windows-Portable-x64.zip
+          cp out/TipPro-Android-arm64.apk out/TipClient-Android-arm64.apk
+          cp out/TipPro-Windows-Setup-x64.exe out/TipClient-Windows-Setup-x64.exe
+          cp out/TipPro-Windows-Portable-x64.zip out/TipClient-Windows-Portable-x64.zip
           ls -la out
           (cd out && sha256sum * | tee ../SHA256SUMS.txt)
       - name: Create release
@@ -52,9 +52,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "## TipVPN ${{ inputs.tag }}"
+            echo "## TipPro ${{ inputs.tag }}"
             echo
-            echo "TipVPN: the TipsTopNetwork panel client for Android and Windows."
+            echo "TipPro: the TipsTopNetwork panel client for Android and Windows."
             echo "No free servers; import your panel subscription with a tipstop:// link (hiddify:// links from the panel keep working too)."
             echo
             echo "Based on Hiddify (GPL-3.0): https://github.com/hiddify/hiddify-app — source of this build is this repository."
@@ -66,4 +66,4 @@ jobs:
             echo '```'
           } > notes.md
           gh release create "${{ inputs.tag }}" out/* --repo "$GITHUB_REPOSITORY" \
-            --title "TipVPN ${{ inputs.tag }}" --notes-file notes.md
+            --title "TipPro ${{ inputs.tag }}" --notes-file notes.md

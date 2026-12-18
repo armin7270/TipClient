@@ -89,6 +89,6 @@ class AppListContribution {
     ].join(' · ');
     return '#apps App list for auto selection: ${region.name} · ${mode.name}\n'
         '$counts\n'
-        'TipVPN $appVersion ($build) · $os $osVersion';
+        'TipPro $appVersion ($build) · $os $osVersion';
   }
 }

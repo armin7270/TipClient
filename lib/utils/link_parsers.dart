@@ -14,7 +14,7 @@ abstract class LinkParser {
     return uri.replace(fragment: name).toString();
   }
 
-  // protocols schemas; 'tipstop' is TipVPN's own scheme, 'hiddify' stays for panel compatibility
+  // protocols schemas; 'tipstop' is TipPro's own scheme, 'hiddify' stays for panel compatibility
   static const protocols = ['tipstop', 'hiddify', 'v2ray', 'v2rayn', 'v2rayng', 'clash', 'clashmeta', 'sing-box'];
 
   /// The subscription link in [link], its host in ASCII: a host in another script is fetched,

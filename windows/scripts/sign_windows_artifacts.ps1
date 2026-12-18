@@ -33,7 +33,7 @@ param(
 
     [string[]]$Path = @('dist'),
 
-    [string]$Description = 'TipVPN',
+    [string]$Description = 'TipPro',
 
     [string]$DescriptionUrl = 'https://tipstopnetwork.ir',
 

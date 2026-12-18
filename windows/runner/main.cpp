@@ -54,7 +54,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // find a copy that another of those entries already started. Showing that copy's window, as a
   // second launch by hand does, would undo a silent start, so this one just leaves.
   if (wcsstr(command_line, L"--autostart") != nullptr &&
-      ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"TipVPN") != nullptr)
+      ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"TipPro") != nullptr)
   {
     return EXIT_SUCCESS;
   }
@@ -73,13 +73,13 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   // Replace "example" with the generated title found as parameter of `window.Create` in this file.
   // You may ignore the result if you need to create another window.
-  if (SendAppLinkToInstance(L"TipVPN"))
+  if (SendAppLinkToInstance(L"TipPro"))
   {
     return EXIT_SUCCESS;
   }
 
   HANDLE hMutexInstance = CreateMutex(NULL, TRUE, L"TipClientMutex");
-  HWND handle = FindWindowA(NULL, "TipVPN");
+  HWND handle = FindWindowA(NULL, "TipPro");
 
   if (GetLastError() == ERROR_ALREADY_EXISTS)
   {
@@ -97,7 +97,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     std::vector<std::string> command_line_arguments = GetCommandLineArguments();
     project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
     FlutterWindow window(project);
-    if (window.SendAppLinkToInstance(L"TipVPN"))
+    if (window.SendAppLinkToInstance(L"TipPro"))
     {
       return false;
     }
@@ -133,7 +133,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"TipVPN", origin, size))
+  if (!window.Create(L"TipPro", origin, size))
   {
     return EXIT_FAILURE;
   }

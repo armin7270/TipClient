@@ -100,8 +100,8 @@ jobs:
         run: |
           ls -R dist
           mkdir out
-          mv dist/*/*.ipa out/TipVPN-iOS.ipa
-          python3 .github/scripts/verify_signed_ipa.py out/TipVPN-iOS.ipa
+          mv dist/*/*.ipa out/TipPro-iOS.ipa
+          python3 .github/scripts/verify_signed_ipa.py out/TipPro-iOS.ipa
 
       - name: Upload the artifact
         if: inputs.release

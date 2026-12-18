@@ -1,9 +1,9 @@
-// The portable zip's TipVPN.exe: starts app\TipVPN.exe beside it and passes its arguments on.
+// The portable zip's TipPro.exe: starts app\TipPro.exe beside it and passes its arguments on.
 //
 // The portable zip unpacks to
-//   TipVPN\TipVPN.exe   this launcher
-//   TipVPN\app\          the whole release; a new release replaces this folder
-//   TipVPN\data\         the settings and profiles, made on the first run (see portableDataPath
+//   TipPro\TipPro.exe   this launcher
+//   TipPro\app\          the whole release; a new release replaces this folder
+//   TipPro\data\         the settings and profiles, made on the first run (see portableDataPath
 //                         in lib/core/directories/directories_provider.dart)
 // A shortcut (.lnk) can not do this: it holds an absolute path, which breaks once the folder is
 // unpacked elsewhere or moved.
@@ -48,7 +48,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ wchar_t*, _In_ in
   const std::wstring self = ModulePath();
   const std::wstring root = self.substr(0, self.find_last_of(L'\\'));
   const std::wstring app_dir = root + L"\\app";
-  const std::wstring app = app_dir + L"\\TipVPN.exe";
+  const std::wstring app = app_dir + L"\\TipPro.exe";
 
   // ShellExecuteEx rather than CreateProcess, so a UAC prompt is shown if the app ever asks for one.
   SHELLEXECUTEINFOW info = {};
@@ -62,8 +62,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ wchar_t*, _In_ in
 
   const DWORD error = GetLastError();
   if (error == ERROR_CANCELLED) return 1;  // the UAC prompt was refused
-  const std::wstring message = L"TipVPN could not be started:\n" + app +
+  const std::wstring message = L"TipPro could not be started:\n" + app +
                                L"\n\nKeep this file next to the \"app\" folder from the same zip.";
-  MessageBoxW(nullptr, message.c_str(), L"TipVPN", MB_OK | MB_ICONERROR);
+  MessageBoxW(nullptr, message.c_str(), L"TipPro", MB_OK | MB_ICONERROR);
   return 1;
 }

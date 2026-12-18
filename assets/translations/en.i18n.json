@@ -1,6 +1,6 @@
 {
   "common": {
-    "appTitle": "TipVPN",
+    "appTitle": "TipPro",
     "start": "Start",
     "version": "Version",
     "ok": "OK",
@@ -110,7 +110,7 @@
       "quickSettingsEditDone": "Done"
     },
     "homeWidget": {
-      "openApp": "Open TipVPN",
+      "openApp": "Open TipPro",
       "tapAgainToStop": "Tap again to stop",
       "actions": {
         "connect": "Connect",
@@ -137,7 +137,7 @@
         "buttons": "Buttons",
         "buttonsHint": "Shown in a row under the widget",
         "save": "Save",
-        "noProfiles": "Open TipVPN once to list your profiles here."
+        "noProfiles": "Open TipPro once to list your profiles here."
       }
     },
     "proxies": {
@@ -282,7 +282,7 @@
         "share": "Share",
         "edit": "Edit",
         "shareTitle": "Share proxy",
-        "configHint": "This proxy alone, and any proxy it connects through. TipVPN imports it like any config.",
+        "configHint": "This proxy alone, and any proxy it connects through. TipPro imports it like any config.",
         "editTitle": "Edit as a new profile",
         "editMsg": "“${name}” is copied to a new profile that you can edit. The original stays as it is, since a subscription replaces its proxies on every update.",
         "editConfirm": "Copy and edit",
@@ -302,7 +302,7 @@
       "serverUpgrade": {
         "badge": "Server needs an update",
         "title": "This server needs an update",
-        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current TipVPN versions, so TipVPN connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipVPN unless it is updated.",
+        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.",
         "unknown": "This server relies on a compatibility mode ($id) that will be removed on ${date}.",
         "advice": "If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don't, send this message to your provider.",
         "profile": "A server of this profile needs an update"
@@ -320,7 +320,7 @@
         "received": "Received from your phone",
         "from": "From $address",
         "page": {
-          "title": "Send to TipVPN on your TV",
+          "title": "Send to TipPro on your TV",
           "intro": "Add a subscription to your TV in four quick steps, without typing it with the remote.",
           "steps": {
             "network": {
@@ -352,14 +352,14 @@
       "fromDevice": {
         "button": "Other device",
         "title": "Add from another device",
-        "scan": "On a phone with TipVPN, scan this code from Share › Send to another device. Or scan it with any phone's camera, or type the address below in TipVPN or a browser on the other device.",
-        "sameNetwork": "Both devices must be on the same local network. If the firewall asks, allow TipVPN on private networks.",
+        "scan": "On a phone with TipPro, scan this code from Share › Send to another device. Or scan it with any phone's camera, or type the address below in TipPro or a browser on the other device.",
+        "sameNetwork": "Both devices must be on the same local network. If the firewall asks, allow TipPro on private networks.",
         "noNetwork": "This computer is not on a local network. Connect it to Wi-Fi or a cable to add a link from another device.",
         "locked": "Too many wrong codes were tried, so this is locked. Close this and open it again for a new code.",
         "received": "Received from another device",
         "from": "From $address",
         "page": {
-          "title": "Send to TipVPN on your computer",
+          "title": "Send to TipPro on your computer",
           "intro": "Add a subscription to your computer in four quick steps.",
           "steps": {
             "network": {
@@ -376,7 +376,7 @@
             },
             "confirm": {
               "title": "Confirm on the computer",
-              "body": "The link shows up in TipVPN on the computer. Click Import there. Nothing is added until you do."
+              "body": "The link shows up in TipPro on the computer. Click Import there. Nothing is added until you do."
             }
           },
           "label": "Subscription link",
@@ -385,7 +385,7 @@
           "sentTitle": "Sent to your computer",
           "sent": "Now click Import on the computer to add it. You can send another link below.",
           "empty": "Paste a link first.",
-          "footer": "This page works only while “Other device” is open in TipVPN on the computer, and only on your local network."
+          "footer": "This page works only while “Other device” is open in TipPro on the computer, and only on your local network."
         }
       },
       "qrImage": {
@@ -404,7 +404,7 @@
         "unsupported": "This desktop doesn’t let apps capture the screen. Save the QR code as an image and add it with File.",
         "permission": {
           "title": "Allow screen recording",
-          "message": "Turn on TipVPN in System Settings.",
+          "message": "Turn on TipPro in System Settings.",
           "openSettings": "Open Settings"
         }
       },
@@ -459,7 +459,7 @@
         "unlock": "Unlock with password",
         "unlockMsg": "Enter the decryption password the provider gave you to turn this profile into a normal one.",
         "unlocked": "The profile is now a normal profile",
-        "cannotOpen": "This build of TipVPN cannot open configs encrypted for the app. Use an official build.",
+        "cannotOpen": "This build of TipPro cannot open configs encrypted for the app. Use an official build.",
         "notALinkOrConfig": "The encrypted content could not be opened: ${reason}",
         "persian": "Persian",
         "english": "English",
@@ -468,7 +468,7 @@
         "decryptionPassword": "Decryption password (optional)",
         "decryptionPasswordHint": "With it, and only with it, the config can be turned back into a normal one",
         "publicKey": "Config encryption public key",
-        "publicKeyMsg": "Providers encrypt configs for TipVPN with this key (HiddifyCli config encrypt)."
+        "publicKeyMsg": "Providers encrypt configs for TipPro with this key (HiddifyCli config encrypt)."
       },
       "reorder": "Drag to reorder",
       "share": {
@@ -478,25 +478,25 @@
         "tooLargeToCopy": "Too large for the clipboard: share or save it as a file",
         "toDevice": {
           "button": "Send to another device",
-          "scanHint": "On the other device, open TipVPN and tap + to add a profile: a TV shows its code there, a computer shows it under “Other device”. Then scan it. Both devices must be on the same network.",
-          "typeHint": "On the other device, open TipVPN, tap + to add a profile and choose “Other device” (a TV shows it by itself). Type the address it shows. Both devices must be on the same network.",
+          "scanHint": "On the other device, open TipPro and tap + to add a profile: a TV shows its code there, a computer shows it under “Other device”. Then scan it. Both devices must be on the same network.",
+          "typeHint": "On the other device, open TipPro, tap + to add a profile and choose “Other device” (a TV shows it by itself). Type the address it shows. Both devices must be on the same network.",
           "typeLabel": "Address",
           "send": "Send",
           "sent": "Sent. Press Import on the other device to add it.",
-          "notCode": "That is not an address TipVPN shows for this. On the other device, tap + to add a profile to show it.",
+          "notCode": "That is not an address TipPro shows for this. On the other device, tap + to add a profile to show it.",
           "expired": "The other device takes no links at this address. Check the address, or open it again there and use the new one.",
           "busy": "The other device has too many links waiting. Import or discard them there, then try again.",
-          "unreachable": "Couldn't reach the other device. Make sure both are on the same network and that its firewall allows TipVPN."
+          "unreachable": "Couldn't reach the other device. Make sure both are on the same network and that its firewall allows TipPro."
         },
         "mode": {
           "lockStep": "Lock",
-          "lockStepHint": "Encrypt it for the TipVPN app",
+          "lockStepHint": "Encrypt it for the TipPro app",
           "lockNone": "None",
           "lockNoneHint": "Anyone can read it",
           "lockFields": "Important parts",
           "lockFieldsHint": "Servers, addresses and keys are encrypted; the rest stays editable",
           "lockWhole": "All",
-          "lockWholeHint": "Everything is encrypted; only TipVPN can run it",
+          "lockWholeHint": "Everything is encrypted; only TipPro can run it",
           "linkOnly": "Only the link is disguised: a subscription's content comes plain from its server",
           "noLockEncrypted": "Already encrypted: it can only be disguised",
           "disguiseStep": "Disguise",
@@ -527,11 +527,11 @@
           "openNone": "None",
           "openDevice": "Device ID",
           "openPassword": "Password",
-          "openNoneHint": "Anyone with TipVPN can open it",
-          "openNoneReadableHint": "Anyone with TipVPN can open it, and the text itself can be read",
-          "openNoneDisguisedHint": "Disguised text is always encrypted for the TipVPN app: any TipVPN opens it",
-          "openDeviceHint": "TipVPN opens it by itself only on the device with this ID; elsewhere the ID is its password. Paste the receiver's ID to make it theirs. Left empty, only the TipVPN app is needed.",
-          "openPasswordHint": "TipVPN opens it only with this password. Left empty, only the TipVPN app is needed.",
+          "openNoneHint": "Anyone with TipPro can open it",
+          "openNoneReadableHint": "Anyone with TipPro can open it, and the text itself can be read",
+          "openNoneDisguisedHint": "Disguised text is always encrypted for the TipPro app: any TipPro opens it",
+          "openDeviceHint": "TipPro opens it by itself only on the device with this ID; elsewhere the ID is its password. Paste the receiver's ID to make it theirs. Left empty, only the TipPro app is needed.",
+          "openPasswordHint": "TipPro opens it only with this password. Left empty, only the TipPro app is needed.",
           "deviceId": "Device ID (HWID)",
           "shareText": "Send text",
           "shareTextHint": "The text itself, into a messenger or SMS",
@@ -1260,9 +1260,9 @@
           "sni": "SNI spoof (experimental)",
           "off": "Off",
           "method": "SNI spoof method",
-          "needsAdmin": "Needs administrator (root) permission. TipVPN asks for it when you connect, unless you chose to connect without it; without it the SNI spoof stays off.",
-          "needsRoot": "Needs root permission, which TipVPN does not have on this device: the SNI spoof stays off.",
-          "needsVpnMode": "Needs root permission, which TipVPN has only in VPN mode: in proxy mode the SNI spoof stays off."
+          "needsAdmin": "Needs administrator (root) permission. TipPro asks for it when you connect, unless you chose to connect without it; without it the SNI spoof stays off.",
+          "needsRoot": "Needs root permission, which TipPro does not have on this device: the SNI spoof stays off.",
+          "needsVpnMode": "Needs root permission, which TipPro has only in VPN mode: in proxy mode the SNI spoof stays off."
         }
       },
       "chain": {
@@ -1548,7 +1548,7 @@
         "disconnectedMsg": "The test checks what sites can learn about you while you’re connected.",
         "waiting": "Waiting for the connection…",
         "noTestPort": "The test can’t reach the connection",
-        "noTestPortMsg": "Android keeps TipVPN itself outside the VPN, so the test goes through a private port of the connection, and it didn’t open. Reconnect, then test again."
+        "noTestPortMsg": "Android keeps TipPro itself outside the VPN, so the test goes through a private port of the connection, and it didn’t open. Reconnect, then test again."
       },
       "route": {
         "you": "You",
@@ -1593,7 +1593,7 @@
         "leakTipProxy": "In proxy mode, apps that aren’t set to use the proxy look up names themselves. VPN mode sends the DNS of every app through the proxy.",
         "leakTipVpn": "Names are looked up outside the proxy. Set the remote DNS to a public server, such as 1.1.1.1.",
         "notAnswered": "Your DNS server isn’t the one answering",
-        "notAnsweredTip": "${server} didn’t answer through your proxy, so TipVPN asked a fallback DNS server. Your lookups still go through the proxy. Check the address, or pick another DNS server.",
+        "notAnsweredTip": "${server} didn’t answer through your proxy, so TipPro asked a fallback DNS server. Your lookups still go through the proxy. Check the address, or pick another DNS server.",
         "yourServer": "Your DNS server",
         "answered": "Answers your lookups, through your proxy",
         "notAnsweredShort": "Didn’t answer: a fallback server did",
@@ -1688,7 +1688,7 @@
         "open": "Open in torrent app",
         "port": "Port ${port}",
         "unsureTip": "If ${org} is your internet provider, your torrent client goes around the proxy.",
-        "leakTip": "Your torrent client goes around the proxy. Use VPN mode, or set the client’s proxy to TipVPN’s local proxy.",
+        "leakTip": "Your torrent client goes around the proxy. Use VPN mode, or set the client’s proxy to TipPro’s local proxy.",
         "noAnswer": "ipleak.net didn’t answer. Trying again…"
       },
       "services": {
@@ -1709,7 +1709,7 @@
         "test": "Full check at ipleak.net"
       },
       "copied": "Copied",
-      "privacy": "The test asks ipleak.net, bash.ws, ip.sb and the STUN servers of Google and Cloudflare. Nothing goes to TipVPN."
+      "privacy": "The test asks ipleak.net, bash.ws, ip.sb and the STUN servers of Google and Cloudflare. Nothing goes to TipPro."
     },
     "connections": {
       "title": "Connections",
@@ -1763,7 +1763,7 @@
         "vpn": "Runs in VPN mode with strict routes, so every app goes through the tunnel.",
         "region": "Sites of your region go through the proxy too, not around it.",
         "customRouting": "Custom routing is on: sites of your region and those your routing rules send direct go around the proxy and see your own IP.",
-        "drop": "While the VPN connects, and if it drops or TipVPN stops by itself, traffic is blocked instead of going out directly."
+        "drop": "While the VPN connects, and if it drops or TipPro stops by itself, traffic is blocked instead of going out directly."
       },
       "options": "Options",
       "firewall": "Firewall block",
@@ -1787,12 +1787,12 @@
       "quick": "Show in quick settings",
       "quickSubtitle": "Always shown there while it's on.",
       "alwaysOn": "Always-on VPN",
-      "alwaysOnSubtitle": "Also turn on Block connections without VPN in Android's settings, so traffic stays blocked even when TipVPN isn't running.",
+      "alwaysOnSubtitle": "Also turn on Block connections without VPN in Android's settings, so traffic stays blocked even when TipPro isn't running.",
       "leakTest": "Check for leaks",
       "leakTestSubtitle": "See what sites can learn about you",
       "warning": {
         "title": "Turn on the kill switch?",
-        "intro": "TipVPN will keep every byte inside the VPN. That also means:",
+        "intro": "TipPro will keep every byte inside the VPN. That also means:",
         "noInternet": "If the VPN drops or can't connect, you have no internet until it connects again or you turn the kill switch off.",
         "vpnMode": "VPN mode is required and can't be changed while it's on.",
         "admin": "On this computer it runs with administrator rights, to keep a firewall rule in place.",
@@ -1805,7 +1805,7 @@
       "bySystemSubtitle": "Apple's VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.",
       "releaseFailed": {
         "title": "The firewall is still on",
-        "msg": "TipVPN's VPN service didn't answer, so its firewall rule may still block your internet. TipVPN keeps trying as the service starts again. To remove it now, run as administrator: HiddifyCli admin_bgservice killswitch release",
+        "msg": "TipPro's VPN service didn't answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. To remove it now, run as administrator: HiddifyCli admin_bgservice killswitch release",
         "ok": "OK"
       }
     }
@@ -1890,7 +1890,7 @@
       "updateNow": "Update now",
       "downloading": "Downloading…",
       "installing": "Starting the installer…",
-      "allowInstall": "Allow TipVPN to install apps in the settings that opened, then try again.",
+      "allowInstall": "Allow TipPro to install apps in the settings that opened, then try again.",
       "failed": "The update could not be installed.",
       "openPage": "Open the release page",
       "tryAgain": "Try again",
@@ -1925,7 +1925,7 @@
       },
       "addProfileFromFilesWarning": {
         "title": "Add profiles from files?",
-        "message": "These files were opened with TipVPN:\n${names}\nAdd them as profiles?"
+        "message": "These files were opened with TipPro:\n${names}\nAdd them as profiles?"
       },
       "importRouteRuleByDeepLinkWarning": {
         "title": "Import route rule?",
@@ -1942,7 +1942,7 @@
         "someApps": "Browsers and most apps",
         "switched": "Switched to system proxy mode. You can change it in Settings.",
         "waitingTitle": "Waiting for administrator permission",
-        "waitingMsg": "TipVPN is waiting for you to allow VPN mode.",
+        "waitingMsg": "TipPro is waiting for you to allow VPN mode.",
         "waitingWhere": "In the window that opened:",
         "waitingWindows": "Click “Yes”.",
         "waitingMac": "Enter your Mac password and confirm.",
@@ -1959,22 +1959,22 @@
         "helpProsTitle": "Good points",
         "helpConsTitle": "Keep in mind",
         "helpVpn": {
-          "what": "TipVPN adds a virtual network to your computer, and every app's internet traffic goes through it on its own: browsers, Telegram, games, updates and the rest. Nothing has to be set up in each app.",
+          "what": "TipPro adds a virtual network to your computer, and every app's internet traffic goes through it on its own: browsers, Telegram, games, updates and the rest. Nothing has to be set up in each app.",
           "pros": [
-            "Every app goes through TipVPN, with no settings in each app.",
+            "Every app goes through TipPro, with no settings in each app.",
             "Apps that ignore proxy settings, such as Telegram and games, work too.",
-            "Name lookups (DNS) go through TipVPN as well, so sites blocked that way open too."
+            "Name lookups (DNS) go through TipPro as well, so sites blocked that way open too."
           ],
           "cons": [
-            "The first time, your computer asks for administrator permission, to install TipVPN's background service. After that it connects without asking.",
+            "The first time, your computer asks for administrator permission, to install TipPro's background service. After that it connects without asking.",
             "Turn off other VPN apps while you use it: two at once get in each other's way."
           ]
         },
         "helpSystemProxy": {
-          "what": "TipVPN changes your computer's proxy setting. Apps that follow that setting, such as web browsers, send their traffic through TipVPN; the rest connect directly, as if TipVPN were off.",
+          "what": "TipPro changes your computer's proxy setting. Apps that follow that setting, such as web browsers, send their traffic through TipPro; the rest connect directly, as if TipPro were off.",
           "pros": [
             "No administrator permission needed.",
-            "Quick to turn on and off, and TipVPN puts the setting back when you disconnect.",
+            "Quick to turn on and off, and TipPro puts the setting back when you disconnect.",
             "Works next to other network tools on your computer."
           ],
           "cons": [
@@ -1986,9 +1986,9 @@
         "routerCovers": "This computer and the devices that use it as their gateway",
         "useRouter": "Use router mode",
         "helpRouter": {
-          "what": "VPN mode for a whole network: TipVPN also carries the traffic of the phones, TVs and computers whose gateway is this computer, with nothing to set up on them.",
+          "what": "VPN mode for a whole network: TipPro also carries the traffic of the phones, TVs and computers whose gateway is this computer, with nothing to set up on them.",
           "pros": [
-            "Every device behind this computer goes through TipVPN.",
+            "Every device behind this computer goes through TipPro.",
             "Uses nftables, so it is fast and keeps working for apps that ignore proxies."
           ],
           "cons": [
@@ -2190,18 +2190,18 @@
       "scrubSecrets": "Removing IPs, domains and keys",
       "encryptingLogs": "Encrypting logs",
       "notEncrypted": "Logs are not encrypted",
-      "title": "TipVPN crashed last time",
+      "title": "TipPro crashed last time",
       "msg": "Send a report so we can fix it. The logs come along.",
-      "sendHiddify": "Send to TipVPN",
+      "sendHiddify": "Send to TipPro",
       "sendHiddifyMsg": "The app uploads the report itself",
       "sent": "Report sent. Thank you!",
       "sendFailed": "Could not send the report. Try email or Telegram instead.",
-      "subject": "TipVPN crash report",
+      "subject": "TipPro crash report",
       "problemTitle": "Report a problem",
       "problemMsg": "Tell us what went wrong. The logs come along.",
       "description": "What happened? (optional)",
       "descriptionHint": "What you did, what you expected, what you saw instead",
-      "problemSubject": "TipVPN problem report",
+      "problemSubject": "TipPro problem report",
       "back": "Back",
       "chooseHow": "How do you want to send it?",
       "steps": {
@@ -2221,8 +2221,8 @@
         "openGithubMsg": "Sign in to GitHub. Your description, platform, version and system are filled in.",
         "openGithubButton": "Open GitHub",
         "dropInIssue": "Attach the report and press Create",
-        "telegramPrivate": "Private: only the TipVPN support team sees the report.",
-        "emailPrivate": "Private: only the TipVPN team reads the report.",
+        "telegramPrivate": "Private: only the TipPro support team sees the report.",
+        "emailPrivate": "Private: only the TipPro team reads the report.",
         "attachInChat": "Attach the report in the bot chat and send it",
         "attachHow": "Drag the file in, or use the paperclip",
         "dropInIssueHow": "Drag the file into Additional Context, or tap the bar under that box",
@@ -2236,7 +2236,7 @@
         "step1Msg": "It turns itself off after that",
         "step2": "Connect again and make the problem happen",
         "step2Msg": "Do exactly what you did when it went wrong",
-        "step2Connected": "TipVPN reconnects by itself to start logging. Now do what went wrong before.",
+        "step2Connected": "TipPro reconnects by itself to start logging. Now do what went wrong before.",
         "step3": "Come back here and send your report",
         "step3Msg": "Report a problem again, then describe what you saw",
         "privacy": "IPs, domains and keys are removed before anything leaves your device. Logging returns to normal after $minutes minutes.",
@@ -2322,7 +2322,7 @@
         "Open the app's proxy settings",
         "Choose SOCKS5 or HTTP",
         "Enter the values below · tap to copy",
-        "Keep TipVPN connected"
+        "Keep TipPro connected"
       ],
       "hint": "Proxy mode · how to use",
       "setPassword": "Set password",
@@ -2343,21 +2343,21 @@
     },
     "dbNewerThanApp": {
       "title": "Saved data is from a newer version",
-      "msg": "Your profiles and settings were saved by a newer version of TipVPN, and this older version cannot read them. Install the latest version to keep them, or delete them to use this version.",
+      "msg": "Your profiles and settings were saved by a newer version of TipPro, and this older version cannot read them. Install the latest version to keep them, or delete them to use this version.",
       "deleteData": "Wipe data",
       "deleteConfirm": "The saved data is wiped. Your subscriptions and local profiles are added back where possible; anything else saved by the newer version is lost.",
       "downloadLatest": "Download latest version"
     },
     "dbBroken": {
       "title": "Saved data can't be opened",
-      "msg": "TipVPN couldn't open its saved profiles. Wipe the saved data to start again: your subscriptions and local profiles are added back where possible, and your settings are kept.",
+      "msg": "TipPro couldn't open its saved profiles. Wipe the saved data to start again: your subscriptions and local profiles are added back where possible, and your settings are kept.",
       "wipeData": "Wipe data",
-      "wipeConfirm": "The saved data is wiped and TipVPN starts again. Profiles that can still be read are added back; the rest can't be recovered.",
+      "wipeConfirm": "The saved data is wiped and TipPro starts again. Profiles that can still be read are added back; the rest can't be recovered.",
       "copyError": "Copy error"
     },
     "telegramChannel": {
-      "title": "Join TipVPN on Telegram",
-      "msg": "Follow the official TipVPN channel for news, new releases and tips to stay connected.",
+      "title": "Join TipPro on Telegram",
+      "msg": "Follow the official TipPro channel for news, new releases and tips to stay connected.",
       "join": "Join channel"
     }
   },
@@ -2441,11 +2441,11 @@
         },
         "unreadable": {
           "title": "No server found in the subscription",
-          "why": "TipVPN could not read any server in what it received."
+          "why": "TipPro could not read any server in what it received."
         },
         "tips": [
           "Get the link again from your VPN provider and copy it whole",
-          "The link may be made for another app: ask your VPN provider for a link that works in TipVPN"
+          "The link may be made for another app: ask your VPN provider for a link that works in TipPro"
         ],
         "received": "What was received",
         "headers": "Headers",

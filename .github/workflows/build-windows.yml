@@ -200,9 +200,9 @@ jobs:
           Get-ChildItem -Path dist -Recurse | Select-Object FullName
           New-Item -ItemType Directory -Path out -Force | Out-Null
           $names = [ordered]@{
-            exe  = 'TipVPN-Windows-Setup-x64.exe'
-            msix = 'TipVPN-Windows-Setup-x64.Msix'
-            zip  = 'TipVPN-Windows-Portable-x64.zip'
+            exe  = 'TipPro-Windows-Setup-x64.exe'
+            msix = 'TipPro-Windows-Setup-x64.Msix'
+            zip  = 'TipPro-Windows-Portable-x64.zip'
           }
           foreach ($ext in $names.Keys) {
             $name = $names[$ext]
@@ -217,17 +217,17 @@ jobs:
           Get-ChildItem -Path out
 
       # Regression guard (1.0.1 shipped a portable launcher pointing at the old
-      # Hiddify.exe): the zip must unpack to TipVPN\TipVPN.exe launching
-      # TipVPN\app\TipVPN.exe, with no Hiddify folder at the top.
+      # Hiddify.exe): the zip must unpack to TipPro\TipPro.exe launching
+      # TipPro\app\TipPro.exe, with no Hiddify folder at the top.
       - name: Verify the portable zip layout
         if: inputs.release
         run: |
           Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path 'out/TipVPN-Windows-Portable-x64.zip'))
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path 'out/TipPro-Windows-Portable-x64.zip'))
           try {
             $names = @($zip.Entries | ForEach-Object { $_.FullName.Replace('\\', '/') })
           } finally { $zip.Dispose() }
-          foreach ($required in @('TipVPN/TipVPN.exe', 'TipVPN/app/TipVPN.exe', 'TipVPN/app/data/app.so', 'TipVPN/app/flutter_windows.dll')) {
+          foreach ($required in @('TipPro/TipPro.exe', 'TipPro/app/TipPro.exe', 'TipPro/app/data/app.so', 'TipPro/app/flutter_windows.dll')) {
             if ($names -notcontains $required) { throw "portable zip is missing $required" }
           }
           if ($names | Where-Object { $_ -like 'Hiddify/*' }) { throw 'portable zip still unpacks to a Hiddify folder' }
@@ -239,7 +239,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows-unsigned-setup
-          path: out/TipVPN-Windows-Setup-x64.exe
+          path: out/TipPro-Windows-Setup-x64.exe
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
@@ -260,11 +260,11 @@ jobs:
       - name: Replace Setup.exe with the signed one
         if: env.USE_SIGNPATH == 'true'
         run: |
-          $signed = Join-Path $env:RUNNER_TEMP 'signpath\setup\TipVPN-Windows-Setup-x64.exe'
+          $signed = Join-Path $env:RUNNER_TEMP 'signpath\setup\TipPro-Windows-Setup-x64.exe'
           $sig = Get-AuthenticodeSignature -LiteralPath $signed
           if ($sig.Status -eq 'NotSigned') { throw 'SignPath returned Setup.exe unsigned' }
           Write-Host "Setup.exe signer: $($sig.SignerCertificate.Subject) ($($sig.Status))"
-          Move-Item -LiteralPath $signed -Destination out\TipVPN-Windows-Setup-x64.exe -Force
+          Move-Item -LiteralPath $signed -Destination out\TipPro-Windows-Setup-x64.exe -Force
 
       # SLSA build provenance for the Windows assets (verifiable with
       # `gh attestation verify <file> --repo hiddify/hiddify-app`). Lets users and AV vendors
