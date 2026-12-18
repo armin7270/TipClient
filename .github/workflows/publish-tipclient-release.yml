@@ -1,0 +1,63 @@
+# TipClient manual release: takes the signed artifacts of two finished CI runs
+# (Android apk + Windows) and publishes them as one GitHub release.
+name: Publish TipClient Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v1.0.0
+        type: string
+        required: true
+      apk-run:
+        description: CI run id that produced the android-apk artifact
+        type: string
+        required: true
+      windows-run:
+        description: CI run id that produced the windows artifact
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download signed artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p out apk windows
+          gh run download "${{ inputs.apk-run }}" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
+          gh run download "${{ inputs.windows-run }}" --repo "$GITHUB_REPOSITORY" --name windows --dir windows
+          cp apk/TipClient-Android-arm64.apk out/
+          cp windows/TipClient-Windows-Setup-x64.exe out/
+          cp windows/TipClient-Windows-Portable-x64.zip out/
+          ls -la out
+          (cd out && sha256sum * | tee ../SHA256SUMS.txt)
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## TipClient ${{ inputs.tag }}"
+            echo
+            echo "First TipClient release: the TipsTopNetwork panel client for Android and Windows."
+            echo "No free servers; import your panel subscription. The hiddify:// deep link from the TipUI panel keeps working."
+            echo
+            echo "Based on Hiddify (GPL-3.0): https://github.com/hiddify/hiddify-app — source of this build is this repository."
+            echo "Windows packages are self-signed, so SmartScreen may warn on first run."
+            echo
+            echo "### SHA-256"
+            echo '```'
+            cat SHA256SUMS.txt
+            echo '```'
+          } > notes.md
+          gh release create "${{ inputs.tag }}" out/* --repo "$GITHUB_REPOSITORY" \
+            --title "TipClient ${{ inputs.tag }}" --notes-file notes.md
