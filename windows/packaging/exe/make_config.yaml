@@ -2,6 +2,10 @@ app_id: 7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0
 publisher_name: TipsTopNetwork
 publisher_url: https://tipstopnetwork.ir
 display_name: TipPro
+# Without this fastforge guesses the executable (first .exe in the tree),
+# which since the TipPro rename is the HiddifyAdmin.exe elevation helper:
+# shortcuts, autostart, open-with and launch-after-install pointed at it.
+executable_name: TipPro.exe
 create_desktop_icon: true
 install_dir_name: "{autopf64}\\TipPro"
 setup_icon_file: windows\runner\resources\app_icon.ico
