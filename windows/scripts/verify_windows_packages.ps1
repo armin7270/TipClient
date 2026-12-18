@@ -40,7 +40,13 @@ $ErrorActionPreference = 'Stop'
 # upstream one would upgrade a customer's Hiddify in place.
 $AppId = '{7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0}'
 $InstallDir = Join-Path $env:ProgramFiles 'TipPro'
-$UninstallKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1"
+# Inno writes the uninstall entry under HKLM for an admin install and HKCU
+# for a per-user one; accept either, but it must be our AppId.
+$UninstallKeyCandidates = @(
+    "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1",
+    "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1",
+    "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\${AppId}_is1"
+)
 # The core binaries import hiddify-core.dll by that exact name (checked in
 # their import tables), so these four names cannot be renamed without
 # rebuilding the core. Anything else carrying the old names is a leak.
@@ -133,26 +139,38 @@ try {
     Assert-True (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe')) `
         "installed to the default folder $InstallDir"
 
-    $entry = Get-ItemProperty -LiteralPath $UninstallKey
+    $script:UninstallKey = $UninstallKeyCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    Assert-True ($null -ne $script:UninstallKey) 'uninstall registry entry exists under our AppId'
+    $entry = Get-ItemProperty -LiteralPath $script:UninstallKey
     Assert-True ($entry.DisplayName -eq 'TipPro') "uninstall entry DisplayName is TipPro (got $($entry.DisplayName))"
     Assert-True ($entry.Publisher -eq 'TipsTopNetwork') "uninstall entry Publisher is TipsTopNetwork (got $($entry.Publisher))"
 
     $versionInfo = (Get-Item -LiteralPath (Join-Path $InstallDir 'TipPro.exe')).VersionInfo
     Assert-True ($versionInfo.ProductName -eq 'TipPro') "TipPro.exe ProductName is TipPro (got $($versionInfo.ProductName))"
 
+    # Shortcuts land in the common or the per-user shell folders depending on
+    # the install mode; check both, require ours, forbid the old names.
     $shell = New-Object -ComObject WScript.Shell
-    $startMenu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs'
-    $desktop = [Environment]::GetFolderPath('CommonDesktopDirectory')
-    foreach ($shortcutDir in @($startMenu, $desktop)) {
+    $shortcutDirs = @(
+        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs'),
+        (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'),
+        [Environment]::GetFolderPath('CommonDesktopDirectory'),
+        [Environment]::GetFolderPath('DesktopDirectory')
+    ) | Select-Object -Unique
+    $foundShortcuts = 0
+    foreach ($shortcutDir in $shortcutDirs) {
         $shortcut = Join-Path $shortcutDir 'TipPro.lnk'
-        Assert-True (Test-Path -LiteralPath $shortcut) "shortcut exists: $shortcut"
-        $target = $shell.CreateShortcut($shortcut).TargetPath
-        Assert-True ($target -eq (Join-Path $InstallDir 'TipPro.exe')) "shortcut target is TipPro.exe (got $target)"
+        if (Test-Path -LiteralPath $shortcut) {
+            $foundShortcuts++
+            $target = $shell.CreateShortcut($shortcut).TargetPath
+            Assert-True ($target -eq (Join-Path $InstallDir 'TipPro.exe')) "shortcut $shortcut target is TipPro.exe (got $target)"
+        }
         Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'TipClient.lnk'))) `
             "no stale TipClient shortcut in $shortcutDir"
         Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'Hiddify.lnk'))) `
             "no Hiddify shortcut created in $shortcutDir"
     }
+    Assert-True ($foundShortcuts -ge 2) "TipPro shortcuts created (start menu + desktop, found $foundShortcuts)"
 
     # Portable extraction, then the full tree comparison.
     $tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
@@ -228,8 +246,8 @@ if ($HoldSeconds -gt 0) { Start-Sleep -Seconds $HoldSeconds }
     Assert-True ($proc.ExitCode -eq 0) "silent uninstall exit code 0 (got $($proc.ExitCode))"
     Start-Sleep -Seconds 2
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe'))) 'TipPro.exe removed by uninstall'
-    Assert-True (-not (Test-Path -LiteralPath $UninstallKey)) 'uninstall registry entry removed'
-    foreach ($shortcutDir in @($startMenu, $desktop)) {
+    Assert-True (-not (Test-Path -LiteralPath $script:UninstallKey)) 'uninstall registry entry removed'
+    foreach ($shortcutDir in $shortcutDirs) {
         Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'TipPro.lnk'))) `
             "TipPro shortcut removed from $shortcutDir"
     }
