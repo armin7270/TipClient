@@ -1,21 +1,21 @@
 # Must equal a name reserved for the product in Partner Center (Product identity).
-display_name: Hiddify ProxyVPN
-publisher_display_name: Hiddify
-identity_name: Hiddify.App.Win
-msix_version: 6.0.0.0
+display_name: TipClient
+publisher_display_name: TipsTopNetwork
+identity_name: TipClient.App.Win
+msix_version: 1.0.0.0
 logo_path: windows\runner\resources\app_icon.ico
 capabilities: internetClient, internetClientServer, privateNetworkClientServer
 languages: ar, en-us, es-es, fa-ir, fr-fr, id-id, pt-br, ru-ru, tr-tr, zh-cn, zh-tw
 protocol_activation: hiddify, v2ray, v2rayn, v2rayng, clash, clashmeta, sing-box
 # "Open with" for the profile files (windows/runner/opened_files.cpp); never made the default
 file_extension: .ovpn, .conf, .zip
-execution_alias: hiddify
+execution_alias: tipclient
 # identity_name and publisher must equal Partner Center > Product identity. CI keeps
 # both as they are and signs the MSIX with a certificate whose Subject equals
 # `publisher` (windows/scripts/configure_windows_signing.ps1 checks it).
 certificate_path: windows\sign.pfx
 certificate_password:
-publisher: CN=8CB43675-F44B-4AA5-9372-E8727781BDC4
+publisher: CN=TipClient
 install_certificate: "false"
 enable_at_startup: "true"
 startup_task:
