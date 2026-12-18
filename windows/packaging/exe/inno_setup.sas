@@ -140,7 +140,7 @@ Filename: "{app}\HiddifyCore.exe"; Parameters: "admin_bgservice killswitch relea
 Filename: "{app}\HiddifyCli.exe"; Parameters: "admin_bgservice killswitch release"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "KillSwitchReleaseCli"
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{userappdata}\Hiddify"
+Type: filesandordirs; Name: "{userappdata}\TipsTopNetwork\TipClient"
 
 [Code]
 // Stop/remove services via the Service Control Manager API.

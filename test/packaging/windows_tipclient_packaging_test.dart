@@ -33,7 +33,7 @@ void main() {
 
       final msix = read('windows/packaging/msix/make_config.yaml');
       expect(msix, contains('display_name: TipClient'));
-      expect(msix, contains('protocol_activation: tipstop, hiddify'));
+      expect(msix, contains('protocol_activation: tipstop\n'));
 
       final inno = read('windows/packaging/exe/make_config.yaml');
       expect(inno, contains('display_name: TipClient'));
@@ -41,6 +41,10 @@ void main() {
       // A fresh AppId: reusing the upstream one makes Inno upgrade an old
       // Hiddify install in place and leave its shortcut opening the old app.
       expect(inno, isNot(contains('6L903538-42B1-4596-G479-BJ779F21A65D')));
+
+      final links = read('lib/core/router/deep_linking/my_app_links.dart');
+      expect(links, contains("registerProtocolHandler('tipstop')"));
+      expect(links, isNot(contains('for (final protocol in LinkParser.protocols)')));
 
       final painter = read('lib/features/home/widget/eclipse_button_painter.dart');
       expect(painter, contains('_PeakLogo'));
