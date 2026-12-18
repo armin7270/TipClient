@@ -41,8 +41,9 @@ void main() {
       // A fresh AppId: reusing the upstream one makes Inno upgrade an old
       // Hiddify install in place and leave its shortcut opening the old app.
       expect(inno, isNot(contains('6L903538-42B1-4596-G479-BJ779F21A65D')));
-      // Quoted: unquoted braces parse as a YAML map and fastforge crashes.
-      expect(inno, contains('app_id: "{7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0}"'));
+      // No braces: YAML would parse them as a map, and Inno reads a lone
+      // brace as a constant; upstream's AppId is braceless too.
+      expect(inno, contains('app_id: 7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0'));
 
       final links = read('lib/core/router/deep_linking/my_app_links.dart');
       expect(links, contains("registerProtocolHandler('tipstop')"));
