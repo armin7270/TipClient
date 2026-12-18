@@ -54,6 +54,32 @@ void main() {
       expect(painter, isNot(contains('_HiLogo')));
     });
 
+    test('windows release gate installs and hash-checks the shipped packages', () {
+      // The 1.0.3 Setup died mid-extraction on hiddify-core.dll on a user's
+      // PC; the published file was intact, but CI must prove the exact
+      // shipped Setup installs whole before it is uploaded.
+      final workflow = read('.github/workflows/build-windows.yml');
+      expect(workflow, contains('verify_windows_packages.ps1'));
+      // The gate runs on the final signed Setup, after the SignPath swap.
+      expect(
+        workflow.indexOf('verify_windows_packages.ps1'),
+        greaterThan(workflow.indexOf('Replace Setup.exe with the signed one')),
+      );
+
+      final gate = read('windows/scripts/verify_windows_packages.ps1');
+      expect(gate, contains('Get-FileHash'));
+      expect(gate, contains('LoadLibraryEx'));
+      expect(gate, contains('unins000.exe'));
+      expect(gate, contains('{7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0}'));
+    });
+
+    test('windows release assets carry only the TipPro name', () {
+      final publish = read('.github/workflows/publish-tipclient-release.yml');
+      expect(publish, contains('TipPro-Windows-Setup-x64.exe'));
+      expect(publish, contains('TipPro-Windows-Portable-x64.zip'));
+      expect(publish, isNot(contains('TipClient-Windows')));
+    });
+
     test('tray status icons are distinct brand icons', () {
       List<int> bytes(String path) => File(path).readAsBytesSync();
       final base = bytes('assets/images/tray_icon.ico');
