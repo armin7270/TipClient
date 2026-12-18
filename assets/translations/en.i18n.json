@@ -155,6 +155,11 @@
       "notResponding": "Not responding",
       "noneResponding": "No proxy is responding",
       "mainGroup": "Main",
+      "protocolGroups": {
+        "auto": "Auto & groups",
+        "other": "Other",
+        "invalid": "Invalid"
+      },
       "ruleGroupNote": "A routing rule sends its sites through this group: the proxies whose name matches “${filter}”. Pick one of them, or let “Fastest” choose.",
       "deepSearch": {
         "title": "Keep searching?",
@@ -1832,7 +1837,31 @@
         "one": "$days day remaining",
         "other": "$days days remaining"
       },
+      "remainingDaysHours(plural, param=days)": {
+        "one": "$days day, ${hours}h remaining",
+        "other": "$days days, ${hours}h remaining"
+      },
+      "remainingHours(plural, param=hours)": {
+        "one": "$hours hour remaining",
+        "other": "$hours hours remaining"
+      },
+      "remainingHoursMinutes(plural, param=hours)": {
+        "one": "$hours hour, ${minutes}m remaining",
+        "other": "$hours hours, ${minutes}m remaining"
+      },
+      "remainingMinutes(plural, param=minutes)": {
+        "one": "$minutes minute remaining",
+        "other": "$minutes minutes remaining"
+      },
+      "remainingLessThanMinute": "Less than a minute remaining",
       "remainingUnlimited": "Unlimited",
+      "noExpiry": "No expiry date",
+      "unknown": "Subscription details unknown",
+      "usedTraffic": "Used ${used}",
+      "remainingTrafficAmount": "Remaining ${remaining}",
+      "totalTrafficAmount": "Total ${total}",
+      "unlimitedTrafficAmount": "Total unlimited",
+      "expiresOn": "Expires ${date}",
       "updatedJustNow": "Updated just now",
       "updatedMinutesAgo(plural, param=n)": {
         "one": "Updated $n minute ago",
@@ -1853,6 +1882,8 @@
         "days": "${n}d"
       },
       "remainingTrafficSemanticLabel": "${consumed} of ${total} traffic consumed",
+      "detailedTrafficSemanticLabel": "${consumed} of ${total} traffic consumed, ${remaining} remaining",
+      "unlimitedTrafficSemanticLabel": "${consumed} traffic consumed, unlimited total",
       "remainingTraffic": "Remaining traffic",
       "openWebPage": "Open web page",
       "support": "Support",

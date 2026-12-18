@@ -155,6 +155,11 @@
       "notResponding": "پاسخ نمی‌دهد",
       "noneResponding": "هیچ پروکسی‌ای پاسخ نمی‌دهد",
       "mainGroup": "اصلی",
+      "protocolGroups": {
+        "auto": "خودکار و گروه‌ها",
+        "other": "سایر",
+        "invalid": "نامعتبر"
+      },
       "ruleGroupNote": "یک قانون مسیریابی سایت‌هایش را از این گروه می‌فرستد: پروکسی‌هایی که نامشان با «${filter}» جور است. یکی را انتخاب کنید، یا بگذارید «سریع‌ترین» انتخاب کند.",
       "deepSearch": {
         "title": "جستجو ادامه پیدا کند؟",
@@ -1711,7 +1716,31 @@
         "one": "$days روز باقی‌مانده",
         "other": "$days روز باقی‌مانده"
       },
+      "remainingDaysHours(plural, param=days)": {
+        "one": "$days روز و ${hours} ساعت باقی‌مانده",
+        "other": "$days روز و ${hours} ساعت باقی‌مانده"
+      },
+      "remainingHours(plural, param=hours)": {
+        "one": "$hours ساعت باقی‌مانده",
+        "other": "$hours ساعت باقی‌مانده"
+      },
+      "remainingHoursMinutes(plural, param=hours)": {
+        "one": "$hours ساعت و ${minutes} دقیقه باقی‌مانده",
+        "other": "$hours ساعت و ${minutes} دقیقه باقی‌مانده"
+      },
+      "remainingMinutes(plural, param=minutes)": {
+        "one": "$minutes دقیقه باقی‌مانده",
+        "other": "$minutes دقیقه باقی‌مانده"
+      },
+      "remainingLessThanMinute": "کمتر از یک دقیقه باقی‌مانده",
       "remainingUnlimited": "نامحدود",
+      "noExpiry": "بدون تاریخ انقضا",
+      "unknown": "جزئیات اشتراک نامشخص است",
+      "usedTraffic": "مصرف‌شده ${used}",
+      "remainingTrafficAmount": "باقی‌مانده ${remaining}",
+      "totalTrafficAmount": "کل ${total}",
+      "unlimitedTrafficAmount": "کل نامحدود",
+      "expiresOn": "انقضا: ${date}",
       "updatedJustNow": "همین حالا به‌روز شد",
       "updatedMinutesAgo(plural, param=n)": {
         "other": "$n دقیقه پیش به‌روز شد"
@@ -1729,6 +1758,8 @@
         "days": "${n} روز"
       },
       "remainingTrafficSemanticLabel": "${consumed} از ${total} ترافیک مصرف شده",
+      "detailedTrafficSemanticLabel": "${consumed} از ${total} ترافیک مصرف شده، ${remaining} باقی مانده است",
+      "unlimitedTrafficSemanticLabel": "${consumed} ترافیک مصرف شده، کل نامحدود است",
       "remainingTraffic": "ترافیک باقی‌مانده",
       "openWebPage": "باز کردن صفحه وب",
       "support": "پشتیبانی",

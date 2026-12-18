@@ -23,6 +23,7 @@ and name; when a page and the code disagree, the code is right and the page need
   network and its filtering, made by FilterNet.
 - [Platforms](platforms.md): Android, iOS, macOS, Windows and Linux: processes, VPN services,
   native channels.
+- [App updates](app-updates.md): the in-app update check and installer, per install kind.
 - [Desktop control](desktop-control.md): the tray menu, `HiddifyCli app`, the terminal proxy
   command, and the recovery after sleep.
 - [Global hotkeys](hotkeys.md): keyboard shortcuts to connect or disconnect and to switch the

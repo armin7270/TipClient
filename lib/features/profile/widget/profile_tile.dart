@@ -18,6 +18,7 @@ import 'package:hiddify/features/profile/model/profile_protection.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hiddify/features/profile/protection/unlock_profile.dart';
+import 'package:hiddify/features/profile/widget/subscription_info_text.dart';
 import 'package:hiddify/features/proxy/widget/server_upgrade.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -30,6 +31,7 @@ class ProfileTile extends HookConsumerWidget {
     this.isMain = false,
     this.margin = EdgeInsets.zero,
     this.dragIndex,
+    this.showSubscriptionDetails,
   });
 
   final ProfileEntity profile;
@@ -41,6 +43,10 @@ class ProfileTile extends HookConsumerWidget {
   /// Where this profile stands in the list, when the list can be reordered. The handle at the
   /// end of the tile then moves it; without this the tile has no handle.
   final int? dragIndex;
+
+  /// Android's complete panel-subscription presentation. The override makes the
+  /// Android-only behavior testable on a desktop host; null follows the platform.
+  final bool? showSubscriptionDetails;
 
   /// Whether this profile can be moved: not the active one, and not a pinned one, which both
   /// always stand first.
@@ -190,7 +196,14 @@ class ProfileTile extends HookConsumerWidget {
                 const Gap(4),
                 RemainingTrafficIndicator(subInfo.ratio),
                 const Gap(4),
-                ProfileSubscriptionInfo(subInfo),
+                ProfileSubscriptionInfo(subInfo, detailed: showSubscriptionDetails),
+                const Gap(4),
+              ] else if (profile is RemoteProfileEntity && (showSubscriptionDetails ?? PlatformUtils.isAndroid)) ...[
+                const Gap(4),
+                Text(
+                  t.components.subscriptionInfo.unknown,
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
                 const Gap(4),
               ],
             ],
@@ -682,9 +695,16 @@ class _LinkChipCarousel extends HookConsumerWidget {
 }
 
 class ProfileSubscriptionInfo extends HookConsumerWidget {
-  const ProfileSubscriptionInfo(this.subInfo, {super.key});
+  const ProfileSubscriptionInfo(this.subInfo, {super.key, this.detailed, this.now});
 
   final SubscriptionInfo subInfo;
+
+  /// Android's complete used/remaining/total and expiry presentation; null follows
+  /// the platform, and the override keeps it testable on a desktop host.
+  final bool? detailed;
+
+  /// Test clock for the detailed remaining-duration text.
+  final DateTime? now;
 
   (String, Color?) remainingText(TranslationsEn t, ThemeData theme) {
     if (subInfo.isExpired) {
@@ -703,6 +723,49 @@ class ProfileSubscriptionInfo extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final theme = Theme.of(context);
 
+    if (detailed ?? PlatformUtils.isAndroid) {
+      final status = subscriptionStatusText(t, subInfo, now: now);
+      final statusColor = subscriptionStatusIsError(subInfo, now: now) ? theme.colorScheme.error : null;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            subscriptionTrafficText(t, subInfo),
+            semanticsLabel: subscriptionTrafficSemanticLabel(t, subInfo),
+            style: theme.textTheme.bodySmall,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const Gap(2),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  status,
+                  style: theme.textTheme.bodySmall?.copyWith(color: statusColor),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (!subInfo.hasNoExpiry) ...[
+                const Gap(8),
+                Flexible(
+                  child: Text(
+                    subscriptionExpiryText(t, subInfo),
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    textAlign: TextAlign.end,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      );
+    }
+
     final remaining = remainingText(t, theme);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -711,15 +774,8 @@ class ProfileSubscriptionInfo extends HookConsumerWidget {
           textDirection: TextDirection.ltr,
           child: Flexible(
             child: Text(
-              subInfo.total >
-                      10 *
-                          1099511627776 //10TB
-                  ? "∞ GiB"
-                  : subInfo.consumption.sizeOf(subInfo.total),
-              semanticsLabel: t.components.subscriptionInfo.remainingTrafficSemanticLabel(
-                consumed: subInfo.consumption.sizeGB(),
-                total: subInfo.total.sizeGB(),
-              ),
+              subInfo.hasUnlimitedTraffic ? "∞ GiB" : subInfo.consumption.sizeOf(subInfo.total),
+              semanticsLabel: subscriptionTrafficSemanticLabel(t, subInfo),
               style: theme.textTheme.bodySmall,
               overflow: TextOverflow.ellipsis,
             ),

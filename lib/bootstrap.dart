@@ -38,6 +38,7 @@ import 'package:hiddify/riverpod_observer.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:hooks_riverpod/misc.dart' show ProviderListenable;
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async {
@@ -119,7 +120,10 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
   logMarkRun(appInfo.format());
   Logger.bootstrap.info(appInfo.format());
 
-  await _init("translations", () => _awaitListened(container, translationsProvider.future));
+  await _init("translations", () async {
+    await initializeDateFormatting();
+    await _awaitListened(container, translationsProvider.future);
+  });
 
   await _init("database", () => _openDatabase(container));
 

@@ -26,6 +26,12 @@ hiddify-sing-box.
   running, and subscribe again when the stream ends, with a back-off from 2 to 30 s.
 - The active server is the chain hop under extra security, otherwise the first item of the first
   group (`_activeOf`).
+- On Android, `groupProxiesByProtocol` (`proxy_protocol_groups.dart`) partitions the already
+  sorted in-use and resting lists under protocol headings: auto groups first, then the panel
+  protocols in a fixed order, unknown protocols alphabetically, and invalid entries last. It is a
+  stable partition, so the chosen sort, manual selection and pinning, routing-rule groups and the
+  resting fold keep their existing behavior. A list with one protocol stays header-free; other
+  platforms keep the flat list.
 - A delay is valid when `0 < d < 65000`: 0 means not tested, 65000 or more means a timeout.
 - A proxy's flag: `ipinfo` is where it exits, `serverIpinfo` where its server is. The "Flag shows"
   menu (`ProxyFlagNotifier`, preference `proxies_flag`) picks one of these looks:

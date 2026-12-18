@@ -13,6 +13,7 @@ import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
+import 'package:hiddify/features/profile/widget/subscription_info_text.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_notifier.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
 import 'package:hiddify/features/proxy/widget/insecure_proxy.dart';
@@ -78,11 +79,8 @@ final homeWidgetSnapshotProvider = Provider<String?>((ref) {
   final hop = running && !chain.isOff()
       ? ref.watch(
           activeProxyCardProvider.select(
-            (card) => (
-              status: card?.hopStatus,
-              ip: card?.hop?.ipinfo.ip ?? '',
-              country: card?.hop?.ipinfo.countryCode ?? '',
-            ),
+            (card) =>
+                (status: card?.hopStatus, ip: card?.hop?.ipinfo.ip ?? '', country: card?.hop?.ipinfo.countryCode ?? ''),
           ),
         )
       : null;
@@ -131,16 +129,23 @@ final homeWidgetSnapshotProvider = Provider<String?>((ref) {
       if (proxy.insecure) 'insecure': true,
     },
     if (sub != null) ...{
-      if (!sub.total.isInfinitSize() && sub.total > 0) 'usage': double.parse(sub.ratio.toStringAsFixed(3)),
-      'usageText': sub.total.isInfinitSize() ? '∞' : sub.consumption.sizeOf(sub.total),
+      if (!sub.hasUnlimitedTraffic && sub.total > 0) 'usage': double.parse(sub.ratio.toStringAsFixed(3)),
+      'usageText': PlatformUtils.isAndroid
+          ? subscriptionTrafficText(t, sub)
+          : sub.total.isInfinitSize()
+          ? '∞'
+          : sub.consumption.sizeOf(sub.total),
       'remainText': _remainingText(sub, t),
-      if (sub.isExpired || sub.ratio >= 1) 'subWarn': true,
+      if (subscriptionStatusIsError(sub)) 'subWarn': true,
+    } else if (PlatformUtils.isAndroid && (profile?.remote ?? false)) ...{
+      'remainText': t.components.subscriptionInfo.unknown,
     },
     if (hopMode != null) ...{
       'chain': chain.isUnblocker() ? 'unblocker' : 'extra',
       // as the hop's row on the app's proxy card: its flag, its IP half hidden, and its name
       'chainName': (chain.isUnblocker() ? ChainType.unblocker : ChainType.extraSecurity).present(t),
-      'chainText': '${(chain.isUnblocker() ? ChainType.unblocker : ChainType.extraSecurity).present(t)} · ${hopMode.present(t)}',
+      'chainText':
+          '${(chain.isUnblocker() ? ChainType.unblocker : ChainType.extraSecurity).present(t)} · ${hopMode.present(t)}',
       if (hop != null && hop.ip.isNotEmpty) 'chainIp': obscureIp(hop.ip),
       if (_flagOf(hop?.country ?? '', '') case final flag?) 'chainFlag': flag,
       'chainState': switch (hopStatus) {
@@ -218,6 +223,7 @@ String? _flagOf(String countryCode, String name) {
 }
 
 String _remainingText(SubscriptionInfo sub, TranslationsEn t) {
+  if (PlatformUtils.isAndroid) return subscriptionStatusText(t, sub);
   final s = t.components.subscriptionInfo;
   if (sub.isExpired) return s.expired;
   if (sub.ratio >= 1) return s.noTraffic;

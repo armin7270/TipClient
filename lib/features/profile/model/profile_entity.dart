@@ -66,15 +66,31 @@ abstract class SubscriptionInfo with _$SubscriptionInfo {
     required DateTime expire,
   }) = _SubscriptionInfo;
 
-  bool get isExpired => expire <= DateTime.now();
+  /// The parser stores an absent/zero total as a synthetic value far above any
+  /// panel quota. Keep the established 10 TiB presentation threshold here so old
+  /// stored profiles and a genuinely huge quota are read the same way everywhere.
+  bool get hasUnlimitedTraffic => total > 10 * 1099511627776;
+
+  /// The parser stores an absent/unreadable expiry at its infinite-time sentinel.
+  /// A real expiry more than a year away is still a real date and must be shown.
+  bool get hasNoExpiry => expire.millisecondsSinceEpoch >= ProfileParser.infiniteTimeThreshold * 1000;
+
+  bool get isExpired => !hasNoExpiry && expire <= DateTime.now();
 
   int get consumption => upload + download;
   int get remainingBW => total - consumption;
-  double get remainingBWratio => (remainingBW / total).clamp(0, 1);
-  double get ratio => (consumption / total).clamp(0, 1);
+
+  /// Traffic still available, never below zero for display.
+  int get remainingTraffic => hasUnlimitedTraffic ? 0 : max(0, remainingBW);
+
+  bool get isQuotaExhausted => !hasUnlimitedTraffic && total > 0 && consumption >= total;
+
+  double get remainingBWratio => total <= 0 ? 0 : (remainingBW / total).clamp(0, 1).toDouble();
+  double get ratio => hasUnlimitedTraffic || total <= 0 ? 0 : (consumption / total).clamp(0, 1).toDouble();
 
   Duration get remaining => expire.difference(DateTime.now());
-  double get remainingRatio => min(remaining.inDays, 30) / 30;
+  Duration remainingAt(DateTime now) => expire.difference(now);
+  double get remainingRatio => hasNoExpiry ? 1 : min(max(remaining.inDays, 0), 30) / 30;
 }
 
 const int latestUserOverrideVersion = 3;

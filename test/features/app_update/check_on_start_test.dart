@@ -65,6 +65,13 @@ void main() {
     expect(releases.asked, 1);
   });
 
+  test('no release for this install is simply no update', () async {
+    final container = await containerWith({});
+    releases.noneForInstall = true;
+    expect(await container.read(appUpdateNotifierProvider.notifier).checkOnStart(), isNull);
+    expect(releases.asked, 1);
+  });
+
   test('a failed check retries after 30 minutes, not after 6 hours', () async {
     final container = await containerWith({});
     releases.fail = true;
@@ -85,14 +92,16 @@ void main() {
 class _Releases implements AppUpdateRepository {
   int asked = 0;
   bool fail = false;
+  bool noneForInstall = false;
 
   @override
-  TaskEither<AppUpdateFailure, RemoteVersionEntity> getLatestVersion({
+  TaskEither<AppUpdateFailure, RemoteVersionEntity?> getLatestVersion({
     bool includePreReleases = false,
     Release release = Release.general,
   }) {
     asked++;
     if (fail) return TaskEither.left(const AppUpdateFailure.unexpected());
+    if (noneForInstall) return TaskEither.right(null);
     return TaskEither.right(
       RemoteVersionEntity(
         version: '9.0.0',

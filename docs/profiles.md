@@ -131,6 +131,13 @@ in Explorer) take the same way, after a confirmation that lists their names
 - **In the list:** each remote profile in the profiles list (`ProfileTile`, not the home card) shows
   how long ago it last updated, short beside its name (`ProfileUpdatedAgo`: an icon and `2m`, `3h`,
   `5d`; the whole sentence of `profileUpdatedAgo` on hover), so one that keeps failing stands out.
+- **Subscription display (Android):** `subscription_info_text.dart` presents used, remaining and
+  total traffic (used stays visible for an unlimited total), a human remaining duration (hours or
+  minutes under a day, never “0 days”), and the exact local expiry date. A remote profile without a
+  `subscription-userinfo` header says the details are unknown; a local profile does not. The parser's
+  unlimited-traffic and no-expiry sentinels are never shown as a quota or date, while a real expiry
+  more than a year away still shows its date. Expired and quota-exhausted states stay explicit in
+  the profile card, details page and Android home widget.
 - **Editing the config:** the details page saves with `offlineUpdate`, which validates the new
   text the same way.
 - **Adding proxies to a profile:** "Add proxy" in the config editor (`ConfigEditor`) takes proxy

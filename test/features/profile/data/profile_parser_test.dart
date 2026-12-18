@@ -482,6 +482,36 @@ void main() {
       );
     });
 
+    test("missing total or expire keys are unlimited, not unknown", () {
+      expectRemote(
+        parseRemoteWithHeaders({
+          "profile-title": "p",
+          "subscription-userinfo": "upload=100;download=200;expire=1704054600",
+        }),
+        (rp) {
+          expect(rp.subInfo!.total, equals(ProfileParser.infiniteTrafficThreshold + 1));
+          expect(rp.subInfo!.expire, equals(DateTime.fromMillisecondsSinceEpoch(1704054600 * 1000)));
+        },
+      );
+      expectRemote(
+        parseRemoteWithHeaders({"profile-title": "p", "subscription-userinfo": "upload=100;download=200;total=1000"}),
+        (rp) {
+          expect(rp.subInfo!.total, equals(1000));
+          expect(
+            rp.subInfo!.expire,
+            equals(DateTime.fromMillisecondsSinceEpoch(ProfileParser.infiniteTimeThreshold * 1000)),
+          );
+        },
+      );
+      expectRemote(parseRemoteWithHeaders({"profile-title": "p", "subscription-userinfo": "upload=100;download=200"}), (
+        rp,
+      ) {
+        expect(rp.subInfo!.consumption, equals(300));
+        expect(rp.subInfo!.hasUnlimitedTraffic, isTrue);
+        expect(rp.subInfo!.hasNoExpiry, isTrue);
+      });
+    });
+
     test("empty header yields null subInfo but still parses", () {
       expectRemote(
         parseRemoteWithHeaders({"profile-title": "p", "subscription-userinfo": ";"}),

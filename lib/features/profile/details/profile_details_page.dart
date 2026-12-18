@@ -12,6 +12,7 @@ import 'package:hiddify/features/profile/config_editor/widgets/config_editor.dar
 import 'package:hiddify/features/profile/details/profile_details_notifier.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/model/profile_protection.dart';
+import 'package:hiddify/features/profile/widget/subscription_info_text.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -234,10 +235,67 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                               ListTile(
                                 title: Text(t.pages.profileDetails.lastUpdate),
                                 leading: const Icon(Icons.history_rounded),
-                                subtitle: Text(data.profile.lastUpdate.format()),
+                                subtitle: Text(data.profile.lastUpdate.format(t.$meta.locale.languageCode)),
                                 dense: true,
                               ),
-                              if (data.profile case RemoteProfileEntity(:final subInfo?)) ...[
+                              if (data.profile case RemoteProfileEntity(
+                                :final subInfo,
+                              ) when PlatformUtils.isAndroid) ...[
+                                const Divider(indent: 16, endIndent: 16),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                                  child: subInfo == null
+                                      ? Text(
+                                          t.components.subscriptionInfo.unknown,
+                                          style: Theme.of(context).textTheme.bodySmall,
+                                        )
+                                      : Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              subscriptionTrafficText(t, subInfo),
+                                              semanticsLabel: subscriptionTrafficSemanticLabel(t, subInfo),
+                                              style: Theme.of(context).textTheme.bodySmall,
+                                            ),
+                                            const Gap(8),
+                                            Text.rich(
+                                              style: Theme.of(context).textTheme.bodySmall,
+                                              TextSpan(
+                                                children: [
+                                                  _buildSubProp(
+                                                    Icons.vertical_align_top_rounded,
+                                                    subscriptionLtr(subInfo.upload.size()),
+                                                    t.components.subscriptionInfo.upload,
+                                                  ),
+                                                  const TextSpan(text: "     "),
+                                                  _buildSubProp(
+                                                    Icons.vertical_align_bottom_rounded,
+                                                    subscriptionLtr(subInfo.download.size()),
+                                                    t.components.subscriptionInfo.download,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            const Gap(8),
+                                            Text(
+                                              subscriptionStatusText(t, subInfo),
+                                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                                color: subscriptionStatusIsError(subInfo)
+                                                    ? Theme.of(context).colorScheme.error
+                                                    : null,
+                                              ),
+                                            ),
+                                            if (!subInfo.hasNoExpiry) ...[
+                                              const Gap(4),
+                                              Text(
+                                                subscriptionExpiryText(t, subInfo),
+                                                style: Theme.of(context).textTheme.bodySmall,
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                ),
+                              ] else if (data.profile case RemoteProfileEntity(:final subInfo?)) ...[
                                 const Divider(indent: 16, endIndent: 16),
                                 Align(
                                   alignment: AlignmentDirectional.centerStart,
@@ -345,11 +403,7 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
             body: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_rounded),
-                  Text(t.presentShortError(error)),
-                  Text(error.toString()),
-                ],
+                children: [const Icon(Icons.error_rounded), Text(t.presentShortError(error)), Text(error.toString())],
               ),
             ),
           ),

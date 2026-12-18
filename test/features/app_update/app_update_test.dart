@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/core/model/environment.dart';
+import 'package:hiddify/features/app_update/data/app_update_repository.dart';
 import 'package:hiddify/features/app_update/data/github_release_parser.dart';
 import 'package:hiddify/features/app_update/model/install_kind.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
@@ -169,6 +170,48 @@ void main() {
     test('a release without the file downloads nothing', () {
       final bare = GithubReleaseParser.parse(_release('v5.4.0'))!;
       expect(InstallKind.windowsSetup.assetIn(bare), isNull);
+    });
+  });
+
+  group('choosing the release this install can update from', () {
+    final androidOnly105 = GithubReleaseParser.parse(_release('v1.0.5', assets: ['TipPro-Android-arm64.apk']))!;
+    final combined104 = GithubReleaseParser.parse(
+      _release(
+        'v1.0.4',
+        assets: ['TipPro-Android-arm64.apk', 'TipPro-Windows-Setup-x64.exe', 'TipPro-Windows-Portable-x64.zip'],
+      ),
+    )!;
+
+    test('Android arm64 sees the Android-only 1.0.5 release', () {
+      final latest = latestReleaseForInstall(
+        [combined104, androidOnly105],
+        kind: InstallKind.androidApk,
+        abis: ['arm64-v8a', 'armeabi-v7a'],
+      );
+      expect(latest?.version, '1.0.5');
+      expect(InstallKind.androidApk.assetIn(latest!, abis: ['arm64-v8a'])?.name, 'TipPro-Android-arm64.apk');
+    });
+
+    test('Windows setup and portable ignore the Android-only release', () {
+      for (final kind in [InstallKind.windowsSetup, InstallKind.windowsPortable]) {
+        expect(latestReleaseForInstall([androidOnly105, combined104], kind: kind)?.version, '1.0.4', reason: '$kind');
+        expect(latestReleaseForInstall([androidOnly105], kind: kind), isNull, reason: '$kind');
+      }
+    });
+
+    test('an Android device without the release ABI is not offered the arm64 APK', () {
+      expect(latestReleaseForInstall([androidOnly105], kind: InstallKind.androidApk, abis: ['armeabi-v7a']), isNull);
+      expect(latestReleaseForInstall([androidOnly105], kind: InstallKind.androidApk, abis: ['x86_64']), isNull);
+    });
+
+    test('unknown Android ABIs do not hide an Android release', () {
+      expect(latestReleaseForInstall([androidOnly105], kind: InstallKind.androidApk)?.version, '1.0.5');
+    });
+
+    test('Linux architecture must match', () {
+      final x64 = GithubReleaseParser.parse(_release('v2.0.0', assets: ['TipPro-Linux-x64.AppImage']))!;
+      final arm64 = GithubReleaseParser.parse(_release('v1.9.0', assets: ['TipPro-Linux-arm64.AppImage']))!;
+      expect(latestReleaseForInstall([x64, arm64], kind: InstallKind.linuxAppImage, arm64: true)?.version, '1.9.0');
     });
   });
 

@@ -6,27 +6,80 @@ import 'package:hiddify/core/model/environment.dart';
 import 'package:hiddify/core/utils/exception_handler.dart';
 import 'package:hiddify/features/app_update/data/github_release_parser.dart';
 import 'package:hiddify/features/app_update/model/app_update_failure.dart';
+import 'package:hiddify/features/app_update/model/install_kind.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:version/version.dart';
 
 abstract interface class AppUpdateRepository {
-  TaskEither<AppUpdateFailure, RemoteVersionEntity> getLatestVersion({
+  /// The newest release this install can actually update from, or null when the
+  /// newest releases carry no file for its platform/install kind/architecture.
+  TaskEither<AppUpdateFailure, RemoteVersionEntity?> getLatestVersion({
     bool includePreReleases = false,
     Release release = Release.general,
   });
 }
 
+/// Picks the newest release with an asset for [kind]. A platform-only release (for
+/// example an Android-only TipPro release) is therefore invisible to a Windows
+/// install instead of being offered and then landing on the release page. An
+/// older release that does carry this install's file still wins over it.
+///
+/// Installs that cannot update themselves keep the old informational behavior:
+/// the newest release is shown and its page is opened.
+RemoteVersionEntity? latestReleaseForInstall(
+  Iterable<RemoteVersionEntity> releases, {
+  required InstallKind kind,
+  List<String> abis = const [],
+  bool arm64 = false,
+}) {
+  final eligible = releases.where((release) => _hasAssetForInstall(release, kind: kind, abis: abis, arm64: arm64));
+  if (eligible.isEmpty) return null;
+  return eligible.reduce((a, b) => Version.parse(b.version) > Version.parse(a.version) ? b : a);
+}
+
+bool _hasAssetForInstall(
+  RemoteVersionEntity release, {
+  required InstallKind kind,
+  required List<String> abis,
+  required bool arm64,
+}) {
+  if (!kind.installsItself) return true;
+  if (kind.assetIn(release, abis: abis, arm64: arm64) != null) return true;
+  // If Android could not report its ABIs, do not hide an Android release merely
+  // because the exact split cannot be chosen yet. The updater asks again before
+  // downloading and falls back to the release page if it still cannot choose.
+  if (kind == InstallKind.androidApk && abis.isEmpty) {
+    final androidAsset = RegExp(r'^(TipPro|TipClient)-Android-(arm64|arm7|x86_64|universal)\.apk$');
+    return release.assets.any((asset) => androidAsset.hasMatch(asset.name));
+  }
+  return false;
+}
+
 class AppUpdateRepositoryImpl with ExceptionHandler, InfraLogger implements AppUpdateRepository {
-  AppUpdateRepositoryImpl({required this.fetch});
+  AppUpdateRepositoryImpl({
+    required this.fetch,
+    this.installKind = InstallKind.store,
+    this.supportedAbis,
+    this.arm64 = false,
+  });
 
   /// Downloads a URL of GitHub in the core (fetchFromGithub); throws GithubUnreachable when no way
   /// reached it.
   final Future<FetchUrlResponse> Function(String url) fetch;
 
+  /// How this copy was installed; releases without its file are not updates.
+  final InstallKind installKind;
+
+  /// Android's supported ABIs, first one preferred, read when a check runs.
+  final Future<List<String>> Function()? supportedAbis;
+
+  /// Whether this Linux copy runs on arm64.
+  final bool arm64;
+
   @override
-  TaskEither<AppUpdateFailure, RemoteVersionEntity> getLatestVersion({
+  TaskEither<AppUpdateFailure, RemoteVersionEntity?> getLatestVersion({
     bool includePreReleases = false,
     Release release = Release.general,
   }) {
@@ -51,11 +104,12 @@ class AppUpdateRepositoryImpl with ExceptionHandler, InfraLogger implements AppU
             if (includePreReleases || !parsed.preRelease) parsed,
       ];
       if (releases.isEmpty) return left(const AppUpdateFailure.unexpected());
-      // the newest by version, not by the order GitHub lists them in
-      final latest = releases.reduce((a, b) => _version(b) > _version(a) ? b : a);
-      return right(latest);
+      final abis = installKind == InstallKind.androidApk
+          ? await supportedAbis?.call() ?? const <String>[]
+          : const <String>[];
+      // the newest by version among releases this install can use, not by the
+      // order GitHub lists them in and never a release for another platform
+      return right(latestReleaseForInstall(releases, kind: installKind, abis: abis, arm64: arm64));
     }, AppUpdateFailure.unexpected);
   }
-
-  static Version _version(RemoteVersionEntity release) => Version.parse(release.version);
 }

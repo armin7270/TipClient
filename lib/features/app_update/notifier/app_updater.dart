@@ -24,6 +24,21 @@ part 'app_updater.g.dart';
 @Riverpod(keepAlive: true)
 InstallKind installKind(Ref ref) => InstallKind.detect(ref.watch(appInfoProvider).requireValue.release);
 
+/// Android's supported ABIs, first one preferred; empty elsewhere or when the
+/// platform channel cannot answer. The update check uses it to ignore releases
+/// without this device's APK, and the updater uses it again to pick the file.
+@Riverpod(keepAlive: true)
+Future<List<String>> supportedAbis(Ref ref) async {
+  if (ref.watch(installKindProvider) != InstallKind.androidApk) return const [];
+  try {
+    return await const MethodChannel('com.hiddify.app/platform').invokeListMethod<String>('supported_abis') ?? const [];
+  } on PlatformException {
+    return const [];
+  } on MissingPluginException {
+    return const [];
+  }
+}
+
 /// Where an update stands once the user asked for it.
 sealed class AppUpdaterState {
   const AppUpdaterState();
@@ -88,7 +103,7 @@ class AppUpdater extends _$AppUpdater with AppLogger {
       return true;
     }
     final kind = ref.read(installKindProvider);
-    final abis = kind == InstallKind.androidApk ? await _supportedAbis() : const <String>[];
+    final abis = kind == InstallKind.androidApk ? await ref.read(supportedAbisProvider.future) : const <String>[];
     final asset = kind.installsItself
         ? kind.assetIn(release, abis: abis, arm64: Abi.current() == Abi.linuxArm64)
         : null;
@@ -188,7 +203,11 @@ class AppUpdater extends _$AppUpdater with AppLogger {
           : '${result.error.name}: ${result.errorDetail}';
       // no answer at all, or a refusal or server error after the mirrors: GitHub is blocked here
       final code = result.statusCode;
-      if (result.error != FetchUrlError.FETCH_URL_ERROR_NONE || code == 403 || code == 429 || code == 451 || code >= 500) {
+      if (result.error != FetchUrlError.FETCH_URL_ERROR_NONE ||
+          code == 403 ||
+          code == 429 ||
+          code == 451 ||
+          code >= 500) {
         throw GithubUnreachable(detail);
       }
       throw Exception('${asset.name}: $detail');
@@ -253,14 +272,6 @@ class AppUpdater extends _$AppUpdater with AppLogger {
         state = AppUpdaterPortableReady(file);
       case InstallKind.store || InstallKind.linuxOther:
         throw StateError("$kind does not install itself");
-    }
-  }
-
-  Future<List<String>> _supportedAbis() async {
-    try {
-      return await _platform.invokeListMethod<String>('supported_abis') ?? const [];
-    } on PlatformException {
-      return const [];
     }
   }
 

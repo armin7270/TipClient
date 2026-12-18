@@ -9,6 +9,7 @@ import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/proxy/keep_top/keep_top_widgets.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
 import 'package:hiddify/features/proxy/overview/proxies_overview_notifier.dart';
+import 'package:hiddify/features/proxy/overview/proxy_protocol_groups.dart';
 import 'package:hiddify/features/proxy/widget/proxy_tile.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/utils.dart';
@@ -16,7 +17,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
-  const ProxiesOverviewPage({super.key});
+  const ProxiesOverviewPage({super.key, this.groupByProtocol});
+
+  /// Android groups the panel protocols under clear headings. The override keeps that
+  /// Android-only presentation directly testable on a desktop test host.
+  final bool? groupByProtocol;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -117,6 +122,21 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                       );
                     },
                   );
+                  // Android only: a stable protocol partition of the already-sorted list.
+                  // Selection, pinning, resting and routing behavior stay in the same tiles
+                  // and notifier; a one-protocol list keeps the old header-free layout.
+                  List<Widget> sectioned(List<OutboundInfo> items) {
+                    if (!(groupByProtocol ?? PlatformUtils.isAndroid)) return [grid(items)];
+                    final sections = groupProxiesByProtocol(items);
+                    if (sections.length < 2) return [grid(items)];
+                    return [
+                      for (final section in sections) ...[
+                        SliverToBoxAdapter(child: _ProtocolHeader(section: section)),
+                        grid(section.items),
+                      ],
+                    ];
+                  }
+
                   // a big profile: how many of its proxies run, and what changes it
                   final keepTop = SliverToBoxAdapter(
                     child: KeepTopFooter(listed: listed, picking: group.keepTopPicking, proxies: group.items),
@@ -137,9 +157,9 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                       if (group.keepTopPicking) ...[
                         keepTop,
                         const SliverPadding(padding: EdgeInsets.only(top: 12)),
-                        grid(inUse),
+                        ...sectioned(inUse),
                       ] else ...[
-                        grid(inUse),
+                        ...sectioned(inUse),
                         keepTop,
                       ],
                       if (resting.isNotEmpty) ...[
@@ -150,7 +170,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                             onToggle: () => ref.read(Preferences.showSleepingProxies.notifier).update(!showResting),
                           ),
                         ),
-                        if (showResting) grid(resting),
+                        if (showResting) ...sectioned(resting),
                       ],
                       // room for the buttons over the list's end
                       const SliverPadding(padding: EdgeInsets.only(bottom: 140)),
@@ -189,7 +209,46 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
   }
 }
 
-/// The items of the proxies page menu.
+/// A quiet protocol heading over one Android section. Protocol names stay in their
+/// familiar Latin spelling in both languages; only auto/other/invalid are localized.
+class _ProtocolHeader extends ConsumerWidget {
+  const _ProtocolHeader({required this.section});
+
+  final ProxyProtocolSection section;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final theme = Theme.of(context);
+    final labels = t.pages.proxies.protocolGroups;
+    final label = switch (section.id) {
+      'auto' => labels.auto,
+      'other' => labels.other,
+      'invalid' => labels.invalid,
+      _ => section.label,
+    };
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          Text(
+            '${section.items.length}',
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// The groups the proxies page shows, one at a time: the main one, and the group of each routing
 /// rule's proxy filter, with a word on what such a group is while it is shown.

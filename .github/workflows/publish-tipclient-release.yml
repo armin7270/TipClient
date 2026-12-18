@@ -1,9 +1,13 @@
-# TipPro manual release: takes the signed artifacts of two finished CI runs
-# (Android apk + Windows) and publishes them as one GitHub release.
-# With windows-only, it instead replaces the Windows assets of an existing
-# release with a newer verified Windows build (same version, e.g. after the
-# installer integrity gate was added) and drops the old TipClient-named
-# Windows assets, leaving the Android assets untouched.
+# TipPro manual release: takes the signed artifacts of finished CI runs and
+# publishes them as one GitHub release.
+#
+# Modes:
+# - default: Android APK + Windows packages in one new release.
+# - android-only: a new release with only TipPro-Android-arm64.apk. No Windows
+#   artifact is downloaded, no Windows asset is created and no TipClient-named
+#   transition copy is added.
+# - windows-only: replaces the Windows assets of an existing release with a
+#   newer verified Windows build (same version), leaving Android untouched.
 name: Publish TipPro Release
 
 on:
@@ -19,9 +23,15 @@ on:
         required: false
         default: ''
       windows-run:
-        description: CI run id that produced the windows artifact
+        description: CI run id that produced the windows artifact (not needed with android-only)
         type: string
-        required: true
+        required: false
+        default: ''
+      android-only:
+        description: Publish a new Android-only release with only the arm64 APK
+        type: boolean
+        required: false
+        default: false
       windows-only:
         description: Replace only the Windows assets of the existing release
         type: boolean
@@ -37,60 +47,159 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Validate the release mode and source runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          APK_RUN: ${{ inputs.apk-run }}
+          WINDOWS_RUN: ${{ inputs.windows-run }}
+          ANDROID_ONLY: ${{ inputs.android-only }}
+          WINDOWS_ONLY: ${{ inputs.windows-only }}
+        run: |
+          set -euo pipefail
+
+          if [ "$ANDROID_ONLY" = "true" ] && [ "$WINDOWS_ONLY" = "true" ]; then
+            echo "::error::android-only and windows-only cannot both be true"
+            exit 1
+          fi
+          if [ "$ANDROID_ONLY" = "true" ]; then
+            [ -n "$APK_RUN" ] || { echo "::error::android-only needs apk-run"; exit 1; }
+            [ -z "$WINDOWS_RUN" ] || { echo "::error::android-only must not take a windows-run"; exit 1; }
+          elif [ "$WINDOWS_ONLY" = "true" ]; then
+            [ -n "$WINDOWS_RUN" ] || { echo "::error::windows-only needs windows-run"; exit 1; }
+          else
+            [ -n "$APK_RUN" ] || { echo "::error::a combined release needs apk-run"; exit 1; }
+            [ -n "$WINDOWS_RUN" ] || { echo "::error::a combined release needs windows-run"; exit 1; }
+          fi
+
+          # A new release must name the version in pubspec.yaml at this commit.
+          if [ "$WINDOWS_ONLY" != "true" ]; then
+            version="$(sed -n 's/^version: *\([^+]*\)+.*/\1/p' pubspec.yaml)"
+            if [ "v$version" != "$TAG" ]; then
+              echo "::error::tag $TAG does not match pubspec version $version"
+              exit 1
+            fi
+            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "::error::release $TAG already exists"
+              exit 1
+            fi
+          fi
+
+          # Every artifact must come from a successful run of this exact commit.
+          check_run() {
+            local run_id="$1" label="$2" status conclusion head_sha
+            read -r status conclusion head_sha <<< "$(
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" \
+                --jq '[.status, .conclusion, .head_sha] | @tsv'
+            )"
+            echo "$label run $run_id: status=$status conclusion=$conclusion head=$head_sha"
+            if [ "$status" != "completed" ] || [ "$conclusion" != "success" ]; then
+              echo "::error::$label run $run_id did not finish successfully"
+              exit 1
+            fi
+            if [ "$head_sha" != "$GITHUB_SHA" ]; then
+              echo "::error::$label run $run_id is for $head_sha, not this commit $GITHUB_SHA"
+              exit 1
+            fi
+          }
+          if [ "$WINDOWS_ONLY" != "true" ]; then check_run "$APK_RUN" Android; fi
+          if [ "$ANDROID_ONLY" != "true" ]; then check_run "$WINDOWS_RUN" Windows; fi
+
       - name: Download signed artifacts
         env:
           GH_TOKEN: ${{ github.token }}
+          APK_RUN: ${{ inputs.apk-run }}
+          WINDOWS_RUN: ${{ inputs.windows-run }}
+          ANDROID_ONLY: ${{ inputs.android-only }}
+          WINDOWS_ONLY: ${{ inputs.windows-only }}
         run: |
           set -euo pipefail
           mkdir -p out apk windows
-          gh run download "${{ inputs.windows-run }}" --repo "$GITHUB_REPOSITORY" --name windows --dir windows
-          cp windows/TipPro-Windows-Setup-x64.exe out/
-          cp windows/TipPro-Windows-Portable-x64.zip out/
-          if [ "${{ inputs.windows-only }}" != "true" ]; then
-            gh run download "${{ inputs.apk-run }}" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
+
+          if [ "$ANDROID_ONLY" = "true" ]; then
+            gh run download "$APK_RUN" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
             cp apk/TipPro-Android-arm64.apk out/
-            # Transition copy under the old name, Android only: the 1.0.3
-            # in-app updater looks for TipClient-* assets exactly, so without
-            # this it could not update to the renamed release. Windows ships
-            # under the TipPro name only (no customer-facing TipClient trace);
-            # a 1.0.3 Windows copy falls back to the release page.
-            cp out/TipPro-Android-arm64.apk out/TipClient-Android-arm64.apk
+          else
+            gh run download "$WINDOWS_RUN" --repo "$GITHUB_REPOSITORY" --name windows --dir windows
+            cp windows/TipPro-Windows-Setup-x64.exe out/
+            cp windows/TipPro-Windows-Portable-x64.zip out/
+            if [ "$WINDOWS_ONLY" != "true" ]; then
+              gh run download "$APK_RUN" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
+              cp apk/TipPro-Android-arm64.apk out/
+              # Transition copy under the old name, Android only: the 1.0.3
+              # in-app updater looks for TipClient-* assets exactly, so without
+              # this it could not update to the renamed release. Windows ships
+              # under the TipPro name only (no customer-facing TipClient trace);
+              # a 1.0.3 Windows copy falls back to the release page.
+              cp out/TipPro-Android-arm64.apk out/TipClient-Android-arm64.apk
+            fi
           fi
+
+          if [ "$ANDROID_ONLY" = "true" ]; then
+            # The whole point of the mode: exactly one asset, the arm64 APK.
+            count="$(find out -type f | wc -l | tr -d ' ')"
+            if [ "$count" != "1" ] || [ ! -f out/TipPro-Android-arm64.apk ]; then
+              echo "::error::android-only release must contain only TipPro-Android-arm64.apk"
+              find out -type f -print
+              exit 1
+            fi
+          fi
+
           ls -la out
           (cd out && sha256sum * | tee ../SHA256SUMS.txt)
+
       - name: Create release
         if: ${{ !inputs.windows-only }}
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          ANDROID_ONLY: ${{ inputs.android-only }}
         run: |
           set -euo pipefail
           {
-            echo "## TipPro ${{ inputs.tag }}"
+            echo "## TipPro $TAG"
             echo
-            echo "TipPro: the TipsTopNetwork panel client for Android and Windows."
+            if [ "$ANDROID_ONLY" = "true" ]; then
+              echo "TipPro for Android: the TipsTopNetwork panel client."
+              echo
+              echo "## Change Logs"
+              echo "- Panel protocols are grouped under clear headings on the proxies page."
+              echo "- Subscription traffic and expiry are shown completely: used, remaining, total or unlimited, exact expiry date and human remaining time."
+              echo "- The in-app updater only offers a release that carries a file for this install."
+              echo
+              echo "This is an Android-only release; it contains no Windows package."
+            else
+              echo "TipPro: the TipsTopNetwork panel client for Android and Windows."
+              echo "Windows packages are self-signed, so SmartScreen may warn on first run."
+            fi
             echo "No free servers; import your panel subscription with a tipstop:// link (hiddify:// links from the panel keep working too)."
             echo
             echo "Based on Hiddify (GPL-3.0): https://github.com/hiddify/hiddify-app — source of this build is this repository."
-            echo "Windows packages are self-signed, so SmartScreen may warn on first run."
             echo
             echo "### SHA-256"
             echo '```'
             cat SHA256SUMS.txt
             echo '```'
           } > notes.md
-          gh release create "${{ inputs.tag }}" out/* --repo "$GITHUB_REPOSITORY" \
-            --title "TipPro ${{ inputs.tag }}" --notes-file notes.md
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "TipPro $TAG" --notes-file notes.md
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets[] | "\(.name) \(.size)"'
+
       - name: Replace Windows assets in the existing release
         if: ${{ inputs.windows-only }}
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          gh release upload "${{ inputs.tag }}" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
           # No customer-facing TipClient trace on Windows.
-          gh release delete-asset "${{ inputs.tag }}" TipClient-Windows-Setup-x64.exe \
+          gh release delete-asset "$TAG" TipClient-Windows-Setup-x64.exe \
             --repo "$GITHUB_REPOSITORY" --yes || true
-          gh release delete-asset "${{ inputs.tag }}" TipClient-Windows-Portable-x64.zip \
+          gh release delete-asset "$TAG" TipClient-Windows-Portable-x64.zip \
             --repo "$GITHUB_REPOSITORY" --yes || true
-          gh release view "${{ inputs.tag }}" --repo "$GITHUB_REPOSITORY" \
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
             --json assets --jq '.assets[] | "\(.name) \(.size)"'
