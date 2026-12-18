@@ -212,19 +212,30 @@ public static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, uint 
 [DllImport("kernel32.dll", SetLastError = true)]
 public static extern bool FreeLibrary(IntPtr hModule);
 "@
+Write-Host "loading $DllPath"
 # LOAD_WITH_ALTERED_SEARCH_PATH: libcronet.dll resolves beside the core DLL.
 $handle = [TipProGate.Kernel32]::LoadLibraryEx($DllPath, [IntPtr]::Zero, 0x00000008)
 if ($handle -eq [IntPtr]::Zero) {
     $code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
     throw "LoadLibraryEx($DllPath) failed with Win32 error $code"
 }
+Write-Host "loaded, handle $handle"
 if ($ReadyFile) { Set-Content -LiteralPath $ReadyFile -Value 'loaded' }
 if ($HoldSeconds -gt 0) { Start-Sleep -Seconds $HoldSeconds }
 [void][TipProGate.Kernel32]::FreeLibrary($handle)
 '@ | Set-Content -LiteralPath $loadScript
     $coreDll = Join-Path $InstallDir 'hiddify-core.dll'
-    & $pwsh -NoProfile -File $loadScript -DllPath $coreDll
-    Assert-True ($LASTEXITCODE -eq 0) 'hiddify-core.dll loads with LoadLibraryEx'
+    $loadOut = Join-Path ([IO.Path]::GetTempPath()) 'tippro-load-core.out.txt'
+    $loadErr = Join-Path ([IO.Path]::GetTempPath()) 'tippro-load-core.err.txt'
+    $loadProc = Start-Process -FilePath $pwsh -Wait -PassThru `
+        -RedirectStandardOutput $loadOut -RedirectStandardError $loadErr `
+        -ArgumentList @('-NoProfile', '-File', "`"$loadScript`"", '-DllPath', "`"$coreDll`"")
+    foreach ($logFile in @($loadOut, $loadErr)) {
+        if (Test-Path -LiteralPath $logFile) {
+            Get-Content -LiteralPath $logFile | ForEach-Object { Write-Host "load-core: $_" }
+        }
+    }
+    Assert-True ($loadProc.ExitCode -eq 0) "hiddify-core.dll loads with LoadLibraryEx (child exit $($loadProc.ExitCode))"
 
     # Upgrade over a copy whose core DLL is locked by a running process:
     # CloseApplications=force must close the holder and replace the files,
