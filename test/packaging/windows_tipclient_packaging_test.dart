@@ -70,7 +70,7 @@ void main() {
       expect(gate, contains('Get-FileHash'));
       expect(gate, contains('LoadLibraryEx'));
       expect(gate, contains('unins000.exe'));
-      expect(gate, contains('{7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0}'));
+      expect(gate, contains("'7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0'"));
     });
 
     test('windows release assets carry only the TipPro name', () {
