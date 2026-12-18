@@ -233,6 +233,36 @@ jobs:
           if ($names | Where-Object { $_ -like 'Hiddify/*' }) { throw 'portable zip still unpacks to a Hiddify folder' }
           Write-Host "portable zip layout OK: $($names.Count) entries"
 
+      # Installer integrity guard (Armin's 1.0.3 install died mid-extraction on
+      # hiddify-core.dll with "source file is corrupted"): silently install the
+      # exact Setup.exe that ships and fully extract the portable zip, then
+      # require the core DLL and the app exe to be present and non-empty.
+      - name: Verify Setup installs and portable extracts
+        if: inputs.release
+        run: |
+          $setup = (Resolve-Path 'out/TipPro-Windows-Setup-x64.exe').Path
+          Write-Host "Setup.exe size: $((Get-Item $setup).Length) bytes"
+          $dir = Join-Path $env:RUNNER_TEMP 'tippro-install-check'
+          $proc = Start-Process -FilePath $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$dir" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw "silent install failed with exit code $($proc.ExitCode)" }
+          foreach ($required in @('TipPro.exe','hiddify-core.dll','flutter_windows.dll','data/app.so')) {
+            $f = Join-Path $dir $required
+            if (-not (Test-Path $f)) { throw "installed tree is missing $required" }
+            if ((Get-Item $f).Length -eq 0) { throw "installed $required is empty" }
+            Write-Host "installed $required : $((Get-Item $f).Length) bytes"
+          }
+          $count = (Get-ChildItem $dir -Recurse -File).Count
+          Write-Host "silent install OK: $count files"
+          $portable = Join-Path $env:RUNNER_TEMP 'tippro-portable-check'
+          Expand-Archive -LiteralPath 'out/TipPro-Windows-Portable-x64.zip' -DestinationPath $portable -Force
+          foreach ($required in @('TipPro/TipPro.exe','TipPro/app/TipPro.exe','TipPro/app/hiddify-core.dll')) {
+            $f = Join-Path $portable $required
+            if (-not (Test-Path $f)) { throw "portable extraction is missing $required" }
+            if ((Get-Item $f).Length -eq 0) { throw "portable $required is empty" }
+            Write-Host "portable $required : $((Get-Item $f).Length) bytes"
+          }
+          Write-Host "portable extraction OK: $((Get-ChildItem $portable -Recurse -File).Count) files"
+
       - name: Upload the unsigned Setup.exe
         id: signpath-setup-upload
         if: env.USE_SIGNPATH == 'true'
