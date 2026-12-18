@@ -222,7 +222,9 @@ if ($handle -eq [IntPtr]::Zero) {
 Write-Host "loaded, handle $handle"
 if ($ReadyFile) { Set-Content -LiteralPath $ReadyFile -Value 'loaded' }
 if ($HoldSeconds -gt 0) { Start-Sleep -Seconds $HoldSeconds }
-[void][TipProGate.Kernel32]::FreeLibrary($handle)
+# No FreeLibrary: unloading the Go core DLL fail-fasts the process
+# (0xC0000409, seen in CI); the app never unloads it either. Process exit
+# (or the installer's Restart Manager closing this holder) releases it.
 '@ | Set-Content -LiteralPath $loadScript
     $coreDll = Join-Path $InstallDir 'hiddify-core.dll'
     $loadOut = Join-Path ([IO.Path]::GetTempPath()) 'tippro-load-core.out.txt'
