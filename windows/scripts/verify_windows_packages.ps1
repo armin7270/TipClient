@@ -38,7 +38,9 @@ $ErrorActionPreference = 'Stop'
 
 # Our own Inno AppId (windows/packaging/exe/make_config.yaml); reusing the
 # upstream one would upgrade a customer's Hiddify in place.
-$AppId = '{7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0}'
+# Braceless, exactly as in make_config.yaml: Inno reads a lone brace as a
+# constant, and the uninstall registry key carries this exact string.
+$AppId = '7C2E9A41-5B6D-4F08-9E3A-1D4C8B72A5F0'
 $InstallDir = Join-Path $env:ProgramFiles 'TipPro'
 # Inno writes the uninstall entry under HKLM for an admin install and HKCU
 # for a per-user one; accept either, but it must be our AppId.
@@ -140,6 +142,17 @@ try {
         "installed to the default folder $InstallDir"
 
     $script:UninstallKey = $UninstallKeyCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if ($null -eq $script:UninstallKey) {
+        foreach ($hive in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
+                            'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall')) {
+            Get-ChildItem -LiteralPath $hive -ErrorAction SilentlyContinue | ForEach-Object {
+                $props = Get-ItemProperty -LiteralPath $_.PSPath -ErrorAction SilentlyContinue
+                if ($props.DisplayName -match 'TipPro|TipClient|Hiddify') {
+                    Write-Host "found uninstall entry: $($_.PSPath) DisplayName=$($props.DisplayName)"
+                }
+            }
+        }
+    }
     Assert-True ($null -ne $script:UninstallKey) 'uninstall registry entry exists under our AppId'
     $entry = Get-ItemProperty -LiteralPath $script:UninstallKey
     Assert-True ($entry.DisplayName -eq 'TipPro') "uninstall entry DisplayName is TipPro (got $($entry.DisplayName))"
