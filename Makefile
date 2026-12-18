@@ -55,6 +55,10 @@ else
 	CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/draft
 endif
 
+# Android always uses the pinned core release: the moving draft changed its
+# Kotlin bindings incompatibly, and a customer APK must be reproducible.
+ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v$(core.version)
+
 ifeq ($(CHANNEL),prod)
 	TARGET=lib/main_prod.dart
 else
@@ -504,7 +508,7 @@ ios-simulator-validate:
 
 android-libs:
 	$(MKDIR) $(ANDROID_OUT) || echo Folder already exists. Skipping...
-	curl -fL --retry 5 --retry-delay 5 --retry-all-errors $(CORE_URL)/$(CORE_NAME)-android.tar.gz | tar xz -C $(ANDROID_OUT)/
+	curl -fL --retry 5 --retry-delay 5 --retry-all-errors $(ANDROID_CORE_URL)/$(CORE_NAME)-android.tar.gz | tar xz -C $(ANDROID_OUT)/
 
 android-apk-libs: android-libs
 android-aab-libs: android-libs
