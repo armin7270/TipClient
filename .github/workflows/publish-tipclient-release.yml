@@ -1,5 +1,9 @@
 # TipPro manual release: takes the signed artifacts of two finished CI runs
 # (Android apk + Windows) and publishes them as one GitHub release.
+# With windows-only, it instead replaces the Windows assets of an existing
+# release with a newer verified Windows build (same version, e.g. after the
+# installer integrity gate was added) and drops the old TipClient-named
+# Windows assets, leaving the Android assets untouched.
 name: Publish TipPro Release
 
 on:
@@ -10,13 +14,19 @@ on:
         type: string
         required: true
       apk-run:
-        description: CI run id that produced the android-apk artifact
+        description: CI run id that produced the android-apk artifact (not needed with windows-only)
         type: string
-        required: true
+        required: false
+        default: ''
       windows-run:
         description: CI run id that produced the windows artifact
         type: string
         required: true
+      windows-only:
+        description: Replace only the Windows assets of the existing release
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -33,20 +43,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out apk windows
-          gh run download "${{ inputs.apk-run }}" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
           gh run download "${{ inputs.windows-run }}" --repo "$GITHUB_REPOSITORY" --name windows --dir windows
-          cp apk/TipPro-Android-arm64.apk out/
           cp windows/TipPro-Windows-Setup-x64.exe out/
           cp windows/TipPro-Windows-Portable-x64.zip out/
-          # Transition copy under the old name, Android only: the 1.0.3
-          # in-app updater looks for TipClient-* assets exactly, so without
-          # this it could not update to the renamed release. Windows ships
-          # under the TipPro name only (no customer-facing TipClient trace);
-          # a 1.0.3 Windows copy falls back to the release page.
-          cp out/TipPro-Android-arm64.apk out/TipClient-Android-arm64.apk
+          if [ "${{ inputs.windows-only }}" != "true" ]; then
+            gh run download "${{ inputs.apk-run }}" --repo "$GITHUB_REPOSITORY" --name android-apk --dir apk
+            cp apk/TipPro-Android-arm64.apk out/
+            # Transition copy under the old name, Android only: the 1.0.3
+            # in-app updater looks for TipClient-* assets exactly, so without
+            # this it could not update to the renamed release. Windows ships
+            # under the TipPro name only (no customer-facing TipClient trace);
+            # a 1.0.3 Windows copy falls back to the release page.
+            cp out/TipPro-Android-arm64.apk out/TipClient-Android-arm64.apk
+          fi
           ls -la out
           (cd out && sha256sum * | tee ../SHA256SUMS.txt)
       - name: Create release
+        if: ${{ !inputs.windows-only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -67,3 +80,17 @@ jobs:
           } > notes.md
           gh release create "${{ inputs.tag }}" out/* --repo "$GITHUB_REPOSITORY" \
             --title "TipPro ${{ inputs.tag }}" --notes-file notes.md
+      - name: Replace Windows assets in the existing release
+        if: ${{ inputs.windows-only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "${{ inputs.tag }}" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          # No customer-facing TipClient trace on Windows.
+          gh release delete-asset "${{ inputs.tag }}" TipClient-Windows-Setup-x64.exe \
+            --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release delete-asset "${{ inputs.tag }}" TipClient-Windows-Portable-x64.zip \
+            --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release view "${{ inputs.tag }}" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets[] | "\(.name) \(.size)"'
