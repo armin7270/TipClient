@@ -1,7 +1,5 @@
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
-import 'package:hiddify/features/chain/overview/chain_quick_settings.dart';
-import 'package:hiddify/features/chain/overview/chain_quick_toggles.dart';
 import 'package:hiddify/features/home_widget/home_widget_actions.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_controls.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -10,12 +8,8 @@ import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The chain in the quick settings: true brings back the previous App → Extra security → Main
-/// profile → Unblocker → Filtering layout ([ChainQuickSettings]) in place of the two switches.
-const _classicChainLayout = false;
-
 /// The rows the user can add to or remove from the quick settings, in the order they show.
-const _rowKeys = ['mode', 'lan', 'extra', 'unblocker', 'ipv6', 'apps', 'killswitch'];
+const _rowKeys = ['mode', 'lan', 'ipv6', 'apps', 'killswitch']; // no ready-made WARP/Psiphon chain in TipClient
 
 class QuickSettingsModal extends HookConsumerWidget {
   const QuickSettingsModal({super.key});
@@ -53,10 +47,6 @@ class QuickSettingsModal extends HookConsumerWidget {
           ),
         ),
       if (rows.contains('lan')) const LanSharingPreferenceWidget(showLeading: false),
-      if (_classicChainLayout)
-        const ChainQuickSettings()
-      else if (rows.contains('extra') || rows.contains('unblocker'))
-        ChainQuickToggles(extraSecurity: rows.contains('extra'), unblocker: rows.contains('unblocker')),
       if (rows.contains('ipv6')) const _ToggleRow(QuickToggle.ipv6, icon: Icons.language_rounded),
       if (rows.contains('apps') && QuickToggle.bypassApps.available)
         const _ToggleRow(QuickToggle.bypassApps, icon: Icons.apps_rounded),

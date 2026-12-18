@@ -490,25 +490,11 @@ enum AddProfilePages { options, manual }
 
 @riverpod
 class FreeProfilesNotifier extends _$FreeProfilesNotifier with AppLogger {
-  static const _url = 'https://raw.githubusercontent.com/hiddify/hiddify-app/refs/heads/main/test.configs/free_configs';
-
   @override
   Future<List<FreeProfile>> build() async {
-    // In the core: it trusts the roots it ships, which an old Android (7.0 has no ISRG Root X1)
-    // lacks, it does not take a filter's reset of Dart's handshake, and where GitHub is blocked it
-    // tries jsDelivr and the user's GitHub proxy. When none answers, the page asks the user to
-    // connect to a proxy and try again.
-    // a GitHub proxy set (or a core restarted) after a failure loads the list again
-    ref.watch(ConfigOptions.githubProxy);
-    ref.watch(hiddifyCoreServiceProvider);
-    final rs = await fetchFromGithub(ref, _url);
-    if (rs.statusCode == 200) return _parse(utf8.decode(rs.body));
-    loggy.error('download of the free profiles failed: HTTP ${rs.statusCode}');
+    // TipClient has no free servers: never download the upstream free profile list.
     return <FreeProfile>[];
   }
-
-  List<FreeProfile> _parse(String body) =>
-      FreeProfilesModel.fromJson(jsonDecode(body) as Map<String, dynamic>).profiles;
 }
 
 @riverpod

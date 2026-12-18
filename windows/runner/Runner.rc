@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Hiddify" "\0"
-            VALUE "FileDescription", "Hiddify" "\0"
+            VALUE "CompanyName", "TipsTopNetwork" "\0"
+            VALUE "FileDescription", "TipClient" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "hiddify" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2023 Hiddify.com. All rights reserved." "\0"
-            VALUE "OriginalFilename", "Hiddify.exe" "\0"
-            VALUE "ProductName", "hiddify" "\0"
+            VALUE "InternalName", "TipClient" "\0"
+            VALUE "LegalCopyright", "Copyright (C) TipsTopNetwork. Based on Hiddify (GPL-3.0)." "\0"
+            VALUE "OriginalFilename", "TipClient.exe" "\0"
+            VALUE "ProductName", "TipClient" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

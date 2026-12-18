@@ -157,7 +157,6 @@ class SettingsPage extends HookConsumerWidget {
             subtitle: Text(t.pages.settings.subscription.subtitle),
             namedLocation: context.namedLocation('subscriptionOptions'),
           ),
-          const ChainSection(),
           const KillSwitchSection(),
           SettingsSection(
             title: t.pages.settings.autoSelect.title,

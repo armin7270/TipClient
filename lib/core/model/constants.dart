@@ -3,25 +3,27 @@ import 'package:hiddify/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract class Constants {
-  static const appName = "Hiddify";
-  static const githubUrl = "https://github.com/hiddify/hiddify-next";
-  static const licenseUrl = "https://github.com/hiddify/hiddify-app/blob/main/LICENSE.md";
-  static const githubReleasesApiUrl = "https://api.github.com/repos/hiddify/hiddify-app/releases";
-  static const githubLatestReleaseUrl = "https://github.com/hiddify/hiddify-app/releases/latest";
-  static const telegramChannelUrl = "https://t.me/hiddify";
-  static const telegramChannelHandle = "@hiddify";
+  static const appName = "TipClient";
+  static const githubUrl = "https://github.com/armin7270/TipClient";
+  /// Upstream source this fork is based on (GPL-3.0 credit, shown in About).
+  static const upstreamUrl = "https://github.com/hiddify/hiddify-app";
+  static const licenseUrl = "https://github.com/armin7270/TipClient/blob/main/LICENSE.md";
+  static const githubReleasesApiUrl = "https://api.github.com/repos/armin7270/TipClient/releases";
+  static const githubLatestReleaseUrl = "https://github.com/armin7270/TipClient/releases/latest";
+  static const telegramChannelUrl = "https://t.me/TipsTopNetwork_bot";
+  static const telegramChannelHandle = "@TipsTopNetwork_bot";
 
   /// Opens the channel in the Telegram app; [telegramChannelUrl] when the app is not there.
-  static const telegramChannelAppUrl = "tg://resolve?domain=hiddify";
-  static const bugReportEmail = "bug@hiddify.com";
+  static const telegramChannelAppUrl = "tg://resolve?domain=TipsTopNetwork_bot";
+  static const bugReportEmail = "support@tipstopnetwork.ir";
 
   /// The bot that turns a report into an issue; the app starts it with the device's details
   /// (telegram_report_link.dart).
-  static const bugReportTelegramBot = "hiddify_issues_bot";
+  static const bugReportTelegramBot = "TipsTopNetwork_bot";
   static const bugReportTelegramName = "@$bugReportTelegramBot";
-  static const bugReportGithubIssueUrl = "https://github.com/hiddify/hiddify-app/issues/new";
-  static const privacyPolicyUrl = "https://hiddify.com/privacy-policy/";
-  static const termsAndConditionsUrl = "https://hiddify.com/terms/";
+  static const bugReportGithubIssueUrl = "https://github.com/armin7270/TipClient/issues/new";
+  static const privacyPolicyUrl = "https://tipstopnetwork.ir/privacy-policy/";
+  static const termsAndConditionsUrl = "https://tipstopnetwork.ir/terms/";
   static const cfWarpPrivacyPolicy = "https://www.cloudflare.com/application/privacypolicy/";
   static const cfWarpTermsOfService = "https://www.cloudflare.com/application/terms/";
 }

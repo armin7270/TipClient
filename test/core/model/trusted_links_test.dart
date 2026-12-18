@@ -2,44 +2,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/core/model/trusted_links.dart';
 
 void main() {
-  // Seed under test: hiddify.com, github.com/hiddify, t.me/hiddify
+  // Seed under test: tipstopnetwork.ir, github.com/armin7270/TipClient, t.me/TipsTopNetwork_bot
 
   group("TrustedLinks.isTrusted - trusted (exact match, normalized)", () {
     test("exact telegram handle", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("https://t.me/TipsTopNetwork_bot"), isTrue);
     });
 
     test("trailing slash is ignored", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify/"), isTrue);
+      expect(TrustedLinks.isTrusted("https://t.me/TipsTopNetwork_bot/"), isTrue);
     });
 
     test("scheme is ignored (http)", () {
-      expect(TrustedLinks.isTrusted("http://t.me/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("http://t.me/TipsTopNetwork_bot"), isTrue);
     });
 
     test("no scheme", () {
-      expect(TrustedLinks.isTrusted("t.me/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("t.me/TipsTopNetwork_bot"), isTrue);
     });
 
     test("www prefix is stripped", () {
-      expect(TrustedLinks.isTrusted("https://www.hiddify.com"), isTrue);
+      expect(TrustedLinks.isTrusted("https://www.tipstopnetwork.ir"), isTrue);
     });
 
     test("host is case-insensitive", () {
-      expect(TrustedLinks.isTrusted("https://HIDDIFY.COM"), isTrue);
+      expect(TrustedLinks.isTrusted("https://TIPSTOPNETWORK.IR"), isTrue);
     });
 
     test("fragment is ignored", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify#hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("https://t.me/TipsTopNetwork_bot#x"), isTrue);
     });
 
     test("domain root with and without trailing slash", () {
-      expect(TrustedLinks.isTrusted("https://hiddify.com"), isTrue);
-      expect(TrustedLinks.isTrusted("https://hiddify.com/"), isTrue);
+      expect(TrustedLinks.isTrusted("https://tipstopnetwork.ir"), isTrue);
+      expect(TrustedLinks.isTrusted("https://tipstopnetwork.ir/"), isTrue);
     });
 
-    test("github org", () {
-      expect(TrustedLinks.isTrusted("https://github.com/hiddify"), isTrue);
+    test("github repo", () {
+      expect(TrustedLinks.isTrusted("https://github.com/armin7270/TipClient"), isTrue);
     });
   });
 
@@ -53,11 +53,11 @@ void main() {
     });
 
     test("sub-path is not covered by an exact handle entry", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify/123"), isFalse);
+      expect(TrustedLinks.isTrusted("https://t.me/TipsTopNetwork_bot/123"), isFalse);
     });
 
     test("extra query means not exact", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify?x=1"), isFalse);
+      expect(TrustedLinks.isTrusted("https://t.me/TipsTopNetwork_bot?x=1"), isFalse);
     });
 
     test("path is case-sensitive (exact match)", () {
@@ -65,7 +65,7 @@ void main() {
     });
 
     test("sub-path on a domain entry", () {
-      expect(TrustedLinks.isTrusted("https://hiddify.com/donate"), isFalse);
+      expect(TrustedLinks.isTrusted("https://tipstopnetwork.ir/donate"), isFalse);
     });
 
     test("telegram.me alias is not the same host", () {
@@ -77,7 +77,7 @@ void main() {
     });
 
     test("suffix-attack domain", () {
-      expect(TrustedLinks.isTrusted("https://hiddify.com.evil.com"), isFalse);
+      expect(TrustedLinks.isTrusted("https://tipstopnetwork.ir.evil.com"), isFalse);
     });
 
     test("different github org", () {

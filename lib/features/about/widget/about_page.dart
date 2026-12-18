@@ -143,6 +143,14 @@ class AboutPage extends HookConsumerWidget {
                 },
               ),
               ListTile(
+                title: const Text('Based on Hiddify (GPL-3.0)'),
+                subtitle: const Text('github.com/hiddify/hiddify-app'),
+                trailing: const Icon(Icons.open_in_new_rounded),
+                onTap: () async {
+                  await UriUtils.tryLaunch(Uri.parse(Constants.upstreamUrl));
+                },
+              ),
+              ListTile(
                 title: Text(t.pages.about.telegramChannel),
                 trailing: const Icon(Icons.open_in_new_rounded),
                 onTap: () async {
