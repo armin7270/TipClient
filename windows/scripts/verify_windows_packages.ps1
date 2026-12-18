@@ -84,6 +84,11 @@ function Test-PeSigned {
 function Compare-Trees {
     param([string]$InstalledRoot, [string]$PortableRoot, [string]$Label)
     $installed = Get-TreeManifest $InstalledRoot
+    # Inno drops its uninstaller (unins000.exe/.dat) beside the app; the
+    # portable tree has no counterpart for those.
+    foreach ($key in @($installed.Keys | Where-Object { $_ -match '^unins\d+\.' })) {
+        $installed.Remove($key)
+    }
     $portable = Get-TreeManifest $PortableRoot
     Assert-True ($installed.Count -eq $portable.Count) `
         "$Label file count matches portable ($($installed.Count) files)"
