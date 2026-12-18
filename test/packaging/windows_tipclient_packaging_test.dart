@@ -37,6 +37,9 @@ void main() {
 
       final inno = read('windows/packaging/exe/make_config.yaml');
       expect(inno, contains('display_name: TipPro'));
+      // Without it fastforge guesses the first .exe in the tree, which is
+      // the HiddifyAdmin.exe helper since the rename: shortcuts pointed at it.
+      expect(inno, contains('executable_name: TipPro.exe'));
       expect(inno, contains('publisher_name: TipsTopNetwork'));
       // A fresh AppId: reusing the upstream one makes Inno upgrade an old
       // Hiddify install in place and leave its shortcut opening the old app.
