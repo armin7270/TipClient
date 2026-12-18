@@ -929,7 +929,8 @@
       "allowInstall": "У наладах, якія адкрыліся, дазвольце TipClient ўсталёўваць праграмы, а потым паспрабуйце яшчэ раз.",
       "failed": "Не ўдалося ўсталяваць абнаўленне.",
       "openPage": "Адкрыць старонку выпуску",
-      "tryAgain": "Паспрабаваць яшчэ раз"
+      "tryAgain": "Паспрабаваць яшчэ раз",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

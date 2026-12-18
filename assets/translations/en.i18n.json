@@ -810,7 +810,7 @@
       "betaUpdates": "Beta updates",
       "betaUpdatesMsg": "Get new versions before they are released to everyone",
       "autoCheckUpdates": "Check for updates",
-      "autoCheckUpdatesMsg": "Look for a new version once a day when the app starts. New versions often get past new blocks",
+      "autoCheckUpdatesMsg": "Look for a new version when the app starts, at most every 6 hours. New versions often get past new blocks",
       "openWorkingDir": "Open working directory",
       "sourceCode": "Source code",
       "telegramChannel": "Telegram channel",
@@ -1893,7 +1893,8 @@
       "allowInstall": "Allow TipClient to install apps in the settings that opened, then try again.",
       "failed": "The update could not be installed.",
       "openPage": "Open the release page",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

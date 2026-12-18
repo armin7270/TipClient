@@ -124,6 +124,8 @@ void main() {
 
     test('each desktop install takes its own format, never a store build', () {
       expect(asset(InstallKind.windowsSetup), 'TipClient-Windows-Setup-x64.exe');
+      expect(asset(InstallKind.windowsPortable), 'TipClient-Windows-Portable-x64.zip');
+      expect(InstallKind.windowsPortable.installsItself, isTrue);
       expect(asset(InstallKind.linuxAppImage), 'TipClient-Linux-x64.AppImage');
       expect(asset(InstallKind.linuxDeb), 'TipClient-Debian-x64.deb');
       expect(asset(InstallKind.macOS), 'TipClient-MacOS.dmg');
@@ -149,8 +151,8 @@ void main() {
       expect(arm(InstallKind.linuxDeb, release), isNull);
     });
 
-    test('a store install, the portable zip and other Linux installs download nothing', () {
-      for (final kind in [InstallKind.store, InstallKind.windowsPortable, InstallKind.linuxOther]) {
+    test('a store install and other Linux installs download nothing', () {
+      for (final kind in [InstallKind.store, InstallKind.linuxOther]) {
         expect(asset(kind), isNull, reason: '$kind');
         expect(kind.installsItself, isFalse, reason: '$kind');
       }

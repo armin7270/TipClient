@@ -994,7 +994,8 @@
       "allowInstall": "请在打开的设置中允许 TipClient 安装应用,然后重试。",
       "failed": "无法安装更新。",
       "openPage": "打开发布页面",
-      "tryAgain": "重试"
+      "tryAgain": "重试",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

@@ -1898,7 +1898,8 @@
       "allowInstall": "Разрешите TipClient устанавливать приложения в открывшихся настройках и попробуйте снова.",
       "failed": "Не удалось установить обновление.",
       "openPage": "Открыть страницу релиза",
-      "tryAgain": "Повторить"
+      "tryAgain": "Повторить",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

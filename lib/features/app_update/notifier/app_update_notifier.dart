@@ -90,15 +90,26 @@ class AppUpdateNotifier extends _$AppUpdateNotifier with AppLogger {
     defaultValue: 0,
   );
 
-  /// Outside a store, at most once a day and unless the user turned it off: the release this copy
-  /// can update to, when there is one the user did not ignore.
+  /// How long the automatic check waits between two successful checks.
+  static const autoCheckInterval = Duration(hours: 6);
+
+  /// After a failed automatic check (GitHub blocked, no network) the next start retries this
+  /// soon instead of staying silent for the whole interval: a failed check must not hide a
+  /// release for hours.
+  static const autoCheckRetryAfterError = Duration(minutes: 30);
+
+  /// Outside a store, at most once per [autoCheckInterval] and unless the user turned it off:
+  /// the release this copy can update to, when there is one the user did not ignore.
   Future<RemoteVersionEntity?> checkOnStart() async {
     if (!ref.read(appInfoProvider).requireValue.release.allowCustomUpdateChecker) return null;
     if (!ref.read(Preferences.autoCheckUpdates)) return null;
     final now = DateTime.now().millisecondsSinceEpoch;
-    if (now - _lastCheckPref.read() < const Duration(days: 1).inMilliseconds) return null;
-    await _lastCheckPref.write(now);
-    return switch (await check()) {
+    if (now - _lastCheckPref.read() < autoCheckInterval.inMilliseconds) return null;
+    final result = await check();
+    // the stamp is written after the check, and a failure only earns the short retry delay
+    final wait = result is AppUpdateStateError ? autoCheckInterval - autoCheckRetryAfterError : Duration.zero;
+    await _lastCheckPref.write(now - wait.inMilliseconds);
+    return switch (result) {
       AppUpdateStateAvailable(:final versionInfo) => versionInfo,
       _ => null,
     };

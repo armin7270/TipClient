@@ -929,7 +929,8 @@
       "allowInstall": "Sta TipClient toe om apps te installeren in de instellingen die zijn geopend en probeer het opnieuw.",
       "failed": "De update kon niet worden geïnstalleerd.",
       "openPage": "De releasepagina openen",
-      "tryAgain": "Opnieuw proberen"
+      "tryAgain": "Opnieuw proberen",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

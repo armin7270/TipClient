@@ -996,7 +996,8 @@
       "allowInstall": "اسمح لـ TipClient بتثبيت التطبيقات في الإعدادات التي فُتحت، ثم أعد المحاولة.",
       "failed": "تعذّر تثبيت التحديث.",
       "openPage": "فتح صفحة الإصدار",
-      "tryAgain": "إعادة المحاولة"
+      "tryAgain": "إعادة المحاولة",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

@@ -929,7 +929,8 @@
       "allowInstall": "Consenti a TipClient di installare app nelle impostazioni che si sono aperte, poi riprova.",
       "failed": "Impossibile installare l’aggiornamento.",
       "openPage": "Apri la pagina della versione",
-      "tryAgain": "Riprova"
+      "tryAgain": "Riprova",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

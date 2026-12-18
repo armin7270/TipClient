@@ -15,7 +15,8 @@ enum InstallKind {
   /// Windows, by the setup: the new setup installs over it
   windowsSetup,
 
-  /// Windows, the portable zip: it can not replace itself while it runs
+  /// Windows, the portable zip: it can not replace itself while it runs, so the new zip is
+  /// downloaded, verified and shown to the user to unpack
   windowsPortable,
 
   /// Linux, an AppImage: the new AppImage takes the place of the running one
@@ -47,8 +48,8 @@ enum InstallKind {
 
   /// Whether the app downloads the update and installs it, not only points to it.
   bool get installsItself => switch (this) {
-    androidApk || windowsSetup || linuxAppImage || linuxDeb || macOS => true,
-    store || windowsPortable || linuxOther => false,
+    androidApk || windowsSetup || windowsPortable || linuxAppImage || linuxDeb || macOS => true,
+    store || linuxOther => false,
   };
 
   /// The release file this kind installs from; for an APK, the one built for the device's first
@@ -65,9 +66,10 @@ enum InstallKind {
               }) ??
               release.asset('TipClient-Android-universal.apk'),
         windowsSetup => release.asset('TipClient-Windows-Setup-x64.exe'),
+        windowsPortable => release.asset('TipClient-Windows-Portable-x64.zip'),
         linuxAppImage => release.asset('TipClient-Linux-${arm64 ? 'arm64' : 'x64'}.AppImage'),
         linuxDeb => release.asset('TipClient-Debian-${arm64 ? 'arm64' : 'x64'}.deb'),
         macOS => release.asset('TipClient-MacOS.dmg'),
-        store || windowsPortable || linuxOther => null,
+        store || linuxOther => null,
       };
 }

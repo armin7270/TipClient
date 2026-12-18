@@ -929,7 +929,8 @@
       "allowInstall": "जो सेटिंग्स खुली हैं उनमें TipClient को ऐप इंस्टॉल करने की अनुमति दें, फिर दोबारा कोशिश करें।",
       "failed": "अपडेट इंस्टॉल नहीं हो सका।",
       "openPage": "रिलीज़ पेज खोलें",
-      "tryAgain": "दोबारा कोशिश करें"
+      "tryAgain": "दोबारा कोशिश करें",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

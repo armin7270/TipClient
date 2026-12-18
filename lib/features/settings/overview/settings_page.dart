@@ -1,9 +1,15 @@
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
+import 'package:hiddify/core/app_info/app_info_provider.dart';
+import 'package:hiddify/core/model/failures.dart';
+import 'package:hiddify/core/notification/in_app_notification_controller.dart';
+import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
+import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -36,6 +42,30 @@ class SettingsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
+    final appInfo = ref.watch(appInfoProvider).requireValue;
+    final appUpdate = ref.watch(appUpdateNotifierProvider);
+
+    // a manual check from here answers like the one in About: the new-version dialog, the
+    // latest-version note, or a clear error (never a silent nothing). Only this page's own
+    // check is answered here, so About below/above in the stack does not open a second dialog.
+    final manualCheck = useRef(false);
+    ref.listen(appUpdateNotifierProvider, (_, next) async {
+      if (!context.mounted || !manualCheck.value) return;
+      if (next is AppUpdateStateChecking) return;
+      manualCheck.value = false;
+      switch (next) {
+        case AppUpdateStateAvailable(:final versionInfo) || AppUpdateStateIgnored(:final versionInfo):
+          return await ref
+              .read(dialogNotifierProvider.notifier)
+              .showNewVersion(currentVersion: appInfo.presentVersion, newVersion: versionInfo, canIgnore: false);
+        case AppUpdateStateError(:final error):
+          return ref.read(inAppNotificationControllerProvider).showErrorToast(t.presentShortError(error));
+        case AppUpdateStateNotAvailable():
+          return ref.read(inAppNotificationControllerProvider).showSuccessToast(t.pages.about.notAvailableMsg);
+        default:
+          break;
+      }
+    });
     // final scrollController = useScrollController();
 
     // useMemoized(
@@ -198,6 +228,26 @@ class SettingsPage extends HookConsumerWidget {
                 leading: const Icon(Icons.autorenew_rounded),
                 onTap: () async {
                   await ref.read(resetTunnelNotifierProvider.notifier).run();
+                },
+              ),
+            ),
+          if (appInfo.release.allowCustomUpdateChecker)
+            Material(
+              child: ListTile(
+                title: Text(t.pages.about.checkForUpdate),
+                subtitle: Text('${t.common.version} ${appInfo.presentVersion}'),
+                leading: const Icon(Icons.system_update_rounded),
+                trailing: switch (appUpdate) {
+                  AppUpdateStateChecking() => const SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(),
+                  ),
+                  _ => const Icon(Icons.sync_rounded),
+                },
+                onTap: () async {
+                  manualCheck.value = true;
+                  await ref.read(appUpdateNotifierProvider.notifier).check();
                 },
               ),
             ),

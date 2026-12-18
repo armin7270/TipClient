@@ -929,7 +929,8 @@
       "allowInstall": "په پرانیستل شویو تنظیماتو کې TipClient ته د اپونو د نصبولو اجازه ورکړئ، بیا هڅه وکړئ.",
       "failed": "تازه کېدل نه شو نصب.",
       "openPage": "د خپرېدو پاڼه پرانیستل",
-      "tryAgain": "بیا هڅه وکړئ"
+      "tryAgain": "بیا هڅه وکړئ",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

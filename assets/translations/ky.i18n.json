@@ -929,7 +929,8 @@
       "allowInstall": "Ачылган жөндөөлөрдө TipClient'га колдонмолорду орнотууга уруксат бериңиз, андан кийин кайра аракет кылыңыз.",
       "failed": "Жаңыртууну орнотуу мүмкүн болгон жок.",
       "openPage": "Чыгарылыш бетин ачуу",
-      "tryAgain": "Кайра аракет кылуу"
+      "tryAgain": "Кайра аракет кылуу",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

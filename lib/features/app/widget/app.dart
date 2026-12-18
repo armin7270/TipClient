@@ -104,8 +104,8 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         ref.read(crashReportNotifierProvider.notifier).checkOnStart();
       });
-      // outside a store, a new release is offered once a day, a while after the start
-      final updateCheck = Timer(const Duration(seconds: 20), () async {
+      // outside a store, a new release is offered shortly after the start (throttled in the notifier)
+      final updateCheck = Timer(const Duration(seconds: 5), () async {
         final release = await ref.read(appUpdateNotifierProvider.notifier).checkOnStart();
         if (release == null) return;
         await ref

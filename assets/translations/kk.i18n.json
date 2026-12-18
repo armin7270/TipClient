@@ -929,7 +929,8 @@
       "allowInstall": "Ашылған баптауларда TipClient қолданбасына қолданбаларды орнатуға рұқсат беріп, қайталап көріңіз.",
       "failed": "Жаңартуды орнату мүмкін болмады.",
       "openPage": "Шығарылым бетін ашу",
-      "tryAgain": "Қайталау"
+      "tryAgain": "Қайталау",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

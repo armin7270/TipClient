@@ -929,7 +929,8 @@
       "allowInstall": "Açılan parametrlərdə TipClient-a tətbiq quraşdırmağa icazə verin, sonra yenidən cəhd edin.",
       "failed": "Yenilənməni quraşdırmaq alınmadı.",
       "openPage": "Buraxılış səhifəsini aç",
-      "tryAgain": "Yenidən cəhd et"
+      "tryAgain": "Yenidən cəhd et",
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
     },
     "confirmation": {
       "settings": {

@@ -51,6 +51,13 @@ class AppUpdaterNeedsPermission extends AppUpdaterState {
   final File file;
 }
 
+/// Windows portable: the new zip is downloaded and verified and its folder is open; the user
+/// unpacks it over this copy after closing the app (it can not replace itself while it runs).
+class AppUpdaterPortableReady extends AppUpdaterState {
+  const AppUpdaterPortableReady(this.file);
+  final File file;
+}
+
 class AppUpdaterFailed extends AppUpdaterState {
   const AppUpdaterFailed(this.error);
   final Object error;
@@ -240,7 +247,11 @@ class AppUpdater extends _$AppUpdater with AppLogger {
       case InstallKind.macOS:
         await Process.start('open', [file.path], mode: ProcessStartMode.detached);
         state = const AppUpdaterIdle();
-      case InstallKind.store || InstallKind.windowsPortable || InstallKind.linuxOther:
+      case InstallKind.windowsPortable:
+        // show the verified zip in Explorer; unpacking it is the user's step
+        await Process.start('explorer.exe', ['/select,${file.path}'], mode: ProcessStartMode.detached);
+        state = AppUpdaterPortableReady(file);
+      case InstallKind.store || InstallKind.linuxOther:
         throw StateError("$kind does not install itself");
     }
   }

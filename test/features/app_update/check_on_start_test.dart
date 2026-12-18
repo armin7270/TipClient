@@ -12,7 +12,8 @@ import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// #2674: the daily check at start can be turned off in About; a check from About still runs.
+// The automatic check at start (at most every 6 hours) can be turned off in About; a manual
+// check still runs, and a failed automatic check retries soon instead of hiding a release.
 void main() {
   late _Releases releases;
 
@@ -28,7 +29,7 @@ void main() {
     return container;
   }
 
-  test('offers a newer release once a day by default', () async {
+  test('offers a newer release by default', () async {
     final container = await containerWith({});
     final release = await container.read(appUpdateNotifierProvider.notifier).checkOnStart();
     expect(release?.version, '9.0.0');
@@ -47,10 +48,43 @@ void main() {
     await container.read(appUpdateNotifierProvider.notifier).check();
     expect(releases.asked, 1);
   });
+
+  test('does not check again within 6 hours of the last successful check', () async {
+    final recent = DateTime.now().millisecondsSinceEpoch - const Duration(hours: 5).inMilliseconds;
+    final container = await containerWith({'flutter.last_update_check': recent});
+    final release = await container.read(appUpdateNotifierProvider.notifier).checkOnStart();
+    expect(release, isNull);
+    expect(releases.asked, 0);
+  });
+
+  test('checks again once 6 hours passed since the last check', () async {
+    final old = DateTime.now().millisecondsSinceEpoch - const Duration(hours: 7).inMilliseconds;
+    final container = await containerWith({'flutter.last_update_check': old});
+    final release = await container.read(appUpdateNotifierProvider.notifier).checkOnStart();
+    expect(release?.version, '9.0.0');
+    expect(releases.asked, 1);
+  });
+
+  test('a failed check retries after 30 minutes, not after 6 hours', () async {
+    final container = await containerWith({});
+    releases.fail = true;
+    expect(await container.read(appUpdateNotifierProvider.notifier).checkOnStart(), isNull);
+    expect(releases.asked, 1);
+    // right away it stays quiet, so restarts do not hammer GitHub
+    expect(await container.read(appUpdateNotifierProvider.notifier).checkOnStart(), isNull);
+    expect(releases.asked, 1);
+    // the stamp it left lets the next start retry once 30 minutes passed
+    final prefs = await SharedPreferences.getInstance();
+    final stamp = prefs.getInt('last_update_check')!;
+    final age = DateTime.now().millisecondsSinceEpoch - stamp;
+    expect(age, greaterThan(const Duration(hours: 5, minutes: 29).inMilliseconds));
+    expect(age, lessThan(const Duration(hours: 5, minutes: 31).inMilliseconds));
+  });
 }
 
 class _Releases implements AppUpdateRepository {
   int asked = 0;
+  bool fail = false;
 
   @override
   TaskEither<AppUpdateFailure, RemoteVersionEntity> getLatestVersion({
@@ -58,6 +92,7 @@ class _Releases implements AppUpdateRepository {
     Release release = Release.general,
   }) {
     asked++;
+    if (fail) return TaskEither.left(const AppUpdateFailure.unexpected());
     return TaskEither.right(
       RemoteVersionEntity(
         version: '9.0.0',

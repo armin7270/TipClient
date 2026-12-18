@@ -108,6 +108,10 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
                     style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
                   ),
                 ],
+                AppUpdaterPortableReady() => [
+                  const Gap(16),
+                  Text(text.portableReady, style: theme.textTheme.bodySmall),
+                ],
                 AppUpdaterIdle() => const <Widget>[],
               },
             ],
@@ -126,6 +130,7 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
             TextButton(onPressed: context.pop, child: Text(t.common.later)),
             TextButton(onPressed: update, child: Text(text.tryAgain)),
           ],
+          AppUpdaterPortableReady() => [FilledButton(onPressed: context.pop, child: Text(t.common.ok))],
           AppUpdaterIdle() => [
             if (canIgnore)
               TextButton(
