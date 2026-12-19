@@ -98,8 +98,8 @@ void main() {
     expect(contribution, contains('tippro-apps-'));
   });
 
-  test('version is the Android brand-fix release', () {
-    expect(read('pubspec.yaml'), contains('version: 1.0.6+10006'));
+  test('version is the current TipPro release', () {
+    expect(read('pubspec.yaml'), contains('version: 1.0.7+10007'));
     final metadata = jsonDecode(read('assets/config_editor/config_field_docs.json')) as Map<String, dynamic>;
     expect(metadata.toString().toLowerCase(), isNot(contains('hiddify')));
   });
