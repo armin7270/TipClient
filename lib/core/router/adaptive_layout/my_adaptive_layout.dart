@@ -6,6 +6,7 @@ import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/adaptive_layout/shell_route_action.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,11 +128,20 @@ class MyAdaptiveLayout extends HookConsumerWidget {
             bottomNavigationBar: isMobileBreakpoint
                 ? FocusScope(
                     node: navScopeNode,
-                    child: NavigationBar(
-                      selectedIndex: navigationShell.currentIndex <= 1 ? navigationShell.currentIndex : 0,
-                      destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
-                      onDestinationSelected: (index) => _onTap(context, index),
-                    ),
+                    child: premiumAndroidEnabled()
+                        ? PremiumPillNav(
+                            selectedIndex: navigationShell.currentIndex,
+                            destinations: [
+                              for (final action in _actions(t, showProfilesAction, isMobileBreakpoint))
+                                PremiumNavDestination(icon: action.icon, label: action.title),
+                            ],
+                            onDestinationSelected: (index) => _onTap(context, index),
+                          )
+                        : NavigationBar(
+                            selectedIndex: navigationShell.currentIndex,
+                            destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
+                            onDestinationSelected: (index) => _onTap(context, index),
+                          ),
                   )
                 : null,
           ),
@@ -145,13 +155,21 @@ class MyAdaptiveLayout extends HookConsumerWidget {
     navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
   }
 
-  List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) => [
-    ShellRouteAction(Icons.power_settings_new_rounded, t.pages.home.title),
-    if (showProfilesAction && !isMobileBreakpoint) ShellRouteAction(Icons.view_list_rounded, t.pages.profiles.title),
-    ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),
-    if (!isMobileBreakpoint) ShellRouteAction(Icons.description_rounded, t.pages.logs.title),
-    if (!isMobileBreakpoint) ShellRouteAction(Icons.info_rounded, t.pages.about.title),
-  ];
+  List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) =>
+      isMobileBreakpoint
+      ? [
+          ShellRouteAction(Icons.power_settings_new_rounded, t.pages.home.title),
+          ShellRouteAction(Icons.language_rounded, t.pages.proxies.title),
+          ShellRouteAction(Icons.card_membership_rounded, t.pages.subscription.title),
+          ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),
+        ]
+      : [
+          ShellRouteAction(Icons.power_settings_new_rounded, t.pages.home.title),
+          if (showProfilesAction) ShellRouteAction(Icons.view_list_rounded, t.pages.profiles.title),
+          ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),
+          ShellRouteAction(Icons.description_rounded, t.pages.logs.title),
+          ShellRouteAction(Icons.info_rounded, t.pages.about.title),
+        ];
 
   List<NavigationDestination> _navDests(List<ShellRouteAction> actions) =>
       actions.map((e) => NavigationDestination(icon: Icon(e.icon), label: e.title)).toList();

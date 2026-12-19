@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:hiddify/core/theme/app_theme_mode.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/gen/fonts.gen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -86,7 +87,7 @@ class AppTheme {
   );
 
   ThemeData lightTheme(ColorScheme? lightColorScheme) {
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: _lightScheme,
       scaffoldBackgroundColor: const Color(0xFFF6F8FB),
@@ -94,16 +95,138 @@ class AppTheme {
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
     );
+    return premiumAndroidEnabled() ? _premiumAndroidTheme(base) : base;
   }
 
   ThemeData darkTheme(ColorScheme? darkColorScheme) {
-    return ThemeData(
+    final base = ThemeData(
       useMaterial3: true,
       colorScheme: _darkScheme,
       scaffoldBackgroundColor: mode.trueBlack ? Colors.black : const Color(0xFF0A1F44),
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.dark},
+    );
+    return premiumAndroidEnabled() ? _premiumAndroidTheme(base) : base;
+  }
+
+  /// Raised, glossy component language from the approved Android preview.
+  /// Applied only on Android; desktop keeps the previous component theme.
+  ThemeData _premiumAndroidTheme(ThemeData base) {
+    final scheme = base.colorScheme;
+    final dark = base.brightness == Brightness.dark;
+    final cardShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(26),
+      side: BorderSide(
+        color: dark ? Colors.white.withValues(alpha: .11) : const Color(0xFF0E1A2B).withValues(alpha: .09),
+      ),
+    );
+    return base.copyWith(
+      scaffoldBackgroundColor: dark ? base.scaffoldBackgroundColor : const Color(0xFFF4F7FB),
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.transparent,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+      ),
+      cardTheme: CardThemeData(
+        color: dark ? const Color(0xFF163468).withValues(alpha: .78) : Colors.white.withValues(alpha: .88),
+        elevation: dark ? 10 : 7,
+        shadowColor: dark ? Colors.black.withValues(alpha: .55) : const Color(0xFF0E2A5A).withValues(alpha: .22),
+        shape: cardShape,
+        clipBehavior: Clip.antiAlias,
+        margin: EdgeInsets.zero,
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(19)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        minTileHeight: 56,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          elevation: 6,
+          shadowColor: PremiumBrand.accent.withValues(alpha: .45),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          elevation: 7,
+          shadowColor: PremiumBrand.accent.withValues(alpha: .40),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          side: BorderSide(color: scheme.outlineVariant),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) => Colors.white),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? PremiumBrand.green : scheme.onSurface.withValues(alpha: .14),
+        ),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        side: BorderSide(color: PremiumBrand.accent.withValues(alpha: .28)),
+        backgroundColor: PremiumBrand.accent.withValues(alpha: .10),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: dark ? const Color(0xFF071633).withValues(alpha: .55) : Colors.white.withValues(alpha: .78),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide(color: PremiumBrand.accent.withValues(alpha: .85), width: 1.4),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        elevation: 18,
+        shadowColor: Colors.black.withValues(alpha: .35),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+        elevation: 18,
+        shadowColor: Colors.black.withValues(alpha: .35),
+        showDragHandle: true,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 70,
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+        indicatorColor: PremiumBrand.accent,
+        labelTextStyle: WidgetStateProperty.all(const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800)),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        elevation: 10,
+        focusElevation: 12,
+        hoverElevation: 12,
+        highlightElevation: 14,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        backgroundColor: PremiumBrand.accent,
+        foregroundColor: Colors.white,
+      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: .55), thickness: 1),
     );
   }
 

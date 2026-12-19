@@ -644,6 +644,15 @@
         }
       }
     },
+    "subscription": {
+      "title": "Subscription",
+      "active": "Active subscription",
+      "noProfile": "No subscription profile yet",
+      "addHint": "Add your TipPro subscription to see usage and expiry here.",
+      "refresh": "Refresh subscription",
+      "details": "Profile details",
+      "brand": "TipPro by TipsTopNetwork"
+    },
     "profileDetails": {
       "title": "Profile",
       "lastUpdate": "Last update",

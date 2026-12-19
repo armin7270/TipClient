@@ -9,6 +9,7 @@ import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/adaptive_icon.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
 import 'package:hiddify/gen/assets.gen.dart';
@@ -103,21 +104,66 @@ class AboutPage extends HookConsumerWidget {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Assets.images.logo.svg(width: 64, height: 64),
-                  const Gap(16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
-                      const Gap(4),
-                      Text("${t.common.version} ${appInfo.presentVersion}"),
-                    ],
-                  ),
-                ],
-              ),
+              child: premiumAndroidEnabled()
+                  ? PremiumGlassCard(
+                      padding: const EdgeInsets.all(22),
+                      child: Column(
+                        children: [
+                          const PremiumBrandMark(size: 82),
+                          const Gap(12),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: 'T',
+                                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                                ),
+                                const TextSpan(
+                                  text: 'i',
+                                  style: TextStyle(color: Color(0xFFFF3344)),
+                                ),
+                                TextSpan(
+                                  text: 'psTop',
+                                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                                ),
+                                const TextSpan(
+                                  text: 'Network',
+                                  style: TextStyle(color: PremiumBrand.accent),
+                                ),
+                              ],
+                            ),
+                            textDirection: TextDirection.ltr,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
+                          ),
+                          const Gap(6),
+                          Text(
+                            '${t.common.version} ${appInfo.presentVersion}',
+                            textDirection: TextDirection.ltr,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Assets.images.logo.svg(width: 64, height: 64),
+                        const Gap(16),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
+                            const Gap(4),
+                            Text("${t.common.version} ${appInfo.presentVersion}"),
+                          ],
+                        ),
+                      ],
+                    ),
             ),
           ),
           SliverList(

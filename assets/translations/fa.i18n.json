@@ -644,6 +644,15 @@
         }
       }
     },
+    "subscription": {
+      "title": "اشتراک",
+      "active": "اشتراک فعال",
+      "noProfile": "هنوز پروفایل اشتراکی نداری",
+      "addHint": "اشتراک TipPro رو اضافه کن تا مصرف و انقضاش اینجا دیده بشه.",
+      "refresh": "به‌روزرسانی اشتراک",
+      "details": "جزئیات پروفایل",
+      "brand": "TipPro از TipsTopNetwork"
+    },
     "profileDetails": {
       "title": "پروفایل",
       "lastUpdate": "آخرین به‌روزرسانی",

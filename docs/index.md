@@ -21,6 +21,7 @@ and name; when a page and the code disagree, the code is right and the page need
   of proxy that can get out.
 - [FilterNet report](filternet.md): Settings → Advanced → "Analyse filternet", a full report on the
   network and its filtering, made by FilterNet.
+- [Android premium design](android-premium-design.md): the approved TipsTopNetwork premium Android shell, gated away from Windows.
 - [Platforms](platforms.md): Android, iOS, macOS, Windows and Linux: processes, VPN services,
   native channels.
 - [App updates](app-updates.md): the in-app update check and installer, per install kind.

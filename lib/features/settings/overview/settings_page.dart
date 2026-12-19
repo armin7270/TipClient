@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/model/failures.dart';
@@ -173,97 +174,100 @@ class SettingsPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: ListView(
-        children: [
-          // TipCard(message: t.settings.experimentalMsg),
-          SettingsSection(
-            title: t.pages.settings.general.title,
-            icon: Icons.layers_rounded,
-            namedLocation: context.namedLocation('general'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.subscription.title,
-            icon: Icons.badge_rounded,
-            subtitle: Text(t.pages.settings.subscription.subtitle),
-            namedLocation: context.namedLocation('subscriptionOptions'),
-          ),
-          const KillSwitchSection(),
-          SettingsSection(
-            title: t.pages.settings.autoSelect.title,
-            icon: Icons.auto_awesome_rounded,
-            subtitle: Text(ref.watch(ConfigOptions.defaultProxy).present(t)),
-            namedLocation: context.namedLocation('autoSelect'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.routing.title,
-            icon: Icons.route_rounded,
-            namedLocation: context.namedLocation('routingOptions'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.dns.title,
-            icon: Icons.dns_rounded,
-            namedLocation: context.namedLocation('dnsOptions'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.inbound.title,
-            icon: Icons.input_rounded,
-            namedLocation: context.namedLocation('inboundOptions'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.tlsTricks.title,
-            icon: Icons.content_cut_rounded,
-            namedLocation: context.namedLocation('tlsTricks'),
-          ),
-          SettingsSection(
-            title: t.pages.settings.advanced.title,
-            icon: Icons.construction_rounded,
-            subtitle: Text(t.pages.settings.advanced.subtitle),
-            namedLocation: context.namedLocation('advanced'),
-          ),
-          if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
-              ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
-            Material(
-              child: ListTile(
-                title: Text(t.pages.settings.resetTunnel),
-                leading: const Icon(Icons.autorenew_rounded),
-                onTap: () async {
-                  await ref.read(resetTunnelNotifierProvider.notifier).run();
-                },
-              ),
-            ),
-          if (appInfo.release.allowCustomUpdateChecker)
-            Material(
-              child: ListTile(
-                title: Text(t.pages.about.checkForUpdate),
-                subtitle: Text('${t.common.version} ${appInfo.presentVersion}'),
-                leading: const Icon(Icons.system_update_rounded),
-                trailing: switch (appUpdate) {
-                  AppUpdateStateChecking() => const SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: CircularProgressIndicator(),
-                  ),
-                  _ => const Icon(Icons.sync_rounded),
-                },
-                onTap: () async {
-                  manualCheck.value = true;
-                  await ref.read(appUpdateNotifierProvider.notifier).check();
-                },
-              ),
-            ),
-          if (Breakpoint(context).isMobile()) ...[
+      body: PremiumBackground(
+        child: ListView(
+          padding: EdgeInsets.only(bottom: premiumAndroidEnabled() ? 116 : 0),
+          children: [
+            // TipCard(message: t.settings.experimentalMsg),
             SettingsSection(
-              title: t.pages.logs.title,
-              icon: Icons.description_rounded,
-              namedLocation: context.namedLocation('logs'),
+              title: t.pages.settings.general.title,
+              icon: Icons.layers_rounded,
+              namedLocation: context.namedLocation('general'),
             ),
             SettingsSection(
-              title: t.pages.about.title,
-              icon: Icons.info_rounded,
-              namedLocation: context.namedLocation('about'),
+              title: t.pages.settings.subscription.title,
+              icon: Icons.badge_rounded,
+              subtitle: Text(t.pages.settings.subscription.subtitle),
+              namedLocation: context.namedLocation('subscriptionOptions'),
             ),
+            const KillSwitchSection(),
+            SettingsSection(
+              title: t.pages.settings.autoSelect.title,
+              icon: Icons.auto_awesome_rounded,
+              subtitle: Text(ref.watch(ConfigOptions.defaultProxy).present(t)),
+              namedLocation: context.namedLocation('autoSelect'),
+            ),
+            SettingsSection(
+              title: t.pages.settings.routing.title,
+              icon: Icons.route_rounded,
+              namedLocation: context.namedLocation('routingOptions'),
+            ),
+            SettingsSection(
+              title: t.pages.settings.dns.title,
+              icon: Icons.dns_rounded,
+              namedLocation: context.namedLocation('dnsOptions'),
+            ),
+            SettingsSection(
+              title: t.pages.settings.inbound.title,
+              icon: Icons.input_rounded,
+              namedLocation: context.namedLocation('inboundOptions'),
+            ),
+            SettingsSection(
+              title: t.pages.settings.tlsTricks.title,
+              icon: Icons.content_cut_rounded,
+              namedLocation: context.namedLocation('tlsTricks'),
+            ),
+            SettingsSection(
+              title: t.pages.settings.advanced.title,
+              icon: Icons.construction_rounded,
+              subtitle: Text(t.pages.settings.advanced.subtitle),
+              namedLocation: context.namedLocation('advanced'),
+            ),
+            if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
+                ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
+              Material(
+                child: ListTile(
+                  title: Text(t.pages.settings.resetTunnel),
+                  leading: const Icon(Icons.autorenew_rounded),
+                  onTap: () async {
+                    await ref.read(resetTunnelNotifierProvider.notifier).run();
+                  },
+                ),
+              ),
+            if (appInfo.release.allowCustomUpdateChecker)
+              Material(
+                child: ListTile(
+                  title: Text(t.pages.about.checkForUpdate),
+                  subtitle: Text('${t.common.version} ${appInfo.presentVersion}'),
+                  leading: const Icon(Icons.system_update_rounded),
+                  trailing: switch (appUpdate) {
+                    AppUpdateStateChecking() => const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(),
+                    ),
+                    _ => const Icon(Icons.sync_rounded),
+                  },
+                  onTap: () async {
+                    manualCheck.value = true;
+                    await ref.read(appUpdateNotifierProvider.notifier).check();
+                  },
+                ),
+              ),
+            if (Breakpoint(context).isMobile()) ...[
+              SettingsSection(
+                title: t.pages.logs.title,
+                icon: Icons.description_rounded,
+                namedLocation: context.namedLocation('logs'),
+              ),
+              SettingsSection(
+                title: t.pages.about.title,
+                icon: Icons.info_rounded,
+                namedLocation: context.namedLocation('about'),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -317,12 +321,28 @@ class SettingsSection extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
+    final tile = ListTile(
+      leading: premiumAndroidEnabled()
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(13),
+                gradient: const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent]),
+                boxShadow: premiumShadows(context),
+              ),
+              child: SizedBox.square(dimension: 38, child: Icon(icon, color: Colors.white, size: 20)),
+            )
+          : Icon(icon),
+      title: Text(title, style: premiumAndroidEnabled() ? const TextStyle(fontWeight: FontWeight.w700) : null),
       subtitle: subtitle,
       trailing: trailing ?? const Icon(Icons.chevron_right_rounded),
       onTap: onTap ?? () => context.go(namedLocation!),
+    );
+    if (!premiumAndroidEnabled()) return tile;
+    return PremiumGlassCard(
+      margin: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+      padding: EdgeInsets.zero,
+      radius: 22,
+      child: tile,
     );
   }
 }

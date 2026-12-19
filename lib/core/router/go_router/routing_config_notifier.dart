@@ -21,6 +21,7 @@ import 'package:hiddify/features/network_check/widget/network_check_page.dart';
 import 'package:hiddify/features/profile/details/profile_details_page.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_page.dart';
+import 'package:hiddify/features/profile/overview/subscription_page.dart' as premium_subscription;
 import 'package:hiddify/features/proxy/overview/proxies_overview_page.dart';
 import 'package:hiddify/features/route_rules/notifier/rule_notifier.dart';
 import 'package:hiddify/features/route_rules/overview/generic_list_page.dart';
@@ -45,6 +46,8 @@ part 'routing_config_notifier.g.dart';
 // each branch in go router has its own focus scope
 final branchesScope = <String, FocusScopeNode>{
   'home': FocusScopeNode(),
+  'proxies': FocusScopeNode(),
+  'subscription': FocusScopeNode(),
   'profiles': FocusScopeNode(),
   'settings': FocusScopeNode(),
   'logs': FocusScopeNode(),
@@ -57,11 +60,11 @@ final loadingConfig = RoutingConfig(
 );
 
 String getNameOfBranch(bool isMobileBreakpoint, bool showProfilesAction, int index) => isMobileBreakpoint
-    ? ['home', 'settings'][index]
+    ? ['home', 'proxies', 'subscription', 'settings'][index]
     : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'][index];
 
 int getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String name) => isMobileBreakpoint
-    ? ['home', 'settings'].indexOf(name)
+    ? ['home', 'proxies', 'subscription', 'settings'].indexOf(name)
     : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'].indexOf(name);
 
 @Riverpod(keepAlive: true)
@@ -140,12 +143,13 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                   path: '/home',
                   builder: (_, _) => FocusScope(node: branchesScope['home'], child: const HomePage()),
                   routes: <GoRoute>[
-                    GoRoute(
-                      name: 'proxies',
-                      path: 'proxies',
-                      pageBuilder: (_, state) =>
-                          customTransition(TransitionType.fade, state.pageKey, const ProxiesOverviewPage()),
-                    ),
+                    if (!isMobileBreakpoint)
+                      GoRoute(
+                        name: 'proxies',
+                        path: 'proxies',
+                        pageBuilder: (_, state) =>
+                            customTransition(TransitionType.fade, state.pageKey, const ProxiesOverviewPage()),
+                      ),
                     GoRoute(
                       name: 'leakTest',
                       path: 'leak-test',
@@ -164,7 +168,30 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                       pageBuilder: (_, state) =>
                           customTransition(TransitionType.slide, state.pageKey, const ConnectionsPage()),
                     ),
-                    if (isMobileBreakpoint)
+                  ],
+                ),
+              ],
+            ),
+            if (isMobileBreakpoint) ...[
+              StatefulShellBranch(
+                routes: <GoRoute>[
+                  GoRoute(
+                    name: 'proxies',
+                    path: '/proxies',
+                    builder: (_, _) => FocusScope(node: branchesScope['proxies'], child: const ProxiesOverviewPage()),
+                  ),
+                ],
+              ),
+              StatefulShellBranch(
+                routes: <GoRoute>[
+                  GoRoute(
+                    name: 'subscription',
+                    path: '/subscription',
+                    builder: (_, _) => FocusScope(
+                      node: branchesScope['subscription'],
+                      child: const premium_subscription.SubscriptionPage(),
+                    ),
+                    routes: <GoRoute>[
                       GoRoute(
                         name: 'profileDetails',
                         path: 'profile-details/:id',
@@ -174,10 +201,11 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                           ProfileDetailsPage(id: state.pathParameters['id']!),
                         ),
                       ),
-                  ],
-                ),
-              ],
-            ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
             if (showProfilesAction)
               StatefulShellBranch(
                 routes: <GoRoute>[

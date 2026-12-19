@@ -10,6 +10,7 @@ import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
 import 'package:hiddify/core/widget/animated_text.dart';
 import 'package:hiddify/core/widget/unique_keys_layout.dart';
@@ -149,7 +150,10 @@ class ConnectionButton extends HookConsumerWidget {
         _Look.noProxies => const Color.fromARGB(255, 185, 176, 103),
         _Look.failed => Colors.red,
         // the logo's own blue while the connection is on its way
-        _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting => const Color(0xFF455FE9),
+        _Look.connecting ||
+        _Look.waiting ||
+        _Look.hotReloading ||
+        _Look.disconnecting => premiumAndroidEnabled() ? PremiumBrand.amber : const Color(0xFF455FE9),
         _ => buttonTheme.idleColor!,
       },
       image: switch (look) {
@@ -515,6 +519,52 @@ class _ConnectionButton extends HookWidget {
                           ),
                         ),
                       ),
+                      if (premiumAndroidEnabled())
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: switch (look) {
+                                    _Look.connected => PremiumBrand.green.withValues(alpha: .95),
+                                    _Look.connecting ||
+                                    _Look.waiting ||
+                                    _Look.hotReloading ||
+                                    _Look.disconnecting => PremiumBrand.amber.withValues(alpha: .95),
+                                    _Look.failed => theme.colorScheme.error.withValues(alpha: .95),
+                                    _ => PremiumBrand.orange.withValues(alpha: .92),
+                                  },
+                                  width: 4,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: PremiumBrand.accent.withValues(alpha: .48),
+                                    blurRadius: 42,
+                                    offset: const Offset(0, 22),
+                                    spreadRadius: -10,
+                                  ),
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: .24),
+                                    blurRadius: 18,
+                                    offset: const Offset(0, 8),
+                                    spreadRadius: -6,
+                                  ),
+                                ],
+                                gradient: RadialGradient(
+                                  center: const Alignment(-.42, -.55),
+                                  radius: .9,
+                                  colors: [
+                                    Colors.white.withValues(alpha: .34),
+                                    Colors.white.withValues(alpha: .08),
+                                    Colors.transparent,
+                                  ],
+                                  stops: const [0, .38, .72],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       // the ink only tints the face a little: a solid hover or focus color would hide the logo
                       Listener(
                         onPointerDown: onHold == null ? null : (_) => hold.forward(),
@@ -604,7 +654,23 @@ class _ConnectionButton extends HookWidget {
         Gap(24 * scale),
         Column(
           children: [
-            AnimatedText(label, style: theme.textTheme.titleMedium),
+            AnimatedText(
+              label,
+              style: premiumAndroidEnabled()
+                  ? theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: switch (look) {
+                        _Look.connected => PremiumBrand.green,
+                        _Look.connecting ||
+                        _Look.waiting ||
+                        _Look.hotReloading ||
+                        _Look.disconnecting => PremiumBrand.amber,
+                        _Look.failed => theme.colorScheme.error,
+                        _ => PremiumBrand.accent,
+                      },
+                    )
+                  : theme.textTheme.titleMedium,
+            ),
             AnimatedSwitcher(
               layoutBuilder: uniqueKeysLayout(),
               duration: const Duration(milliseconds: 250),
