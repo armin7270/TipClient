@@ -37,7 +37,7 @@ on:
       channel:
         description: dev or prod (the Makefile's CHANNEL - which core and which main file).
         type: string
-        default: dev
+        default: prod
       platforms:
         description: >-
           all, ipa-apk to build only the iOS IPA and the Android APKs, apk for the APKs alone,

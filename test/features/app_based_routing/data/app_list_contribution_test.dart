@@ -23,7 +23,7 @@ void main() {
   test('the file carries the kind, version and sorted lists the bot reads', () {
     final json = jsonDecode(contribution().encode()) as Map<String, dynamic>;
     expect(json, {
-      'kind': 'hiddify-app-list',
+      'kind': 'tippro-app-list',
       'version': 1,
       'region': 'ir',
       'mode': 'exclude',
@@ -39,7 +39,7 @@ void main() {
 
   test('file name and caption', () {
     final c = contribution();
-    expect(c.fileName, 'tipclient-apps-ir-exclude.json');
+    expect(c.fileName, 'tippro-apps-ir-exclude.json');
     expect(
       c.caption(),
       '#apps App list for auto selection: ir · exclude\n2 added · 1 removed\nTipPro 5.9.15 (50915) · android 16',

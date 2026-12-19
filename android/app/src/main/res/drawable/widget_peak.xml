@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TipsTopNetwork double peak, white: the widget tints it with the connection color. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M83.5,406 L187,226 L269.8,406 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M200.8,406 L283.6,106 L428.5,406 Z" />
+</vector>

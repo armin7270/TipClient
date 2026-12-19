@@ -14,7 +14,7 @@ inputs:
       `draft` release). Without it an existing release of the tag is updated.
     default: 'false'
   attach-android-bundle:
-    description: Attach the Google Play bundle (hiddify-android-market.aab) to the release.
+    description: Attach the Google Play bundle (TipPro-Android-market.aab) to the release.
     default: 'false'
   token:
     description: Token that can write releases and tags.
@@ -54,7 +54,7 @@ runs:
         # The Mac App Store build goes to TestFlight only: a user cannot install it from a download.
         rm -fv out/Hiddify-MacOS-AppStore.*
         if [[ "$ATTACH_ANDROID_BUNDLE" != 'true' ]]; then
-          rm -fv out/hiddify-android-market.aab
+          rm -fv out/TipPro-Android-market.aab
         fi
         if [[ -z "$(ls -A out 2>/dev/null)" ]]; then
           echo "::error::No build produced any artifact; nothing to publish."

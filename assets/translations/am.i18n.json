@@ -1105,12 +1105,11 @@
       "localOnly": "አካባቢያዊ ብቻ",
       "localOnlyMsg": "ምንም አይላክም፦ ያስቀምጡት፣ ውስጡን ይመልከቱ ወይም በኋላ ራስዎ ይላኩት።",
       "scrubSecrets": "IP፣ ዶሜኖችን እና ቁልፎችን በማስወገድ ላይ",
-      "encryptingLogs": "መዝገቦችን በማመስጠር ላይ",
       "notEncrypted": "መዝገቦቹ አልተመሰጠሩም",
       "title": "TipPro ባለፈው ጊዜ ተበላሽቷል",
       "msg": "እንድናስተካክለው ሪፖርት ይላኩ። መዝገቦቹ አብረው ይላካሉ።",
-      "sendHiddify": "ወደ TipPro ላክ",
-      "sendHiddifyMsg": "መተግበሪያው ሪፖርቱን ራሱ ይሰቅላል",
+      "sendTipPro": "ወደ TipPro ላክ",
+      "sendTipProMsg": "መተግበሪያው ሪፖርቱን ራሱ ይሰቅላል",
       "sent": "ሪፖርቱ ተልኳል። እናመሰግናለን!",
       "sendFailed": "ሪፖርቱን መላክ አልተቻለም። በምትኩ ኢሜይል ወይም Telegram ይሞክሩ።",
       "subject": "የTipPro የብልሽት ሪፖርት",
@@ -1143,8 +1142,7 @@
         "attachInChat": "ሪፖርቱን በቦቱ ውይይት ውስጥ አያይዘው ይላኩ",
         "attachHow": "ፋይሉን ወደ ውስጥ ይጎትቱ ወይም የወረቀት ማያያዣውን ይጠቀሙ",
         "dropInIssueHow": "ፋይሉን ወደ Additional Context ይጎትቱ ወይም ከሳጥኑ በታች ያለውን አሞሌ ይንኩ",
-        "ready": "ሪፖርቱ ዝግጁ ነው",
-        "saveUnencryptedCopy": "ያልተመሰጠረ ቅጂ አስቀምጥ"
+        "ready": "ሪፖርቱ ዝግጁ ነው"
       },
       "trace": {
         "offerTitle": "ችግሩን በሚከሰትበት ቅጽበት ይያዙት",

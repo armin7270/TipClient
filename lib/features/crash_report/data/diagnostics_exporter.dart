@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:hiddify/core/directories/directories_provider.dart';
+import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/logger_setup.dart';
 import 'package:hiddify/features/crash_report/data/app_diagnostics.dart';
 import 'package:hiddify/features/crash_report/data/crash_excerpt.dart';
@@ -10,6 +11,7 @@ import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 final _log = appLogger('Diagnostics');
 
@@ -25,8 +27,8 @@ const _maxAppCrashSize = 128 * 1024;
 
 final diagnosticsExporterProvider = Provider<DiagnosticsExporter>(DiagnosticsExporter.new);
 
-/// A report the core wrote ([DiagnosticsExporter.export]), and whether its sensitive part (config,
-/// logs, crashes) is encrypted to the key built into the core, so only the Hiddify team opens it.
+/// A TipPro diagnostics report. It is deliberately not encrypted: TipPro has no diagnostics
+/// private key of its own yet, and a customer report must not be encrypted to an upstream key.
 typedef DiagnosticsReport = ({File file, bool encrypted});
 
 /// Builds the zip the user sends after a crash or to report a problem: the app's own core gathers
@@ -39,13 +41,14 @@ class DiagnosticsExporter {
 
   final Ref _ref;
 
-  /// The report, made and encrypted by the core (hiddify-core/v2/hcore/diagnostics.go): its
-  /// generic metadata readable, its sensitive part encrypted when the core has a key, unless
-  /// [unencrypted] asks for it in the clear, for the user to look at.
+  /// The report. The core is always asked for an unencrypted archive, then the app rebuilds it
+  /// with a TipPro file name, README and metadata and sanitizes every entry (including nested
+  /// zips and historical logs). [unencrypted] only distinguishes a local copy in the file name;
+  /// both forms are in the clear and the UI says so.
   Future<DiagnosticsReport> export({String? description, bool unencrypted = false}) async {
     final core = _ref.read(hiddifyCoreServiceProvider).core;
-    // extraFiles go in the encrypted part; genericFiles stay readable: stack traces of the app's
-    // own code, nothing of the user's
+    // extraFiles go in sensitive/; genericFiles stay at the top level. Both are sanitized again
+    // when the final TipPro zip is rebuilt.
     final extraFiles = <String, List<int>>{};
     final genericFiles = <String, List<int>>{};
 
@@ -63,13 +66,17 @@ class DiagnosticsExporter {
       _log.warning('collecting the app diagnostics failed: $e', e, stack);
     }
 
-    extraFiles['app-logs.txt'] = _tail(utf8.encode(logRing.records.map(formatRecord).join('\n')), _maxExtraFileSize);
+    extraFiles['app-logs.txt'] = _tail(
+      sanitizeExportBytes('app-logs.txt', utf8.encode(logRing.records.map(formatRecord).join('\n'))),
+      _maxExtraFileSize,
+    );
 
     // the app's errors across runs, the one that crashed among them; the ring above holds this
     // run only
     final file = _ref.read(logPathResolverProvider).appFile();
     try {
-      if (file.existsSync()) extraFiles['app.log'] = _tail(await file.readAsBytes(), _maxAppLogFileSize);
+      if (file.existsSync())
+        extraFiles['app.log'] = _tail(sanitizeExportBytes('app.log', await file.readAsBytes()), _maxAppLogFileSize);
     } catch (e) {
       _log.info('the app log file could not be read: $e');
     }
@@ -79,7 +86,10 @@ class DiagnosticsExporter {
     final crashes = appCrashFiles(_ref.read(appDirectoriesProvider).requireValue.workingDir).reversed;
     for (final crash in crashes.take(_maxAppCrashes)) {
       try {
-        genericFiles['app-crash-${crash.uri.pathSegments.last}'] = _tail(await crash.readAsBytes(), _maxAppCrashSize);
+        genericFiles[sanitizeExportName('app-crash-${crash.uri.pathSegments.last}')] = _tail(
+          sanitizeExportBytes(crash.uri.pathSegments.last, await crash.readAsBytes()),
+          _maxAppCrashSize,
+        );
       } catch (e) {
         _log.info('the app crash ${crash.path} could not be read: $e');
       }
@@ -88,7 +98,7 @@ class DiagnosticsExporter {
     // the background core may not run at all: a few seconds, then go on without it
     try {
       final content = await core.backgroundDiagnostics(
-        // in the clear: it goes inside this report's sensitive part, which is encrypted itself
+        // Always in the clear; the final rebuild sanitizes this nested zip recursively.
         ExportDiagnosticsRequest(inline: true, unencrypted: true),
       );
       if (content != null) {
@@ -96,7 +106,7 @@ class DiagnosticsExporter {
             _maxRequestSize -
             [...extraFiles.values, ...genericFiles.values].fold(0, (sum, content) => sum + content.length);
         if (content.length <= _maxBackgroundZipSize && content.length <= room) {
-          extraFiles['background-core.zip'] = content;
+          extraFiles['background-core.zip'] = sanitizeExportBytes('background-core.zip', content);
         } else {
           _log.info('the background core zip is too large to include: ${content.length} bytes');
         }
@@ -106,10 +116,22 @@ class DiagnosticsExporter {
     }
 
     final response = await core.fgClient.exportDiagnostics(
-      ExportDiagnosticsRequest(extraFiles: extraFiles.entries, genericFiles: genericFiles.entries, unencrypted: unencrypted),
+      ExportDiagnosticsRequest(extraFiles: extraFiles.entries, genericFiles: genericFiles.entries, unencrypted: true),
     );
-    _log.info('diagnostics written to ${response.path}, encrypted: ${response.encrypted}');
-    return (file: File(response.path), encrypted: response.encrypted);
+    final coreFile = File(response.path);
+    try {
+      if (response.encrypted) {
+        throw StateError('core returned an encrypted diagnostics report');
+      }
+      final sanitized = sanitizeDiagnosticsZip(await coreFile.readAsBytes());
+      final name = diagnosticsReportFileName(p.basename(response.path), unencryptedCopy: unencrypted);
+      final report = File(p.join(coreFile.parent.path, name));
+      await report.writeAsBytes(sanitized, flush: true);
+      _log.info('TipPro diagnostics written to ${report.path}, encrypted: false');
+      return (file: report, encrypted: false);
+    } finally {
+      if (await coreFile.exists()) await coreFile.delete();
+    }
   }
 
   /// The newest [max] bytes: the end of a log is what led up to the problem.

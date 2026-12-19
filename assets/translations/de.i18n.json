@@ -1105,12 +1105,11 @@
       "localOnly": "Nur lokal",
       "localOnlyMsg": "Nichts wird gesendet: aufbewahren, hineinsehen oder später selbst senden.",
       "scrubSecrets": "IPs, Domains und Schlüssel werden entfernt",
-      "encryptingLogs": "Logs werden verschlüsselt",
       "notEncrypted": "Logs sind nicht verschlüsselt",
       "title": "TipPro ist beim letzten Mal abgestürzt",
       "msg": "Sende einen Bericht, damit wir es beheben. Die Logs kommen mit.",
-      "sendHiddify": "An TipPro senden",
-      "sendHiddifyMsg": "Die App lädt den Bericht selbst hoch",
+      "sendTipPro": "An TipPro senden",
+      "sendTipProMsg": "Die App lädt den Bericht selbst hoch",
       "sent": "Bericht gesendet. Danke!",
       "sendFailed": "Der Bericht konnte nicht gesendet werden. Versuchen Sie es stattdessen per E-Mail oder Telegram.",
       "subject": "TipPro-Absturzbericht",
@@ -1143,8 +1142,7 @@
         "attachInChat": "Hängen Sie den Bericht im Bot-Chat an und senden Sie ihn ab",
         "attachHow": "Ziehen Sie die Datei hinein oder nutzen Sie die Büroklammer",
         "dropInIssueHow": "Ziehen Sie die Datei in Additional Context oder tippen Sie auf die Leiste unter diesem Feld",
-        "ready": "Bericht bereit",
-        "saveUnencryptedCopy": "Unverschlüsselte Kopie speichern"
+        "ready": "Bericht bereit"
       },
       "trace": {
         "offerTitle": "Das Problem auf frischer Tat ertappen",

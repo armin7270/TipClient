@@ -1131,12 +1131,11 @@
       "localOnly": "Local uniquement",
       "localOnlyMsg": "Rien n’est envoyé : gardez-le, regardez dedans ou envoyez-le vous-même plus tard.",
       "scrubSecrets": "Retrait des IP, domaines et clés",
-      "encryptingLogs": "Chiffrement des journaux",
       "notEncrypted": "Les journaux ne sont pas chiffrés",
       "title": "TipPro a planté la dernière fois",
       "msg": "Envoyez un rapport pour qu'on corrige ça. Les journaux sont joints.",
-      "sendHiddify": "Envoyer à TipPro",
-      "sendHiddifyMsg": "L'app envoie elle-même le rapport",
+      "sendTipPro": "Envoyer à TipPro",
+      "sendTipProMsg": "L'app envoie elle-même le rapport",
       "sent": "Rapport envoyé. Merci !",
       "sendFailed": "Impossible d'envoyer le rapport. Essayez plutôt l'e-mail ou Telegram.",
       "subject": "Rapport de plantage TipPro",
@@ -1169,8 +1168,7 @@
         "attachInChat": "Joignez le rapport dans la discussion avec le bot et envoyez-le",
         "attachHow": "Glissez le fichier ici ou utilisez le trombone",
         "dropInIssueHow": "Glissez le fichier dans Additional Context ou appuyez sur la barre sous ce champ",
-        "ready": "Rapport prêt",
-        "saveUnencryptedCopy": "Enregistrer une copie non chiffrée"
+        "ready": "Rapport prêt"
       },
       "trace": {
         "offerTitle": "Prendre le problème sur le fait",

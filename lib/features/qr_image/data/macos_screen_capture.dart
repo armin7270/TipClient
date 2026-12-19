@@ -47,7 +47,7 @@ class MacosScreenCapture extends ScreenCapture {
 
   @override
   Future<ScreenCaptureResult> capture() async {
-    final dir = await Directory.systemTemp.createTemp('hiddify-screen-qr');
+    final dir = await Directory.systemTemp.createTemp('tippro-screen-qr');
     final file = File('${dir.path}/capture.png');
     try {
       final run = await Process.run('/usr/sbin/screencapture', ['-i', '-x', '-t', 'png', file.path]);

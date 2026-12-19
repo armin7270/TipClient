@@ -1171,12 +1171,11 @@
       "localOnly": "仅本地",
       "localOnlyMsg": "不会发送任何内容：保存、查看内容，或稍后自行发送。",
       "scrubSecrets": "正在移除 IP、域名和密钥",
-      "encryptingLogs": "正在加密日志",
       "notEncrypted": "日志未加密",
       "title": "TipPro 上次崩溃了",
       "msg": "发送报告，帮我们修复问题。日志会一并附上。",
-      "sendHiddify": "发送给 TipPro",
-      "sendHiddifyMsg": "应用会自行上传报告",
+      "sendTipPro": "发送给 TipPro",
+      "sendTipProMsg": "应用会自行上传报告",
       "sent": "报告已发送。谢谢！",
       "sendFailed": "无法发送报告。请改用邮件或 Telegram。",
       "subject": "TipPro 崩溃报告",
@@ -1209,8 +1208,7 @@
         "attachInChat": "在机器人聊天中附上报告并发送",
         "attachHow": "把文件拖进来，或使用回形针",
         "dropInIssueHow": "把文件拖到 Additional Context，或点按该框下方的栏",
-        "ready": "报告已就绪",
-        "saveUnencryptedCopy": "保存未加密副本"
+        "ready": "报告已就绪"
       },
       "trace": {
         "offerTitle": "当场抓住问题",

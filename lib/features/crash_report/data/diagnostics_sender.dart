@@ -40,10 +40,7 @@ class DiagnosticsSender {
 
   /// Whether Sentry took the report: false on a rate limit, any other answer than 200, no
   /// connection, a timeout, or a zip too large to attach. [report] is what the core made: when its
-  /// sensitive part is encrypted, so only the Hiddify team opens it and not anyone with access to
-  /// Sentry, what the user wrote and the crash stay in it and off the event. What the user wrote, [description], is also on the event itself, so it reads
-  /// without opening the zip, unless the report is encrypted: then it is only in the zip. So is
-  /// [crashText], the exception a crash ended with.
+  /// sensitive part is encrypted, the report is not encrypted to an upstream key. What the user wrote and the crash stay in the attachment and off the event.
   Future<bool> send(DiagnosticsReport report, {String? crashName, String? description, String? crashText}) async {
     if (!available) {
       _log.warning('no Sentry DSN in this build, the report cannot be uploaded');
@@ -68,7 +65,7 @@ class DiagnosticsSender {
     try {
       final info = _appInfo();
       // the user's words stay inside the encrypted zip when there is one
-      final text = encrypted ? '' : description?.trim() ?? '';
+      final text = '';
       final id = await client
           .captureEvent(
             SentryEvent(
@@ -77,8 +74,8 @@ class DiagnosticsSender {
               contexts: Contexts()
                 ..['report'] = {
                   if (text.isNotEmpty) 'description': text,
+
                   // the exception reads on the event too, unless the report is encrypted
-                  if (!encrypted && crashText != null) 'crash': crashText,
                 },
               tags: {
                 'report': crashName == null ? 'problem' : 'crash',
@@ -119,7 +116,7 @@ class DiagnosticsSender {
     return SentryOptions(dsn: Environment.sentryDSN)
       ..serverName = ""
       ..sendClientReports = false
-      ..release = info == null ? null : 'hiddify@${info.version}+${info.buildNumber}'
+      ..release = info == null ? null : 'tippro@${info.version}+${info.buildNumber}'
       ..dist = info?.buildNumber;
   }
 }

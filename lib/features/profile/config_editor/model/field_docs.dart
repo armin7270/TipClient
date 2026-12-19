@@ -40,20 +40,17 @@ class ProtocolInfo {
   /// The page's path on its site, such as `features/protocols/warp` or `configuration/outbound/vless`.
   final String? doc;
 
-  /// `hiddify` for the Hiddify fork's pages on hiddify.com, `singbox` for upstream's.
+  /// `singbox` for sing-box documentation; other protocols have no customer doc link.
   final String? site;
 
   String get displayName => label ?? humanizeKey(type);
 
-  /// The protocol's documentation: the Hiddify fork's pages are on hiddify.com in English (`/core/`) and in
-  /// Persian (`/fa/core/`); the upstream protocols are documented on sing-box's own site.
+  /// The protocol's documentation, when TipPro links to it. Only sing-box pages are linked;
+  /// fork-specific protocols intentionally have no customer-facing documentation link.
   Uri? docUri({bool persian = false}) {
     final doc = this.doc;
-    if (doc == null || doc.isEmpty) return null;
-    return switch (site) {
-      'singbox' => Uri.parse('https://sing-box.sagernet.org/$doc/'),
-      _ => Uri.parse('https://hiddify.com/${persian ? 'fa/' : ''}core/$doc/'),
-    };
+    if (doc == null || doc.isEmpty || site != 'singbox') return null;
+    return Uri.parse('https://sing-box.sagernet.org/$doc/');
   }
 }
 
@@ -89,12 +86,7 @@ class FieldDocs {
   static List<String> keysFor(String type, List<PathSegment> path) {
     final plain = path.map((s) => s.name).join('.');
     final withVariants = path.map((s) => s.variant == null ? s.name : '${s.name}[${s.variant}]').join('.');
-    return {
-      '$type.$withVariants',
-      '$type.$plain',
-      '*.$withVariants',
-      '*.$plain',
-    }.toList();
+    return {'$type.$withVariants', '$type.$plain', '*.$withVariants', '*.$plain'}.toList();
   }
 
   FieldDoc? lookup(String type, List<PathSegment> path) {

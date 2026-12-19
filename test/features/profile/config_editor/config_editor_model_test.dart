@@ -70,12 +70,9 @@ void main() {
       expect(humanizeKey('tls_fragment'), 'TLS fragment');
     });
 
-    test('links Hiddify protocols to hiddify.com and upstream ones to sing-box', () {
-      expect(docs.protocol('mieru').docUri().toString(), 'https://hiddify.com/core/features/protocols/mieru/');
-      expect(
-        docs.protocol('mieru').docUri(persian: true).toString(),
-        'https://hiddify.com/fa/core/features/protocols/mieru/',
-      );
+    test('does not link fork protocols to upstream docs, but links sing-box ones', () {
+      expect(docs.protocol('mieru').docUri(), isNull);
+      expect(docs.protocol('mieru').docUri(persian: true), isNull);
       expect(docs.protocol('vless').docUri()?.host, 'sing-box.sagernet.org');
       expect(docs.protocol('vless').displayName, 'VLESS');
     });

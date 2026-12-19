@@ -138,7 +138,7 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
     "chain profile unblocker",
     () => _awaitListened(container, chainProfileNotifierProvider(ChainType.unblocker).future),
   );
-  await _safeInit("hiddify-core", () => container.read(hiddifyCoreServiceProvider).init());
+  await _safeInit("tippro-core", () => container.read(hiddifyCoreServiceProvider).init());
 
   // Eagerly listen to activeProxyNotifierProvider to force synchronous evaluation in microtasks,
   // avoiding lazy build-phase flushes and sibling dependency collisions on the Home page.
@@ -159,7 +159,7 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
           Logger.bootstrap.error("[system tray] error", error, stackTrace);
         }
       }, fireImmediately: true);
-      // control from the command line (HiddifyCli app ...): listens on the core, waits for nothing
+      // control from the command line: listens on the core, waits for nothing
       container.listen(appControlNotifierProvider, (_, next) {
         if (next case AsyncError(:final error, :final stackTrace)) {
           Logger.bootstrap.warning("[app control] error", error, stackTrace);
@@ -192,12 +192,7 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
   Logger.bootstrap.info("bootstrap took [${stopWatch.elapsedMilliseconds}ms]");
   stopWatch.stop();
 
-  runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: NativeSplash.cover(const App()),
-    ),
-  );
+  runApp(UncontrolledProviderScope(container: container, child: NativeSplash.cover(const App())));
 
   // the router removes the splash after the first frame of its real routes; this only lets the frames through
   // if that screen never comes

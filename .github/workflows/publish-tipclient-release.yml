@@ -164,18 +164,18 @@ jobs:
               echo "TipPro for Android: the TipsTopNetwork panel client."
               echo
               echo "## Change Logs"
-              echo "- Panel protocols are grouped under clear headings on the proxies page."
-              echo "- Subscription traffic and expiry are shown completely: used, remaining, total or unlimited, exact expiry date and human remaining time."
-              echo "- The in-app updater only offers a release that carries a file for this install."
+              echo "- Customer-facing names in the app, notifications, widget, logs and diagnostics reports are TipPro."
+              echo "- Diagnostics reports are no longer encrypted to an upstream key; they are clearly marked as not encrypted and should only be sent to trusted support."
+              echo "- The public Android build uses the production channel."
               echo
               echo "This is an Android-only release; it contains no Windows package."
             else
               echo "TipPro: the TipsTopNetwork panel client for Android and Windows."
               echo "Windows packages are self-signed, so SmartScreen may warn on first run."
             fi
-            echo "No free servers; import your panel subscription with a tipstop:// link (hiddify:// links from the panel keep working too)."
+            echo "No free servers; import your panel subscription with a tipstop:// link."
             echo
-            echo "Based on Hiddify (GPL-3.0): https://github.com/hiddify/hiddify-app — source of this build is this repository."
+            echo "TipPro is open source under GPL-3.0; the source of this build is this repository."
             echo
             echo "### SHA-256"
             echo '```'

@@ -1156,12 +1156,11 @@
       "localOnly": "僅限本機",
       "localOnlyMsg": "不會傳送任何內容：保存、查看內容，或稍後自行傳送。",
       "scrubSecrets": "正在移除 IP、網域和金鑰",
-      "encryptingLogs": "正在加密日誌",
       "notEncrypted": "日誌未加密",
       "title": "TipPro 上次當機了",
       "msg": "傳送報告，幫我們修正問題。日誌會一併附上。",
-      "sendHiddify": "傳送給 TipPro",
-      "sendHiddifyMsg": "應用程式會自行上傳報告",
+      "sendTipPro": "傳送給 TipPro",
+      "sendTipProMsg": "應用程式會自行上傳報告",
       "sent": "報告已傳送。謝謝！",
       "sendFailed": "無法傳送報告。請改用電子郵件或 Telegram。",
       "subject": "TipPro 當機報告",
@@ -1194,8 +1193,7 @@
         "attachInChat": "在機器人聊天中附上報告並傳送",
         "attachHow": "把檔案拖進來，或使用迴紋針",
         "dropInIssueHow": "把檔案拖到 Additional Context，或點一下該欄位下方的列",
-        "ready": "報告已就緒",
-        "saveUnencryptedCopy": "儲存未加密副本"
+        "ready": "報告已就緒"
       },
       "trace": {
         "offerTitle": "當場抓住問題",

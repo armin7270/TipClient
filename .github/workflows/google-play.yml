@@ -58,8 +58,8 @@ jobs:
           if [ "$RELEASE_NAME" = draft ]; then
             RELEASE_NAME="$(sed -n 's/^version: *\([^+ ]*\)+.*/\1/p' pubspec.yaml)-draft.${GITHUB_SHA::7}"
           fi
-          python3 .github/scripts/google_play_upload.py --aab hiddify-android-market.aab \
-            --package app.hiddify.com --kind "$KIND" --release-name "$RELEASE_NAME"
+          python3 .github/scripts/google_play_upload.py --aab TipPro-Android-market.aab \
+            --package ir.tipstopnetwork.tipclient --kind "$KIND" --release-name "$RELEASE_NAME"
 
       # Every version code Play took, or refused as used already, is recorded so the next bundle
       # moves past it; only the newest tag is kept.

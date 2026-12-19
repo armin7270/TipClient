@@ -11,6 +11,7 @@ import 'dart:async';
 import 'dart:developer' as dev;
 
 import 'package:flutter/foundation.dart' show debugPrint, kReleaseMode;
+import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/log_level_compat.dart';
 import 'package:hiddify/core/logger/ring/log_ring.dart';
 import 'package:hiddify/core/logger/sinks/file_sink.dart';
@@ -25,8 +26,8 @@ String formatRecord(LogRecord r) {
   final time = r.time.toIso8601String().split('T')[1];
   final line = '$time [${r.level.shortName.toUpperCase()}] [${r.loggerName}] ${messageOf(r)}';
   final error = r.error?.toString().replaceAll('\n', ' ').trim();
-  if (error == null || error.isEmpty || r.message.contains(error)) return line;
-  return '$line: $error';
+  if (error == null || error.isEmpty || r.message.contains(error)) return sanitizeBrandText(line);
+  return sanitizeBrandText('$line: $error');
 }
 
 /// The message, with the origin appended when the record carries a stack.
@@ -196,7 +197,8 @@ void _toRing(LogRecord r) => logRing.add(r);
 /// A phone in release keeps no log file — writing one continuously costs
 /// storage nobody reads. The history is in memory anyway, so it is written out
 /// only when the user actually asks to share it.
-Future<void> exportLogRing(String path) => writeLinesToFile(path, logRing.records.map(formatRecord));
+Future<void> exportLogRing(String path) =>
+    writeLinesToFile(path, logRing.records.map((record) => sanitizeExportText(formatRecord(record))));
 
 // ------------------------------------------------ handles we may cancel later
 

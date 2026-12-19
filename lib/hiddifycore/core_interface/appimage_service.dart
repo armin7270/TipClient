@@ -127,9 +127,9 @@ class AppImageService {
 
   // Password dialogs that print the password, as sudo -A wants (hiddify-core admin_bgservice_elevate_linux.go)
   static const _askpassDialogs = [
-    ('zenity', '--password --title="Hiddify: administrator password for VPN mode"'),
-    ('kdialog', '--title=Hiddify --password="Administrator password for VPN mode"'),
-    ('qarma', '--password --title="Hiddify: administrator password for VPN mode"'),
+    ('zenity', '--password --title="TipPro: administrator password for VPN mode"'),
+    ('kdialog', '--title=TipPro --password="Administrator password for VPN mode"'),
+    ('qarma', '--password --title="TipPro: administrator password for VPN mode"'),
     ('ksshaskpass', r'"$@"'),
     ('lxqt-openssh-askpass', r'"$@"'),
     ('ssh-askpass', r'"$@"'),
@@ -156,7 +156,7 @@ class AppImageService {
     for (final (program, args) in _askpassDialogs) {
       final path = _which(program);
       if (path == null) continue;
-      final dir = Directory.systemTemp.createTempSync('hiddify-askpass-');
+      final dir = Directory.systemTemp.createTempSync('tippro-askpass-');
       final script = File('${dir.path}/askpass')
         ..writeAsStringSync("#!/bin/sh\nexec '${path.replaceAll("'", r"'\''")}' $args\n");
       Process.runSync('chmod', ['700', dir.path, script.path]);

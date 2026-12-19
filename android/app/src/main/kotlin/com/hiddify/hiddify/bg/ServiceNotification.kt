@@ -133,7 +133,7 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
     fun show(profileName: String, @StringRes contentTextId: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Application.notification.createNotificationChannel(
-                NotificationChannel(notificationChannel, "hiddify service", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(notificationChannel, "TipPro service", NotificationManager.IMPORTANCE_LOW)
             )
         }
         synchronized(lock) {
@@ -149,7 +149,7 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
         synchronized(lock) {
             if (!active) return
             // the kill switch can change while connected: the Stop button follows it
-            val next = Shown(profile.ifBlank { "Hiddify" }, text, header, KillSwitch.holdToStop)
+            val next = Shown(profile.ifBlank { "TipPro" }, text, header, KillSwitch.holdToStop)
             if (!foreground && next == shown) return
             shown = next
             val built = notificationBuilder

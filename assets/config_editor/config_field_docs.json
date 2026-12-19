@@ -2341,7 +2341,7 @@
    "label": "Allow default DNS resolver with bind to device"
   },
   "psiphon.client_platform": {
-   "description": "Platform string sent to Psiphon, for example `Android_hiddify` or `Windows_hiddify`; Psiphon picks its tactics by it.",
+   "description": "Platform string sent to Psiphon; Psiphon picks its tactics by it.",
    "label": "Client platform"
   },
   "psiphon.client_version": {
@@ -2349,7 +2349,7 @@
    "label": "Client version"
   },
   "psiphon.config": {
-   "description": "A Psiphon config to start from. `\"hiddify\"` uses the config built into the Hiddify app, if this build has one; otherwise a warning is logged and the defaults are used. Any other value is the Psiphon JSON config, either a `henc://` value sealed for the app public key (anyone can make one with `HiddifyCli config encrypt --mode full`; only builds with the app private key open it) or in base64. Empty means the defaults.",
+   "description": "A Psiphon config to start from. The built-in value uses the config bundled with TipPro when this build has one; otherwise a warning is logged and the defaults are used. Any other value is the Psiphon JSON config, either a sealed value for the app public key or base64. Empty means the defaults.",
    "label": "Config"
   },
   "psiphon.data_directory": {
@@ -3696,17 +3696,13 @@
   },
   "awg": {
    "description": "AmneziaWG is WireGuard with obfuscation added.",
-   "doc": "features/protocols/amneziawg",
    "kind": "endpoint",
-   "label": "AmneziaWG",
-   "site": "hiddify"
+   "label": "AmneziaWG"
   },
   "balancer": {
    "description": "The balancer is an outbound group that spreads connections over its members.",
-   "doc": "features/groups/balancer",
    "kind": "outbound",
-   "label": "Balancer",
-   "site": "hiddify"
+   "label": "Balancer"
   },
   "block": {
    "description": "Drops every connection sent to it.",
@@ -3717,10 +3713,8 @@
   },
   "bond": {
    "description": "Bond splits every connection over several connections at once, called legs, and joins them again on the server.",
-   "doc": "features/protocols/bond",
    "kind": "outbound",
-   "label": "Bond",
-   "site": "hiddify"
+   "label": "Bond"
   },
   "bridge": {
    "description": "Joins two outbounds, so traffic from one is carried by the other.",
@@ -3731,10 +3725,8 @@
   },
   "call": {
    "description": "The call tunnel carries proxy traffic inside a video call on a public conferencing service: VK Calls, Yandex Telemost, Dion, WB Stream or Bitrix24.",
-   "doc": "features/protocols/call",
    "kind": "outbound",
-   "label": "Call tunnel",
-   "site": "hiddify"
+   "label": "Call tunnel"
   },
   "direct": {
    "description": "Sends traffic straight to the destination, without a proxy.",
@@ -3745,24 +3737,18 @@
   },
   "dnstt": {
    "description": "DNSTT carries your traffic inside DNS queries and answers.",
-   "doc": "features/protocols/dnstt",
    "kind": "outbound",
-   "label": "DNSTT",
-   "site": "hiddify"
+   "label": "DNSTT"
   },
   "fallback": {
    "description": "The fallback group tries its members in order and uses the first one that connects.",
-   "doc": "features/groups/fallback",
    "kind": "outbound",
-   "label": "Fallback",
-   "site": "hiddify"
+   "label": "Fallback"
   },
   "gooserelay": {
    "description": "GooseRelay sends your traffic through a Google Apps Script web app to your own server.",
-   "doc": "features/protocols/gooserelay",
    "kind": "outbound",
-   "label": "GooseRelay",
-   "site": "hiddify"
+   "label": "GooseRelay"
   },
   "hlazy": {
    "kind": "outbound",
@@ -3805,17 +3791,13 @@
   },
   "juicity": {
    "description": "Juicity is a proxy protocol over QUIC from the juicity project, the one that dae and daed use.",
-   "doc": "features/protocols/juicity",
    "kind": "outbound",
-   "label": "Juicity",
-   "site": "hiddify"
+   "label": "Juicity"
   },
   "masque": {
    "description": "WARP over MASQUE connects you to Cloudflare's free WARP VPN with MASQUE, the protocol the official WARP apps now use.",
-   "doc": "features/protocols/warp-masque",
    "kind": "outbound",
-   "label": "WARP MASQUE",
-   "site": "hiddify"
+   "label": "WARP MASQUE"
   },
   "masque-client": {
    "description": "A MASQUE client: proxy IP traffic over HTTP/3 to a MASQUE server.",
@@ -3833,17 +3815,13 @@
   },
   "masterdns": {
    "description": "MasterDNS carries your TCP connections inside DNS queries and answers, through public DNS resolvers, to a MasterDnsVPN server that you run.",
-   "doc": "features/protocols/masterdns",
    "kind": "outbound",
-   "label": "MasterDNS",
-   "site": "hiddify"
+   "label": "MasterDNS"
   },
   "mieru": {
    "description": "A fully encrypted proxy with random padding and no fixed pattern, over TCP or UDP port ranges.",
-   "doc": "features/protocols/mieru",
    "kind": "outbound",
-   "label": "Mieru",
-   "site": "hiddify"
+   "label": "Mieru"
   },
   "naive": {
    "description": "NaïveProxy: proxy traffic as HTTP/2 or HTTP/3 with Chrome's own network stack, so it looks like a browser.",
@@ -3875,10 +3853,8 @@
   },
   "psiphon": {
    "description": "The Psiphon outbound connects to the Psiphon network through the official Psiphon tunnel core, built into sing-box.",
-   "doc": "features/protocols/psiphon",
    "kind": "outbound",
-   "label": "Psiphon",
-   "site": "hiddify"
+   "label": "Psiphon"
   },
   "selector": {
    "description": "A group that uses the proxy you pick by hand.",
@@ -3889,10 +3865,8 @@
   },
   "shadowquic": {
    "description": "ShadowQUIC is a proxy protocol over QUIC from the shadowquic project.",
-   "doc": "features/protocols/shadowquic",
    "kind": "outbound",
-   "label": "ShadowQUIC",
-   "site": "hiddify"
+   "label": "ShadowQUIC"
   },
   "shadowsocks": {
    "description": "A light encrypted proxy; the 2022 ciphers are the safest choice.",
@@ -3917,10 +3891,8 @@
   },
   "soar": {
    "description": "Soar carries your TCP connections inside DNS queries and answers, through recursive resolvers, to a Soar server that you run as the authority for a delegated zone.",
-   "doc": "features/protocols/soar",
    "kind": "outbound",
-   "label": "Soar",
-   "site": "hiddify"
+   "label": "Soar"
   },
   "socks": {
    "description": "A SOCKS4 or SOCKS5 proxy. Not encrypted.",
@@ -3931,17 +3903,13 @@
   },
   "ssh": {
    "description": "Connects through an SSH server, as `ssh -D` does, with a password or a private key.",
-   "doc": "features/protocols/ssh",
    "kind": "outbound",
-   "label": "SSH",
-   "site": "hiddify"
+   "label": "SSH"
   },
   "sudoku": {
    "description": "Sudoku is an encrypted proxy over TCP that hides its bytes as clues of small sudoku puzzles.",
-   "doc": "features/protocols/sudoku",
    "kind": "outbound",
-   "label": "Sudoku",
-   "site": "hiddify"
+   "label": "Sudoku"
   },
   "tailcat": {
    "description": "A Tailcat proxy client.",
@@ -3973,10 +3941,8 @@
   },
   "trusttunnel": {
    "description": "Carries traffic as HTTP CONNECT streams over HTTP/2 or HTTP/3, like ordinary web traffic.",
-   "doc": "features/protocols/trusttunnel",
    "kind": "outbound",
-   "label": "TrustTunnel",
-   "site": "hiddify"
+   "label": "TrustTunnel"
   },
   "tuic": {
    "description": "A QUIC-based proxy with low latency and native UDP.",
@@ -3987,17 +3953,13 @@
   },
   "tunnel_client": {
    "description": "The tunnel endpoints connect several sing-box instances through one public server, so that a machine without a public address (behind NAT or a firewall) can still be reached.",
-   "doc": "features/protocols/tunnel",
    "kind": "endpoint",
-   "label": "Tunnel client",
-   "site": "hiddify"
+   "label": "Tunnel client"
   },
   "tunnel_server": {
    "description": "The public server side of a reverse tunnel.",
-   "doc": "features/protocols/tunnel",
    "kind": "endpoint",
-   "label": "Tunnel server",
-   "site": "hiddify"
+   "label": "Tunnel server"
   },
   "urltest": {
    "description": "A group that tests its proxies and uses the fastest one.",
@@ -4022,24 +3984,18 @@
   },
   "warp": {
    "description": "WARP connects you to Cloudflare's free WARP VPN over WireGuard, over AmneziaWG when you set `awg`, or over MASQUE (HTTP/3 or HTTP/2) when you set `masque`.",
-   "doc": "features/protocols/warp",
    "kind": "endpoint",
-   "label": "WARP",
-   "site": "hiddify"
+   "label": "WARP"
   },
   "wireguard": {
-   "description": "A WireGuard VPN tunnel, with Hiddify's noise packets and MTU discovery.",
-   "doc": "features/protocols/wireguard-hiddify",
+   "description": "A WireGuard VPN tunnel with noise packets and MTU discovery.",
    "kind": "endpoint",
-   "label": "WireGuard",
-   "site": "hiddify"
+   "label": "WireGuard"
   },
   "wireguard_legacy": {
    "description": "The old WireGuard outbound format, kept so old configs still load. New configs use the WireGuard endpoint.",
-   "doc": "features/protocols/wireguard-legacy",
    "kind": "outbound",
-   "label": "WireGuard (legacy)",
-   "site": "hiddify"
+   "label": "WireGuard (legacy)"
   },
   "xray": {
    "description": "Runs an outbound written in Xray's own JSON format.",

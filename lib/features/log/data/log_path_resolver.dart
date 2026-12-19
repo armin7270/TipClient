@@ -45,6 +45,6 @@ class LogPathResolver {
   /// separate name, so it never collides with the app.log the sink is still
   /// writing to on desktop.
   File appExportFile() {
-    return File(p.join(directory.path, "app-logs.txt"));
+    return File(p.join(directory.path, "tippro-app-logs.txt"));
   }
 }

@@ -11,7 +11,7 @@ import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 /// Whether [uri] is a tap on a home screen widget: `hiddify://widget/<action>`.
-bool isHomeWidgetLink(Uri uri) => uri.scheme == 'hiddify' && uri.host == 'widget';
+bool isHomeWidgetLink(Uri uri) => (uri.scheme == 'tipstop' || uri.scheme == 'hiddify') && uri.host == 'widget';
 
 /// The page a widget tap opens, and what it asks for once that page shows:
 /// - `profiles`: the profile list, to pick another profile

@@ -126,10 +126,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Takes a .ovpn, .conf or .zip file another app opens with Hiddify (OpenFileActivity.kt).
+        <!-- Takes a .ovpn, .conf or .zip file another app opens with TipPro (OpenFileActivity.kt).
              Only content:// (a file:// path is not readable without storage access). The MIME types
              are what file managers and chats give these files: no system type exists for .conf or
-             .ovpn, so they come as text or as octet-stream. The user picks Hiddify in "Open with",
+             .ovpn, so they come as text or as octet-stream. The user picks TipPro in "Open with",
              and may make it the default there. -->
         <activity
             android:name=".OpenFileActivity"

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
@@ -143,11 +142,11 @@ class AboutPage extends HookConsumerWidget {
                 },
               ),
               ListTile(
-                title: const Text('Based on Hiddify (GPL-3.0)'),
-                subtitle: const Text('github.com/hiddify/hiddify-app'),
+                title: const Text('License (GPL-3.0)'),
+                subtitle: const Text('github.com/armin7270/TipClient'),
                 trailing: const Icon(Icons.open_in_new_rounded),
                 onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.upstreamUrl));
+                  await UriUtils.tryLaunch(Uri.parse(Constants.licenseUrl));
                 },
               ),
               ListTile(

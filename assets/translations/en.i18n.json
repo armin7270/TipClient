@@ -473,7 +473,7 @@
         "decryptionPassword": "Decryption password (optional)",
         "decryptionPasswordHint": "With it, and only with it, the config can be turned back into a normal one",
         "publicKey": "Config encryption public key",
-        "publicKeyMsg": "Providers encrypt configs for TipPro with this key (HiddifyCli config encrypt)."
+        "publicKeyMsg": "Providers encrypt configs for TipPro with this key."
       },
       "reorder": "Drag to reorder",
       "share": {
@@ -833,7 +833,7 @@
         "cycleServiceMode": "Switch to the next service mode",
         "off": "Off",
         "failed": "Could not register: taken by another app or not supported here",
-        "failedLinux": "Could not register: taken by another app or not supported here (Wayland). You can bind “HiddifyCli app toggle” to a shortcut in your desktop's keyboard settings instead.",
+        "failedLinux": "Could not register: taken by another app or not supported here (Wayland). You can bind the app toggle command to a shortcut in your desktop keyboard settings instead.",
         "recordMsg": "Hold Ctrl, Alt, Shift or ${meta} and press a letter, a digit, F1 to F12 or Space. Esc cancels.",
         "needModifier": "Hold Ctrl, Alt, Shift or ${meta} with the key",
         "unsupportedKey": "This key can not be used: pick a letter, a digit, F1 to F12 or Space",
@@ -1810,7 +1810,7 @@
       "bySystemSubtitle": "Apple's VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.",
       "releaseFailed": {
         "title": "The firewall is still on",
-        "msg": "TipPro's VPN service didn't answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. To remove it now, run as administrator: HiddifyCli admin_bgservice killswitch release",
+        "msg": "TipPro's VPN service didn't answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.",
         "ok": "OK"
       }
     }
@@ -2219,12 +2219,11 @@
       "localOnly": "Local only",
       "localOnlyMsg": "Nothing is sent: keep it, look inside, or send it yourself later.",
       "scrubSecrets": "Removing IPs, domains and keys",
-      "encryptingLogs": "Encrypting logs",
-      "notEncrypted": "Logs are not encrypted",
+      "notEncrypted": "Report is not encrypted",
       "title": "TipPro crashed last time",
       "msg": "Send a report so we can fix it. The logs come along.",
-      "sendHiddify": "Send to TipPro",
-      "sendHiddifyMsg": "The app uploads the report itself",
+      "sendTipPro": "Send to TipPro",
+      "sendTipProMsg": "The app uploads the report itself. The report is not encrypted; send it only to trusted TipPro support.",
       "sent": "Report sent. Thank you!",
       "sendFailed": "Could not send the report. Try email or Telegram instead.",
       "subject": "TipPro crash report",
@@ -2257,8 +2256,7 @@
         "attachInChat": "Attach the report in the bot chat and send it",
         "attachHow": "Drag the file in, or use the paperclip",
         "dropInIssueHow": "Drag the file into Additional Context, or tap the bar under that box",
-        "ready": "Report ready",
-        "saveUnencryptedCopy": "Save an unencrypted copy"
+        "ready": "Report ready"
       },
       "trace": {
         "offerTitle": "Catch the problem in the act",

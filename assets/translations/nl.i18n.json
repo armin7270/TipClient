@@ -1105,12 +1105,11 @@
       "localOnly": "Alleen lokaal",
       "localOnlyMsg": "Er wordt niets verzonden: bewaar het, kijk erin of stuur het later zelf.",
       "scrubSecrets": "IP's, domeinen en sleutels verwijderen",
-      "encryptingLogs": "Logs versleutelen",
       "notEncrypted": "Logs zijn niet versleuteld",
       "title": "TipPro is de vorige keer gecrasht",
       "msg": "Stuur een rapport zodat we het oplossen. De logs gaan mee.",
-      "sendHiddify": "Naar TipPro sturen",
-      "sendHiddifyMsg": "De app uploadt het rapport zelf",
+      "sendTipPro": "Naar TipPro sturen",
+      "sendTipProMsg": "De app uploadt het rapport zelf",
       "sent": "Rapport verstuurd. Bedankt!",
       "sendFailed": "Het rapport kon niet worden verstuurd. Probeer het via e-mail of Telegram.",
       "subject": "TipPro-crashrapport",
@@ -1143,8 +1142,7 @@
         "attachInChat": "Voeg het rapport toe in de botchat en verstuur het",
         "attachHow": "Sleep het bestand erin, of gebruik de paperclip",
         "dropInIssueHow": "Sleep het bestand naar Additional Context, of tik op de balk onder dat vak",
-        "ready": "Rapport klaar",
-        "saveUnencryptedCopy": "Onversleutelde kopie opslaan"
+        "ready": "Rapport klaar"
       },
       "trace": {
         "offerTitle": "Betrap het probleem op heterdaad",

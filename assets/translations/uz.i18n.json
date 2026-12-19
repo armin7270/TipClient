@@ -1105,12 +1105,11 @@
       "localOnly": "Faqat mahalliy",
       "localOnlyMsg": "Hech narsa yuborilmaydi: saqlang, ichini ko‘ring yoki keyinroq o‘zingiz yuboring.",
       "scrubSecrets": "IP, domen va kalitlar olib tashlanmoqda",
-      "encryptingLogs": "Loglar shifrlanmoqda",
       "notEncrypted": "Loglar shifrlanmagan",
       "title": "TipPro oxirgi safar ishdan chiqdi",
       "msg": "Tuzatishimiz uchun hisobot yuboring. Loglar ham qoʻshiladi.",
-      "sendHiddify": "TipPro'ga yuborish",
-      "sendHiddifyMsg": "Ilova hisobotni oʻzi yuklaydi",
+      "sendTipPro": "TipPro'ga yuborish",
+      "sendTipProMsg": "Ilova hisobotni oʻzi yuklaydi",
       "sent": "Hisobot yuborildi. Rahmat!",
       "sendFailed": "Hisobotni yuborib boʻlmadi. Uning oʻrniga email yoki Telegram'ni sinab koʻring.",
       "subject": "TipPro ishdan chiqish hisoboti",
@@ -1143,8 +1142,7 @@
         "attachInChat": "Hisobotni bot chatiga biriktirib, yuboring",
         "attachHow": "Faylni ichiga torting yoki skrepka belgisidan foydalaning",
         "dropInIssueHow": "Faylni Additional Context maydoniga torting yoki shu maydon ostidagi chiziqni bosing",
-        "ready": "Hisobot tayyor",
-        "saveUnencryptedCopy": "Shifrlanmagan nusxani saqlash"
+        "ready": "Hisobot tayyor"
       },
       "trace": {
         "offerTitle": "Muammoni ayni paytida ushlang",

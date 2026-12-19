@@ -2,7 +2,7 @@
 
 The app has its own log (Dart `package:logging`) and receives the core's log over gRPC. Both go to
 an in-memory ring that the logs page shows. Crashes of the app and of the core are kept as files and
-offered as a report on the next start; a report is a diagnostics zip built by the core.
+offered as a report on the next start; a report is a TipPro diagnostics zip rebuilt and sanitized by the app.
 
 ## Files
 
@@ -44,9 +44,10 @@ offered as a report on the next start; a report is a diagnostics zip built by th
 
 1. `CrashReportNotifier.checkOnStart` merges the app's crashes with the core's
    (`ListCrashReports`) and offers each one once.
-2. The report is built by the core's `ExportDiagnostics` (crash reports, logs, the sanitized config;
-   the sensitive part encrypted, see [diagnostics-encryption.md](diagnostics-encryption.md)) plus
-   the app's own part (`app_diagnostics.dart`).
+2. The core's `ExportDiagnostics` archive is always requested unencrypted, then rebuilt as a
+   TipPro report with sanitized names, README, metadata and logs (see
+   [diagnostics-encryption.md](diagnostics-encryption.md)), plus the app's own part
+   (`app_diagnostics.dart`). It is not encrypted to an upstream key.
 3. It is sent to Sentry, or shared by the user.
 
 A trace session sets the level to trace for 10 minutes. The core is also given `log-level-until` and

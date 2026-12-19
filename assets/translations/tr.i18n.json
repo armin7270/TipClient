@@ -1131,12 +1131,11 @@
       "localOnly": "Yalnızca yerel",
       "localOnlyMsg": "Hiçbir şey gönderilmez: saklayın, içine bakın ya da sonra kendiniz gönderin.",
       "scrubSecrets": "IP'ler, alan adları ve anahtarlar kaldırılıyor",
-      "encryptingLogs": "Günlükler şifreleniyor",
       "notEncrypted": "Günlükler şifrelenmedi",
       "title": "TipPro geçen sefer çöktü",
       "msg": "Düzeltebilmemiz için rapor gönderin. Günlükler de eklenir.",
-      "sendHiddify": "TipPro'a gönder",
-      "sendHiddifyMsg": "Uygulama raporu kendisi yükler",
+      "sendTipPro": "TipPro'a gönder",
+      "sendTipProMsg": "Uygulama raporu kendisi yükler",
       "sent": "Rapor gönderildi. Teşekkürler!",
       "sendFailed": "Rapor gönderilemedi. Bunun yerine e-posta veya Telegram'ı deneyin.",
       "subject": "TipPro çökme raporu",
@@ -1169,8 +1168,7 @@
         "attachInChat": "Raporu bot sohbetine ekleyip gönderin",
         "attachHow": "Dosyayı içeri sürükleyin ya da ataş simgesini kullanın",
         "dropInIssueHow": "Dosyayı Additional Context alanına sürükleyin ya da o kutunun altındaki çubuğa dokunun",
-        "ready": "Rapor hazır",
-        "saveUnencryptedCopy": "Şifrelenmemiş kopyayı kaydet"
+        "ready": "Rapor hazır"
       },
       "trace": {
         "offerTitle": "Sorunu iş üstünde yakalayın",

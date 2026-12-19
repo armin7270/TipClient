@@ -185,7 +185,7 @@ object HomeWidget {
     private const val COLOR_HI_BUSY = 0xFF455FE9.toInt()
     private const val COLOR_HI_ON = 0xFF44A334.toInt()
     private const val COLOR_HI_DEGRADED = 0xFFE3A63A.toInt()
-    private const val COLOR_HI_ERROR = 0xFFE53935.toInt()
+    private const val COLOR_PEAK_ERROR = 0xFFE53935.toInt()
 
     // the chain hop (ChainType.colors)
     private const val COLOR_EXTRA = 0xFF34C077.toInt()
@@ -460,28 +460,28 @@ object HomeWidget {
 
         // the Hi button, its mark in the state's color as on the app's connect button
         v.setInt(
-            R.id.widget_hi,
+            R.id.widget_peak,
             "setColorFilter",
             when {
                 s.status == "on" && (s.ping ?: 0) >= MAX_DELAY -> COLOR_HI_DEGRADED
                 s.status == "on" -> COLOR_HI_ON
-                s.status == "error" -> COLOR_HI_ERROR
+                s.status == "error" -> COLOR_PEAK_ERROR
                 s.status == "waiting" -> COLOR_HI_DEGRADED
                 s.busy -> COLOR_HI_BUSY
                 else -> COLOR_HI_OFF
             }
         )
         // a ring turns round the button until the service is up or down: the tap was taken
-        v.setViewVisibility(R.id.widget_hi_busy, if (s.busy) View.VISIBLE else View.GONE)
+        v.setViewVisibility(R.id.widget_peak_busy, if (s.busy) View.VISIBLE else View.GONE)
         // hold-to-stop armed by a first tap: the state says what the second does, the mark turns red
         val armed = s.running && KillSwitch.holdToStop && stopArmed(context)
         val statusText = if (armed) s.label(context, "tapAgain", R.string.widget_tap_again) else s.statusText
-        if (armed) v.setInt(R.id.widget_hi, "setColorFilter", COLOR_HI_ERROR)
+        if (armed) v.setInt(R.id.widget_peak, "setColorFilter", COLOR_PEAK_ERROR)
         v.setTextViewText(R.id.widget_status, statusText)
         // the host may reapply onto the views of the last update: undo a hide the ping made then
         v.setViewVisibility(R.id.widget_status, View.VISIBLE)
         val actionText = s.label(context, if (s.running || s.busy) "disconnect" else "connect")
-        v.setContentDescription(R.id.widget_hi_tap, "$actionText · $statusText")
+        v.setContentDescription(R.id.widget_peak_tap, "$actionText · $statusText")
 
         // the chain hop, as the badge on the app's button: extra security a shield in green, the
         // unblocker a door in orange; red when it failed, grey while it waits
@@ -636,7 +636,7 @@ object HomeWidget {
         // picker over the home screen, and its update button updates the subscription; the proxy
         // opens its list in the app
         v.setOnClickPendingIntent(root, link(context, "home", 1))
-        v.setOnClickPendingIntent(R.id.widget_hi_tap, if (s.profile == null) link(context, "add", 2) else toggleIntent(context, s))
+        v.setOnClickPendingIntent(R.id.widget_peak_tap, if (s.profile == null) link(context, "add", 2) else toggleIntent(context, s))
         v.setOnClickPendingIntent(R.id.widget_profile_card, if (s.profile == null) link(context, "add", 3) else profilePicker(context))
         v.setOnClickPendingIntent(R.id.widget_proxy_card, link(context, "proxies", 4))
         if (canUpdate) v.setOnClickPendingIntent(R.id.widget_profile_update, link(context, "update", 5))
@@ -698,7 +698,7 @@ object HomeWidget {
 
     /** The intent of [link], with the widget's token: its own screens open the app with it too. */
     internal fun linkIntent(context: Context, action: String): Intent =
-        Intent(Intent.ACTION_VIEW, Uri.parse("hiddify://widget/$action"), context, MainActivity::class.java)
+        Intent(Intent.ACTION_VIEW, Uri.parse("tipstop://widget/$action"), context, MainActivity::class.java)
             .putExtra(EXTRA_LINK_TOKEN, linkToken(context))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
@@ -784,7 +784,7 @@ object HomeWidget {
      */
     fun guardLink(context: Context, intent: Intent?, replayed: Boolean = false) {
         val data = intent?.data ?: return
-        if (!"hiddify".equals(data.scheme, ignoreCase = true) || !"widget".equals(data.host, ignoreCase = true)) return
+        if (!("tipstop".equals(data.scheme, ignoreCase = true) || "hiddify".equals(data.scheme, ignoreCase = true)) || !"widget".equals(data.host, ignoreCase = true)) return
         val segments = data.pathSegments
         if (segments.firstOrNull() !in actingLinks) return
         val token = intent.getStringExtra(EXTRA_LINK_TOKEN)
@@ -794,7 +794,7 @@ object HomeWidget {
             synchronized(vouched) { vouched.add(segments.joinToString("/") to SystemClock.elapsedRealtime()) }
             return
         }
-        intent.data = Uri.parse("hiddify://widget/home")
+        intent.data = Uri.parse("tipstop://widget/home")
     }
 
     /**

@@ -37,7 +37,7 @@ enum ReportChannel {
   telegram,
 
   /// uploaded by the app, to Sentry
-  hiddify,
+  tippro,
 
   /// by the user's mail app, to [Constants.bugReportEmail]
   email,
@@ -45,8 +45,7 @@ enum ReportChannel {
   /// as a public issue on [Constants.bugReportGithubIssueUrl]
   github,
 
-  /// kept on this device: encrypted, or in the clear for the user to look at. The only way the
-  /// sensitive part leaves the app unencrypted.
+  /// kept on this device. The report is not encrypted, so the user can look inside it.
   local,
 }
 
@@ -144,8 +143,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
   var _sending = false;
   var _channel = ReportChannel.telegram;
 
-  /// What leaves the device, as the core made it: the generic metadata to read, the sensitive part
-  /// encrypted to the build's key (in the clear in a build without one).
+  /// What leaves the device: a TipPro diagnostics zip. It is not encrypted.
   DiagnosticsReport? _report;
   Object? _error;
   _Upload? _upload;
@@ -212,8 +210,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
       _opened.clear();
     });
     try {
-      // the core encrypts the sensitive part to its own key; one whose key is not an age key
-      // throws here, and nothing is sent in the clear
+      // The exporter rebuilds the core archive as an unencrypted TipPro report and sanitizes it.
       final export = ref.read(diagnosticsExporterProvider).export(description: _description.text);
       // the scrubbing steps play out before the file appears, however fast the core is
       await Future.wait([export, Future<void>.delayed(_ScrubChecklist.minDuration)]);
@@ -230,7 +227,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
     _sending = false;
   });
 
-  Future<void> _uploadToHiddify() async {
+  Future<void> _uploadToTipPro() async {
     final report = _report;
     if (report == null) return;
     final generation = _generation;
@@ -246,21 +243,6 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
     if (report == null) return;
     final saved = await saveFileAs(report.file, t: t, notifications: ref.read(inAppNotificationControllerProvider));
     if (saved && mounted) setState(() => _saved = true);
-  }
-
-  /// The same report with the sensitive part in the clear, made only when asked for: to look
-  /// inside it. It never leaves the device by the app.
-  Future<void> _saveUnencrypted(Translations t) async {
-    // read before the export: the dialog can be closed while it runs
-    final notifications = ref.read(inAppNotificationControllerProvider);
-    try {
-      final copy = await ref
-          .read(diagnosticsExporterProvider)
-          .export(description: _description.text, unencrypted: true);
-      await saveFileAs(copy.file, t: t, notifications: notifications);
-    } catch (e, stack) {
-      _log.error('preparing the unencrypted copy failed: $e', e, stack);
-    }
   }
 
   Future<void> _open(ReportChannel channel, Translations t) async {
@@ -405,12 +387,12 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
           selected: _channel,
           recommended: ReportChannel.telegram,
           recommendedLabel: r.recommended,
-          // a report on its way to Hiddify stays there
+          // a report on its way to TipPro stays there
           onChanged: uploading ? null : (channel) => setState(() => _channel = channel),
           options: [
             (channel: ReportChannel.telegram, icon: Icons.send_rounded, label: 'Telegram'),
             if (DiagnosticsSender.available)
-              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_outlined, label: 'TipPro'),
+              (channel: ReportChannel.tippro, icon: Icons.cloud_upload_outlined, label: 'TipPro'),
             (channel: ReportChannel.email, icon: Icons.mail_outline_rounded, label: r.email),
             (channel: ReportChannel.github, icon: Icons.code_rounded, label: 'GitHub'),
             (channel: ReportChannel.local, icon: Icons.devices_rounded, label: r.localOnly),
@@ -431,7 +413,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
               children: [
                 if (_privacy(t) case final privacy?) ...[privacy, const SizedBox(height: 8)],
                 ...switch (_channel) {
-                  ReportChannel.hiddify => [_hiddifySteps(t)],
+                  ReportChannel.tippro => [_tipProSteps(t)],
                   ReportChannel.local => [_localSteps(t)],
                   _ => _manualSteps(t),
                 },
@@ -521,8 +503,8 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
                     _ScrubChecklist(
                       key: ValueKey(_generation),
                       done: report != null,
-                      encrypted: report?.encrypted ?? true,
-                      steps: [r.scrubSecrets, r.encryptingLogs],
+                      encrypted: false,
+                      steps: [r.scrubSecrets, r.notEncrypted],
                       notEncrypted: r.notEncrypted,
                     ),
                 ],
@@ -541,20 +523,18 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
     final s = r.steps;
     return switch (_channel) {
       ReportChannel.telegram => _Hint(icon: Icons.lock_outline_rounded, text: s.telegramPrivate),
-      ReportChannel.hiddify => _Hint(icon: Icons.lock_outline_rounded, text: r.sendHiddifyMsg),
+      ReportChannel.tippro => _Hint(icon: Icons.lock_outline_rounded, text: r.sendTipProMsg),
       ReportChannel.email => _Hint(icon: Icons.lock_outline_rounded, text: s.emailPrivate),
       ReportChannel.local => _Hint(icon: Icons.verified_user_outlined, text: r.localOnlyMsg),
       ReportChannel.github => null,
     };
   }
 
-  /// Kept on this device: the report as it would be sent, and, when that one is encrypted, a copy
-  /// in the clear to look inside.
+  /// Kept on this device: the same unencrypted report that would be sent.
   Widget _localSteps(Translations t) {
     final s = t.dialogs.crashReport.steps;
     final desktop = PlatformUtils.isDesktop;
     final report = _report;
-    final encrypted = report?.encrypted ?? false;
     return _StepTile(
       number: 1,
       title: s.save,
@@ -567,27 +547,16 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
       actions: [
         (
           label: desktop ? t.common.save : t.common.share,
-          icon: encrypted
-              ? Icons.lock_outline_rounded
-              : desktop
-              ? Icons.vertical_align_bottom_rounded
-              : Icons.share_rounded,
+          icon: desktop ? Icons.vertical_align_bottom_rounded : Icons.share_rounded,
           primary: report != null && !_saved,
           run: report == null ? null : () => _save(t),
         ),
-        if (encrypted)
-          (
-            label: s.saveUnencryptedCopy,
-            icon: Icons.lock_open_rounded,
-            primary: false,
-            run: () => _saveUnencrypted(t),
-          ),
       ],
     );
   }
 
   /// One button, and the app does the rest.
-  Widget _hiddifySteps(Translations t) {
+  Widget _tipProSteps(Translations t) {
     final r = t.dialogs.crashReport;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -631,11 +600,11 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
-          onPressed: _report == null || uploading ? null : _uploadToHiddify,
+          onPressed: _report == null || uploading ? null : _uploadToTipPro,
           icon: uploading
               ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
               : const Icon(Icons.cloud_upload_outlined, size: 20),
-          label: Text(uploading ? r.steps.uploading : r.sendHiddify),
+          label: Text(uploading ? r.steps.uploading : r.sendTipPro),
         ),
       ],
     );
@@ -938,10 +907,10 @@ class _ScrubChecklist extends StatefulWidget {
 
   final bool done;
 
-  /// Whether the sensitive part was encrypted: a build without a key only removes.
+  /// TipPro reports are not encrypted; kept explicit so the warning step is shown.
   final bool encrypted;
 
-  /// The last one is the encryption: a warning instead once a build without a key made the file.
+  /// The last step warns that the report is not encrypted.
   final List<String> steps;
 
   /// The last step's label when the file came out unencrypted.
@@ -1086,7 +1055,7 @@ class _ScrubStep extends StatelessWidget {
   }
 }
 
-/// A quiet line of what the user should know: who sees the report, what is encrypted.
+/// A quiet line of what the user should know: who sees the report and that it is not encrypted.
 class _Hint extends StatelessWidget {
   const _Hint({required this.icon, required this.text});
 

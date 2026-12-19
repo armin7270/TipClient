@@ -572,7 +572,7 @@ PROTOCOL_DESCRIPTIONS = {
     "mieru": "A fully encrypted proxy with random padding and no fixed pattern, over TCP or UDP port ranges.",
     "trusttunnel": "Carries traffic as HTTP CONNECT streams over HTTP/2 or HTTP/3, like ordinary web traffic.",
     "wireguard_legacy": "The old WireGuard outbound format, kept so old configs still load. New configs use the WireGuard endpoint.",
-    "wireguard": "A WireGuard VPN tunnel, with Hiddify's noise packets and MTU discovery.",
+    "wireguard": "A WireGuard VPN tunnel with noise packets and MTU discovery.",
 }
 
 
@@ -754,7 +754,8 @@ def build_protocols(protocols):
         hiddify = HIDDIFY_PROTOCOL_DOC.get(type_name)
         upstream = os.path.join(DOCS, "configuration", kind, type_name + ".md")
         if hiddify and os.path.exists(os.path.join(DOCS, "hiddify", hiddify + ".en.md")):
-            doc, site = hiddify, "hiddify"
+            # Customer builds do not link to upstream documentation.
+            doc, site = None, None
             description = first_sentence(read(os.path.join(DOCS, "hiddify", hiddify + ".en.md")))
         elif os.path.exists(upstream):
             doc, site = f"configuration/{kind}/{type_name}", "singbox"

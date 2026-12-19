@@ -1129,12 +1129,11 @@
       "localOnly": "Hanya lokal",
       "localOnlyMsg": "Tidak ada yang dikirim: simpan, lihat isinya, atau kirim sendiri nanti.",
       "scrubSecrets": "Menghapus IP, domain, dan kunci",
-      "encryptingLogs": "Mengenkripsi log",
       "notEncrypted": "Log tidak terenkripsi",
       "title": "TipPro mengalami crash terakhir kali",
       "msg": "Kirim laporan agar kami bisa memperbaikinya. Log ikut terkirim.",
-      "sendHiddify": "Kirim ke TipPro",
-      "sendHiddifyMsg": "Aplikasi mengunggah laporan sendiri",
+      "sendTipPro": "Kirim ke TipPro",
+      "sendTipProMsg": "Aplikasi mengunggah laporan sendiri",
       "sent": "Laporan terkirim. Terima kasih!",
       "sendFailed": "Laporan tidak bisa dikirim. Coba lewat email atau Telegram.",
       "subject": "Laporan crash TipPro",
@@ -1167,8 +1166,7 @@
         "attachInChat": "Lampirkan laporan di chat bot lalu kirim",
         "attachHow": "Seret file ke dalam, atau gunakan ikon klip kertas",
         "dropInIssueHow": "Seret file ke Additional Context, atau ketuk bilah di bawah kotak itu",
-        "ready": "Laporan siap",
-        "saveUnencryptedCopy": "Simpan salinan tanpa enkripsi"
+        "ready": "Laporan siap"
       },
       "trace": {
         "offerTitle": "Tangkap masalahnya saat terjadi",

@@ -1105,12 +1105,11 @@
       "localOnly": "Solo locale",
       "localOnlyMsg": "Non viene inviato nulla: conservalo, guardaci dentro o invialo tu più tardi.",
       "scrubSecrets": "Rimozione di IP, domini e chiavi",
-      "encryptingLogs": "Cifratura dei log",
       "notEncrypted": "I log non sono cifrati",
       "title": "TipPro si è arrestato l’ultima volta",
       "msg": "Invia un report così lo sistemiamo. I log sono inclusi.",
-      "sendHiddify": "Invia a TipPro",
-      "sendHiddifyMsg": "L'app carica il report da sola",
+      "sendTipPro": "Invia a TipPro",
+      "sendTipProMsg": "L'app carica il report da sola",
       "sent": "Report inviato. Grazie!",
       "sendFailed": "Impossibile inviare il report. Prova invece con l'email o Telegram.",
       "subject": "Report di crash di TipPro",
@@ -1143,8 +1142,7 @@
         "attachInChat": "Allega il report nella chat del bot e invialo",
         "attachHow": "Trascina il file qui dentro, oppure usa la graffetta",
         "dropInIssueHow": "Trascina il file in Additional Context, oppure tocca la barra sotto quel riquadro",
-        "ready": "Rapporto pronto",
-        "saveUnencryptedCopy": "Salva una copia non cifrata"
+        "ready": "Rapporto pronto"
       },
       "trace": {
         "offerTitle": "Cogli il problema sul fatto",

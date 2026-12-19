@@ -24,7 +24,7 @@ import 'package:meta/meta.dart';
 
 import 'package:path/path.dart' as p;
 
-final _logger = infraLogger('HiddifyCoreFFI');
+final _logger = infraLogger('TipProCoreFFI');
 typedef StopFunc = Pointer<Utf8> Function();
 typedef StopFuncDart = Pointer<Utf8> Function();
 
@@ -42,7 +42,7 @@ class CoreInterfaceDesktop extends CoreInterface with InfraLogger {
       : _libraryPath();
 
   static HiddifyCoreNativeLibrary _gen() {
-    _logger.debug('hiddify-core native libs path: "$_path"');
+    _logger.debug('core native libs path: "$_path"');
     return _open(_path);
   }
 
@@ -489,7 +489,7 @@ class CoreInterfaceDesktop extends CoreInterface with InfraLogger {
   Future<String> _setupLibrary(Directories directories, bool debug, int mode) async {
     final useMtls = _isMtlsMode(mode);
     // load the library here first: the setup below changes the working directory of the process
-    _logger.debug('hiddify-core loaded (${_box.hashCode})');
+    _logger.debug('core loaded (${_box.hashCode})');
     final setupMode = useMtls ? SetupMode.GRPC_NORMAL.value : SetupMode.GRPC_NORMAL_INSECURE.value;
 
     try {

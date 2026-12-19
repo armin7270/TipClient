@@ -23,7 +23,7 @@ object KillSwitch {
     val holdToStop: Boolean get() = Settings.killSwitch && Settings.killSwitchHold
 
     fun openAppIntent(context: Context): Intent =
-        Intent(Intent.ACTION_VIEW, Uri.parse("hiddify://widget/killswitch"), context, MainActivity::class.java)
+        Intent(Intent.ACTION_VIEW, Uri.parse("tipstop://widget/killswitch"), context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
     /** The local networks [block] lets through when the user allows the LAN. */
@@ -39,7 +39,7 @@ object KillSwitch {
      */
     fun block(service: VpnService, allowLan: Boolean): android.os.ParcelFileDescriptor? {
         val builder = service.Builder()
-            .setSession("hiddify kill switch")
+            .setSession("TipPro kill switch")
             .setMtu(1500)
             .addAddress("172.19.0.1", 30)
             .addAddress("fdfe:dcba:9876::1", 126)

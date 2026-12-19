@@ -5,8 +5,6 @@ import 'package:material_ui/material_ui.dart';
 abstract class Constants {
   static const appName = "TipPro";
   static const githubUrl = "https://github.com/armin7270/TipClient";
-  /// Upstream source this fork is based on (GPL-3.0 credit, shown in About).
-  static const upstreamUrl = "https://github.com/hiddify/hiddify-app";
   static const licenseUrl = "https://github.com/armin7270/TipClient/blob/main/LICENSE.md";
   static const githubReleasesApiUrl = "https://api.github.com/repos/armin7270/TipClient/releases";
   static const githubLatestReleaseUrl = "https://github.com/armin7270/TipClient/releases/latest";

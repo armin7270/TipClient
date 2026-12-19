@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/logger_setup.dart';
 import 'package:hiddify/core/logger/ring/log_ring.dart';
 import 'package:hiddify/core/logger/sinks/file_sink.dart';
@@ -44,11 +45,11 @@ class LogsShareModal extends ConsumerWidget {
 
     final crash = paths.coreCrashFile();
 
-    final files = <(String, String, File)>[
-      (t.pages.logs.errorLog, t.pages.logs.errorLogMsg, paths.appFile()),
-      (t.pages.logs.coreLog, t.pages.logs.coreLogMsg, paths.coreFile()),
+    final files = <(String, String, File, String)>[
+      (t.pages.logs.errorLog, t.pages.logs.errorLogMsg, paths.appFile(), 'tippro-app.log'),
+      (t.pages.logs.coreLog, t.pages.logs.coreLogMsg, paths.coreFile(), 'tippro-core.log'),
       // Absent until the core actually crashes, which is the point of it.
-      if (crash != null) (t.pages.logs.coreCrash, t.pages.logs.coreCrashMsg, crash),
+      if (crash != null) (t.pages.logs.coreCrash, t.pages.logs.coreCrashMsg, crash, 'tippro-core-crash.log'),
     ].where(_worthOffering).toList();
 
     return SafeArea(
@@ -65,14 +66,14 @@ class LogsShareModal extends ConsumerWidget {
               ref.read(bottomSheetsNotifierProvider.notifier).showLogsRecent();
             },
           ),
-          for (final (title, subtitle, file) in files)
+          for (final (title, subtitle, file, exportName) in files)
             ListTile(
               leading: const Icon(Icons.description_outlined),
               title: Text(title),
               subtitle: Text(subtitle),
               onTap: () async {
                 Navigator.of(context).pop();
-                await saveFileAs(file, t: t, notifications: notifications);
+                await saveFileAs(await sanitizedLogExportFile(file, exportName), t: t, notifications: notifications);
               },
             ),
           // everything at once, as the crash dialog sends it: reports, logs, goroutines, the app's
@@ -94,7 +95,7 @@ class LogsShareModal extends ConsumerWidget {
 
 /// A file nobody has written to is not worth a row: sharing it would hand over
 /// an empty file and read as if the log were lost.
-bool _worthOffering((String, String, File) entry) {
+bool _worthOffering((String, String, File, String) entry) {
   final file = entry.$3;
   return file.existsSync() && file.lengthSync() > 0;
 }
@@ -196,7 +197,7 @@ Future<void> _copyLines(
   required Translations t,
   required InAppNotificationController notifications,
 }) async {
-  final text = records.map(formatRecord).join('\n');
+  final text = records.map((record) => sanitizeExportText(formatRecord(record))).join('\n');
 
   try {
     await Clipboard.setData(ClipboardData(text: text));
@@ -215,7 +216,7 @@ Future<void> _exportLines(
 }) async {
   final target = paths.appExportFile();
 
-  await writeLinesToFile(target.path, records.map(formatRecord));
+  await writeLinesToFile(target.path, records.map((record) => sanitizeExportText(formatRecord(record))));
   await saveFileAs(target, t: t, notifications: notifications);
 }
 

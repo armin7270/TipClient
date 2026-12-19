@@ -5,14 +5,14 @@ import 'package:hiddify/features/app_based_routing/model/per_app_proxy_mode.dart
 
 /// The apps a user added to a region's auto-selection list and the auto picks they removed, as
 /// the file the issues bot takes. The bot reads [kind] and [version] to know the file, and turns
-/// it into an issue in hiddify/Android-GFW-Apps; `addedPkgs` and `removedPkgs` are the same keys
+/// it into a TipPro support issue; `addedPkgs` and `removedPkgs` are the same keys
 /// the GitHub issue body has always carried, so one script reads both.
 ///
 /// Version 1:
 ///
 /// ```json
 /// {
-///   "kind": "hiddify-app-list",
+///   "kind": "tippro-app-list",
 ///   "version": 1,
 ///   "region": "ir",                      // Region.name
 ///   "mode": "exclude",                   // AppProxyMode.name: exclude = bypass, include = proxy
@@ -38,7 +38,7 @@ class AppListContribution {
     required this.createdAt,
   });
 
-  static const kind = 'hiddify-app-list';
+  static const kind = 'tippro-app-list';
   static const version = 1;
 
   final Region region;
@@ -54,8 +54,8 @@ class AppListContribution {
   final String osVersion;
   final DateTime createdAt;
 
-  /// `tipclient-apps-ir-exclude.json`: the bot also knows the file by this prefix.
-  String get fileName => 'tipclient-apps-${region.name}-${mode.name}.json';
+  /// `tippro-apps-ir-exclude.json`: the support bot knows the file by this prefix.
+  String get fileName => 'tippro-apps-${region.name}-${mode.name}.json';
 
   Map<String, Object?> toJson() {
     final addedPkgs = ({...added}.toList()..sort());

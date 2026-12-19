@@ -156,7 +156,7 @@ jobs:
         run: |
           mkdir out
           ls -R build/app/outputs
-          cp build/app/outputs/bundle/release/app-release.aab out/hiddify-android-market.aab
+          cp build/app/outputs/bundle/release/app-release.aab out/TipPro-Android-market.aab
 
       - name: Upload the artifact
         if: inputs.release

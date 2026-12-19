@@ -17,35 +17,35 @@
         android:orientation="vertical">
 
         <FrameLayout
-            android:id="@+id/widget_hi_tap"
+            android:id="@+id/widget_peak_tap"
             android:layout_width="70dp"
             android:layout_height="70dp"
-            android:foreground="@drawable/widget_hi_ripple">
+            android:foreground="@drawable/widget_peak_ripple">
 
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:importantForAccessibility="no"
-                android:src="@drawable/widget_hi_disc" />
+                android:src="@drawable/widget_peak_disc" />
 
             <!-- turns while the VPN connects or disconnects: the tap was taken -->
             <ProgressBar
-                android:id="@+id/widget_hi_busy"
+                android:id="@+id/widget_peak_busy"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:indeterminate="true"
-                android:indeterminateTint="@color/widget_hi_busy"
+                android:indeterminateTint="@color/widget_peak_busy"
                 android:importantForAccessibility="no"
                 android:visibility="gone" />
 
             <ImageView
-                android:id="@+id/widget_hi"
+                android:id="@+id/widget_peak"
                 android:layout_width="34dp"
                 android:layout_height="34dp"
                 android:layout_gravity="center"
                 android:layout_marginBottom="1dp"
                 android:importantForAccessibility="no"
-                android:src="@drawable/widget_hi" />
+                android:src="@drawable/widget_peak" />
 
             <!-- the chain hop, on the rim at the top start, as on the app's button -->
             <FrameLayout
