@@ -4,7 +4,7 @@ import 'package:hiddify/core/utils/proxy_secret.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-/// Edits the password of the user "hiddify" that the local proxy asks for: typed, a new one made,
+/// Edits the password of the user "tippro" that the local proxy asks for: typed, a new one made,
 /// or removed, at the user's own risk, after saying what that means.
 Future<void> editProxySecret(WidgetRef ref) async {
   final text = ref.read(translationsProvider).requireValue.pages.settings.inbound;

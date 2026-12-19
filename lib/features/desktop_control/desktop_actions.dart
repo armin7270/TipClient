@@ -111,7 +111,7 @@ enum TerminalShell { posix, powershell, cmd }
   final auth = ref.read(ConfigOptions.localProxyAuth) && mode != ServiceMode.systemProxy && secret.isNotEmpty;
   return (
     port: ref.read(ConfigOptions.mixedPort),
-    user: auth ? 'hiddify' : null,
+    user: auth ? 'tippro' : null,
     password: auth ? secret : null,
   );
 }

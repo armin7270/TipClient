@@ -59,6 +59,12 @@ endif
 # Kotlin bindings incompatibly, and a customer APK must be reproducible.
 ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v$(core.version)
 
+# Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
+# AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
+# tag and SHA-256; bump both together when TipCore publishes a new build.
+WINDOWS_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.1.0-tippro.1
+WINDOWS_CORE_SHA256=0927e342e4b89f6aa560028abd3c45a3a4d13f30ad0ffbcf802bcb6e73ff2f0b
+
 ifeq ($(CHANNEL),prod)
 	TARGET=lib/main_prod.dart
 else
@@ -515,7 +521,10 @@ android-aab-libs: android-libs
 
 windows-libs:
 	$(MKDIR) $(DESKTOP_OUT) || echo Folder already exists. Skipping...
-	curl -fL --retry 5 --retry-delay 5 --retry-all-errors $(CORE_URL)/$(CORE_NAME)-windows-amd64.tar.gz | tar xz -C $(DESKTOP_OUT)/
+	curl -fL --retry 5 --retry-delay 5 --retry-all-errors -o $(DESKTOP_OUT)/$(CORE_NAME)-windows-amd64.tar.gz $(WINDOWS_CORE_URL)/$(CORE_NAME)-windows-amd64.tar.gz
+	echo "$(WINDOWS_CORE_SHA256)  $(DESKTOP_OUT)/$(CORE_NAME)-windows-amd64.tar.gz" | sha256sum -c -
+	tar xz -C $(DESKTOP_OUT)/ -f $(DESKTOP_OUT)/$(CORE_NAME)-windows-amd64.tar.gz
+	rm -f $(DESKTOP_OUT)/$(CORE_NAME)-windows-amd64.tar.gz
 	ls $(DESKTOP_OUT) || dir $(DESKTOP_OUT)/
 	
 

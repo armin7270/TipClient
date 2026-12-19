@@ -4,7 +4,7 @@ import 'dart:math';
 /// so the secret stays readable when it is typed from a QR code by hand.
 const _alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 
-/// A new secret for the local SOCKS/HTTP port (the user is "hiddify"): [length] characters, a dash
+/// A new secret for the local SOCKS/HTTP port (the user is "tippro"): [length] characters, a dash
 /// after every four (`Kp7x-Q2mZ`), so it reads in parts without a space that is not in it.
 String generateProxySecret({int length = 8}) {
   final random = Random.secure();

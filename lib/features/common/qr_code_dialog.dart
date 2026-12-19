@@ -1157,7 +1157,7 @@ class LocalProxyDialog extends ConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final port = ref.watch(ConfigOptions.mixedPort);
     final auth = ref.watch(ConfigOptions.localProxyAuth);
-    // the one secret of the user "hiddify", shared with the local network's port
+    // the one secret of the user "tippro", shared with the local network's port
     final secret = ref.watch(ConfigOptions.lanSharingPassword);
     // the local port asks for the secret only while the user has it ask
     final asked = auth ? secret : '';
@@ -1314,7 +1314,7 @@ class _ProxyFields extends HookConsumerWidget {
     final editing = useState<_Field?>(null);
     final host = this.host;
     final password = this.password;
-    const username = 'hiddify';
+    const username = 'tippro';
 
     Widget editor(_Field field) => _FieldEditor(
       label: field == _Field.port ? t.dialogs.qrCode.port : t.dialogs.qrCode.password,
@@ -1422,7 +1422,7 @@ String _telegramLink(String host, int port, String secret) => Uri(
   queryParameters: {
     'server': host,
     'port': '$port',
-    if (secret.isNotEmpty) ...{'user': 'hiddify', 'pass': secret},
+    if (secret.isNotEmpty) ...{'user': 'tippro', 'pass': secret},
   },
 ).toString();
 

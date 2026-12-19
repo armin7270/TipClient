@@ -218,7 +218,7 @@ class _GroupHeader extends StatelessWidget {
   }
 }
 
-/// The password of the user "hiddify" that the LAN sharing port asks for, and the local port while
+/// The password of the user "tippro" that the LAN sharing port asks for, and the local port while
 /// it requires one. A new one can be made; removing it, at the user's own risk, leaves the ports
 /// open to any app or device that reaches them.
 class _ProxySecretTile extends HookConsumerWidget {
