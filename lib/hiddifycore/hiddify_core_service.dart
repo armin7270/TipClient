@@ -7,6 +7,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:grpc/grpc.dart';
 import 'package:hiddify/core/directories/directories_provider.dart';
 import 'package:hiddify/core/logger/core_logger.dart';
+import 'package:hiddify/core/logger/repeat_filter.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/features/connection/model/connection_failure.dart';
 import 'package:hiddify/features/log/model/log_level.dart' as config_log_level;
@@ -38,6 +39,11 @@ class HiddifyCoreService with InfraLogger {
   final statusController = BehaviorSubject<CoreStatus>();
   final CallOptions? grpcOptions = null; //CallOptions(timeout: const Duration(milliseconds: 10000));
   final Map<String, StreamSubscription?> subscriptions = {};
+
+  // One identical core line per minute reaches the log; repeats are counted
+  // and reported on the next line (see RepeatFilter). The core's own box.log
+  // is untouched, so nothing is hidden from a diagnostics report.
+  final _coreLogRepeats = RepeatFilter();
   OutboundGroupList latest = OutboundGroupList();
 
   // Counts the stops the app sent, so a start knows when a stop came after it.
@@ -1052,7 +1058,12 @@ class HiddifyCoreService with InfraLogger {
           // One message becomes one record. The old code split on newlines
           // first, but the engine already sends one line per message, so the
           // split only allocated a list and multiplied the work per burst.
-          coreLogFor(event.type).log(getLogLevel(event.level), event.message);
+          final message = _coreLogRepeats.accept(
+            '${event.type}/${event.level}/${event.message}',
+            event.message,
+            DateTime.now(),
+          );
+          if (message != null) coreLogFor(event.type).log(getLogLevel(event.level), message);
           return event;
         },
       );

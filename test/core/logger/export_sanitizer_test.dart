@@ -87,6 +87,16 @@ void main() {
     expect(background.values.join('\n').toLowerCase(), isNot(contains('hiddify')));
   });
 
+  test('consecutive repeated log lines collapse with their count', () {
+    final text = collapseRepeatedLogLines(
+      '10:00:01 ERROR endpoint failed\n10:00:02 ERROR endpoint failed\n'
+      '10:00:03 ERROR endpoint failed\n10:00:04 INFO connected',
+    );
+    expect(text, contains('ERROR endpoint failed (repeated 2 more times)'));
+    expect(text, contains('INFO connected'));
+    expect('endpoint failed'.allMatches(text).length, 1);
+  });
+
   test('encrypted diagnostics entries are rejected, never renamed', () {
     final encrypted = zipOf({'sensitive.encrypted.age': 'not really age data'});
     expect(() => sanitizeDiagnosticsZip(encrypted), throwsStateError);

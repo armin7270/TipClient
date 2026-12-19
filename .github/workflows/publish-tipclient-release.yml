@@ -6,8 +6,10 @@
 # - android-only: a new release with only TipPro-Android-arm64.apk. No Windows
 #   artifact is downloaded, no Windows asset is created and no TipClient-named
 #   transition copy is added.
-# - windows-only: replaces the Windows assets of an existing release with a
-#   newer verified Windows build (same version), leaving Android untouched.
+# - windows-only: publishes only the Windows packages. When the release
+#   already exists its Windows assets are replaced (same version); when it
+#   does not, a new Windows-only release is created for the pubspec version.
+#   Android assets are never created or touched in this mode.
 name: Publish TipPro Release
 
 on:
@@ -74,16 +76,17 @@ jobs:
           fi
 
           # A new release must name the version in pubspec.yaml at this commit.
-          if [ "$WINDOWS_ONLY" != "true" ]; then
-            version="$(sed -n 's/^version: *\([^+]*\)+.*/\1/p' pubspec.yaml)"
-            if [ "v$version" != "$TAG" ]; then
-              echo "::error::tag $TAG does not match pubspec version $version"
-              exit 1
-            fi
-            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              echo "::error::release $TAG already exists"
-              exit 1
-            fi
+          # windows-only may also replace the Windows assets of that same
+          # version's existing release, so an existing release is only an
+          # error in the modes that create one unconditionally.
+          version="$(sed -n 's/^version: *\([^+]*\)+.*/\1/p' pubspec.yaml)"
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::tag $TAG does not match pubspec version $version"
+            exit 1
+          fi
+          if [ "$WINDOWS_ONLY" != "true" ] && gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::release $TAG already exists"
+            exit 1
           fi
 
           # Every artifact must come from a successful run of this exact commit.
@@ -188,14 +191,39 @@ jobs:
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
             --json assets --jq '.assets[] | "\(.name) \(.size)"'
 
-      - name: Replace Windows assets in the existing release
+      - name: Publish Windows assets (create or replace)
         if: ${{ inputs.windows-only }}
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            {
+              echo "## TipPro $TAG"
+              echo
+              echo "TipPro for Windows: the TipsTopNetwork panel client."
+              echo "Windows packages are self-signed, so SmartScreen may warn on first run."
+              echo
+              echo "## Change Logs"
+              echo "- Repeated identical core log lines are collapsed with a count, so one endpoint error no longer floods the log or the diagnostics report."
+              echo
+              echo "This is a Windows-only release; it contains no Android package."
+              echo "No free servers; import your panel subscription with a tipstop:// link."
+              echo
+              echo "TipPro is open source under GPL-3.0; the source of this build is this repository."
+              echo
+              echo "### SHA-256"
+              echo '```'
+              cat SHA256SUMS.txt
+              echo '```'
+            } > notes.md
+            gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "TipPro $TAG" --notes-file notes.md
+          fi
           # No customer-facing TipClient trace on Windows.
           gh release delete-asset "$TAG" TipClient-Windows-Setup-x64.exe \
             --repo "$GITHUB_REPOSITORY" --yes || true

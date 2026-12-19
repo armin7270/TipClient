@@ -119,6 +119,36 @@ bool _looksText(String name, List<int> bytes) {
   }
 }
 
+/// Collapses consecutive identical log lines into one line with a count, so a
+/// core error repeated hundreds of times stays readable in a report while its
+/// volume is preserved. Timestamps at the start of a line are ignored when
+/// comparing, since repeats differ only by time.
+String collapseRepeatedLogLines(String input) {
+  final lines = input.split('\n');
+  final out = <String>[];
+  String? previousKey;
+  var repeats = 0;
+  void flush() {
+    if (repeats > 0 && out.isNotEmpty) {
+      out[out.length - 1] = '${out.last} (repeated $repeats more times)';
+    }
+    repeats = 0;
+  }
+
+  for (final line in lines) {
+    final key = line.replaceFirst(RegExp(r'^\S+\s+'), '');
+    if (key.isNotEmpty && key == previousKey) {
+      repeats++;
+      continue;
+    }
+    flush();
+    out.add(line);
+    previousKey = key;
+  }
+  flush();
+  return out.join('\n');
+}
+
 Uint8List sanitizeExportBytes(String name, List<int> bytes) {
   final lower = name.toLowerCase();
   if (lower.endsWith('.zip')) {
@@ -130,7 +160,9 @@ Uint8List sanitizeExportBytes(String name, List<int> bytes) {
     }
   }
   if (!_looksText(name, bytes)) return Uint8List.fromList(bytes);
-  return Uint8List.fromList(utf8.encode(sanitizeExportText(utf8.decode(bytes, allowMalformed: true))));
+  return Uint8List.fromList(
+    utf8.encode(collapseRepeatedLogLines(sanitizeExportText(utf8.decode(bytes, allowMalformed: true)))),
+  );
 }
 
 Object? _sanitizeJson(Object? value) {
