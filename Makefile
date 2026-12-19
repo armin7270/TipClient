@@ -55,9 +55,10 @@ else
 	CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/draft
 endif
 
-# Android always uses the pinned core release: the moving draft changed its
-# Kotlin bindings incompatibly, and a customer APK must be reproducible.
-ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v$(core.version)
+# Android pins core 6.0.0: the 6.1.0 release changed its Kotlin bindings
+# incompatibly (io.nekohasekai.libbox -> com.hiddify.core) and the app has
+# not migrated, so a customer APK must stay on the reproducible 6.0.0 AAR.
+ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v6.0.0
 
 # Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
 # AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
