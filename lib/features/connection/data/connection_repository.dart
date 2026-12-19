@@ -11,6 +11,7 @@ import 'package:hiddify/core/router/dialog/widgets/admin_bg_service_dialogs.dart
 import 'package:hiddify/core/utils/exception_handler.dart';
 import 'package:hiddify/features/connection/model/connection_failure.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
+import 'package:hiddify/features/profile/data/legacy_wireguard_sanitizer.dart';
 import 'package:hiddify/features/profile/data/profile_data_providers.dart';
 import 'package:hiddify/features/profile/data/profile_path_resolver.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
@@ -120,15 +121,17 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
       applyConfigOption(activeProfile).flatMap(
         (_) =>
             TaskEither.tryCatch(() async {
-              await _prepareAdminBgService(activeProfile);
-              return unit;
-            }, (err, st) => err is ConnectionFailure ? err : ConnectionFailure.unexpected(err, st)).flatMap(
-              (_) => singbox.start(
-                profilePathResolver.file(activeProfile.id).path,
-                activeProfile.name,
-                disableMemoryLimit,
-              ),
-            ),
+                  await _prepareAdminBgService(activeProfile);
+                  return unit;
+                }, (err, st) => err is ConnectionFailure ? err : ConnectionFailure.unexpected(err, st))
+                .flatMap((_) => _sanitizeLegacyWireGuard(activeProfile))
+                .flatMap(
+                  (_) => singbox.start(
+                    profilePathResolver.file(activeProfile.id).path,
+                    activeProfile.name,
+                    disableMemoryLimit,
+                  ),
+                ),
       );
 
   /// Modes A/B/C: ask fg core (Win/Linux) or native tunnel-service status (macOS), show consent.
@@ -325,6 +328,18 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
     );
   }
 
+  /// Android only, before start/reload: a stale stored subscription's raw
+  /// WireGuard endpoint must not hold core start on DNS resolution. This is
+  /// the same migration as profile init, for a profile stored while the app
+  /// was already running.
+  TaskEither<ConnectionFailure, Unit> _sanitizeLegacyWireGuard(ProfileEntity profile) => TaskEither.tryCatch(() async {
+    if (Platform.isAndroid) {
+      final migrated = await LegacyWireGuardSanitizer.sanitizeFile(profilePathResolver.file(profile.id), enabled: true);
+      if (migrated) loggy.info('removed legacy raw WireGuard from the active profile before start');
+    }
+    return unit;
+  }, UnexpectedConnectionFailure.new);
+
   @override
   TaskEither<ConnectionFailure, Unit> disconnect() => singbox.stop().mapLeft(UnexpectedConnectionFailure.new);
 
@@ -348,9 +363,11 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
         return disconnect().flatMap((_) => connect(activeProfile, disableMemoryLimit));
       }
       // hot reload when possible, restart otherwise
-      return singbox
-          .reload(profilePathResolver.file(activeProfile.id).path, activeProfile.name, disableMemoryLimit)
-          .mapLeft(UnexpectedConnectionFailure.new);
+      return _sanitizeLegacyWireGuard(activeProfile).flatMap(
+        (_) => singbox
+            .reload(profilePathResolver.file(activeProfile.id).path, activeProfile.name, disableMemoryLimit)
+            .mapLeft(UnexpectedConnectionFailure.new),
+      );
     });
   }
 

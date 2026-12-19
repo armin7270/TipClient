@@ -106,10 +106,18 @@ class ProfileParser with InfraLogger {
   final CoreFetch _coreFetch;
   final SubscriptionIdentityReader? _identity;
 
-  ProfileParser({required String userAgent, required CoreFetch coreFetch, SubscriptionIdentityReader? identity})
-    : _userAgent = userAgent,
-      _coreFetch = coreFetch,
-      _identity = identity;
+  /// Android-only stale-link recovery (see [subscriptionUrlCandidates]).
+  final bool _androidResilience;
+
+  ProfileParser({
+    required String userAgent,
+    required CoreFetch coreFetch,
+    SubscriptionIdentityReader? identity,
+    bool? androidResilience,
+  }) : _userAgent = userAgent,
+       _coreFetch = coreFetch,
+       _identity = identity,
+       _androidResilience = androidResilience ?? Platform.isAndroid;
 
   /// The app's user agent and no headers when no settings were given.
   Future<SubscriptionIdentity> _readIdentity() async =>
@@ -225,17 +233,76 @@ class ProfileParser with InfraLogger {
     DownloadRetryCallback? onRetry,
   ) => TaskEither.tryCatch(() async {
     final token = cancelToken ?? CancelToken();
-    for (var attempt = 1; ; attempt++) {
-      try {
-        return await _downloadOnce(url, tempFilePath, token);
-      } on ProfileDownloadFailure catch (failure) {
-        if (attempt >= downloadAttempts || !failure.problem.mayPass) rethrow;
-        onRetry?.call(failure, attempt + 1, downloadAttempts);
-        await Future.any([Future<void>.delayed(_retryDelay), token.whenCancel]);
-        if (token.isCancelled) throw _cancelled;
+    final candidates = _androidResilience ? subscriptionUrlCandidates(url) : [url.trim()];
+    final plannedAttempts = downloadAttempts + candidates.length - 1;
+    var attempt = 0;
+    for (var candidate = 0; candidate < candidates.length; candidate++) {
+      // The stored link keeps its usual retry; each recovery candidate is
+      // tried once, so a dead host cannot hold an update for many timeouts.
+      final tries = candidate == 0 ? downloadAttempts : 1;
+      for (var inner = 1; inner <= tries; inner++) {
+        attempt++;
+        try {
+          return await _downloadOnce(candidates[candidate], tempFilePath, token);
+        } on ProfileDownloadFailure catch (failure) {
+          final retrySame = inner < tries && failure.problem.mayPass;
+          final tryRecovery =
+              !retrySame &&
+              candidate + 1 < candidates.length &&
+              (failure.problem == DownloadProblem.notFound || failure.problem == DownloadProblem.timeout);
+          if (!retrySame && !tryRecovery) rethrow;
+          if (tryRecovery) {
+            // Never log the URL: it carries the subscription token.
+            loggy.warning('profile download ${failure.problem.name}; trying the canonical subscription path');
+          }
+          onRetry?.call(failure, attempt + 1, plannedAttempts);
+          await Future.any([Future<void>.delayed(_retryDelay), token.whenCancel]);
+          if (token.isCancelled) throw _cancelled;
+          if (tryRecovery) break;
+        }
       }
     }
+    throw StateError('unreachable');
   }, (err, st) => err is ProfileFailure ? err : ProfileFailure.unexpected(err, st));
+
+  /// Recovery candidates for a stored Android subscription link, in order.
+  ///
+  /// A link copied from a panel address can carry the panel's secret path
+  /// and port (`https://host:2053/<secret>/api/sub/<token>/tippro`): the
+  /// secret-prefixed path 404s and the panel port can time out, while the
+  /// subscription itself lives at the canonical root path on the default
+  /// port. The stored link is always tried first and unchanged; only after
+  /// a 404/timeout are the canonical same-origin path and then the
+  /// default-port form tried. Same scheme, host, token, query and fragment
+  /// throughout — nothing is sent anywhere new.
+  @visibleForTesting
+  static List<String> subscriptionUrlCandidates(String url) {
+    final link = url.trim();
+    final uri = Uri.tryParse(link);
+    if (uri == null || !(uri.isScheme('http') || uri.isScheme('https')) || uri.host.isEmpty) return [link];
+    final segments = uri.pathSegments;
+    var marker = -1;
+    for (var i = 0; i < segments.length; i++) {
+      if (segments[i] == 'sub' || (segments[i] == 'api' && i + 1 < segments.length && segments[i + 1] == 'sub')) {
+        marker = i;
+        break;
+      }
+    }
+    if (marker < 0) return [link];
+    final canonicalPath = '/${segments.sublist(marker).join('/')}';
+    final candidates = <String>[link];
+    void add(Uri candidate) {
+      final text = candidate.toString();
+      if (!candidates.contains(text)) candidates.add(text);
+    }
+
+    if (marker > 0) add(uri.replace(path: canonicalPath));
+    final defaultPort = uri.isScheme('https') ? 443 : 80;
+    if (uri.hasPort && uri.port != defaultPort) {
+      add(uri.replace(path: canonicalPath, port: defaultPort));
+    }
+    return candidates;
+  }
 
   static const _cancelled = ProfileFailure.cancelByUser('HTTP request for getting profile content canceled by user.');
 
@@ -564,7 +631,8 @@ class ProfileParser with InfraLogger {
       return ProxyType.wireguard.label;
     }
     // a .ovpn file: its certificate inline (or the server's pinned, peer-fingerprint), and the server it connects to
-    if ((content.contains('<ca>') || content.contains('peer-fingerprint')) && RegExp(r'^\s*remote\s', multiLine: true).hasMatch(content)) {
+    if ((content.contains('<ca>') || content.contains('peer-fingerprint')) &&
+        RegExp(r'^\s*remote\s', multiLine: true).hasMatch(content)) {
       return 'OpenVPN';
     }
     final lines = content.split('\n');

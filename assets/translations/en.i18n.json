@@ -2525,7 +2525,7 @@
         "why": "There’s no subscription at this link.",
         "tips": [
           "Check that you copied the whole link",
-          "Ask your VPN provider for a new link: the subscription may have been removed"
+          "This link may be stale: delete this profile and add a fresh subscription link from your provider"
         ]
       },
       "authRequired": {
@@ -2622,9 +2622,9 @@
         "title": "The server didn’t answer",
         "why": "The server didn’t answer in time. It may be down, or your network may be blocking it.",
         "tips": [
-          "Try again",
+          "Turn the VPN off, then update the profile again",
           "Try another network, such as mobile data instead of Wi-Fi",
-          "Contact your VPN provider"
+          "If it keeps timing out, delete this profile and add a fresh subscription link"
         ]
       },
       "unknown": {

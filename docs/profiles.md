@@ -13,6 +13,7 @@ connected.
 | `lib/features/profile/notifier/active_profile_notifier.dart` | `activeProfileProvider` |
 | `lib/features/profile/data/profile_repository.dart` | `ProfileRepositoryImpl`: `upsertRemote`, `addLocal`, `offlineUpdate`, `validateConfig`, `generateConfig` |
 | `lib/features/profile/data/profile_parser.dart` | `ProfileParser`: download, headers, name, update interval, usage info, `profileOverride` |
+| `lib/features/profile/data/legacy_wireguard_sanitizer.dart` | Android migration: removes raw WireGuard from a stored config, keeps AmneziaWG |
 | `lib/features/profile/data/profile_data_source.dart` | `ProfileDao` (drift) |
 | `lib/features/profile/data/profile_path_resolver.dart` | `configs/<id>.json` and the temporary `configs/<id>.tmp.json` |
 | `lib/features/profile/data/subscription_identity.dart` | the User-Agent and `x-hwid` sent with a download |
@@ -128,6 +129,18 @@ in Explorer) take the same way, after a confirmation that lists their names
   update; a profile without an interval is never updated on its own. Updates run one after another,
   because the core does not parse two profiles at once. A profile that has failed for 3 days is
   skipped until it is updated by hand ("update all" ignores that).
+- **Stale-link recovery (Android):** a stored link copied from a panel address can carry the
+  panel's secret path and port, which 404s or times out while the subscription lives at the
+  canonical root path (`/api/sub/…` or `/sub/…`) on the default port. After a 404/timeout the
+  download tries that canonical same-host form (`ProfileParser.subscriptionUrlCandidates`); the
+  stored link is always tried first and the URL is never logged. If every form fails, the failure
+  dialog tells the user to turn the VPN off and update again, or delete the profile and add a
+  fresh link.
+- **Legacy raw WireGuard (Android):** subscriptions stored before the panel removed raw
+  WireGuard can block core start on endpoint DNS resolution and poison the remote DNS detour.
+  `LegacyWireGuardSanitizer` removes raw `wireguard`/`wireguard_legacy` endpoints and outbounds
+  (and references/dependents) from the stored config at profile init, after a parse, and before
+  connect/reload. AmneziaWG (`awg`) and WARP are preserved; other platforms are untouched.
 - **In the list:** each remote profile in the profiles list (`ProfileTile`, not the home card) shows
   how long ago it last updated, short beside its name (`ProfileUpdatedAgo`: an icon and `2m`, `3h`,
   `5d`; the whole sentence of `profileUpdatedAgo` on hover), so one that keeps failing stands out.

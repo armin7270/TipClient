@@ -7,6 +7,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hiddify/core/db/db.dart';
 
 import 'package:hiddify/core/utils/exception_handler.dart';
+import 'package:hiddify/features/profile/data/legacy_wireguard_sanitizer.dart';
 import 'package:hiddify/features/profile/data/profile_credentials.dart';
 import 'package:hiddify/features/profile/data/profile_data_mapper.dart';
 import 'package:hiddify/features/profile/data/profile_data_source.dart';
@@ -104,6 +105,18 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
       if (!kIsWeb) {
         if (!await _profilePathResolver.directory.exists()) {
           await _profilePathResolver.directory.create(recursive: true);
+        }
+        // Android migration: a subscription stored before raw WireGuard was
+        // removed from the panel must not block core start or poison DNS
+        // while its update link is stale. AmneziaWG is preserved.
+        if (Platform.isAndroid) {
+          var migrated = 0;
+          await for (final entity in _profilePathResolver.directory.list()) {
+            if (entity is File && entity.path.endsWith('.json') && !entity.path.endsWith('.tmp.json')) {
+              if (await LegacyWireGuardSanitizer.sanitizeFile(entity, enabled: true)) migrated++;
+            }
+          }
+          if (migrated > 0) loggy.info('removed legacy raw WireGuard from $migrated stored profile(s)');
         }
       }
 
@@ -476,7 +489,17 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
                 .flatMap(
                   (_) => _singbox
                       .validateConfigByPath(path, tempPath, debug, hwid: _hwid?.call() ?? '')
-                      .mapLeft(ProfileFailure.invalidConfig),
+                      .mapLeft(ProfileFailure.invalidConfig)
+                      .flatMap(
+                        (_) => TaskEither.tryCatch(() async {
+                          // Android only: never store a fresh raw WireGuard
+                          // endpoint from a stale panel subscription.
+                          if (!kIsWeb && Platform.isAndroid) {
+                            await LegacyWireGuardSanitizer.sanitizeFile(File(path), enabled: true);
+                          }
+                          return unit;
+                        }, ProfileFailure.unexpected),
+                      ),
                 ),
           );
 

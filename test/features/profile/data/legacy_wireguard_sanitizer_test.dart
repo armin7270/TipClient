@@ -1,0 +1,92 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hiddify/features/profile/data/legacy_wireguard_sanitizer.dart';
+
+void main() {
+  const stale = '''
+{
+  "dns": {
+    "servers": [
+      {"type": "https", "tag": "dns-remote", "server": "1.1.1.1", "detour": "select"},
+      {"type": "https", "tag": "dns-via-wg", "server": "8.8.8.8", "detour": "legacy-wg"},
+      {"type": "local", "tag": "dns-local"}
+    ],
+    "rules": [
+      {"domain_suffix": ["example.com"], "server": "dns-via-wg"},
+      {"domain_suffix": ["example.org"], "server": "dns-remote"}
+    ],
+    "final": "dns-via-wg"
+  },
+  "endpoints": [
+    {"type": "wireguard", "tag": "legacy-wg", "address": ["10.0.0.2/32"],
+     "peers": [{"address": "wg.example.invalid", "port": 51820, "public_key": "x"}]},
+    {"type": "awg", "tag": "amnezia", "address": ["10.67.0.2/32"],
+     "peers": [{"address": "203.0.113.10", "port": 51821, "public_key": "y"}]},
+    {"type": "warp", "tag": "warp"}
+  ],
+  "outbounds": [
+    {"type": "selector", "tag": "select", "outbounds": ["legacy-wg", "amnezia", "trojan"], "default": "legacy-wg"},
+    {"type": "urltest", "tag": "auto", "outbounds": ["legacy-wg", "trojan"]},
+    {"type": "selector", "tag": "wg-only", "outbounds": ["legacy-wg"]},
+    {"type": "trojan", "tag": "trojan", "server": "203.0.113.20", "server_port": 443, "detour": "legacy-wg"},
+    {"type": "direct", "tag": "direct"}
+  ],
+  "route": {
+    "rules": [
+      {"domain_suffix": ["wg.example.com"], "outbound": "legacy-wg"},
+      {"domain_suffix": ["ok.example.com"], "outbound": "select"}
+    ],
+    "final": "wg-only",
+    "default_domain_resolver": "dns-via-wg"
+  }
+}
+''';
+
+  test('stale raw WireGuard is removed on Android, AmneziaWG and WARP stay', () {
+    final cleaned = LegacyWireGuardSanitizer.sanitize(stale, enabled: true);
+    final config = jsonDecode(cleaned) as Map<String, dynamic>;
+
+    final endpoints = (config['endpoints'] as List).cast<Map<String, dynamic>>();
+    expect(endpoints.map((e) => e['tag']), ['amnezia', 'warp']);
+
+    final outbounds = (config['outbounds'] as List).cast<Map<String, dynamic>>();
+    // trojan depended on the removed detour, so it is removed rather than
+    // silently becoming a direct connection; wg-only emptied and went too.
+    expect(outbounds.map((o) => o['tag']), ['select', 'direct']);
+    final select = outbounds.firstWhere((o) => o['tag'] == 'select');
+    expect(select['outbounds'], ['amnezia']);
+    expect(select['default'], 'amnezia');
+
+    final dns = config['dns'] as Map<String, dynamic>;
+    expect((dns['servers'] as List).map((s) => (s as Map)['tag']), ['dns-remote', 'dns-local']);
+    expect(dns['rules'] as List, hasLength(1));
+    expect(dns['final'], 'dns-remote');
+
+    final route = config['route'] as Map<String, dynamic>;
+    expect(route['rules'] as List, hasLength(1));
+    expect(route['final'], 'select');
+    expect(route['default_domain_resolver'], 'dns-remote');
+    expect(cleaned, isNot(contains('legacy-wg')));
+    expect(cleaned, isNot(contains('wg.example.invalid')));
+  });
+
+  test('disabled (non-Android) and unreadable configs are untouched', () {
+    expect(LegacyWireGuardSanitizer.sanitize(stale, enabled: false), stale);
+    expect(LegacyWireGuardSanitizer.sanitize('not json', enabled: true), 'not json');
+    const clean = '{"outbounds":[{"type":"direct","tag":"direct"}]}';
+    expect(LegacyWireGuardSanitizer.sanitize(clean, enabled: true), clean);
+  });
+
+  test('sanitizeFile rewrites a stale stored profile once', () async {
+    final dir = await Directory.systemTemp.createTemp('legacy_wg');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/profile.json');
+    await file.writeAsString(stale);
+
+    expect(await LegacyWireGuardSanitizer.sanitizeFile(file, enabled: true), isTrue);
+    expect(await file.readAsString(), isNot(contains('legacy-wg')));
+    expect(await LegacyWireGuardSanitizer.sanitizeFile(file, enabled: true), isFalse);
+  });
+}

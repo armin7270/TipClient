@@ -26,11 +26,13 @@ void main() {
 
   const link = 'https://panel.example/sub?token=secret';
 
-  ProfileParser parser(CoreFetch coreFetch, {SubscriptionIdentity? identity}) => ProfileParser(
-    userAgent: 'HiddifyTest/1',
-    coreFetch: coreFetch,
-    identity: identity == null ? null : () async => identity,
-  );
+  ProfileParser parser(CoreFetch coreFetch, {SubscriptionIdentity? identity, bool androidResilience = false}) =>
+      ProfileParser(
+        userAgent: 'HiddifyTest/1',
+        coreFetch: coreFetch,
+        identity: identity == null ? null : () async => identity,
+        androidResilience: androidResilience,
+      );
 
   const panelIdentity = SubscriptionIdentity(userAgent: 'Custom/2', hwidBase: 'UE42LJXu4DbiCaBv');
   final hwid = hwidForHost('UE42LJXu4DbiCaBv', 'panel.example');
@@ -46,9 +48,15 @@ void main() {
     return result.match((failure) => throw failure, (entry) => entry.name.value);
   }
 
-  Future<ProfileFailure> failure(CoreFetch coreFetch, String link, {DownloadRetryCallback? onRetry}) async {
+  Future<ProfileFailure> failure(
+    CoreFetch coreFetch,
+    String link, {
+    DownloadRetryCallback? onRetry,
+    bool androidResilience = false,
+  }) async {
     final result = await parser(
       coreFetch,
+      androidResilience: androidResilience,
     ).addRemote(id: '1', url: link, tempFilePath: tempFilePath, userOverride: null, onRetry: onRetry).run();
     return result.match((failure) => failure, (_) => throw StateError('expected a failure'));
   }
@@ -118,6 +126,64 @@ void main() {
     final download = err as ProfileDownloadFailure;
     expect(download.problem, DownloadProblem.unknown);
     expect(download.detail, 'core: unavailable');
+  });
+
+  test('Android recovery candidates strip a panel secret path and port', () {
+    expect(ProfileParser.subscriptionUrlCandidates('https://panel.example:2053/secret/api/sub/token/tippro'), [
+      'https://panel.example:2053/secret/api/sub/token/tippro',
+      'https://panel.example:2053/api/sub/token/tippro',
+      'https://panel.example/api/sub/token/tippro',
+    ]);
+    expect(ProfileParser.subscriptionUrlCandidates('https://panel.example/api/sub/token/tippro'), [
+      'https://panel.example/api/sub/token/tippro',
+    ]);
+    expect(ProfileParser.subscriptionUrlCandidates(link), [link]);
+  });
+
+  test('Android: a 404 on the secret path falls back to the canonical subscription path', () async {
+    final tried = <String>[];
+    final name = await addRemote(
+      parser((link, identity, {required cancel}) async {
+        tried.add(link);
+        return coreResponse(status: tried.length == 1 ? 404 : 200);
+      }, androidResilience: true),
+      'https://panel.example:2053/secret/api/sub/token/tippro',
+    );
+    expect(name, 'core');
+    expect(tried, [
+      'https://panel.example:2053/secret/api/sub/token/tippro',
+      'https://panel.example:2053/api/sub/token/tippro',
+    ]);
+  });
+
+  test('Android: timeouts on the panel port fall back to the default port', () async {
+    final tried = <String>[];
+    final name = await addRemote(
+      parser((link, identity, {required cancel}) async {
+        tried.add(link);
+        if (tried.length < 3) {
+          return FetchUrlResponse(error: FetchUrlError.FETCH_URL_ERROR_TIMEOUT, errorDetail: 'dial tcp: i/o timeout');
+        }
+        return coreResponse();
+      }, androidResilience: true),
+      'https://panel.example:2053/api/sub/token/tippro',
+    );
+    expect(name, 'core');
+    expect(tried, [
+      'https://panel.example:2053/api/sub/token/tippro',
+      'https://panel.example:2053/api/sub/token/tippro',
+      'https://panel.example/api/sub/token/tippro',
+    ]);
+  });
+
+  test('non-Android keeps the stored link only', () async {
+    var calls = 0;
+    final err = await failure((link, identity, {required cancel}) async {
+      calls++;
+      return coreResponse(status: 404);
+    }, 'https://panel.example:2053/secret/api/sub/token/tippro');
+    expect(calls, 1);
+    expect((err as ProfileDownloadFailure).problem, DownloadProblem.notFound);
   });
 
   test('the dialog says what happened, what to do, and the details', () {
