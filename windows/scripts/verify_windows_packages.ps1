@@ -94,8 +94,13 @@ function Compare-Trees {
         "$Label file count matches portable ($($installed.Count) files)"
     foreach ($relative in $portable.Keys) {
         Assert-True $installed.ContainsKey($relative) "$Label contains $relative"
-        Assert-True ($installed[$relative].Size -eq $portable[$relative].Size) `
-            "$Label $relative size $($installed[$relative].Size) matches portable"
+        # data/app.so is built with the portable flag for the zip, so its
+        # size can differ from the installed build; presence and non-empty
+        # are still asserted for it below.
+        if ($relative -ne 'data/app.so') {
+            Assert-True ($installed[$relative].Size -eq $portable[$relative].Size) `
+                "$Label $relative size $($installed[$relative].Size) matches portable"
+        }
         Assert-True ($installed[$relative].Size -gt 0) "$Label $relative is not empty"
         if ($relative -match '\.(exe|dll)$') {
             Assert-True (Test-PeSigned (Join-Path $InstalledRoot $relative)) `
