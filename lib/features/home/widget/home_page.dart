@@ -297,39 +297,42 @@ class HomeTitle extends ConsumerWidget {
         children: [
           const PremiumBrandMark(),
           const Gap(11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'Tip',
-                        style: TextStyle(color: theme.colorScheme.onSurface),
-                      ),
-                      const TextSpan(
-                        text: 'Pro',
-                        style: TextStyle(color: PremiumBrand.accent),
-                      ),
-                    ],
+          if (premiumAndroidEnabled())
+            const Expanded(child: PremiumBrandHeaderText())
+          else
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Tip',
+                          style: TextStyle(color: theme.colorScheme.onSurface),
+                        ),
+                        const TextSpan(
+                          text: 'Pro',
+                          style: TextStyle(color: PremiumBrand.accent),
+                        ),
+                      ],
+                    ),
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
                   ),
-                  textDirection: TextDirection.ltr,
-                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
-                ),
-                Text(
-                  'TIPSTOPNETWORK',
-                  textDirection: TextDirection.ltr,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.5,
+                  Text(
+                    'TIPSTOPNETWORK',
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
           const AppVersionLabel(),
         ],
       );

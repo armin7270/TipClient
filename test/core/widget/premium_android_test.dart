@@ -49,6 +49,59 @@ void main() {
     expect(selected, 2);
   });
 
+  test('halo law maps states to red, amber and green', () {
+    expect(PremiumHalo.colorOf(PremiumHaloState.disconnected), const Color(0xFFEF4444));
+    expect(PremiumHalo.colorOf(PremiumHaloState.connecting), const Color(0xFFF59E0B));
+    expect(PremiumHalo.colorOf(PremiumHaloState.connected), const Color(0xFF22C55E));
+    expect(PremiumHalo.connectingPeriod, const Duration(milliseconds: 1250));
+    expect(PremiumHalo.connectedPulsePeriod, const Duration(milliseconds: 2400));
+  });
+
+  testWidgets('connect halo renders every state in light and dark', (tester) async {
+    for (final brightness in Brightness.values) {
+      for (final state in PremiumHaloState.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            home: Scaffold(
+              body: Center(
+                child: SizedBox.square(dimension: 208, child: PremiumConnectHalo(state: state)),
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(ValueKey('premium-connect-halo-${state.name}')), findsOneWidget);
+      }
+    }
+  });
+
+  testWidgets('brand header keeps full wordmark and vivid TipPro in narrow RTL', (tester) async {
+    for (final brightness in Brightness.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          home: const Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              body: Row(
+                children: [
+                  SizedBox.square(dimension: 43),
+                  SizedBox(width: 8),
+                  Expanded(child: PremiumBrandHeaderText()),
+                  SizedBox(width: 36),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.textContaining('TipsTop'), findsOneWidget);
+      expect(find.byType(Text), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('premium glass card keeps its child tappable', (tester) async {
     var tapped = false;
     await tester.pumpWidget(

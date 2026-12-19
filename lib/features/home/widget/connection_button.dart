@@ -519,6 +519,26 @@ class _ConnectionButton extends HookWidget {
                           ),
                         ),
                       ),
+                      if (premiumAndroidEnabled())
+                        Positioned(
+                          left: -30,
+                          top: -30,
+                          right: -30,
+                          bottom: -30,
+                          child: IgnorePointer(
+                            child: PremiumConnectHalo(
+                              state: switch (look) {
+                                _Look.connected => PremiumHaloState.connected,
+                                _Look.connecting ||
+                                _Look.waiting ||
+                                _Look.hotReloading ||
+                                _Look.disconnecting ||
+                                _Look.noProxies => PremiumHaloState.connecting,
+                                _ => PremiumHaloState.disconnected,
+                              },
+                            ),
+                          ),
+                        ),
                       if (premiumUiEnabled())
                         Positioned.fill(
                           child: IgnorePointer(
@@ -533,9 +553,10 @@ class _ConnectionButton extends HookWidget {
                                     _Look.hotReloading ||
                                     _Look.disconnecting => PremiumBrand.amber.withValues(alpha: .95),
                                     _Look.failed => theme.colorScheme.error.withValues(alpha: .95),
-                                    _ => premiumWindowsEnabled()
-                                        ? PremiumBrand.red.withValues(alpha: .92)
-                                        : PremiumBrand.orange.withValues(alpha: .92),
+                                    _ =>
+                                      premiumWindowsEnabled()
+                                          ? PremiumBrand.red.withValues(alpha: .92)
+                                          : PremiumBrand.orange.withValues(alpha: .92),
                                   },
                                   width: 4,
                                 ),
@@ -920,7 +941,6 @@ class _ChainBadge extends StatelessWidget {
   }
 }
 
-
 /// Windows halo law around the disc: disconnected a clean calm red ring,
 /// connecting a rotating amber arc, connected a soft green ring with a
 /// gentle pulse. Colour follows the real core status only.
@@ -931,12 +951,7 @@ class _PremiumHaloRing extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final connecting = const {
-      _Look.connecting,
-      _Look.waiting,
-      _Look.hotReloading,
-      _Look.disconnecting,
-    }.contains(look);
+    final connecting = const {_Look.connecting, _Look.waiting, _Look.hotReloading, _Look.disconnecting}.contains(look);
     final connected = look == _Look.connected;
     final controller = useAnimationController(
       duration: connecting ? const Duration(milliseconds: 1400) : const Duration(milliseconds: 2600),
@@ -956,12 +971,7 @@ class _PremiumHaloRing extends HookWidget {
     return AnimatedBuilder(
       animation: controller,
       builder: (context, _) => CustomPaint(
-        painter: _HaloPainter(
-          color: color,
-          progress: controller.value,
-          rotating: connecting,
-          pulsing: connected,
-        ),
+        painter: _HaloPainter(color: color, progress: controller.value, rotating: connecting, pulsing: connected),
       ),
     );
   }

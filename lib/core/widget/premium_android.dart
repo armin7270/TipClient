@@ -35,6 +35,158 @@ abstract final class PremiumBrand {
   static const red = Color(0xFFFF3344);
 }
 
+/// Connect-button halo states (Armin, 2026-12-20): disconnected is a clean
+/// calm red halo, connecting a rotating amber ring, connected a soft luminous
+/// green halo with a gentle pulse. Green is only ever passed for the real
+/// connected state reported by the core.
+enum PremiumHaloState { disconnected, connecting, connected }
+
+abstract final class PremiumHalo {
+  static const red = Color(0xFFEF4444);
+  static const amber = Color(0xFFF59E0B);
+  static const amberLight = Color(0xFFFDE68A);
+  static const green = Color(0xFF22C55E);
+  static const connectingPeriod = Duration(milliseconds: 1250);
+  static const connectedPulsePeriod = Duration(milliseconds: 2400);
+
+  static Color colorOf(PremiumHaloState state) => switch (state) {
+    PremiumHaloState.disconnected => red,
+    PremiumHaloState.connecting => amber,
+    PremiumHaloState.connected => green,
+  };
+}
+
+/// The halo itself, drawn round the connect disc. Sized by its parent; the
+/// disc occupies the middle ~72% and the halo ring sits just outside it.
+class PremiumConnectHalo extends StatefulWidget {
+  const PremiumConnectHalo({super.key, required this.state});
+  final PremiumHaloState state;
+
+  @override
+  State<PremiumConnectHalo> createState() => _PremiumConnectHaloState();
+}
+
+class _PremiumConnectHaloState extends State<PremiumConnectHalo> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(vsync: this);
+
+  void _sync() {
+    _controller.stop();
+    switch (widget.state) {
+      case PremiumHaloState.connecting:
+        _controller
+          ..duration = PremiumHalo.connectingPeriod
+          ..repeat();
+      case PremiumHaloState.connected:
+        _controller
+          ..duration = PremiumHalo.connectedPulsePeriod ~/ 2
+          ..repeat(reverse: true);
+      case PremiumHaloState.disconnected:
+        _controller.value = 0;
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(PremiumConnectHalo old) {
+    super.didUpdateWidget(old);
+    if (old.state != widget.state) _sync();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) => CustomPaint(
+        key: ValueKey('premium-connect-halo-${widget.state.name}'),
+        painter: _PremiumHaloPainter(state: widget.state, phase: still ? 0 : _controller.value),
+        size: Size.infinite,
+      ),
+    );
+  }
+}
+
+class _PremiumHaloPainter extends CustomPainter {
+  const _PremiumHaloPainter({required this.state, required this.phase});
+  final PremiumHaloState state;
+  final double phase;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2;
+    switch (state) {
+      case PremiumHaloState.disconnected:
+        _glow(canvas, center, radius, PremiumHalo.red, scale: 1, opacity: 1);
+      case PremiumHaloState.connected:
+        final eased = Curves.easeInOut.transform(phase);
+        _glow(canvas, center, radius, PremiumHalo.green, scale: .97 + .08 * eased, opacity: .78 + .22 * eased);
+      case PremiumHaloState.connecting:
+        canvas
+          ..save()
+          ..translate(center.dx, center.dy)
+          ..rotate(phase * 2 * math.pi);
+        final ring = Rect.fromCircle(center: Offset.zero, radius: radius * .80);
+        final paint = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = radius * .16
+          ..strokeCap = StrokeCap.round
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3)
+          ..shader = const SweepGradient(
+            colors: [
+              Colors.transparent,
+              Color(0x1AF59E0B),
+              PremiumHalo.amber,
+              PremiumHalo.amberLight,
+              Colors.transparent,
+              Colors.transparent,
+            ],
+            stops: [0, .30, .48, .57, .73, 1],
+          ).createShader(ring);
+        canvas
+          ..drawArc(ring, 0, 2 * math.pi, false, paint)
+          ..restore();
+    }
+  }
+
+  void _glow(
+    Canvas canvas,
+    Offset center,
+    double radius,
+    Color color, {
+    required double scale,
+    required double opacity,
+  }) {
+    final rect = Rect.fromCircle(center: center, radius: radius * scale);
+    final paint = Paint()
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7)
+      ..shader = RadialGradient(
+        colors: [
+          Colors.transparent,
+          color.withValues(alpha: .16 * opacity),
+          color.withValues(alpha: .40 * opacity),
+          Colors.transparent,
+        ],
+        stops: const [.52, .66, .76, .88],
+      ).createShader(rect);
+    canvas.drawCircle(center, radius * scale, paint);
+  }
+
+  @override
+  bool shouldRepaint(_PremiumHaloPainter old) => old.state != state || old.phase != phase;
+}
+
 List<BoxShadow> premiumShadows(BuildContext context, {bool large = false}) {
   final dark = Theme.of(context).brightness == Brightness.dark;
   final base = dark ? Colors.black : const Color(0xFF0E2A5A);
@@ -262,6 +414,67 @@ class PremiumBrandMark extends StatelessWidget {
       child: SizedBox.square(
         dimension: size,
         child: Padding(padding: EdgeInsets.all(size * .11), child: Assets.images.logo.svg()),
+      ),
+    );
+  }
+}
+
+/// Brand header text (Armin, 2026-12-20): TipsTopNetwork is the main
+/// wordmark and always fully visible — it scales down instead of truncating
+/// or overlapping the logo — with TipPro underneath in vivid orange/blue.
+class PremiumBrandHeaderText extends StatelessWidget {
+  const PremiumBrandHeaderText({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'TipsTop',
+                    style: TextStyle(color: theme.colorScheme.onSurface),
+                  ),
+                  TextSpan(
+                    text: 'Network',
+                    style: TextStyle(color: dark ? PremiumBrand.cyan : PremiumBrand.accent),
+                  ),
+                ],
+              ),
+              maxLines: 1,
+              softWrap: false,
+              style: const TextStyle(fontSize: 21, height: 1, fontWeight: FontWeight.w800, letterSpacing: -.4),
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: 'Tip',
+                  style: TextStyle(color: dark ? const Color(0xFFFFB25E) : PremiumBrand.orange),
+                ),
+                TextSpan(
+                  text: 'Pro',
+                  style: TextStyle(color: dark ? const Color(0xFF5EC8FF) : PremiumBrand.accent),
+                ),
+              ],
+            ),
+            maxLines: 1,
+            softWrap: false,
+            style: const TextStyle(fontSize: 13.5, height: 1, fontWeight: FontWeight.w800, letterSpacing: .2),
+          ),
+        ],
       ),
     );
   }
