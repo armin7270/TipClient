@@ -147,8 +147,9 @@ interface PlatformInterfaceWrapper : PlatformInterface {
 
     override fun underNetworkExtension(): Boolean = false
 
-    // sing-box refuses `loopback_address` in Apple App Store builds; never one on Android
-    override fun underAppStore(): Boolean = false
+    // sing-box refuses `loopback_address` in Apple App Store builds; never one on Android.
+    // Not an override on the pinned 6.0.0 core, whose interface has no such method.
+    fun underAppStore(): Boolean = false
 
     override fun includeAllNetworks(): Boolean = false
 
