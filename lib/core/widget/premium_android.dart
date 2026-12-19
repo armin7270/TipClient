@@ -9,6 +9,22 @@ import 'package:material_ui/material_ui.dart';
 /// Windows layout and behaviour stay exactly as they were.
 bool premiumAndroidEnabled({bool? override}) => override ?? PlatformUtils.isAndroid;
 
+/// The approved premium desktop design, gated to Windows so the Android
+/// layout and behaviour stay exactly as they were.
+bool premiumWindowsEnabled({bool? override}) => override ?? PlatformUtils.isWindows;
+
+/// Either premium surface (Android phone or Windows desktop).
+bool premiumUiEnabled() => premiumAndroidEnabled() || premiumWindowsEnabled();
+
+/// Connect-disc halo law (Armin, 2026-12-20): disconnected a clean calm red
+/// halo, connecting a rotating amber halo, connected a soft green glow.
+/// Green is only ever passed in for the real connected state.
+Color premiumHaloColor({required bool connected, required bool connecting, required bool failed}) {
+  if (connected) return PremiumBrand.darkGreen;
+  if (connecting) return PremiumBrand.amber;
+  return PremiumBrand.red;
+}
+
 abstract final class PremiumBrand {
   static const accent = Color(0xFF2196F3);
   static const cyan = Color(0xFF22D3EE);
@@ -16,6 +32,7 @@ abstract final class PremiumBrand {
   static const amber = Color(0xFFF59E0B);
   static const green = Color(0xFF16A34A);
   static const darkGreen = Color(0xFF22C55E);
+  static const red = Color(0xFFFF3344);
 }
 
 List<BoxShadow> premiumShadows(BuildContext context, {bool large = false}) {

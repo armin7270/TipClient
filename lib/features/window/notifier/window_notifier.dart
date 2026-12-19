@@ -14,7 +14,9 @@ import 'package:window_manager/window_manager.dart';
 part 'window_notifier.g.dart';
 
 const minimumWindowSize = Size(368, 568);
-const defaultWindowSize = Size(868, 668);
+/// Windows opens at the premium dashboard size from the approved preview;
+/// a saved size still wins for existing installs.
+final defaultWindowSize = PlatformUtils.isWindows ? const Size(1280, 860) : const Size(868, 668);
 
 @Riverpod(keepAlive: true)
 class WindowNotifier extends _$WindowNotifier with AppLogger {

@@ -1,7 +1,7 @@
 # TipPro Android premium design
 
 The approved TipsTopNetwork premium preview is implemented only on Android.
-Windows keeps its previous layout, component theme and release assets.
+Windows has its own premium desktop design (see windows-premium-design.md), gated separately.
 
 ## Surfaces
 

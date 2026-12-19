@@ -7,6 +7,7 @@ import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
+import 'package:hiddify/features/home/widget/desktop_dashboard.dart';
 import 'package:hiddify/features/home/widget/local_proxy_hint.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
@@ -27,8 +28,13 @@ class HomePage extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     // final hasAnyProfile = ref.watch(hasAnyProfileProvider);
     final activeProfile = ref.watch(activeProfileProvider);
-    final premium = premiumAndroidEnabled();
+    final premium = premiumUiEnabled();
 
+    // Windows premium dashboard at desktop widths; narrower windows keep
+    // the existing home layout with the premium theme.
+    if (premiumWindowsEnabled() && MediaQuery.sizeOf(context).width >= 1100) {
+      return const Scaffold(body: DesktopDashboard());
+    }
     return Scaffold(
       appBar: AppBar(
         // leading: (RootScaffold.stateKey.currentState?.hasDrawer ?? false) && showDrawerButton(context)
@@ -285,7 +291,7 @@ class HomeTitle extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
-    if (premiumAndroidEnabled()) {
+    if (premiumUiEnabled()) {
       final theme = Theme.of(context);
       return Row(
         children: [

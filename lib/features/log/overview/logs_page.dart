@@ -6,9 +6,11 @@ import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/log/model/log_level.dart' as engine;
 import 'package:hiddify/features/log/overview/logs_overview_notifier.dart';
+import 'package:hiddify/features/log/overview/logs_overview_state.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -128,7 +130,23 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
       ),
       // The controls sit under the list, next to the newest line rather than
       // the oldest one, which is the end everybody watches.
-      body: Column(
+      body: premiumWindowsEnabled()
+          ? PremiumBackground(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(28, 20, 28, 20),
+                child: PremiumGlassCard(
+                  radius: 24,
+                  padding: EdgeInsets.zero,
+                  child: _logsBody(t, state, notifier),
+                ),
+              ),
+            )
+          : _logsBody(t, state, notifier),
+    );
+  }
+
+  Widget _logsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
+    return Column(
         children: [
           Expanded(
             child: _LogList(logs: state.logs, controller: _scroll),
@@ -156,8 +174,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
             ),
           ),
         ],
-      ),
-    );
+      );
   }
 }
 

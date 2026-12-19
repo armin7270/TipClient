@@ -175,9 +175,9 @@ class SettingsPage extends HookConsumerWidget {
         ],
       ),
       body: PremiumBackground(
-        child: ListView(
-          padding: EdgeInsets.only(bottom: premiumAndroidEnabled() ? 116 : 0),
-          children: [
+        child: Builder(
+          builder: (context) {
+            final sections = <Widget>[
             // TipCard(message: t.settings.experimentalMsg),
             SettingsSection(
               title: t.pages.settings.general.title,
@@ -266,7 +266,33 @@ class SettingsPage extends HookConsumerWidget {
                 namedLocation: context.namedLocation('about'),
               ),
             ],
-          ],
+            ];
+            // Windows premium: settings sections in a two-column grid.
+            if (premiumWindowsEnabled() && MediaQuery.sizeOf(context).width >= 1000) {
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(28, 24, 28, 32),
+                children: [
+                  Text(
+                    t.pages.settings.title,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
+                  ),
+                  const Gap(18),
+                  Wrap(
+                    spacing: 18,
+                    runSpacing: 6,
+                    children: [
+                      for (final section in sections)
+                        SizedBox(width: (MediaQuery.sizeOf(context).width - 264 - 56 - 18) / 2, child: section),
+                    ],
+                  ),
+                ],
+              );
+            }
+            return ListView(
+              padding: EdgeInsets.only(bottom: premiumUiEnabled() ? 116 : 0),
+              children: sections,
+            );
+          },
         ),
       ),
     );
@@ -322,7 +348,7 @@ class SettingsSection extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tile = ListTile(
-      leading: premiumAndroidEnabled()
+      leading: premiumUiEnabled()
           ? DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(13),
@@ -332,12 +358,12 @@ class SettingsSection extends HookConsumerWidget {
               child: SizedBox.square(dimension: 38, child: Icon(icon, color: Colors.white, size: 20)),
             )
           : Icon(icon),
-      title: Text(title, style: premiumAndroidEnabled() ? const TextStyle(fontWeight: FontWeight.w700) : null),
+      title: Text(title, style: premiumUiEnabled() ? const TextStyle(fontWeight: FontWeight.w700) : null),
       subtitle: subtitle,
       trailing: trailing ?? const Icon(Icons.chevron_right_rounded),
       onTap: onTap ?? () => context.go(namedLocation!),
     );
-    if (!premiumAndroidEnabled()) return tile;
+    if (!premiumUiEnabled()) return tile;
     return PremiumGlassCard(
       margin: const EdgeInsets.fromLTRB(20, 5, 20, 5),
       padding: EdgeInsets.zero,

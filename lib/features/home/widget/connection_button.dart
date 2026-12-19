@@ -153,7 +153,7 @@ class ConnectionButton extends HookConsumerWidget {
         _Look.connecting ||
         _Look.waiting ||
         _Look.hotReloading ||
-        _Look.disconnecting => premiumAndroidEnabled() ? PremiumBrand.amber : const Color(0xFF455FE9),
+        _Look.disconnecting => premiumUiEnabled() ? PremiumBrand.amber : const Color(0xFF455FE9),
         _ => buttonTheme.idleColor!,
       },
       image: switch (look) {
@@ -519,7 +519,7 @@ class _ConnectionButton extends HookWidget {
                           ),
                         ),
                       ),
-                      if (premiumAndroidEnabled())
+                      if (premiumUiEnabled())
                         Positioned.fill(
                           child: IgnorePointer(
                             child: DecoratedBox(
@@ -533,11 +533,28 @@ class _ConnectionButton extends HookWidget {
                                     _Look.hotReloading ||
                                     _Look.disconnecting => PremiumBrand.amber.withValues(alpha: .95),
                                     _Look.failed => theme.colorScheme.error.withValues(alpha: .95),
-                                    _ => PremiumBrand.orange.withValues(alpha: .92),
+                                    _ => premiumWindowsEnabled()
+                                        ? PremiumBrand.red.withValues(alpha: .92)
+                                        : PremiumBrand.orange.withValues(alpha: .92),
                                   },
                                   width: 4,
                                 ),
                                 boxShadow: [
+                                  if (premiumWindowsEnabled())
+                                    BoxShadow(
+                                      color: premiumHaloColor(
+                                        connected: look == _Look.connected,
+                                        connecting: const {
+                                          _Look.connecting,
+                                          _Look.waiting,
+                                          _Look.hotReloading,
+                                          _Look.disconnecting,
+                                        }.contains(look),
+                                        failed: look == _Look.failed,
+                                      ).withValues(alpha: .42),
+                                      blurRadius: 52,
+                                      spreadRadius: 6,
+                                    ),
                                   BoxShadow(
                                     color: PremiumBrand.accent.withValues(alpha: .48),
                                     blurRadius: 42,
@@ -564,6 +581,14 @@ class _ConnectionButton extends HookWidget {
                               ),
                             ),
                           ),
+                        ),
+                      if (premiumWindowsEnabled())
+                        Positioned(
+                          left: -12,
+                          top: -12,
+                          right: -12,
+                          bottom: -12,
+                          child: IgnorePointer(child: _PremiumHaloRing(look: look)),
                         ),
                       // the ink only tints the face a little: a solid hover or focus color would hide the logo
                       Listener(
@@ -656,7 +681,7 @@ class _ConnectionButton extends HookWidget {
           children: [
             AnimatedText(
               label,
-              style: premiumAndroidEnabled()
+              style: premiumUiEnabled()
                   ? theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                       color: switch (look) {
@@ -893,4 +918,98 @@ class _ChainBadge extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Windows halo law around the disc: disconnected a clean calm red ring,
+/// connecting a rotating amber arc, connected a soft green ring with a
+/// gentle pulse. Colour follows the real core status only.
+class _PremiumHaloRing extends HookWidget {
+  const _PremiumHaloRing({required this.look});
+
+  final _Look look;
+
+  @override
+  Widget build(BuildContext context) {
+    final connecting = const {
+      _Look.connecting,
+      _Look.waiting,
+      _Look.hotReloading,
+      _Look.disconnecting,
+    }.contains(look);
+    final connected = look == _Look.connected;
+    final controller = useAnimationController(
+      duration: connecting ? const Duration(milliseconds: 1400) : const Duration(milliseconds: 2600),
+    );
+    useEffect(() {
+      if (connecting) {
+        controller.repeat();
+      } else if (connected) {
+        controller.repeat(reverse: true);
+      } else {
+        controller.stop();
+        controller.value = 0;
+      }
+      return null;
+    }, [connecting, connected]);
+    final color = premiumHaloColor(connected: connected, connecting: connecting, failed: look == _Look.failed);
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) => CustomPaint(
+        painter: _HaloPainter(
+          color: color,
+          progress: controller.value,
+          rotating: connecting,
+          pulsing: connected,
+        ),
+      ),
+    );
+  }
+}
+
+class _HaloPainter extends CustomPainter {
+  const _HaloPainter({required this.color, required this.progress, required this.rotating, required this.pulsing});
+
+  final Color color;
+  final double progress;
+  final bool rotating;
+  final bool pulsing;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.width / 2 - 4;
+    final glow = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = pulsing ? 7 + progress * 5 : 8
+      ..color = color.withValues(alpha: pulsing ? .16 + progress * .14 : .18)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
+    canvas.drawCircle(center, radius, glow);
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 3;
+    if (rotating) {
+      ring.color = color.withValues(alpha: .25);
+      canvas.drawCircle(center, radius, ring);
+      ring.color = color;
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        -math.pi / 2 + progress * math.pi * 2,
+        math.pi * 1.35,
+        false,
+        ring,
+      );
+    } else {
+      ring.color = color.withValues(alpha: pulsing ? .65 + progress * .3 : .85);
+      canvas.drawCircle(center, radius, ring);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HaloPainter oldDelegate) =>
+      oldDelegate.color != color ||
+      oldDelegate.progress != progress ||
+      oldDelegate.rotating != rotating ||
+      oldDelegate.pulsing != pulsing;
 }

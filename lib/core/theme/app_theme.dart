@@ -95,7 +95,7 @@ class AppTheme {
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
     );
-    return premiumAndroidEnabled() ? _premiumAndroidTheme(base) : base;
+    return premiumUiEnabled() ? _premiumAndroidTheme(base) : base;
   }
 
   ThemeData darkTheme(ColorScheme? darkColorScheme) {
@@ -107,11 +107,12 @@ class AppTheme {
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.dark},
     );
-    return premiumAndroidEnabled() ? _premiumAndroidTheme(base) : base;
+    return premiumUiEnabled() ? _premiumAndroidTheme(base) : base;
   }
 
   /// Raised, glossy component language from the approved Android preview.
-  /// Applied only on Android; desktop keeps the previous component theme.
+  /// Applied on Android and on the Windows desktop; other desktops keep
+  /// the previous component theme.
   ThemeData _premiumAndroidTheme(ThemeData base) {
     final scheme = base.colorScheme;
     final dark = base.brightness == Brightness.dark;

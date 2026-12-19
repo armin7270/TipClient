@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/directories/directories_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/model/app_info_entity.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/model/failures.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
@@ -10,6 +11,7 @@ import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/adaptive_icon.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
+import 'package:hiddify/core/widget/premium_desktop.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
 import 'package:hiddify/gen/assets.gen.dart';
@@ -99,17 +101,27 @@ class AboutPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: CustomScrollView(
+      body: premiumWindowsEnabled() ? PremiumBackground(child: _aboutBody(context, ref, t, appInfo, conditionalTiles)) : _aboutBody(context, ref, t, appInfo, conditionalTiles),
+    );
+  }
+
+  Widget _aboutBody(BuildContext context, WidgetRef ref, Translations t, AppInfoEntity appInfo, List<Widget> conditionalTiles) {
+    return CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: premiumAndroidEnabled()
+              child: premiumUiEnabled()
                   ? PremiumGlassCard(
                       padding: const EdgeInsets.all(22),
                       child: Column(
                         children: [
-                          const PremiumBrandMark(size: 82),
+                          if (premiumWindowsEnabled()) ...[
+                            const PremiumBrandHeader(),
+                            const Gap(14),
+                          ] else ...[
+                            const PremiumBrandMark(size: 82),
+                          ],
                           const Gap(12),
                           Text.rich(
                             TextSpan(
@@ -222,7 +234,6 @@ class AboutPage extends HookConsumerWidget {
             ]),
           ),
         ],
-      ),
-    );
+      );
   }
 }

@@ -7,6 +7,7 @@ import 'package:hiddify/core/router/adaptive_layout/shell_route_action.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
+import 'package:hiddify/core/widget/premium_desktop.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -96,6 +97,13 @@ class MyAdaptiveLayout extends HookConsumerWidget {
           child: Scaffold(
             body: isMobileBreakpoint
                 ? navigationShell
+                : premiumWindowsEnabled()
+                ? Row(
+                    children: [
+                      FocusScope(node: navScopeNode, child: _premiumSidebar(context, t)),
+                      Expanded(child: Semantics(container: true, child: navigationShell)),
+                    ],
+                  )
                 : Row(
                     children: [
                       FocusScope(
@@ -147,6 +155,42 @@ class MyAdaptiveLayout extends HookConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// Windows premium sidebar. Servers is the proxies page nested under the
+  /// home branch, so it is selected by location, not by branch index.
+  Widget _premiumSidebar(BuildContext context, Translations t) {
+    final path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
+    final branch = getNameOfBranch(isMobileBreakpoint, showProfilesAction, navigationShell.currentIndex);
+    final selectedId = path.startsWith('/home/proxies') ? 'servers' : branch;
+    return PremiumDesktopSidebar(
+      selectedId: selectedId,
+      destinations: [
+        PremiumSidebarDestination(id: 'home', icon: Icons.home_rounded, label: t.pages.home.title),
+        PremiumSidebarDestination(id: 'servers', icon: Icons.dns_rounded, label: t.pages.home.desktop.servers),
+        if (showProfilesAction)
+          PremiumSidebarDestination(
+            id: 'profiles',
+            icon: Icons.person_rounded,
+            label: t.pages.home.desktop.profileSubscription,
+          ),
+        PremiumSidebarDestination(id: 'settings', icon: Icons.settings_rounded, label: t.pages.settings.title),
+        PremiumSidebarDestination(id: 'logs', icon: Icons.terminal_rounded, label: t.pages.logs.title),
+        PremiumSidebarDestination(id: 'about', icon: Icons.info_rounded, label: t.pages.about.title),
+      ],
+      onSelected: (id) {
+        if (id == 'servers') {
+          context.goNamed('proxies');
+          return;
+        }
+        if (id == 'home') {
+          context.goNamed('home');
+          return;
+        }
+        final index = getIndexOfBranch(isMobileBreakpoint, showProfilesAction, id);
+        if (index >= 0) _onTap(context, index);
+      },
     );
   }
 

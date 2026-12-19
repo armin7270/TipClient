@@ -5,6 +5,8 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/adaptive_icon.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
+import 'package:hiddify/core/widget/premium_desktop.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/proxy/keep_top/keep_top_widgets.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
@@ -84,13 +86,24 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           ),
         ],
       ),
-      body: proxies.when(
+      body: premiumWindowsEnabled() ? PremiumBackground(child: _body(context, ref, t, proxies, showResting)) : _body(context, ref, t, proxies, showResting),
+    );
+  }
+
+  Widget _body(BuildContext context, WidgetRef ref, Translations t, AsyncValue<OutboundGroup?> proxies, bool showResting) {
+    return proxies.when(
         data: (group) => group != null
             ? LayoutBuilder(
                 builder: (context, constraints) {
                   final width = constraints.maxWidth;
+                  // Windows premium: one premium table row per server.
+                  final desktopPremium = premiumWindowsEnabled() && width >= 760;
                   // columns wide enough for a proxy's name: two on a usual window, more only when wider
-                  final crossAxisCount = PlatformUtils.isMobile && width < 600 ? 1 : max(1, (width / 420).floor());
+                  final crossAxisCount = desktopPremium
+                      ? 1
+                      : PlatformUtils.isMobile && width < 600
+                      ? 1
+                      : max(1, (width / 420).floor());
                   // the proxies in use, then, folded, the ones keep top left at rest
                   final inUse = group.items.where((e) => !e.resting).toList();
                   final resting = group.items.where((e) => e.resting).toList();
@@ -103,10 +116,25 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                     itemCount: items.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: crossAxisCount,
-                      mainAxisExtent: 72,
+                      mainAxisExtent: desktopPremium ? 92 : 72,
                     ),
                     itemBuilder: (context, index) {
                       final proxy = items[index];
+                      if (desktopPremium) {
+                        return Padding(
+                          padding: const EdgeInsets.fromLTRB(28, 5, 28, 5),
+                          child: _DesktopProxyRow(
+                            proxy: proxy,
+                            key: ValueKey(proxy.tag),
+                            selected: group.selected == proxy.tag,
+                            onTap: () async {
+                              await ref
+                                  .read(proxiesOverviewNotifierProvider.notifier)
+                                  .changeProxy(group.tag, proxy.tag);
+                            },
+                          ),
+                        );
+                      }
                       return ProxyTile(
                         proxy,
                         // a row keeps its own proxy when the list re-sorts, so a pop plays only on arrival
@@ -143,6 +171,50 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                   );
                   return CustomScrollView(
                     slivers: [
+                      if (desktopPremium)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(28, 24, 28, 6),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            t.pages.home.desktop.servers,
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
+                                          ),
+                                          const Gap(4),
+                                          Text(
+                                            t.pages.home.desktop.serversSubtitle,
+                                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    OutlinedButton.icon(
+                                      onPressed: () async =>
+                                          await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(group.tag),
+                                      icon: const Icon(Icons.bolt_rounded, size: 18),
+                                      label: Text(t.pages.proxies.testDelay),
+                                    ),
+                                  ],
+                                ),
+                                const Gap(18),
+                                _DesktopTableHeader(t: t),
+                              ],
+                            ),
+                          ),
+                        ),
                       // the main group and, beside it, the group of each routing rule's proxy filter
                       if (groups.length > 1)
                         SliverToBoxAdapter(
@@ -204,8 +276,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           ),
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-      ),
-    );
+      );
   }
 }
 
@@ -352,6 +423,218 @@ class _ProxiesMenu extends ConsumerWidget {
         icon: Icon(AdaptiveIcon(context).more),
         tooltip: MaterialLocalizations.of(context).showMenuTooltip,
         onPressed: () => controller.isOpen ? controller.close() : controller.open(),
+      ),
+    );
+  }
+}
+
+/// Column labels over the Windows premium server table.
+class _DesktopTableHeader extends StatelessWidget {
+  const _DesktopTableHeader({required this.t});
+
+  final Translations t;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelMedium?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      fontWeight: FontWeight.w700,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          const SizedBox(width: 62),
+          Expanded(flex: 4, child: Text(t.pages.home.desktop.serverName, style: style)),
+          Expanded(flex: 2, child: Text(t.pages.home.desktop.location, style: style)),
+          Expanded(flex: 3, child: Text(t.pages.home.desktop.protocol, style: style)),
+          SizedBox(width: 118, child: Text(t.pages.home.desktop.ping, style: style)),
+          SizedBox(width: 108, child: Text(t.pages.home.desktop.status, style: style)),
+          const SizedBox(width: 104),
+        ],
+      ),
+    );
+  }
+}
+
+/// One premium desktop server row: location medallion, glossy protocol
+/// badge, ping pill with signal bars, hover lift, and a gradient border
+/// with a check medallion when selected. Tap selects, long-press opens the
+/// existing proxy info, tapping the ping tests this server.
+class _DesktopProxyRow extends HookConsumerWidget {
+  const _DesktopProxyRow({super.key, required this.proxy, required this.selected, required this.onTap});
+
+  final OutboundInfo proxy;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final theme = Theme.of(context);
+    final code = proxy.ipinfo.countryCode.isNotEmpty ? proxy.ipinfo.countryCode : proxy.serverIpinfo.countryCode;
+    final location = [
+      if (proxy.ipinfo.city.isNotEmpty) proxy.ipinfo.city,
+      if (proxy.ipinfo.region.isNotEmpty && proxy.ipinfo.region != proxy.ipinfo.city) proxy.ipinfo.region,
+      if (code.isNotEmpty) code.toUpperCase(),
+    ].join(' · ');
+    final ready = proxy.rowState == ProxyRowState.ready;
+    final statusColor = ready
+        ? const Color(0xFF16A34A)
+        : proxy.rowState == ProxyRowState.failed || proxy.rowState == ProxyRowState.pingFailed
+        ? PremiumBrand.red
+        : PremiumBrand.amber;
+
+    return PremiumHoverLift(
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: selected
+                    ? [PremiumBrand.cyan.withValues(alpha: .18), PremiumBrand.accent.withValues(alpha: .08)]
+                    : [
+                        theme.colorScheme.surface.withValues(alpha: .88),
+                        theme.colorScheme.surface.withValues(alpha: .58),
+                      ],
+              ),
+              border: Border.all(
+                color: selected ? PremiumBrand.cyan.withValues(alpha: .7) : theme.colorScheme.outlineVariant,
+                width: selected ? 1.6 : 1,
+              ),
+              boxShadow: premiumShadows(context),
+            ),
+            child: Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(22),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onTap,
+                onLongPress: () async =>
+                    await ref.read(dialogNotifierProvider.notifier).showProxyInfo(outboundInfo: proxy),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Row(
+                    children: [
+                      PremiumLocationMedallion(code: code, size: 50),
+                      const Gap(12),
+                      Expanded(
+                        flex: 4,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              proxy.displayName(t),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                            ),
+                            if (proxy.isGroup)
+                              Text(
+                                proxy.groupNowDisplay(t),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          location.isEmpty ? '—' : location,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 3,
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: PremiumProtocolBadge(type: proxy.typeWithoutStatus),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 118,
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(999),
+                            onTap: () => ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(proxy.tag),
+                            child: PremiumPingPill(delay: proxy.urlTestDelay),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 108,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(color: statusColor, shape: BoxShape.circle),
+                            ),
+                            const Gap(7),
+                            Flexible(
+                              child: Text(
+                                selected
+                                    ? t.pages.home.desktop.selected
+                                    : ready
+                                    ? t.pages.home.desktop.ready
+                                    : t.pages.home.desktop.status,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(
+                        width: 104,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(999),
+                            gradient: selected
+                                ? const LinearGradient(colors: [Color(0xFF4ADE80), Color(0xFF16A34A)])
+                                : LinearGradient(
+                                    colors: [
+                                      PremiumBrand.accent.withValues(alpha: .14),
+                                      PremiumBrand.accent.withValues(alpha: .06),
+                                    ],
+                                  ),
+                            border: Border.all(
+                              color: selected ? Colors.transparent : PremiumBrand.accent.withValues(alpha: .4),
+                            ),
+                          ),
+                          child: Text(
+                            selected ? t.pages.home.desktop.selected : t.pages.home.desktop.select,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 12.5,
+                              color: selected ? Colors.white : PremiumBrand.accent,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (selected) const PositionedDirectional(top: -9, start: 16, child: PremiumCheckMedallion()),
+        ],
       ),
     );
   }
