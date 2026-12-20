@@ -205,8 +205,12 @@ class SettingsPage extends HookConsumerWidget {
               ),
               const KillSwitchSection(),
               // Direct apps (Armin, 2026-12-20): picked apps bypass the VPN.
-              // Android only — the picker is the Android VPN app list.
+              // Android uses the VPN app list; Windows picks exe programs.
               if (PlatformUtils.isAndroid) const DirectAppsSection(),
+              if (PlatformUtils.isWindows) const WindowsDirectAppsSection(),
+              // Chain (WARP / Psiphon) must be reachable in the premium
+              // desktop: its section exists but was not listed.
+              if (premiumWindowsEnabled()) const ChainSection(),
               SettingsSection(
                 title: t.pages.settings.autoSelect.title,
                 icon: Icons.auto_awesome_rounded,
@@ -342,6 +346,26 @@ class DirectAppsSection extends ConsumerWidget {
         }
         if (context.mounted) context.goNamed('appList');
       },
+    );
+  }
+}
+
+/// The direct-apps row in Settings (Windows): picked programs connect
+/// directly, outside the VPN; everything else goes through it. Opens the
+/// Windows picker inside Settings, so the settings nav stays active.
+class WindowsDirectAppsSection extends ConsumerWidget {
+  const WindowsDirectAppsSection({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final abr = t.pages.settings.routing.appBasedRouting;
+    final directCount = ref.watch(ConfigOptions.windowsDirectApps).length;
+    return SettingsSection(
+      title: abr.directTitle,
+      icon: Icons.alt_route_rounded,
+      subtitle: Text(directCount > 0 ? abr.directSubtitleOn(n: directCount) : abr.directSubtitleOff),
+      namedLocation: context.namedLocation('windowsDirectApps'),
     );
   }
 }

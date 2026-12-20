@@ -89,6 +89,20 @@ only when the new options differ from the previous ones and from what was last s
   while connected. While the kill switch blocks traffic (`KillSwitch.block`), direct apps stay
   direct: exclude mode disallows them on the blocking TUN, include mode allows only the proxied
   apps into it (Android forbids mixing the two lists).
+- Windows **Direct apps** (`WindowsDirectAppsSection`, route `settings/direct-apps`) picks exe
+  programs instead: running processes and installed apps are enumerated with Win32 FFI
+  (`lib/features/direct_apps/data/windows_app_enumerator.dart`), any exe can be added by file,
+  and the selection persists as full paths in the `windows-direct-apps` preference (not in
+  `preferences`, like the kill switch: machine paths, and an imported file never opens a direct
+  hole). At connect time `rulesWithDirectApps` puts one managed `process_path` -> direct rule
+  (`builtin:windowsDirectApps`) above the user's rules; the core derives the matching DNS rule
+  (process -> direct DNS) from it, and a profile override cannot drop or replace it
+  (`ConfigOptionRepository.keepOwnDirectAppsRule`). Direct traffic leaves from the core's own
+  sockets, which the kill-switch firewall lets out, so picked apps stay direct with the kill
+  switch on and are cut with everything else if the core dies. TUN mode only; system processes
+  are not selectable; a child process with a different exe is not covered. The premium desktop
+  dashboard also carries Chain, leak test, live connections and direct-apps tiles, and Settings
+  lists the Chain section on Windows.
 - A list setting kept as JSON (`lan-sharing-allowed-ips`, `lan-sharing-trusted-wifi`, with
   `mapFrom: decodeStringList, mapTo: jsonEncode`) does not import from an exported options file,
   whose value is a JSON list, not the stored string: the import skips it. A plain

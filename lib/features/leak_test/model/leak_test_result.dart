@@ -1,4 +1,5 @@
 import 'package:hiddify/core/model/region.dart';
+import 'package:hiddify/features/direct_apps/model/direct_app.dart';
 import 'package:hiddify/features/leak_test/data/region_hints.dart';
 import 'package:hiddify/features/route_rules/notifier/rules_notifier.dart';
 import 'package:hiddify/hiddifycore/generated/v2/config/route_rule.pb.dart';
@@ -215,7 +216,7 @@ class TorrentPeer {
 /// own address, and their internet provider sees which sites they are, however clean the other
 /// checks are.
 class RoutingRisk {
-  const RoutingRisk({this.region, this.rules = const []});
+  const RoutingRisk({this.region, this.rules = const [], this.directApps = 0});
 
   /// The region whose sites go direct; null when none does.
   final Region? region;
@@ -223,7 +224,10 @@ class RoutingRisk {
   /// The names of the user's own enabled rules that go direct, in the list's order.
   final List<String> rules;
 
-  bool get any => region != null || rules.isNotEmpty;
+  /// How many Windows direct apps go around the proxy (the managed rule).
+  final int directApps;
+
+  bool get any => region != null || rules.isNotEmpty || directApps > 0;
 
   LeakVerdict get verdict => any ? LeakVerdict.unsure : LeakVerdict.safe;
 
@@ -247,8 +251,11 @@ class RoutingRisk {
           : null,
       rules: [
         for (final rule in direct)
-          if (BuiltinRule.of(rule) == null) rule.name,
+          if (BuiltinRule.of(rule) == null && rule.name != windowsDirectAppsRuleName) rule.name,
       ],
+      directApps: direct
+          .where((rule) => rule.name == windowsDirectAppsRuleName)
+          .fold(0, (count, rule) => count + rule.processPaths.length),
     );
   }
 

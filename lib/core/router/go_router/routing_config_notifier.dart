@@ -10,6 +10,7 @@ import 'package:hiddify/core/router/go_router/refresh_listenable.dart';
 import 'package:hiddify/features/about/widget/about_page.dart';
 import 'package:hiddify/features/app_based_routing/overview/app_list_page.dart';
 import 'package:hiddify/features/connections/widget/connections_page.dart';
+import 'package:hiddify/features/direct_apps/widget/windows_direct_apps_page.dart';
 import 'package:hiddify/features/filternet/widget/filternet_report_page.dart';
 import 'package:hiddify/features/home/widget/home_page.dart';
 import 'package:hiddify/features/home_widget/home_widget_links.dart';
@@ -354,6 +355,17 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                       path: 'kill-switch',
                       pageBuilder: (_, state) =>
                           customTransition(TransitionType.slide, state.pageKey, const KillSwitchPage()),
+                    ),
+                    // Windows direct apps, inside Settings so the settings
+                    // nav stays active and back returns to the list.
+                    GoRoute(
+                      name: 'windowsDirectApps',
+                      path: 'direct-apps',
+                      pageBuilder: (_, state) => customTransition(
+                        TransitionType.slide,
+                        state.pageKey,
+                        const WindowsDirectAppsPage(),
+                      ),
                     ),
                     GoRoute(
                       name: 'chainOptions',

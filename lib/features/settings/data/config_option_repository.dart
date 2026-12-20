@@ -10,6 +10,7 @@ import 'package:hiddify/core/utils/exception_handler.dart';
 import 'package:hiddify/core/utils/json_converters.dart';
 import 'package:hiddify/core/utils/preferences_utils.dart';
 import 'package:hiddify/features/crash_report/notifier/trace_session_notifier.dart';
+import 'package:hiddify/features/direct_apps/model/direct_app.dart';
 import 'package:hiddify/features/log/model/log_level.dart';
 import 'package:hiddify/features/profile/data/profile_parser.dart';
 import 'package:hiddify/features/route_rules/notifier/rules_notifier.dart';
@@ -230,6 +231,21 @@ abstract class ConfigOptions {
 
   /// The kill switch has a row in the quick settings also while off; while on it always has one.
   static final killSwitchInQuickSettings = PreferencesNotifier.create<bool, bool>("kill-switch-quick", false);
+
+  /// Windows direct apps: full exe paths of the programs the user picked to
+  /// connect directly, outside the VPN (see the direct-apps picker in
+  /// Settings). At connect time they become one managed process_path ->
+  /// direct rule above the user's rules; the core derives the matching DNS
+  /// rule from it. Not in [preferences], like the kill switch: the paths are
+  /// this machine's, and an imported settings file never opens a direct
+  /// hole on its own. Windows only; other platforms ignore the list.
+  static final windowsDirectApps = PreferencesNotifier.create<List<String>, String>(
+    "windows-direct-apps",
+    const <String>[],
+    mapFrom: decodeStringList,
+    mapTo: jsonEncode,
+    validator: (value) => value.every(isWindowsExePath),
+  );
 
   /// The kill switch is on and only a hold stops the VPN.
   static final killSwitchHoldToStop = Provider<bool>((ref) => ref.watch(killSwitch) && ref.watch(killSwitchHold));
@@ -950,7 +966,18 @@ abstract class ConfigOptions {
         ),
         profile: SingboxUnblockerProfileOption(id: ref.watch(unblockerProfileId)),
       ),
-      routeRule: RouteRule(rules: ref.watch(rulesNotifierProvider)).toProto3Json()! as Map<String, dynamic>,
+      // Windows direct apps ride above the user's rules as one managed
+      // process_path -> direct rule (empty selection: no rule at all). The
+      // direct traffic leaves from the core's own sockets, which the kill
+      // switch firewall lets out, so picked apps stay direct with the kill
+      // switch on; if the core dies they are cut with everything else.
+      routeRule:
+          RouteRule(
+            rules: PlatformUtils.isWindows
+                ? rulesWithDirectApps(ref.watch(rulesNotifierProvider), ref.watch(windowsDirectApps))
+                : ref.watch(rulesNotifierProvider),
+          ).toProto3Json()!
+              as Map<String, dynamic>,
     );
   }
 }
@@ -985,8 +1012,9 @@ class ConfigOptionRepository with ExceptionHandler, InfraLogger {
             own,
             ProfileParser.applyProfileOverride(options.toJson(), profileOverride),
           );
-          // a profile does not undo the kill switch, nor turn it or its firewall on or off
-          final kept = keepOwnBlockQuic(own, keepOwnKillSwitch(own, merged));
+          // a profile does not undo the kill switch, nor turn it or its firewall on or off,
+          // and it does not drop or replace the user's Windows direct-apps rule
+          final kept = keepOwnDirectAppsRule(own, keepOwnBlockQuic(own, keepOwnKillSwitch(own, merged)));
           return SingboxConfigOption.fromJson(
             _killSwitch() ? withKillSwitch(kept, customRouting: _killSwitchCustomRouting()) : kept,
           );
@@ -1001,6 +1029,32 @@ class ConfigOptionRepository with ExceptionHandler, InfraLogger {
     ...merged,
     for (final key in const ['kill-switch', 'kill-switch-allow-lan', 'kill-switch-firewall']) key: own[key],
   };
+
+  /// The Windows direct-apps rule is the user's alone: whatever route rules
+  /// a profile brings, the managed rule from the user's own options stays
+  /// first, and a profile cannot smuggle in a managed rule of its own when
+  /// the user picked nothing.
+  @visibleForTesting
+  static Map<String, dynamic> keepOwnDirectAppsRule(Map<String, dynamic> own, Map<String, dynamic> merged) {
+    List<dynamic> rulesOf(Map<String, dynamic> options) {
+      final rules = options['route-rule'] is Map ? (options['route-rule'] as Map)['rules'] : null;
+      return rules is List ? rules : const [];
+    }
+
+    final ownManaged = rulesOf(own).where((rule) => rule is Map && rule['name'] == windowsDirectAppsRuleName);
+    final mergedRules = [
+      for (final rule in rulesOf(merged))
+        if (rule is! Map || rule['name'] != windowsDirectAppsRuleName) rule,
+    ];
+    if (ownManaged.isEmpty && mergedRules.length == rulesOf(merged).length) return merged;
+    return {
+      ...merged,
+      'route-rule': {
+        if (merged['route-rule'] is Map) ...(merged['route-rule'] as Map).cast<String, dynamic>(),
+        'rules': [...ownManaged, ...mergedRules],
+      },
+    };
+  }
 
   /// Block QUIC is the user's switch; a subscription's `block-quic: false` header turns it off for its
   /// servers, and nothing a subscription sends turns it on against the user.

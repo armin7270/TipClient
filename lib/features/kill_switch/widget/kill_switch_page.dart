@@ -81,7 +81,7 @@ class KillSwitchPage extends ConsumerWidget {
             ref.watch(ConfigOptions.killSwitchCustomRouting) ? k.how.customRouting : k.how.region,
           ),
           _Point(Icons.wifi_off_rounded, k.how.drop),
-          if (PlatformUtils.isAndroid) _Point(Icons.alt_route_rounded, k.how.directApps),
+          if (PlatformUtils.isAndroid || PlatformUtils.isWindows) _Point(Icons.alt_route_rounded, k.how.directApps),
           _Heading(k.options),
           if (core.killSwitchBySystem)
             ListTile(

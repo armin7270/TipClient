@@ -1184,7 +1184,7 @@ class _RoutingCard extends ConsumerWidget {
       icon: Icons.alt_route_rounded,
       title: r.title,
       verdict: verdict,
-      summary: switch ((region, routing.rules.isNotEmpty)) {
+      summary: switch ((region, routing.rules.isNotEmpty || routing.directApps > 0)) {
         (null, false) => r.safe,
         (final region?, false) => r.region(region: region),
         (null, true) => r.rules,
@@ -1193,6 +1193,8 @@ class _RoutingCard extends ConsumerWidget {
       about: r.about,
       children: [
         if (region != null) _Fix(text: r.regionTip(region: region), color: color, actions: [settings]),
+        if (routing.directApps > 0)
+          _Fix(text: r.directApps(n: routing.directApps), color: color, actions: const []),
         if (routing.rules.isNotEmpty) ...[
           _Fix(text: r.rulesTip, color: color, actions: [if (region == null) settings]),
           _SubHeading(r.yourRules),

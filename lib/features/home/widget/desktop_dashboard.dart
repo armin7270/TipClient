@@ -114,7 +114,7 @@ class DesktopDashboard extends HookConsumerWidget {
                 const Expanded(
                   flex: 7,
                   child: Column(
-                    children: [_SelectedServerCard(), Gap(20), _TrafficCard(), Gap(20), _QuickTiles()],
+                    children: [_SelectedServerCard(), Gap(20), _TrafficCard(), Gap(20), DesktopQuickTiles()],
                   ),
                 ),
               ],
@@ -375,14 +375,18 @@ class _TrafficCard extends HookConsumerWidget {
   }
 }
 
-class _QuickTiles extends HookConsumerWidget {
-  const _QuickTiles();
+/// The dashboard quick tiles, including the tools row (Chain, leak test,
+/// live connections, direct apps) that the premium desktop must reach.
+class DesktopQuickTiles extends HookConsumerWidget {
+  const DesktopQuickTiles({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
     final killSwitch = ref.watch(ConfigOptions.killSwitch);
+    final directCount = ref.watch(ConfigOptions.windowsDirectApps).length;
     final version = ref.watch(appInfoProvider).requireValue.presentVersion;
+    final abr = t.pages.settings.routing.appBasedRouting;
 
     final tiles = <(IconData, Color, String, String, VoidCallback)>[
       (
@@ -415,14 +419,50 @@ class _QuickTiles extends HookConsumerWidget {
       ),
     ];
 
-    return Row(
+    // Second row: the tools that used to be reachable only from the narrow
+    // home or not at all in the premium desktop — Chain (WARP / Psiphon),
+    // the leak test, live connections, and Windows direct apps.
+    final toolTiles = <(IconData, Color, String, String, VoidCallback)>[
+      (
+        Icons.webhook_rounded,
+        const Color(0xFF0EA5E9),
+        t.pages.settings.chain.title,
+        t.pages.settings.chain.subtitle,
+        () => context.goNamed('chainOptions'),
+      ),
+      (
+        Icons.water_drop_outlined,
+        const Color(0xFF06B6D4),
+        t.pages.leakTest.title,
+        t.pages.leakTest.entry,
+        () => context.goNamed('leakTest'),
+      ),
+      (
+        Icons.swap_vert_rounded,
+        const Color(0xFFF59E0B),
+        t.pages.connections.title,
+        t.pages.home.desktop.connectionsSubtitle,
+        () => context.goNamed('connections'),
+      ),
+      (
+        Icons.alt_route_rounded,
+        const Color(0xFF16A34A),
+        abr.directTitle,
+        directCount > 0 ? abr.directSubtitleOn(n: directCount) : abr.directSubtitleOff,
+        () => context.goNamed('windowsDirectApps'),
+      ),
+    ];
+
+    Widget row(List<(IconData, Color, String, String, VoidCallback)> rowTiles) => Row(
       children: [
-        for (var i = 0; i < tiles.length; i++) ...[
+        for (var i = 0; i < rowTiles.length; i++) ...[
           if (i > 0) const Gap(14),
-          Expanded(child: _QuickTile(tile: tiles[i])),
+          Expanded(child: _QuickTile(tile: rowTiles[i])),
         ],
       ],
     );
+
+    return Column(children: [row(tiles), const Gap(14), row(toolTiles)]);
   }
 }
 

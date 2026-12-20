@@ -142,6 +142,44 @@ void main() {
     });
   });
 
+  group('ConfigOptionRepository.keepOwnDirectAppsRule', () {
+    Map<String, dynamic> options(List<Map<String, dynamic>> rules) => {
+      'route-rule': {'rules': rules},
+    };
+
+    final managed = {
+      'name': 'builtin:windowsDirectApps',
+      'enabled': true,
+      'outbound': 'direct',
+      'processPaths': [r'C:\Apps\bank.exe'],
+    };
+
+    test('a profile cannot drop the managed rule; it stays first', () {
+      final own = options([
+        managed,
+        {'name': 'mine', 'enabled': true, 'outbound': 'proxy'},
+      ]);
+      final merged = options([
+        {'name': 'profile-rule', 'enabled': true, 'outbound': 'proxy'},
+      ]);
+      final out = ConfigOptionRepository.keepOwnDirectAppsRule(own, merged);
+      final rules = (out['route-rule'] as Map)['rules'] as List;
+      expect([for (final rule in rules) (rule as Map)['name']], ['builtin:windowsDirectApps', 'profile-rule']);
+    });
+
+    test('a profile cannot smuggle in a managed rule when the user picked nothing', () {
+      final out = ConfigOptionRepository.keepOwnDirectAppsRule(options(const []), options([managed]));
+      expect((out['route-rule'] as Map)['rules'], isEmpty);
+    });
+
+    test('no managed rule anywhere changes nothing', () {
+      final merged = options([
+        {'name': 'mine', 'enabled': true, 'outbound': 'proxy'},
+      ]);
+      expect(ConfigOptionRepository.keepOwnDirectAppsRule(options(const []), merged), same(merged));
+    });
+  });
+
   test('an options file carries auto-redirect (#2489)', () {
     expect(ConfigOptions.preferences['auto-redirect'], same(ConfigOptions.autoRedirect));
   });
