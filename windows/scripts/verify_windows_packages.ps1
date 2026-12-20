@@ -106,9 +106,20 @@ function Compare-Trees {
         # data/app.so is built with the portable flag for the zip, so its
         # size can differ from the installed build; presence and non-empty
         # are still asserted for it below.
-        if ($relative -ne 'data/app.so') {
+        if ($relative -match '\.(exe|dll)$') {
+            # PE files are re-signed between the two packagings and the
+            # Authenticode blob (certificate + RFC 3161 timestamp) is not
+            # byte-size deterministic, so exact size equality is flaky
+            # (observed: tray_manager_plugin.dll off by 80 bytes). Presence,
+            # signature and approximate size are the real checks here;
+            # non-PE files below still compare by exact SHA-256.
+            $sizeDelta = [Math]::Abs($installed[$relative].Size - $portable[$relative].Size)
+            Assert-True ($sizeDelta -le 8192) `
+                "$Label $relative size $($installed[$relative].Size) matches portable $($portable[$relative].Size) within signature tolerance (delta $sizeDelta)"
+        }
+        elseif ($relative -ne 'data/app.so') {
             Assert-True ($installed[$relative].Size -eq $portable[$relative].Size) `
-                "$Label $relative size $($installed[$relative].Size) matches portable"
+                "$Label $relative size $($installed[$relative].Size) matches portable $($portable[$relative].Size)"
         }
         Assert-True ($installed[$relative].Size -gt 0) "$Label $relative is not empty"
         if ($relative -match '\.(exe|dll)$') {
