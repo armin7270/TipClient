@@ -159,11 +159,17 @@ class MyAdaptiveLayout extends HookConsumerWidget {
   }
 
   /// Windows premium sidebar. Servers is the proxies page nested under the
-  /// home branch, so it is selected by location, not by branch index.
+  /// home branch, so it is selected by location, not by branch index. The
+  /// live log lives inside Settings (Armin, 2026-12-20), so it has no
+  /// sidebar tab of its own and Settings stays selected while it is open.
   Widget _premiumSidebar(BuildContext context, Translations t) {
     final path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
     final branch = getNameOfBranch(isMobileBreakpoint, showProfilesAction, navigationShell.currentIndex);
-    final selectedId = path.startsWith('/home/proxies') ? 'servers' : branch;
+    final selectedId = path.startsWith('/home/proxies')
+        ? 'servers'
+        : branch == 'logs'
+        ? 'settings'
+        : branch;
     return PremiumDesktopSidebar(
       selectedId: selectedId,
       destinations: [
@@ -176,7 +182,6 @@ class MyAdaptiveLayout extends HookConsumerWidget {
             label: t.pages.home.desktop.profileSubscription,
           ),
         PremiumSidebarDestination(id: 'settings', icon: Icons.settings_rounded, label: t.pages.settings.title),
-        PremiumSidebarDestination(id: 'logs', icon: Icons.terminal_rounded, label: t.pages.logs.title),
         PremiumSidebarDestination(id: 'about', icon: Icons.info_rounded, label: t.pages.about.title),
       ],
       onSelected: (id) {

@@ -99,7 +99,7 @@ void main() {
   });
 
   test('version is the current TipPro release', () {
-    expect(read('pubspec.yaml'), contains('version: 1.0.15+10015'));
+    expect(read('pubspec.yaml'), contains('version: 1.0.16+10016'));
     final metadata = jsonDecode(read('assets/config_editor/config_field_docs.json')) as Map<String, dynamic>;
     expect(metadata.toString().toLowerCase(), isNot(contains('hiddify')));
   });

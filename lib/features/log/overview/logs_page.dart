@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/logger_setup.dart';
@@ -10,6 +11,7 @@ import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
+import 'package:hiddify/features/log/overview/live_log_selection.dart';
 import 'package:hiddify/features/log/model/log_level.dart' as engine;
 import 'package:hiddify/features/log/overview/logs_modals.dart';
 import 'package:hiddify/features/log/overview/logs_overview_notifier.dart';
@@ -46,6 +48,11 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
   /// and follows again as soon as you come back to the bottom. Not in
   /// [setState] — nothing on screen depends on it.
   bool _follow = true;
+
+  /// Windows live log: rows clicked for "copy selected", keyed by record
+  /// sequence number, and the toolbar's level bucket.
+  final _selected = <int>{};
+  LiveLogLevelFilter _levelFilter = LiveLogLevelFilter.all;
 
   @override
   void initState() {
@@ -105,43 +112,42 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     _stickToBottom();
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(t.pages.logs.title),
-        actions: [
-          const _BufferChip(),
-          const SizedBox(width: 4),
-          IconButton(
-            onPressed: state.paused ? notifier.resume : notifier.pause,
-            icon: Icon(state.paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
-            tooltip: state.paused ? t.common.resume : t.common.pause,
-            iconSize: 20,
-          ),
-          IconButton(
-            onPressed: notifier.clear,
-            icon: const Icon(Icons.delete_sweep_outlined),
-            tooltip: t.common.clear,
-            iconSize: 20,
-          ),
-          IconButton(
-            onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showLogsShare(),
-            icon: const Icon(Icons.share_rounded),
-            tooltip: t.common.share,
-            iconSize: 20,
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
+      // Windows premium: the page carries its own header (back to Settings,
+      // title, live state) like the approved preview, so no app bar.
+      appBar: premiumWindowsEnabled()
+          ? null
+          : AppBar(
+              title: Text(t.pages.logs.title),
+              actions: [
+                const _BufferChip(),
+                const SizedBox(width: 4),
+                IconButton(
+                  onPressed: state.paused ? notifier.resume : notifier.pause,
+                  icon: Icon(state.paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
+                  tooltip: state.paused ? t.common.resume : t.common.pause,
+                  iconSize: 20,
+                ),
+                IconButton(
+                  onPressed: notifier.clear,
+                  icon: const Icon(Icons.delete_sweep_outlined),
+                  tooltip: t.common.clear,
+                  iconSize: 20,
+                ),
+                IconButton(
+                  onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showLogsShare(),
+                  icon: const Icon(Icons.share_rounded),
+                  tooltip: t.common.share,
+                  iconSize: 20,
+                ),
+                const SizedBox(width: 8),
+              ],
+            ),
       // The controls sit under the list, next to the newest line rather than
       // the oldest one, which is the end everybody watches.
       body: premiumAndroidEnabled()
           ? PremiumBackground(child: _androidLogsBody(t, state, notifier))
           : premiumWindowsEnabled()
-          ? PremiumBackground(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(28, 20, 28, 20),
-                child: PremiumGlassCard(radius: 24, padding: EdgeInsets.zero, child: _logsBody(t, state, notifier)),
-              ),
-            )
+          ? PremiumBackground(child: _windowsLogsBody(t, state, notifier))
           : _logsBody(t, state, notifier),
     );
   }
@@ -232,35 +238,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
             ],
           ),
           const SizedBox(height: 12),
-          Expanded(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF0B1F3F), Color(0xFF06142B)],
-                ),
-                border: Border.all(color: Colors.white.withValues(alpha: .14)),
-                boxShadow: premiumShadows(context, large: true),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Theme(
-                  data: Theme.of(context).copyWith(
-                    brightness: Brightness.dark,
-                    colorScheme: Theme.of(context).colorScheme.copyWith(
-                      brightness: Brightness.dark,
-                      onSurface: const Color(0xFFCDEBFF),
-                      onSurfaceVariant: const Color(0xFF7FA6C9),
-                      outlineVariant: Colors.white.withValues(alpha: .10),
-                    ),
-                  ),
-                  child: _LogList(logs: state.logs, controller: _scroll),
-                ),
-              ),
-            ),
-          ),
+          Expanded(child: _logConsole(state.logs)),
           LogFilterBar(
             category: state.category,
             minLevel: state.minLevel,
@@ -279,6 +257,302 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
       ),
     );
   }
+
+  /// The dark console both premium surfaces show the ring in. On Windows
+  /// rows are clickable for "copy selected" and a header names the export
+  /// file; Android keeps the plain list.
+  Widget _logConsole(List<LogRecord> logs, {bool selectable = false, Widget? header}) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF0B1F3F), Color(0xFF06142B)],
+        ),
+        border: Border.all(color: Colors.white.withValues(alpha: .14)),
+        boxShadow: premiumShadows(context, large: true),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Theme(
+          data: Theme.of(context).copyWith(
+            brightness: Brightness.dark,
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+              brightness: Brightness.dark,
+              onSurface: const Color(0xFFCDEBFF),
+              onSurfaceVariant: const Color(0xFF7FA6C9),
+              outlineVariant: Colors.white.withValues(alpha: .10),
+            ),
+          ),
+          child: Column(
+            children: [
+              ?header,
+              Expanded(
+                child: _LogList(
+                  logs: logs,
+                  controller: _scroll,
+                  selected: selectable ? _selected : null,
+                  onToggle: selectable
+                      ? (record) => setState(() {
+                          if (!_selected.remove(record.sequenceNumber)) _selected.add(record.sequenceNumber);
+                        })
+                      : null,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Approved Windows preview: live log inside Settings — back to Settings,
+  /// copy all / selected-or-last-100 / save / share / send to support /
+  /// pause above a search + level-chip toolbar and the dark console. Every
+  /// action works on the records currently shown and leaves through the
+  /// export sanitizer; support copies the sanitized log with a truthful
+  /// toast instead of pretending to send.
+  Widget _windowsLogsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
+    final notifications = ref.watch(inAppNotificationControllerProvider);
+    final paths = ref.watch(logPathResolverProvider);
+    final visible = filterLiveLogsByLevel(state.logs, _levelFilter);
+    final selectedCount = visibleSelectedLiveLogCount(visible, _selected);
+    final theme = Theme.of(context);
+
+    final actions = <Widget>[
+      PremiumLogToolButton(
+        icon: Icons.copy_rounded,
+        label: t.pages.logs.copyAll,
+        variant: PremiumLogToolVariant.primary,
+        onPressed: () => copyLiveLogs(visible, t: t, notifications: notifications),
+      ),
+      PremiumLogToolButton(
+        icon: Icons.checklist_rounded,
+        label: t.pages.logs.copySelectedOrLast,
+        onPressed: () => copyLiveLogs(
+          selectedOrLastLiveLogs(visible, _selected),
+          t: t,
+          notifications: notifications,
+          successMessage: selectedCount > 0 ? t.pages.logs.selectedCopied : t.pages.logs.lastCopied,
+        ),
+      ),
+      PremiumLogToolButton(
+        icon: Icons.save_alt_rounded,
+        label: t.pages.logs.saveFile,
+        onPressed: () =>
+            saveLiveLogs(visible, t: t, notifications: notifications, paths: paths, exportName: 'tippro.log'),
+      ),
+      PremiumLogToolButton(
+        icon: Icons.share_rounded,
+        label: t.common.share,
+        onPressed: () => shareLiveLogs(visible, t: t, notifications: notifications, paths: paths),
+      ),
+      PremiumLogToolButton(
+        icon: Icons.send_rounded,
+        label: t.pages.logs.sendToSupport,
+        variant: PremiumLogToolVariant.support,
+        onPressed: () =>
+            copyLiveLogs(visible, t: t, notifications: notifications, successMessage: t.pages.logs.supportCopied),
+      ),
+      PremiumLogToolButton(
+        icon: state.paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+        label: state.paused ? t.pages.logs.resumeLive : t.pages.logs.pauseLive,
+        onPressed: state.paused ? notifier.resume : notifier.pause,
+      ),
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(28, 20, 28, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: () => context.goNamed('settings'),
+              icon: const Icon(Icons.arrow_back_rounded, size: 16),
+              label: Text(t.pages.logs.backToSettings),
+              style: OutlinedButton.styleFrom(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+                visualDensity: VisualDensity.compact,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.pages.logs.liveTitle, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 3),
+                    Text(
+                      t.pages.logs.liveSubtitle,
+                      style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+              _liveDot(paused: state.paused),
+              const SizedBox(width: 7),
+              Text(
+                state.paused ? t.pages.logs.pausedState : t.pages.logs.live,
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: state.paused ? PremiumBrand.amber : PremiumBrand.green,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Text(
+                '${visible.length} / ${logRing.length}'
+                '${selectedCount > 0 ? ' · ${t.pages.logs.linesSelected(count: selectedCount)}' : ''}',
+                textDirection: TextDirection.ltr,
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.maxWidth >= 920
+                  ? 6
+                  : constraints.maxWidth >= 620
+                  ? 3
+                  : 2;
+              final width = (constraints.maxWidth - (columns - 1) * 8) / columns;
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [for (final action in actions) SizedBox(width: width, child: action)],
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          PremiumGlassCard(
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                SizedBox(
+                  width: 260,
+                  child: TextField(
+                    controller: _search,
+                    onChanged: notifier.filterText,
+                    style: theme.textTheme.labelMedium,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      filled: true,
+                      fillColor: theme.colorScheme.surfaceContainerHighest,
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide.none),
+                      hintText: t.pages.logs.searchHint,
+                      hintStyle: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      prefixIcon: Icon(Icons.search_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                      prefixIconConstraints: const BoxConstraints(minWidth: 34),
+                    ),
+                  ),
+                ),
+                for (final filter in LiveLogLevelFilter.values)
+                  _LevelChip(
+                    label: filter == LiveLogLevelFilter.all ? t.common.all : filter.chipLabel,
+                    selected: _levelFilter == filter,
+                    onTap: () => setState(() => _levelFilter = filter),
+                  ),
+                _DropdownChip<LogCategory>(
+                  label: t.pages.logs.category,
+                  value: state.category,
+                  options: LogCategory.values,
+                  nameOf: (value) => value.label,
+                  allLabel: t.common.all,
+                  onSelected: notifier.filterCategory,
+                ),
+                const _CoreLevelChip(),
+                const _BufferChip(),
+                FilledButton.tonalIcon(
+                  onPressed: () {
+                    setState(_selected.clear);
+                    notifier.clear();
+                  },
+                  icon: const Icon(Icons.delete_sweep_outlined, size: 16),
+                  label: Text(t.common.clear),
+                  style: FilledButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: _logConsole(
+              visible,
+              selectable: true,
+              header: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                child: Row(
+                  children: [
+                    _liveDot(paused: state.paused),
+                    const SizedBox(width: 7),
+                    Text(
+                      state.paused ? t.pages.logs.pausedState : t.pages.logs.live,
+                      style: const TextStyle(color: Color(0xFFE8EEF7), fontSize: 13, fontWeight: FontWeight.w900),
+                    ),
+                    const SizedBox(width: 10),
+                    const Text(
+                      'tippro.log',
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(color: Color(0xFF7FA6C9), fontSize: 12, fontWeight: FontWeight.w700),
+                    ),
+                    const Spacer(),
+                    Text(
+                      t.pages.logs.clickToSelect,
+                      style: const TextStyle(color: Color(0xFF7FA6C9), fontSize: 12, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          PremiumGlassCard(
+            radius: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              children: [
+                const Icon(Icons.shield_rounded, size: 20, color: PremiumBrand.green),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    t.pages.logs.sanitizedNote,
+                    style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 12.5, height: 1.5),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _liveDot({required bool paused}) => Container(
+    width: 9,
+    height: 9,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: paused ? PremiumBrand.amber : PremiumHalo.green,
+      boxShadow: [
+        BoxShadow(color: (paused ? PremiumBrand.amber : PremiumHalo.green).withValues(alpha: .65), blurRadius: 12),
+      ],
+    ),
+  );
 
   Widget _logsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
     return Column(
@@ -576,13 +850,63 @@ class _DropdownChip<T> extends StatelessWidget {
   }
 }
 
+/// One level bucket of the Windows toolbar: a raised pill, filled with the
+/// brand gradient while it is the active filter.
+class _LevelChip extends StatelessWidget {
+  const _LevelChip({required this.label, required this.selected, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        gradient: selected ? const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent]) : null,
+        color: selected ? null : theme.colorScheme.surface,
+        border: Border.all(
+          color: selected ? Colors.white.withValues(alpha: .35) : theme.colorScheme.outlineVariant,
+        ),
+        boxShadow: premiumShadows(context),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(999),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+                color: selected ? Colors.white : theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Oldest at the top, newest at the bottom, like a terminal. Only the visible
 /// rows are built, so the list can hold thousands without paying for them.
 class _LogList extends ConsumerWidget {
-  const _LogList({required this.logs, required this.controller});
+  const _LogList({required this.logs, required this.controller, this.selected, this.onToggle});
 
   final List<LogRecord> logs;
   final ScrollController controller;
+
+  /// Windows live log only: sequence numbers of clicked rows. Null keeps the
+  /// plain list the other surfaces show.
+  final Set<int>? selected;
+  final ValueChanged<LogRecord>? onToggle;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -595,15 +919,21 @@ class _LogList extends ConsumerWidget {
       controller: controller,
       itemCount: logs.length,
       separatorBuilder: (_, _) => const Divider(indent: 16, endIndent: 16, height: 1),
-      itemBuilder: (context, index) => _LogRow(record: logs[index]),
+      itemBuilder: (context, index) => _LogRow(
+        record: logs[index],
+        selected: selected?.contains(logs[index].sequenceNumber) ?? false,
+        onToggle: onToggle,
+      ),
     );
   }
 }
 
 class _LogRow extends ConsumerWidget {
-  const _LogRow({required this.record});
+  const _LogRow({required this.record, this.selected = false, this.onToggle});
 
   final LogRecord record;
+  final bool selected;
+  final ValueChanged<LogRecord>? onToggle;
 
   /// Long press on a phone, right click on a desktop — both land here, so a
   /// single line can be shared without exporting the whole history.
@@ -639,9 +969,17 @@ class _LogRow extends ConsumerWidget {
     final time = record.time.toIso8601String().split('T')[1].split('.').first;
 
     return InkWell(
+      onTap: onToggle == null ? null : () => onToggle!(record),
       onLongPress: () => _copy(context, ref, _center(context)),
       onSecondaryTapDown: (details) => _copy(context, ref, details.globalPosition),
-      child: Padding(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: selected ? PremiumBrand.accent.withValues(alpha: .22) : Colors.transparent,
+          border: BorderDirectional(
+            start: BorderSide(color: selected ? PremiumBrand.cyan : Colors.transparent, width: 3),
+          ),
+        ),
+        child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -665,6 +1003,7 @@ class _LogRow extends ConsumerWidget {
             const SizedBox(height: 2),
             Text(messageOf(record), style: theme.textTheme.bodySmall),
           ],
+        ),
         ),
       ),
     );

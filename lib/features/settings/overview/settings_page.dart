@@ -179,8 +179,9 @@ class SettingsPage extends HookConsumerWidget {
           builder: (context) {
             final sections = <Widget>[
             // Live logs first inside Settings (Armin, 2026-12-20): sending
-            // logs was too hard buried at the bottom.
-            if (premiumAndroidEnabled())
+            // logs was too hard buried at the bottom. Windows too — it has
+            // no sidebar logs tab any more.
+            if (premiumUiEnabled())
               SettingsSection(
                 title: t.pages.logs.liveTitle,
                 icon: Icons.terminal_rounded,
@@ -264,7 +265,7 @@ class SettingsPage extends HookConsumerWidget {
                 ),
               ),
             if (Breakpoint(context).isMobile()) ...[
-              if (!premiumAndroidEnabled())
+              if (!premiumUiEnabled())
                 SettingsSection(
                   title: t.pages.logs.title,
                   icon: Icons.description_rounded,

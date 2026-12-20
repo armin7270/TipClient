@@ -706,29 +706,50 @@ class PremiumDiscFace extends StatelessWidget {
   }
 }
 
+/// Emphasis of a [PremiumLogToolButton]: the plain glass pill, the primary
+/// copy action, and the orange send-to-support action of the approved
+/// Windows live-log preview.
+enum PremiumLogToolVariant { normal, primary, support }
+
 /// Pill tool button for the live-log page (copy / save / share / pause),
 /// matching the approved preview's raised glossy controls.
 class PremiumLogToolButton extends StatelessWidget {
-  const PremiumLogToolButton({super.key, required this.icon, required this.label, required this.onPressed});
+  const PremiumLogToolButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.variant = PremiumLogToolVariant.normal,
+  });
 
   final IconData icon;
   final String label;
   final VoidCallback? onPressed;
+  final PremiumLogToolVariant variant;
 
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final filled = variant != PremiumLogToolVariant.normal;
+    final foreground = filled ? Colors.white : (dark ? const Color(0xFFE8EEF7) : const Color(0xFF155E9C));
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: dark
-              ? const [Color(0xFF26508F), Color(0xFF12315F)]
-              : [Colors.white.withValues(alpha: .94), const Color(0xFFDBEAFE).withValues(alpha: .76)],
+          colors: switch (variant) {
+            PremiumLogToolVariant.primary => const [Color(0xFF38BDF8), PremiumBrand.accent, Color(0xFF1565C0)],
+            PremiumLogToolVariant.support => const [Color(0xFFFFB454), PremiumBrand.orange, Color(0xFFF97316)],
+            PremiumLogToolVariant.normal =>
+              dark
+                  ? const [Color(0xFF26508F), Color(0xFF12315F)]
+                  : [Colors.white.withValues(alpha: .94), const Color(0xFFDBEAFE).withValues(alpha: .76)],
+          },
         ),
-        border: Border.all(color: PremiumBrand.accent.withValues(alpha: .30)),
+        border: Border.all(
+          color: filled ? Colors.white.withValues(alpha: .35) : PremiumBrand.accent.withValues(alpha: .30),
+        ),
         boxShadow: premiumShadows(context),
       ),
       child: Material(
@@ -742,18 +763,14 @@ class PremiumLogToolButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 17, color: dark ? const Color(0xFFE8EEF7) : const Color(0xFF155E9C)),
+                Icon(icon, size: 17, color: foreground),
                 const SizedBox(width: 5),
                 Flexible(
                   child: Text(
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w900,
-                      color: dark ? const Color(0xFFE8EEF7) : const Color(0xFF155E9C),
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: foreground),
                   ),
                 ),
               ],

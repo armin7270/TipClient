@@ -53,6 +53,19 @@ void main() {
     expect(text, isNot(contains('203.0.113.7')));
   });
 
+  test('token, password, UUID and addresses are masked in a live-log export', () {
+    final text = sanitizeExportText(
+      'token=abc123 password: hunter2 secret=shh '
+      'uuid 550e8400-e29b-41d4-a716-446655440000 ip 203.0.113.7:8443 v6 2001:db8::1 '
+      'Hiddify TipClient',
+    );
+    for (final leaked in ['abc123', 'hunter2', 'shh', '550e8400', '203.0.113.7', '2001:db8']) {
+      expect(text, isNot(contains(leaked)), reason: leaked);
+    }
+    expect(text.toLowerCase(), isNot(contains('hiddify')));
+    expect(text.toLowerCase(), isNot(contains('tipclient')));
+  });
+
   test('diagnostics zip is rebuilt as an unencrypted TipPro report', () {
     final nested = zipOf({
       'README.txt': 'Hiddify diagnostics report\nOnly the Hiddify team can open it\nhiddify-diagnostics.key',

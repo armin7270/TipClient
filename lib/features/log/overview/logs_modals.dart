@@ -196,16 +196,31 @@ Future<void> _copyLines(
   List<LogRecord> records, {
   required Translations t,
   required InAppNotificationController notifications,
+  String? successMessage,
 }) async {
   final text = records.map((record) => sanitizeExportText(formatRecord(record))).join('\n');
 
   try {
     await Clipboard.setData(ClipboardData(text: text));
-    notifications.showSuccessToast(t.common.msg.export.clipboard.success);
+    notifications.showSuccessToast(successMessage ?? t.common.msg.export.clipboard.success);
   } catch (e, stack) {
     _log.error('copying logs failed', e, stack);
     notifications.showErrorToast(t.common.msg.export.clipboard.contentTooLarge);
   }
+}
+
+/// The sanitized export file for [records], written beside app.log under
+/// [exportName] so the save dialog and the share sheet offer that name.
+Future<File> _writeExportFile(
+  List<LogRecord> records, {
+  required LogPathResolver paths,
+  String? exportName,
+}) async {
+  final target = exportName == null
+      ? paths.appExportFile()
+      : File('${paths.directory.path}${Platform.pathSeparator}$exportName');
+  await writeLinesToFile(target.path, records.map((record) => sanitizeExportText(formatRecord(record))));
+  return target;
 }
 
 Future<void> _exportLines(
@@ -213,10 +228,9 @@ Future<void> _exportLines(
   required Translations t,
   required InAppNotificationController notifications,
   required LogPathResolver paths,
+  String? exportName,
 }) async {
-  final target = paths.appExportFile();
-
-  await writeLinesToFile(target.path, records.map((record) => sanitizeExportText(formatRecord(record))));
+  final target = await _writeExportFile(records, paths: paths, exportName: exportName);
   await saveFileAs(target, t: t, notifications: notifications);
 }
 
@@ -264,11 +278,30 @@ Future<void> copyLiveLogs(
   List<LogRecord> records, {
   required Translations t,
   required InAppNotificationController notifications,
-}) => _copyLines(records, t: t, notifications: notifications);
+  String? successMessage,
+}) => _copyLines(records, t: t, notifications: notifications, successMessage: successMessage);
 
 Future<void> saveLiveLogs(
   List<LogRecord> records, {
   required Translations t,
   required InAppNotificationController notifications,
   required LogPathResolver paths,
-}) => _exportLines(records, t: t, notifications: notifications, paths: paths);
+  String? exportName,
+}) => _exportLines(records, t: t, notifications: notifications, paths: paths, exportName: exportName);
+
+/// Share the shown records as a sanitized `tippro.log` through the platform
+/// share mechanism. Where sharing is unavailable or fails — a Windows build
+/// without a share target, for one — the sanitized log is copied instead and
+/// the toast says exactly that; nothing is ever reported as sent. A share
+/// sheet the user dismissed stays silent, as dismissing is a choice.
+Future<void> shareLiveLogs(
+  List<LogRecord> records, {
+  required Translations t,
+  required InAppNotificationController notifications,
+  required LogPathResolver paths,
+}) async {
+  final target = await _writeExportFile(records, paths: paths, exportName: 'tippro.log');
+  final shared = await UriUtils.tryShareFileStatus(target.uri, mimeType: 'text/plain');
+  if (shared != ShareOutcome.unavailable) return;
+  await _copyLines(records, t: t, notifications: notifications, successMessage: t.pages.logs.shareFallbackCopied);
+}

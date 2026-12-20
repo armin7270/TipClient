@@ -848,7 +848,22 @@
       "liveTitle": "Live logs",
       "liveSubtitle": "App and core logs, ready to copy, save and share",
       "copyAll": "Copy all",
-      "live": "Live"
+      "live": "Live",
+      "backToSettings": "Back to Settings",
+      "copySelectedOrLast": "Copy selected / 100",
+      "saveFile": "Save file",
+      "sendToSupport": "Send to support",
+      "pauseLive": "Pause live",
+      "resumeLive": "Resume live",
+      "pausedState": "Paused",
+      "searchHint": "Search the log…",
+      "clickToSelect": "Click lines to select them",
+      "linesSelected": "$count selected",
+      "selectedCopied": "Selected lines copied",
+      "lastCopied": "Last 100 lines copied",
+      "supportCopied": "Sanitized log copied — paste it to TipPro support to send it",
+      "shareFallbackCopied": "Sharing is unavailable here; sanitized log copied instead",
+      "sanitizedNote": "Exported log is sanitized: sensitive values such as tokens, passwords, IDs and addresses are masked automatically, so you can send it to support with confidence."
     },
     "about": {
       "title": "About",

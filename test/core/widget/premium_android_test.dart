@@ -159,4 +159,38 @@ void main() {
     await tester.tap(find.text('Save'));
     expect(taps, 2);
   });
+
+  testWidgets('primary and support log tool buttons render and report taps', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Row(
+            children: [
+              Expanded(
+                child: PremiumLogToolButton(
+                  icon: Icons.copy_rounded,
+                  label: 'Copy all',
+                  variant: PremiumLogToolVariant.primary,
+                  onPressed: () => taps++,
+                ),
+              ),
+              Expanded(
+                child: PremiumLogToolButton(
+                  icon: Icons.send_rounded,
+                  label: 'Send to support',
+                  variant: PremiumLogToolVariant.support,
+                  onPressed: () => taps++,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Copy all'));
+    await tester.tap(find.text('Send to support'));
+    expect(taps, 2);
+    expect(tester.takeException(), isNull);
+  });
 }

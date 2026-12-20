@@ -24,9 +24,17 @@ the previous layout.
   select button, hover lift, selected gradient border with check medallion).
 - Profile & subscription is two columns: subscription QR with copy-link, and
   plan details with usage and the existing refresh/details flows.
-- Settings sections form a two-column grid; logs sit in a premium console
-  card; About carries the brand header. Sub-pages keep their real settings
-  and get the premium component theme (raised cards, premium toggles).
+- Settings sections form a two-column grid; About carries the brand
+  header. Sub-pages keep their real settings and get the premium component
+  theme (raised cards, premium toggles).
+- The live log lives inside Settings, not in the sidebar (Armin,
+  2026-12-20): Settings stays selected while it is open and its back pill
+  returns to Settings. Copy all, copy selected-or-last-100 (click rows to
+  select), save `tippro.log`, share, send-to-support and pause/resume sit
+  above a search + level-chip (All/DEBUG/INFO/WARN/ERROR) toolbar and the
+  dark console. Every export passes the sanitizer; send-to-support copies
+  the sanitized log with a truthful toast, and share falls back to that
+  copy where no share mechanism answers — nothing is reported as sent.
 - Windows opens at 1280×860 by default for the dashboard; a saved window
   size still wins.
 

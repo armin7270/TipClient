@@ -5,6 +5,19 @@ import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+/// How a share attempt ended, for callers that offer an honest fallback
+/// instead of pretending something was sent.
+enum ShareOutcome {
+  /// The platform share sheet handed the file to the picked app.
+  shared,
+
+  /// The user closed the share sheet without picking anything.
+  dismissed,
+
+  /// No share mechanism answered; the caller may copy or save instead.
+  unavailable,
+}
+
 abstract class UriUtils {
   static final loggy = infraLogger('UriUtils');
 
@@ -54,7 +67,13 @@ abstract class UriUtils {
 
   /// [subject] and [text] go with the file to the app the user picks: a mail app makes them
   /// the message's subject and body.
-  static Future<bool> tryShareFile(Uri uri, {String? mimeType, String? subject, String? text}) async {
+  static Future<bool> tryShareFile(Uri uri, {String? mimeType, String? subject, String? text}) async =>
+      await tryShareFileStatus(uri, mimeType: mimeType, subject: subject, text: text) == ShareOutcome.shared;
+
+  /// [tryShareFile] with the outcome spelled out: dismissed is the user's
+  /// choice and stays silent, unavailable is where a copy/save fallback
+  /// belongs.
+  static Future<ShareOutcome> tryShareFileStatus(Uri uri, {String? mimeType, String? subject, String? text}) async {
     try {
       loggy.debug("sharing [$uri]");
       // the file's own path: uri.path keeps the percent-encoding, so a name with a space or a
@@ -65,11 +84,15 @@ abstract class UriUtils {
         ShareParams(files: [file], subject: subject, text: text, sharePositionOrigin: _shareOrigin()),
       );
       loggy.debug("share result: ${result.raw}");
-      return result.status == ShareResultStatus.success;
+      return switch (result.status) {
+        ShareResultStatus.success => ShareOutcome.shared,
+        ShareResultStatus.dismissed => ShareOutcome.dismissed,
+        ShareResultStatus.unavailable => ShareOutcome.unavailable,
+      };
     } catch (e, stackTrace) {
       // the error is in the message: the logs page shows only the message
       loggy.warning("error sharing file [$uri]: $e", e, stackTrace);
-      return false;
+      return ShareOutcome.unavailable;
     }
   }
 

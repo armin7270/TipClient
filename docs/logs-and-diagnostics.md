@@ -53,6 +53,18 @@ offered as a report on the next start; a report is a TipPro diagnostics zip rebu
 A trace session sets the level to trace for 10 minutes. The core is also given `log-level-until` and
 `log-level-after`, so it goes back by itself even when the app is closed.
 
+## The live-log page
+
+Android and Windows premium surfaces open the live log from inside Settings.
+It streams the ring (pause stops the view, not the ring), filters by search,
+category and level, and every copy/save/share/support export of the shown
+records passes `sanitizeExportText` (brand cleanup plus token/password/UUID/
+address masking). Windows adds click-to-select rows with copy
+selected-or-last-100, level-bucket chips (`live_log_selection.dart`), a
+`tippro.log` save dialog, platform share with a copy fallback, and a
+send-to-support action that copies the sanitized log and says so — it never
+claims a send that did not happen.
+
 ## Rules
 
 - Never log keys, passwords, full configs or profile links at INFO or above: logs are shared.
