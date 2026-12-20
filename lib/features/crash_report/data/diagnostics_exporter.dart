@@ -6,6 +6,7 @@ import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/logger_setup.dart';
 import 'package:hiddify/features/crash_report/data/app_diagnostics.dart';
 import 'package:hiddify/features/crash_report/data/crash_excerpt.dart';
+import 'package:hiddify/features/crash_report/data/diagnostics_crypto.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
@@ -27,8 +28,9 @@ const _maxAppCrashSize = 128 * 1024;
 
 final diagnosticsExporterProvider = Provider<DiagnosticsExporter>(DiagnosticsExporter.new);
 
-/// A TipPro diagnostics report. It is deliberately not encrypted: TipPro has no diagnostics
-/// private key of its own yet, and a customer report must not be encrypted to an upstream key.
+/// A TipPro diagnostics report. On Android it is encrypted to TipPro's own
+/// diagnostics public key (diagnostics_crypto.dart) unless the user asked
+/// for the local unencrypted copy; it is never encrypted to an upstream key.
 typedef DiagnosticsReport = ({File file, bool encrypted});
 
 /// Builds the zip the user sends after a crash or to report a problem: the app's own core gathers
@@ -43,8 +45,9 @@ class DiagnosticsExporter {
 
   /// The report. The core is always asked for an unencrypted archive, then the app rebuilds it
   /// with a TipPro file name, README and metadata and sanitizes every entry (including nested
-  /// zips and historical logs). [unencrypted] only distinguishes a local copy in the file name;
-  /// both forms are in the clear and the UI says so.
+  /// zips and historical logs). On Android the rebuilt zip is then encrypted to TipPro's own
+  /// key, so only TipPro support can open it; [unencrypted] asks for the local in-the-clear
+  /// copy instead. Other platforms keep the previous in-the-clear form for now.
   Future<DiagnosticsReport> export({String? description, bool unencrypted = false}) async {
     final core = _ref.read(hiddifyCoreServiceProvider).core;
     // extraFiles go in sensitive/; genericFiles stay at the top level. Both are sanitized again
@@ -124,11 +127,12 @@ class DiagnosticsExporter {
         throw StateError('core returned an encrypted diagnostics report');
       }
       final sanitized = sanitizeDiagnosticsZip(await coreFile.readAsBytes());
-      final name = diagnosticsReportFileName(p.basename(response.path), unencryptedCopy: unencrypted);
+      final encrypt = !unencrypted && Platform.isAndroid;
+      final name = diagnosticsReportFileName(p.basename(response.path), unencryptedCopy: !encrypt);
       final report = File(p.join(coreFile.parent.path, name));
-      await report.writeAsBytes(sanitized, flush: true);
-      _log.info('TipPro diagnostics written to ${report.path}, encrypted: false');
-      return (file: report, encrypted: false);
+      await report.writeAsBytes(encrypt ? DiagnosticsCrypto.encrypt(sanitized) : sanitized, flush: true);
+      _log.info('TipPro diagnostics written to ${report.path}, encrypted: $encrypt');
+      return (file: report, encrypted: encrypt);
     } finally {
       if (await coreFile.exists()) await coreFile.delete();
     }

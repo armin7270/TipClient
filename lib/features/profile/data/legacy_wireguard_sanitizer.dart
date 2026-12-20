@@ -7,7 +7,10 @@ import 'dart:io';
 /// other proxy in the same subscription is healthy.
 ///
 /// Only raw `wireguard`/`wireguard_legacy` endpoints and outbounds are
-/// removed. AmneziaWG (`awg`) and WARP stay. References to a removed tag are
+/// removed, and only from a mixed (panel subscription) profile: a profile
+/// whose only proxy is raw WireGuard is a config the user added by hand
+/// (file, link or editor) and is kept whole, so manual WireGuard works.
+/// AmneziaWG (`awg`) and WARP stay. References to a removed tag are
 /// removed or repointed to a surviving group/direct outbound; a dependent
 /// outbound or DNS server is removed rather than silently becoming direct.
 abstract final class LegacyWireGuardSanitizer {
@@ -26,6 +29,7 @@ abstract final class LegacyWireGuardSanitizer {
     }
     if (decoded is! Map<String, dynamic>) return content;
     if (!_containsRawWireGuard(decoded)) return content;
+    if (_isWireGuardOnly(decoded)) return content;
 
     final removedOutbounds = <String>{};
     final removedDnsServers = <String>{};
@@ -96,6 +100,26 @@ abstract final class LegacyWireGuardSanitizer {
     if (after == before) return false;
     await file.writeAsString(after, flush: true);
     return true;
+  }
+
+  /// True when raw WireGuard is the profile's only proxy: every endpoint /
+  /// outbound is raw WireGuard, a group, or a non-proxy (direct/block/dns).
+  /// Such a profile was added by the user on purpose; a stale panel
+  /// subscription always carries other protocols beside the raw WireGuard.
+  static bool _isWireGuardOnly(Map<String, dynamic> config) {
+    const nonProxy = {'direct', 'block', 'dns', 'selector', 'urltest', 'balancer'};
+    var hasRaw = false;
+    for (final section in const ['endpoints', 'outbounds']) {
+      for (final item in _maps(config[section])) {
+        final type = item['type'];
+        if (_rawTypes.contains(type)) {
+          hasRaw = true;
+        } else if (!nonProxy.contains(type)) {
+          return false;
+        }
+      }
+    }
+    return hasRaw;
   }
 
   static bool _containsRawWireGuard(Map<String, dynamic> config) {

@@ -101,139 +101,159 @@ class AboutPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: premiumUiEnabled() ? PremiumBackground(child: _aboutBody(context, ref, t, appInfo, conditionalTiles)) : _aboutBody(context, ref, t, appInfo, conditionalTiles),
+      body: premiumUiEnabled()
+          ? PremiumBackground(child: _aboutBody(context, ref, t, appInfo, conditionalTiles))
+          : _aboutBody(context, ref, t, appInfo, conditionalTiles),
     );
   }
 
-  Widget _aboutBody(BuildContext context, WidgetRef ref, Translations t, AppInfoEntity appInfo, List<Widget> conditionalTiles) {
+  Widget _aboutBody(
+    BuildContext context,
+    WidgetRef ref,
+    Translations t,
+    AppInfoEntity appInfo,
+    List<Widget> conditionalTiles,
+  ) {
     return CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: premiumUiEnabled()
-                  ? PremiumGlassCard(
-                      padding: const EdgeInsets.all(22),
-                      child: Column(
-                        children: [
-                          if (premiumWindowsEnabled()) ...[
-                            const PremiumBrandHeader(),
-                            const Gap(14),
-                          ] else ...[
-                            const PremiumBrandMark(size: 82),
-                          ],
-                          const Gap(12),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: 'T',
-                                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-                                ),
-                                const TextSpan(
-                                  text: 'i',
-                                  style: TextStyle(color: Color(0xFFFF3344)),
-                                ),
-                                TextSpan(
-                                  text: 'psTop',
-                                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-                                ),
-                                const TextSpan(
-                                  text: 'Network',
-                                  style: TextStyle(color: PremiumBrand.accent),
-                                ),
-                              ],
-                            ),
-                            textDirection: TextDirection.ltr,
-                            style: Theme.of(
-                              context,
-                            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: premiumUiEnabled()
+                ? PremiumGlassCard(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      children: [
+                        if (premiumWindowsEnabled()) ...[
+                          const PremiumBrandHeader(),
+                          const Gap(14),
+                        ] else ...[
+                          const PremiumBrandMark(size: 82),
+                        ],
+                        const Gap(12),
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: 'T',
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                              ),
+                              const TextSpan(
+                                text: 'i',
+                                style: TextStyle(color: Color(0xFFFF3344)),
+                              ),
+                              TextSpan(
+                                text: 'psTop',
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                              ),
+                              const TextSpan(
+                                text: 'Network',
+                                style: TextStyle(color: PremiumBrand.accent),
+                              ),
+                            ],
                           ),
+                          textDirection: TextDirection.ltr,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
+                        ),
+                        if (PlatformUtils.isAndroid) ...[
                           const Gap(6),
                           Text(
-                            '${t.common.version} ${appInfo.presentVersion}',
+                            Constants.appName,
                             textDirection: TextDirection.ltr,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w700,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: PremiumBrand.orange,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: .4,
                             ),
                           ),
                         ],
-                      ),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Assets.images.logo.svg(width: 64, height: 64),
-                        const Gap(16),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
-                            const Gap(4),
-                            Text("${t.common.version} ${appInfo.presentVersion}"),
-                          ],
+                        const Gap(6),
+                        Text(
+                          '${t.common.version} ${appInfo.presentVersion}',
+                          textDirection: TextDirection.ltr,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ],
                     ),
-            ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Assets.images.logo.svg(width: 64, height: 64),
+                      const Gap(16),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
+                          const Gap(4),
+                          Text("${t.common.version} ${appInfo.presentVersion}"),
+                        ],
+                      ),
+                    ],
+                  ),
           ),
-          SliverList(
-            delegate: SliverChildListDelegate([
-              // TEMPORARY: flag font check, remove with flag_test_page.dart
+        ),
+        SliverList(
+          delegate: SliverChildListDelegate([
+            // TEMPORARY: flag font check, remove with flag_test_page.dart
 
-              ...conditionalTiles,
-              if (conditionalTiles.isNotEmpty) const Divider(),
-              ListTile(
-                title: Text(t.pages.about.reportProblem),
-                subtitle: Text(t.pages.about.reportProblemMsg),
-                trailing: const Icon(Icons.feedback_outlined),
-                onTap: () async {
-                  await ref.read(dialogNotifierProvider.notifier).showReportProblem();
-                },
-              ),
-              ListTile(
-                title: Text(t.pages.about.sourceCode),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.githubUrl));
-                },
-              ),
-              ListTile(
-                title: const Text('License (GPL-3.0)'),
-                subtitle: const Text('github.com/armin7270/TipClient'),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.licenseUrl));
-                },
-              ),
-              ListTile(
-                title: Text(t.pages.about.telegramChannel),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunchAppOrWeb(
-                    Uri.parse(Constants.telegramChannelAppUrl),
-                    Uri.parse(Constants.telegramChannelUrl),
-                  );
-                },
-              ),
-              ListTile(
-                title: Text(t.pages.about.termsAndConditions),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.termsAndConditionsUrl));
-                },
-              ),
-              ListTile(
-                title: Text(t.pages.about.privacyPolicy),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.privacyPolicyUrl));
-                },
-              ),
-            ]),
-          ),
-        ],
-      );
+            ...conditionalTiles,
+            if (conditionalTiles.isNotEmpty) const Divider(),
+            ListTile(
+              title: Text(t.pages.about.reportProblem),
+              subtitle: Text(t.pages.about.reportProblemMsg),
+              trailing: const Icon(Icons.feedback_outlined),
+              onTap: () async {
+                await ref.read(dialogNotifierProvider.notifier).showReportProblem();
+              },
+            ),
+            ListTile(
+              title: Text(t.pages.about.sourceCode),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () async {
+                await UriUtils.tryLaunch(Uri.parse(Constants.githubUrl));
+              },
+            ),
+            ListTile(
+              title: const Text('License (GPL-3.0)'),
+              subtitle: const Text('github.com/armin7270/TipClient'),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () async {
+                await UriUtils.tryLaunch(Uri.parse(Constants.licenseUrl));
+              },
+            ),
+            ListTile(
+              title: Text(t.pages.about.telegramChannel),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () async {
+                await UriUtils.tryLaunchAppOrWeb(
+                  Uri.parse(Constants.telegramChannelAppUrl),
+                  Uri.parse(Constants.telegramChannelUrl),
+                );
+              },
+            ),
+            ListTile(
+              title: Text(t.pages.about.termsAndConditions),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () async {
+                await UriUtils.tryLaunch(Uri.parse(Constants.termsAndConditionsUrl));
+              },
+            ),
+            ListTile(
+              title: Text(t.pages.about.privacyPolicy),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () async {
+                await UriUtils.tryLaunch(Uri.parse(Constants.privacyPolicyUrl));
+              },
+            ),
+          ]),
+        ),
+      ],
+    );
   }
 }

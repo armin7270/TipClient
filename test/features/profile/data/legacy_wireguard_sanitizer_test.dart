@@ -89,4 +89,24 @@ void main() {
     expect(await file.readAsString(), isNot(contains('legacy-wg')));
     expect(await LegacyWireGuardSanitizer.sanitizeFile(file, enabled: true), isFalse);
   });
+
+  test('manual WireGuard-only profile is kept whole (user-added WG works)', () {
+    const manual =
+        '{"endpoints":[{"type":"wireguard","tag":"my-wg","address":["10.0.0.2/32"],'
+        '"peers":[{"address":"203.0.113.5","port":51820,"public_key":"x"}]}],'
+        '"outbounds":[{"type":"selector","tag":"select","outbounds":["my-wg"],"default":"my-wg"},'
+        '{"type":"direct","tag":"direct"}],"route":{"final":"select"}}';
+    expect(LegacyWireGuardSanitizer.sanitize(manual, enabled: true), manual);
+    const legacyOnly = '{"outbounds":[{"type":"wireguard_legacy","tag":"wg"},{"type":"direct","tag":"direct"}]}';
+    expect(LegacyWireGuardSanitizer.sanitize(legacyOnly, enabled: true), legacyOnly);
+  });
+
+  test('mixed subscription still strips raw WireGuard beside other protocols', () {
+    const mixed =
+        '{"endpoints":[{"type":"wireguard","tag":"wg"}],'
+        '"outbounds":[{"type":"vless","tag":"v"},{"type":"direct","tag":"direct"}]}';
+    final cleaned = LegacyWireGuardSanitizer.sanitize(mixed, enabled: true);
+    expect(cleaned, isNot(contains('"wireguard"')));
+    expect(cleaned, contains('"vless"'));
+  });
 }

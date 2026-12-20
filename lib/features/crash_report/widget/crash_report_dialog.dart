@@ -143,7 +143,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
   var _sending = false;
   var _channel = ReportChannel.telegram;
 
-  /// What leaves the device: a TipPro diagnostics zip. It is not encrypted.
+  /// What leaves the device: a TipPro diagnostics zip, encrypted to TipPro's own key on Android.
   DiagnosticsReport? _report;
   Object? _error;
   _Upload? _upload;
@@ -210,7 +210,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
       _opened.clear();
     });
     try {
-      // The exporter rebuilds the core archive as an unencrypted TipPro report and sanitizes it.
+      // The exporter rebuilds and sanitizes the core archive, then encrypts it on Android.
       final export = ref.read(diagnosticsExporterProvider).export(description: _description.text);
       // the scrubbing steps play out before the file appears, however fast the core is
       await Future.wait([export, Future<void>.delayed(_ScrubChecklist.minDuration)]);
@@ -503,8 +503,11 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
                     _ScrubChecklist(
                       key: ValueKey(_generation),
                       done: report != null,
-                      encrypted: false,
-                      steps: [r.scrubSecrets, r.notEncrypted],
+                      encrypted: report?.encrypted ?? PlatformUtils.isAndroid,
+                      steps: [
+                        r.scrubSecrets,
+                        (report?.encrypted ?? PlatformUtils.isAndroid) ? r.encrypted : r.notEncrypted,
+                      ],
                       notEncrypted: r.notEncrypted,
                     ),
                 ],
@@ -907,10 +910,10 @@ class _ScrubChecklist extends StatefulWidget {
 
   final bool done;
 
-  /// TipPro reports are not encrypted; kept explicit so the warning step is shown.
+  /// Whether the report is encrypted; when it is not, the last step warns instead of ticking.
   final bool encrypted;
 
-  /// The last step warns that the report is not encrypted.
+  /// The steps; the last one is the encryption state.
   final List<String> steps;
 
   /// The last step's label when the file came out unencrypted.

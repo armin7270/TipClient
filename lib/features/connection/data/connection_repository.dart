@@ -333,7 +333,9 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
   /// the same migration as profile init, for a profile stored while the app
   /// was already running.
   TaskEither<ConnectionFailure, Unit> _sanitizeLegacyWireGuard(ProfileEntity profile) => TaskEither.tryCatch(() async {
-    if (Platform.isAndroid) {
+    // Manual (local) profiles keep raw WireGuard: the user added it on
+    // purpose. Only a remote subscription can be the stale panel profile.
+    if (Platform.isAndroid && profile is RemoteProfileEntity) {
       final migrated = await LegacyWireGuardSanitizer.sanitizeFile(profilePathResolver.file(profile.id), enabled: true);
       if (migrated) loggy.info('removed legacy raw WireGuard from the active profile before start');
     }

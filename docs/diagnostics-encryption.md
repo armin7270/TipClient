@@ -1,54 +1,56 @@
 # TipPro diagnostics reports
 
-TipPro diagnostics reports are **not encrypted** in current builds.
+On Android, a diagnostics report is **encrypted to TipPro's own key** before
+it can be saved or sent. The pinned core's built-in report encryption is
+still never used: that key belongs upstream, and a customer report must not
+be encrypted to a key TipPro support does not hold.
 
-The Android app uses a pinned upstream core binary. That core can encrypt the
-sensitive part of a report to a key built into the core, but TipPro does not
-hold the matching private key. Encrypting a customer report to that upstream
-key would send the customer's logs to the wrong team and leave TipPro support
-unable to open them, so the app always requests an unencrypted core archive
-and rebuilds it before anything can be saved or sent.
+## How it works
 
-## What the customer gets
+1. The core is asked for an unencrypted archive.
+2. `DiagnosticsExporter` rebuilds it as a TipPro zip and sanitizes every
+   entry (`sanitizeDiagnosticsZip` in `lib/core/logger/export_sanitizer.dart`):
+   TipPro names/README/metadata, recursive nested-zip sanitizing, removal of
+   historical brand traces, and redaction of domains, IPs, package names,
+   links, emails and obvious secrets.
+3. On Android the rebuilt zip is encrypted with
+   `DiagnosticsCrypto.encrypt` (`lib/features/crash_report/data/diagnostics_crypto.dart`):
+   ephemeral ECDH P-256 + HKDF-SHA256 + AES-256-GCM, to the public key in
+   `tipProDiagnosticsPublicKey`. The file keeps its `tippro-NNN.zip` name;
+   its content starts with the `TIPPRO-DIAG-1` envelope header.
+4. A local unencrypted copy is still possible in code
+   (`export(unencrypted: true)`, named `tippro-NNN-unencrypted.zip`); the
+   report dialog does not offer it, and the UI says the report is encrypted
+   for TipPro support. Other platforms keep the previous in-the-clear form
+   until their own stage.
 
-Every destination carries the same TipPro zip, numbered across reports
-(`tippro-001.zip`, `tippro-002.zip`, …):
+## Keys: generation, storage, rotation
 
-```text
-README.txt       TipPro report description; says clearly that it is not encrypted
-metadata.json    generic build/system/connection/settings information, encrypted=false
-goroutines/      previous run goroutine snapshots
-crash_reports/   core crash reports
-unclean_exits/   run-ending and memory information
-app/             app exceptions
-sensitive/       sanitized config, logs, app diagnostics and nested background-core zip
+- The **public** key lives in the app source
+  (`tipProDiagnosticsPublicKey`). It is not a secret.
+- The **private** key is held by TipPro support **offline** (password
+  manager and/or encrypted backup). It is never committed to this
+  repository, never shipped in the app, and never sent in chat or email.
+  Losing it means encrypted reports can no longer be opened; leaking it
+  means anyone can open them. Keep a tested backup.
+- Generate a fresh pair (key rotation) with:
+
+  ```bash
+  dart run tool/diagnostics_decrypt.dart generate <private-key-file>
+  ```
+
+  Store the private file offline as above, then replace
+  `tipProDiagnosticsPublicKey` with the printed public key in the next
+  release. Reports made by older builds still need the older private key,
+  so keep retired private keys in the same offline store, labelled by the
+  app versions that used them.
+
+## Decrypting a report (support)
+
+```bash
+dart run tool/diagnostics_decrypt.dart decrypt <private-key-file> <report.zip> <out.zip>
 ```
 
-`DiagnosticsExporter` deletes the core-written archive after rebuilding it.
-`sanitizeDiagnosticsZip` in `lib/core/logger/export_sanitizer.dart`:
-
-- renames every entry to TipPro;
-- replaces the README and metadata branding;
-- recursively sanitizes nested zips;
-- removes historical `TipClient`, upstream-brand and accidental `[dev]`
-  traces from exported app/core logs;
-- redacts domains, IP addresses, Android package names, links, emails and
-  obvious secrets in exported text;
-- rejects an encrypted `.age` entry instead of renaming it.
-
-Direct app/core log exports use the same sanitizer and TipPro file names
-(`tippro-app.log`, `tippro-core.log`, `tippro-core-crash.log`).
-
-## Sending
-
-The UI warns that the report is not encrypted and should only be sent to
-trusted TipPro support. The Sentry upload, when a DSN is configured in the
-TipPro repository build, attaches the same sanitized zip; the user's
-description and crash text are not duplicated on the Sentry event itself.
-
-## Future encryption
-
-Encryption may return only after TipsTopNetwork generates its own age key
-pair, stores the private key outside the repository with a tested recovery
-process, and builds/pins a core containing only the TipPro public key. Until
-then, do not re-enable the pinned core's encrypted report path.
+The private-key file may be the base64 scalar written by `generate`, or an
+OpenSSL EC PEM for prime256v1. The output is the sanitized TipPro zip
+(README, metadata, crash reports, `sensitive/` logs and config).
