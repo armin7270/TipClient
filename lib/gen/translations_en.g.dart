@@ -2797,6 +2797,9 @@ class Translations$pages$home$desktop$en {
 
 	/// en: 'Server'
 	String get serverName => 'Server';
+
+	/// en: 'What goes through the VPN'
+	String get connectionsSubtitle => 'What goes through the VPN';
 }
 
 // Path: pages.homeWidget.actions
@@ -4969,6 +4972,9 @@ class Translations$pages$leakTest$routing$en {
 
 	/// en: 'Your rules that go directly'
 	String get yourRules => 'Your rules that go directly';
+
+	/// en: '${n} direct apps go around your proxy'
+	String directApps({required Object n}) => '${n} direct apps go around your proxy';
 }
 
 // Path: pages.leakTest.browser
@@ -7143,6 +7149,8 @@ class Translations$pages$settings$routing$appBasedRouting$en {
 
 	/// en: 'Changes apply on the next connect. Reconnect now to apply them.'
 	String get applyReconnect => 'Changes apply on the next connect. Reconnect now to apply them.';
+
+	late final Translations$pages$settings$routing$appBasedRouting$windows$en windows = Translations$pages$settings$routing$appBasedRouting$windows$en.internal(_root);
 }
 
 // Path: pages.settings.routing.regions
@@ -8269,6 +8277,69 @@ class Translations$pages$settings$routing$appBasedRouting$autoSelection$en {
 	);
 }
 
+// Path: pages.settings.routing.appBasedRouting.windows
+class Translations$pages$settings$routing$appBasedRouting$windows$en {
+	Translations$pages$settings$routing$appBasedRouting$windows$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Picked apps connect directly with your real IP, outside the VPN'
+	String get hint => 'Picked apps connect directly with your real IP, outside the VPN';
+
+	/// en: 'Search apps…'
+	String get search => 'Search apps…';
+
+	/// en: 'Running'
+	String get running => 'Running';
+
+	/// en: 'Installed'
+	String get installed => 'Installed';
+
+	/// en: 'Add by exe file'
+	String get addByExe => 'Add by exe file';
+
+	/// en: 'Direct'
+	String get directTag => 'Direct';
+
+	/// en: '${n} apps connect directly, outside the VPN'
+	String summary({required Object n}) => '${n} apps connect directly, outside the VPN';
+
+	/// en: 'No direct apps yet: pick a program below'
+	String get summaryNone => 'No direct apps yet: pick a program below';
+
+	/// en: 'No app matches this search'
+	String get empty => 'No app matches this search';
+
+	/// en: 'No programs found. Add one by its exe file.'
+	String get emptyList => 'No programs found. Add one by its exe file.';
+
+	/// en: 'Finding your programs…'
+	String get loading => 'Finding your programs…';
+
+	/// en: 'Refresh list'
+	String get refresh => 'Refresh list';
+
+	/// en: 'Works in TUN (VPN) mode only. A direct app sees your real IP, and its DNS goes direct too.'
+	String get noteTun => 'Works in TUN (VPN) mode only. A direct app sees your real IP, and its DNS goes direct too.';
+
+	/// en: 'With Kill Switch on, direct apps stay connected while the rest of the internet is cut if the tunnel drops. If the core itself dies, direct apps are cut too.'
+	String get noteKillSwitch => 'With Kill Switch on, direct apps stay connected while the rest of the internet is cut if the tunnel drops. If the core itself dies, direct apps are cut too.';
+
+	/// en: 'Windows system processes and services cannot be picked.'
+	String get noteSystem => 'Windows system processes and services cannot be picked.';
+
+	/// en: 'Only the exact exe you pick goes direct. Helper or child processes with a different exe stay in the VPN.'
+	String get noteChild => 'Only the exact exe you pick goes direct. Helper or child processes with a different exe stay in the VPN.';
+
+	/// en: 'Added to direct apps'
+	String get added => 'Added to direct apps';
+
+	/// en: 'Pick an .exe file'
+	String get notExe => 'Pick an .exe file';
+}
+
 // Path: pages.settings.chain.quick.extraSecurity
 class Translations$pages$settings$chain$quick$extraSecurity$en {
 	Translations$pages$settings$chain$quick$extraSecurity$en.internal(this._root);
@@ -9060,6 +9131,7 @@ extension on Translations {
 			'pages.home.desktop.protocol' => 'Protocol',
 			'pages.home.desktop.location' => 'Location',
 			'pages.home.desktop.serverName' => 'Server',
+			'pages.home.desktop.connectionsSubtitle' => 'What goes through the VPN',
 			'pages.homeWidget.openApp' => 'Open TipPro',
 			'pages.homeWidget.tapAgainToStop' => 'Tap again to stop',
 			'pages.homeWidget.actions.connect' => 'Connect',
@@ -9465,9 +9537,9 @@ extension on Translations {
 			'pages.profiles.updateAll.allGood' => 'Every subscription is up to date',
 			'pages.profiles.updateAll.none' => 'There are no subscriptions to update',
 			'pages.profiles.updateAll.stale.title' => 'Failing for over 3 days',
-			'pages.profiles.updateAll.stale.hint' => 'These subscriptions have not updated for more than 3 days. Delete them?',
 			_ => null,
 		} ?? switch (path) {
+			'pages.profiles.updateAll.stale.hint' => 'These subscriptions have not updated for more than 3 days. Delete them?',
 			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since ${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Delete ${count}', other: 'Delete ${count}', ), 
 			'pages.subscription.title' => 'Subscription',
@@ -9876,6 +9948,24 @@ extension on Translations {
 			'pages.settings.routing.appBasedRouting.directSubtitleOff' => 'Picked apps connect directly, outside the VPN',
 			'pages.settings.routing.appBasedRouting.directSubtitleOn' => ({required Object n}) => '${n} apps direct, the rest through the VPN',
 			'pages.settings.routing.appBasedRouting.applyReconnect' => 'Changes apply on the next connect. Reconnect now to apply them.',
+			'pages.settings.routing.appBasedRouting.windows.hint' => 'Picked apps connect directly with your real IP, outside the VPN',
+			'pages.settings.routing.appBasedRouting.windows.search' => 'Search apps…',
+			'pages.settings.routing.appBasedRouting.windows.running' => 'Running',
+			'pages.settings.routing.appBasedRouting.windows.installed' => 'Installed',
+			'pages.settings.routing.appBasedRouting.windows.addByExe' => 'Add by exe file',
+			'pages.settings.routing.appBasedRouting.windows.directTag' => 'Direct',
+			'pages.settings.routing.appBasedRouting.windows.summary' => ({required Object n}) => '${n} apps connect directly, outside the VPN',
+			'pages.settings.routing.appBasedRouting.windows.summaryNone' => 'No direct apps yet: pick a program below',
+			'pages.settings.routing.appBasedRouting.windows.empty' => 'No app matches this search',
+			'pages.settings.routing.appBasedRouting.windows.emptyList' => 'No programs found. Add one by its exe file.',
+			'pages.settings.routing.appBasedRouting.windows.loading' => 'Finding your programs…',
+			'pages.settings.routing.appBasedRouting.windows.refresh' => 'Refresh list',
+			'pages.settings.routing.appBasedRouting.windows.noteTun' => 'Works in TUN (VPN) mode only. A direct app sees your real IP, and its DNS goes direct too.',
+			'pages.settings.routing.appBasedRouting.windows.noteKillSwitch' => 'With Kill Switch on, direct apps stay connected while the rest of the internet is cut if the tunnel drops. If the core itself dies, direct apps are cut too.',
+			'pages.settings.routing.appBasedRouting.windows.noteSystem' => 'Windows system processes and services cannot be picked.',
+			'pages.settings.routing.appBasedRouting.windows.noteChild' => 'Only the exact exe you pick goes direct. Helper or child processes with a different exe stay in the VPN.',
+			'pages.settings.routing.appBasedRouting.windows.added' => 'Added to direct apps',
+			'pages.settings.routing.appBasedRouting.windows.notExe' => 'Pick an .exe file',
 			'pages.settings.routing.region' => 'Region',
 			'pages.settings.routing.regions.ir' => 'Iran (ir)',
 			'pages.settings.routing.regions.cn' => 'China (cn)',
@@ -9961,6 +10051,8 @@ extension on Translations {
 			'pages.settings.inbound.localProxyInVpn' => 'Keep open in VPN mode',
 			'pages.settings.inbound.localProxyInVpnHint' => 'Apps already use the VPN; only for apps set to use the proxy',
 			'pages.settings.inbound.localProxyAuth' => 'Require password',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.inbound.localProxyAuthHint' => 'Some apps, like browsers, can\'t send a SOCKS password',
 			'pages.settings.inbound.notAsSystemProxy' => 'Not asked as the system proxy, which can\'t send one',
 			'pages.settings.inbound.lanGroup' => 'Local network sharing',
@@ -9980,8 +10072,6 @@ extension on Translations {
 			'pages.settings.tlsTricks.packets1_5' => '1-5',
 			'pages.settings.tlsTricks.size' => 'Fragment size',
 			'pages.settings.tlsTricks.sleep' => 'Fragment sleep',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.tlsTricks.mixedSniCase.enable' => 'Turn on mixed SNI case',
 			'pages.settings.tlsTricks.padding.enable' => 'Turn on padding',
 			'pages.settings.tlsTricks.padding.size' => 'Padding size',
@@ -10254,6 +10344,7 @@ extension on Translations {
 			'pages.leakTest.routing.regionTip' => ({required Object region}) => 'Sites of ${region} are reached directly: they see your own address, and your internet provider sees them. Turn off the region rule in the routing settings if they should go through the proxy too. The kill switch also sends them through the proxy.',
 			'pages.leakTest.routing.rulesTip' => 'Whatever these rules match is reached directly, with your own address. Check that this is what you want.',
 			'pages.leakTest.routing.yourRules' => 'Your rules that go directly',
+			'pages.leakTest.routing.directApps' => ({required Object n}) => '${n} direct apps go around your proxy',
 			'pages.leakTest.browser.title' => 'Cookies and fingerprint',
 			'pages.leakTest.browser.verdict' => 'Up to your browser, not the proxy',
 			'pages.leakTest.browser.about' => 'Sites can recognize you by cookies and by the details of your browser, whatever your address. A proxy can’t change that, but your browser can.',
@@ -10474,6 +10565,8 @@ extension on Translations {
 			'dialogs.newVersion.allowInstall' => 'Allow TipPro to install apps in the settings that opened, then try again.',
 			'dialogs.newVersion.failed' => 'The update could not be installed.',
 			'dialogs.newVersion.openPage' => 'Open the release page',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.newVersion.tryAgain' => 'Try again',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
 			'dialogs.confirmation.settings.import.msg' => 'This overwrites all configuration options with the imported values. Continue?',
@@ -10494,8 +10587,6 @@ extension on Translations {
 			'dialogs.adminBgService.vpnNeedsAdmin.recommended' => 'Recommended',
 			'dialogs.adminBgService.vpnNeedsAdmin.systemProxyMode' => 'System proxy',
 			'dialogs.adminBgService.vpnNeedsAdmin.someApps' => 'Browsers and most apps',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.adminBgService.vpnNeedsAdmin.switched' => 'Switched to system proxy mode. You can change it in Settings.',
 			'dialogs.adminBgService.vpnNeedsAdmin.waitingTitle' => 'Waiting for administrator permission',
 			'dialogs.adminBgService.vpnNeedsAdmin.waitingMsg' => 'TipPro is waiting for you to allow VPN mode.',
@@ -10988,6 +11079,8 @@ extension on Translations {
 			'errors.download.unknown.title' => 'Couldn’t download the subscription',
 			'errors.download.unknown.why' => 'Something went wrong while downloading the subscription.',
 			'errors.download.unknown.tips.0' => 'Check your internet connection and the link, then try again',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.unknown.tips.1' => 'If it keeps failing, copy the details and send them to your VPN provider',
 			'errors.connectivity.unexpected' => 'Unexpected failure',
 			'errors.connectivity.missingVpnPermission' => 'Missing VPN permission',

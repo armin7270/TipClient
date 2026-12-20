@@ -135,7 +135,8 @@
         "ping": "Ping",
         "protocol": "Protocol",
         "location": "Location",
-        "serverName": "Server"
+        "serverName": "Server",
+        "connectionsSubtitle": "What goes through the VPN"
       }
     },
     "homeWidget": {
@@ -1188,7 +1189,27 @@
           "directTitle": "Direct apps",
           "directSubtitleOff": "Picked apps connect directly, outside the VPN",
           "directSubtitleOn": "${n} apps direct, the rest through the VPN",
-          "applyReconnect": "Changes apply on the next connect. Reconnect now to apply them."
+          "applyReconnect": "Changes apply on the next connect. Reconnect now to apply them.",
+          "windows": {
+            "hint": "Picked apps connect directly with your real IP, outside the VPN",
+            "search": "Search apps…",
+            "running": "Running",
+            "installed": "Installed",
+            "addByExe": "Add by exe file",
+            "directTag": "Direct",
+            "summary": "${n} apps connect directly, outside the VPN",
+            "summaryNone": "No direct apps yet: pick a program below",
+            "empty": "No app matches this search",
+            "emptyList": "No programs found. Add one by its exe file.",
+            "loading": "Finding your programs…",
+            "refresh": "Refresh list",
+            "noteTun": "Works in TUN (VPN) mode only. A direct app sees your real IP, and its DNS goes direct too.",
+            "noteKillSwitch": "With Kill Switch on, direct apps stay connected while the rest of the internet is cut if the tunnel drops. If the core itself dies, direct apps are cut too.",
+            "noteSystem": "Windows system processes and services cannot be picked.",
+            "noteChild": "Only the exact exe you pick goes direct. Helper or child processes with a different exe stay in the VPN.",
+            "added": "Added to direct apps",
+            "notExe": "Pick an .exe file"
+          }
         },
         "region": "Region",
         "regions": {
@@ -1691,7 +1712,8 @@
         "both": "Sites of ${region} and your own rules go around your proxy",
         "regionTip": "Sites of ${region} are reached directly: they see your own address, and your internet provider sees them. Turn off the region rule in the routing settings if they should go through the proxy too. The kill switch also sends them through the proxy.",
         "rulesTip": "Whatever these rules match is reached directly, with your own address. Check that this is what you want.",
-        "yourRules": "Your rules that go directly"
+        "yourRules": "Your rules that go directly",
+        "directApps": "${n} direct apps go around your proxy"
       },
       "browser": {
         "title": "Cookies and fingerprint",

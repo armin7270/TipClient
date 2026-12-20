@@ -1389,6 +1389,7 @@ class Translations$pages$home$desktop$fa extends Translations$pages$home$desktop
 	@override String get protocol => 'پروتکل';
 	@override String get location => 'لوکیشن';
 	@override String get serverName => 'نام سرور';
+	@override String get connectionsSubtitle => 'چی از VPN رد میشه';
 }
 
 // Path: pages.homeWidget.actions
@@ -2386,6 +2387,7 @@ class Translations$pages$leakTest$routing$fa extends Translations$pages$leakTest
 	@override String regionTip({required Object region}) => 'سایت‌های ${region} مستقیم باز می‌شوند: نشانی خود شما را می‌بینند و اینترنت‌دهنده‌تان هم آن‌ها را می‌بیند. اگر باید از پروکسی بگذرند، قانون منطقه را در تنظیمات مسیریابی خاموش کنید. کیل سوییچ هم آن‌ها را از پروکسی می‌فرستد.';
 	@override String get rulesTip => 'هر چه این قانون‌ها بگیرند مستقیم و با نشانی خود شما باز می‌شود. مطمئن شوید همین را می‌خواهید.';
 	@override String get yourRules => 'قانون‌های شما که مستقیم می‌روند';
+	@override String directApps({required Object n}) => '${n} برنامه مستقیم از کنار پروکسی می‌رن';
 }
 
 // Path: pages.leakTest.browser
@@ -3611,6 +3613,7 @@ class Translations$pages$settings$routing$appBasedRouting$fa extends Translation
 	@override String get directSubtitleOff => 'برنامه‌های انتخاب‌شده مستقیم و بدون VPN وصل می‌شن';
 	@override String directSubtitleOn({required Object n}) => '${n} برنامه مستقیم، بقیه از VPN رد می‌شن';
 	@override String get applyReconnect => 'تغییرها با اتصال بعدی اعمال می‌شن. برای اعمال همین حالا اتصال مجدد بزن.';
+	@override late final Translations$pages$settings$routing$appBasedRouting$windows$fa windows = Translations$pages$settings$routing$appBasedRouting$windows$fa._(_root);
 }
 
 // Path: pages.settings.routing.regions
@@ -4369,6 +4372,33 @@ class Translations$pages$settings$routing$appBasedRouting$autoSelection$fa exten
 	);
 }
 
+// Path: pages.settings.routing.appBasedRouting.windows
+class Translations$pages$settings$routing$appBasedRouting$windows$fa extends Translations$pages$settings$routing$appBasedRouting$windows$en {
+	Translations$pages$settings$routing$appBasedRouting$windows$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'برنامه‌های انتخاب‌شده بدون VPN و با IP واقعی خودت مستقیم وصل می‌شن';
+	@override String get search => 'جستجوی برنامه…';
+	@override String get running => 'در حال اجرا';
+	@override String get installed => 'نصب‌شده';
+	@override String get addByExe => 'افزودن با فایل exe';
+	@override String get directTag => 'مستقیم';
+	@override String summary({required Object n}) => '${n} برنامه مستقیم و بدون VPN وصل می‌شن';
+	@override String get summaryNone => 'هنوز برنامه مستقیمی انتخاب نشده؛ از پایین یکی رو انتخاب کن';
+	@override String get empty => 'برنامه‌ای با این جستجو پیدا نشد';
+	@override String get emptyList => 'برنامه‌ای پیدا نشد. با فایل exe اضافه‌اش کن.';
+	@override String get loading => 'در حال پیدا کردن برنامه‌ها…';
+	@override String get refresh => 'تازه‌کردن فهرست';
+	@override String get noteTun => 'فقط در حالت TUN (VPN) کار می‌کنه؛ برنامه مستقیم IP واقعی‌ت رو می‌بینه و DNSش هم مستقیم میره.';
+	@override String get noteKillSwitch => 'با کیل‌سوییچ روشن هم برنامه مستقیم وصل می‌مونه و بقیه اینترنت هنگام افتادن تونل قطع می‌مونه؛ اگه خود هسته از کار بیفته، برنامه‌های مستقیم هم قطع می‌شن.';
+	@override String get noteSystem => 'برنامه‌های سیستمی و سرویس‌های ویندوز قابل انتخاب نیستن.';
+	@override String get noteChild => 'فقط همون exe انتخاب‌شده مستقیم میره؛ پروسه‌های کمکی یا فرزند با exe متفاوت داخل VPN می‌مونن.';
+	@override String get added => 'به برنامه‌های مستقیم اضافه شد';
+	@override String get notExe => 'یه فایل exe انتخاب کن';
+}
+
 // Path: pages.settings.chain.quick.extraSecurity
 class Translations$pages$settings$chain$quick$extraSecurity$fa extends Translations$pages$settings$chain$quick$extraSecurity$en {
 	Translations$pages$settings$chain$quick$extraSecurity$fa._(TranslationsFa root) : this._root = root, super.internal(root);
@@ -4889,6 +4919,7 @@ extension on TranslationsFa {
 			'pages.home.desktop.protocol' => 'پروتکل',
 			'pages.home.desktop.location' => 'لوکیشن',
 			'pages.home.desktop.serverName' => 'نام سرور',
+			'pages.home.desktop.connectionsSubtitle' => 'چی از VPN رد میشه',
 			'pages.homeWidget.openApp' => 'باز کردن TipPro',
 			'pages.homeWidget.tapAgainToStop' => 'برای قطع، دوباره بزنید',
 			'pages.homeWidget.actions.connect' => 'اتصال',
@@ -5294,9 +5325,9 @@ extension on TranslationsFa {
 			'pages.profiles.updateAll.allGood' => 'همهٔ اشتراک‌ها به‌روز هستند',
 			'pages.profiles.updateAll.none' => 'اشتراکی برای به‌روزرسانی نیست',
 			'pages.profiles.updateAll.stale.title' => 'بیش از ۳ روز با خطا',
-			'pages.profiles.updateAll.stale.hint' => 'این اشتراک‌ها بیش از ۳ روز است که به‌روز نشده‌اند. حذفشان کنیم؟',
 			_ => null,
 		} ?? switch (path) {
+			'pages.profiles.updateAll.stale.hint' => 'این اشتراک‌ها بیش از ۳ روز است که به‌روز نشده‌اند. حذفشان کنیم؟',
 			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'خطا از ${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: 'حذف ${count}', other: 'حذف ${count}', ), 
 			'pages.subscription.title' => 'اشتراک',
@@ -5597,6 +5628,24 @@ extension on TranslationsFa {
 			'pages.settings.routing.appBasedRouting.directSubtitleOff' => 'برنامه‌های انتخاب‌شده مستقیم و بدون VPN وصل می‌شن',
 			'pages.settings.routing.appBasedRouting.directSubtitleOn' => ({required Object n}) => '${n} برنامه مستقیم، بقیه از VPN رد می‌شن',
 			'pages.settings.routing.appBasedRouting.applyReconnect' => 'تغییرها با اتصال بعدی اعمال می‌شن. برای اعمال همین حالا اتصال مجدد بزن.',
+			'pages.settings.routing.appBasedRouting.windows.hint' => 'برنامه‌های انتخاب‌شده بدون VPN و با IP واقعی خودت مستقیم وصل می‌شن',
+			'pages.settings.routing.appBasedRouting.windows.search' => 'جستجوی برنامه…',
+			'pages.settings.routing.appBasedRouting.windows.running' => 'در حال اجرا',
+			'pages.settings.routing.appBasedRouting.windows.installed' => 'نصب‌شده',
+			'pages.settings.routing.appBasedRouting.windows.addByExe' => 'افزودن با فایل exe',
+			'pages.settings.routing.appBasedRouting.windows.directTag' => 'مستقیم',
+			'pages.settings.routing.appBasedRouting.windows.summary' => ({required Object n}) => '${n} برنامه مستقیم و بدون VPN وصل می‌شن',
+			'pages.settings.routing.appBasedRouting.windows.summaryNone' => 'هنوز برنامه مستقیمی انتخاب نشده؛ از پایین یکی رو انتخاب کن',
+			'pages.settings.routing.appBasedRouting.windows.empty' => 'برنامه‌ای با این جستجو پیدا نشد',
+			'pages.settings.routing.appBasedRouting.windows.emptyList' => 'برنامه‌ای پیدا نشد. با فایل exe اضافه‌اش کن.',
+			'pages.settings.routing.appBasedRouting.windows.loading' => 'در حال پیدا کردن برنامه‌ها…',
+			'pages.settings.routing.appBasedRouting.windows.refresh' => 'تازه‌کردن فهرست',
+			'pages.settings.routing.appBasedRouting.windows.noteTun' => 'فقط در حالت TUN (VPN) کار می‌کنه؛ برنامه مستقیم IP واقعی‌ت رو می‌بینه و DNSش هم مستقیم میره.',
+			'pages.settings.routing.appBasedRouting.windows.noteKillSwitch' => 'با کیل‌سوییچ روشن هم برنامه مستقیم وصل می‌مونه و بقیه اینترنت هنگام افتادن تونل قطع می‌مونه؛ اگه خود هسته از کار بیفته، برنامه‌های مستقیم هم قطع می‌شن.',
+			'pages.settings.routing.appBasedRouting.windows.noteSystem' => 'برنامه‌های سیستمی و سرویس‌های ویندوز قابل انتخاب نیستن.',
+			'pages.settings.routing.appBasedRouting.windows.noteChild' => 'فقط همون exe انتخاب‌شده مستقیم میره؛ پروسه‌های کمکی یا فرزند با exe متفاوت داخل VPN می‌مونن.',
+			'pages.settings.routing.appBasedRouting.windows.added' => 'به برنامه‌های مستقیم اضافه شد',
+			'pages.settings.routing.appBasedRouting.windows.notExe' => 'یه فایل exe انتخاب کن',
 			'pages.settings.routing.region' => 'منطقه',
 			'pages.settings.routing.regions.ir' => 'ایران (ir)',
 			'pages.settings.routing.regions.cn' => 'چین (cn)',
@@ -5790,6 +5839,8 @@ extension on TranslationsFa {
 			'pages.settings.chain.warp.awg.jmax' => 'بیشینه‌ی اندازه‌ی بیهوده',
 			'pages.settings.chain.psiphon.selectServerRegion' => 'انتخاب منطقه سرور',
 			'pages.settings.chain.psiphon.protocolMode' => 'پروتکل',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.psiphon.protocolModes.auto' => _root.common.auto,
 			'pages.settings.chain.psiphon.protocolModes.direct' => 'اتصال مستقیم به سرورهای سایفون',
 			'pages.settings.chain.psiphon.protocolModes.cdn' => 'از پشت CDN',
@@ -5809,8 +5860,6 @@ extension on TranslationsFa {
 			'pages.settings.chain.psiphon.regions.dk' => 'دانمارک (dk)',
 			'pages.settings.chain.psiphon.regions.ee' => 'استونی (ee)',
 			'pages.settings.chain.psiphon.regions.es' => 'اسپانیا (es)',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.psiphon.regions.fi' => 'فنلاند (fi)',
 			'pages.settings.chain.psiphon.regions.fr' => 'فرانسه (fr)',
 			'pages.settings.chain.psiphon.regions.gb' => 'بریتانیا (gb)',
@@ -5975,6 +6024,7 @@ extension on TranslationsFa {
 			'pages.leakTest.routing.regionTip' => ({required Object region}) => 'سایت‌های ${region} مستقیم باز می‌شوند: نشانی خود شما را می‌بینند و اینترنت‌دهنده‌تان هم آن‌ها را می‌بیند. اگر باید از پروکسی بگذرند، قانون منطقه را در تنظیمات مسیریابی خاموش کنید. کیل سوییچ هم آن‌ها را از پروکسی می‌فرستد.',
 			'pages.leakTest.routing.rulesTip' => 'هر چه این قانون‌ها بگیرند مستقیم و با نشانی خود شما باز می‌شود. مطمئن شوید همین را می‌خواهید.',
 			'pages.leakTest.routing.yourRules' => 'قانون‌های شما که مستقیم می‌روند',
+			'pages.leakTest.routing.directApps' => ({required Object n}) => '${n} برنامه مستقیم از کنار پروکسی می‌رن',
 			'pages.leakTest.browser.title' => 'کوکی‌ها و اثر انگشت مرورگر',
 			'pages.leakTest.browser.verdict' => 'به مرورگر شما بستگی دارد، نه پروکسی',
 			'pages.leakTest.browser.about' => 'سایت‌ها می‌توانند شما را از روی کوکی‌ها و جزئیات مرورگرتان بشناسند، آدرس شما هر چه باشد. پروکسی این را تغییر نمی‌دهد، ولی مرورگرتان می‌تواند.',
@@ -6303,6 +6353,8 @@ extension on TranslationsFa {
 			'dialogs.proxyInfo.tapToTest' => 'برای سنجش ضربه بزنید',
 			'dialogs.proxyInfo.error' => 'چرا ناموفق شد',
 			'dialogs.proxyInfo.realityRejected' => 'سرور این برنامه را نپذیرفت: احتمالاً لینک قدیمی است (کلید، short id یا نام سرور آن عوض شده). لینک را دوباره از ارائه‌دهنده بگیرید و درست بودن تاریخ و ساعت دستگاه را بررسی کنید.',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.proxyInfo.keepLoaded' => 'سنجاق کردن پروکسی',
 			'dialogs.proxyInfo.keepLoadedBody' => 'کنار سریع‌ترین‌ها، با هر پینگی، بارگذاری‌شده می‌ماند و سنجیده می‌شود.',
 			'dialogs.proxyInfo.changeCountry' => 'تغییر کشور',
@@ -6323,8 +6375,6 @@ extension on TranslationsFa {
 			'dialogs.serviceCheck.status.blocked' => 'مسدود',
 			'dialogs.serviceCheck.status.unknown' => 'نامشخص',
 			'dialogs.serviceCheck.status.failed' => 'بی‌پاسخ',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.serviceCheck.services.googleSearch' => 'جستجوی گوگل',
 			'dialogs.serviceCheck.services.wikipediaEditing' => 'ویرایش ویکی‌پدیا',
 			'dialogs.serviceCheck.services.steam' => 'فروشگاه Steam',
