@@ -144,6 +144,9 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
             ],
           ),
         ),
+        // compact action padding: with the Vazirmatn brand font the Persian
+        // "later / update now" pair must stay in one row on a 360dp phone
+        actionsPadding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 12),
         actions: switch (updater) {
           AppUpdaterDownloading() => [
             TextButton(onPressed: ref.read(appUpdaterProvider.notifier).cancel, child: Text(t.common.cancel)),
@@ -165,8 +168,16 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
           // "ignore" is in the content: three buttons did not fit one row on a phone in longer
           // languages (Persian, Russian), and the dialog stacked them
           AppUpdaterIdle() => [
-            TextButton(onPressed: context.pop, child: Text(t.common.later)),
-            FilledButton(onPressed: update, child: Text(text.updateNow)),
+            TextButton(
+              onPressed: context.pop,
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8)),
+              child: Text(t.common.later),
+            ),
+            FilledButton(
+              onPressed: update,
+              style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12)),
+              child: Text(text.updateNow),
+            ),
           ],
         },
       ),
