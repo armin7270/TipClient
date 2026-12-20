@@ -151,7 +151,7 @@ void main() {
       'name': 'builtin:windowsDirectApps',
       'enabled': true,
       'outbound': 'direct',
-      'processPaths': [r'C:\Apps\bank.exe'],
+      'process_path': [r'C:\Apps\bank.exe'],
     };
 
     test('a profile cannot drop the managed rule; it stays first', () {

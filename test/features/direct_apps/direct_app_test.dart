@@ -44,7 +44,7 @@ void main() {
       final rule = (json['rules'] as List).single as Map;
       expect(rule['name'], windowsDirectAppsRuleName);
       expect(rule['outbound'], 'direct');
-      expect(rule['processPaths'] ?? rule['process_paths'] ?? rule['processPath'], [r'C:\Apps\bank.exe']);
+      expect(rule['process_path'], [r'C:\Apps\bank.exe']);
     });
   });
 
