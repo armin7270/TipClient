@@ -101,7 +101,7 @@ class AboutPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: premiumWindowsEnabled() ? PremiumBackground(child: _aboutBody(context, ref, t, appInfo, conditionalTiles)) : _aboutBody(context, ref, t, appInfo, conditionalTiles),
+      body: premiumUiEnabled() ? PremiumBackground(child: _aboutBody(context, ref, t, appInfo, conditionalTiles)) : _aboutBody(context, ref, t, appInfo, conditionalTiles),
     );
   }
 

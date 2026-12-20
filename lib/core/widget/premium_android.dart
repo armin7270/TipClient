@@ -588,3 +588,179 @@ class PremiumPillNav extends StatelessWidget {
     );
   }
 }
+
+/// The glossy raised disc face from the approved preview: vivid blue when
+/// disconnected, amber while connecting, green only when really connected,
+/// with the warm orange brand ring, a white rim, glass shine, the power
+/// glyph and the action label inside the disc.
+class PremiumDiscFace extends StatelessWidget {
+  const PremiumDiscFace({super.key, required this.state, required this.label, this.failed = false});
+
+  final PremiumHaloState state;
+  final String label;
+  final bool failed;
+
+  List<Color> get _colors => failed
+      ? const [Color(0xFFFCA5A5), Color(0xFFEF4444), Color(0xFF991B1B)]
+      : switch (state) {
+          PremiumHaloState.disconnected => const [Color(0xFF7FC4FF), Color(0xFF2F7FE0), Color(0xFF174A9E)],
+          PremiumHaloState.connecting => const [Color(0xFFFCD34D), PremiumBrand.amber, Color(0xFFB45309)],
+          PremiumHaloState.connected => const [Color(0xFF4ADE80), PremiumBrand.green, Color(0xFF166534)],
+        };
+
+  Color get _ring => failed
+      ? PremiumHalo.red
+      : switch (state) {
+          PremiumHaloState.disconnected => PremiumBrand.orange,
+          PremiumHaloState.connecting => PremiumBrand.amber,
+          PremiumHaloState.connected => PremiumHalo.green,
+        };
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: _ring.withValues(alpha: .95), width: 4),
+          boxShadow: [
+            BoxShadow(
+              color: _colors[1].withValues(alpha: .55),
+              blurRadius: 44,
+              offset: const Offset(0, 24),
+              spreadRadius: -12,
+            ),
+            const BoxShadow(color: Color(0x33071E4A), blurRadius: 18, offset: Offset(0, 8), spreadRadius: -6),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(5),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white.withValues(alpha: .72), width: 3),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: _colors,
+                stops: const [0, .52, 1],
+              ),
+              boxShadow: const [
+                BoxShadow(color: Color(0x59FFFFFF), blurRadius: 3, offset: Offset(0, 2), spreadRadius: -1),
+                BoxShadow(color: Color(0x57072355), blurRadius: 30, offset: Offset(0, -18), spreadRadius: -12),
+              ],
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      center: const Alignment(-.36, -.56),
+                      radius: .92,
+                      colors: [
+                        Colors.white.withValues(alpha: .92),
+                        Colors.white.withValues(alpha: .20),
+                        Colors.transparent,
+                      ],
+                      stops: const [0, .24, .46],
+                    ),
+                  ),
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.power_settings_new_rounded,
+                      size: 54,
+                      color: Colors.white,
+                      shadows: [Shadow(color: Color(0x59071E4A), blurRadius: 10, offset: Offset(0, 5))],
+                    ),
+                    const SizedBox(height: 7),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white, fontSize: 18, height: 1, fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'TIPPRO',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: .85),
+                        fontSize: 9,
+                        height: 1,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.6,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Pill tool button for the live-log page (copy / save / share / pause),
+/// matching the approved preview's raised glossy controls.
+class PremiumLogToolButton extends StatelessWidget {
+  const PremiumLogToolButton({super.key, required this.icon, required this.label, required this.onPressed});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? const [Color(0xFF26508F), Color(0xFF12315F)]
+              : [Colors.white.withValues(alpha: .94), const Color(0xFFDBEAFE).withValues(alpha: .76)],
+        ),
+        border: Border.all(color: PremiumBrand.accent.withValues(alpha: .30)),
+        boxShadow: premiumShadows(context),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(999),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 17, color: dark ? const Color(0xFFE8EEF7) : const Color(0xFF155E9C)),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900,
+                      color: dark ? const Color(0xFFE8EEF7) : const Color(0xFF155E9C),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

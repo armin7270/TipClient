@@ -115,4 +115,48 @@ void main() {
     await tester.tap(find.text('TipPro'));
     expect(tapped, isTrue);
   });
+
+  testWidgets('premium disc face shows power glyph, action label and TipPro in every state', (tester) async {
+    for (final state in PremiumHaloState.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: SizedBox.square(
+                dimension: 188,
+                child: PremiumDiscFace(state: state, label: state.name),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byIcon(Icons.power_settings_new_rounded), findsOneWidget);
+      expect(find.text(state.name), findsOneWidget);
+      expect(find.text('TIPPRO'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('live log tool buttons render labels and report taps', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Row(
+            children: [
+              Expanded(
+                child: PremiumLogToolButton(icon: Icons.copy_rounded, label: 'Copy all', onPressed: () => taps++),
+              ),
+              Expanded(
+                child: PremiumLogToolButton(icon: Icons.save_alt_rounded, label: 'Save', onPressed: () => taps++),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Copy all'));
+    await tester.tap(find.text('Save'));
+    expect(taps, 2);
+  });
 }

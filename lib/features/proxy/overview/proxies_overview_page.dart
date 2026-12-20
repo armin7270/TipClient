@@ -86,7 +86,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           ),
         ],
       ),
-      body: premiumWindowsEnabled() ? PremiumBackground(child: _body(context, ref, t, proxies, showResting)) : _body(context, ref, t, proxies, showResting),
+      body: premiumUiEnabled() ? PremiumBackground(child: _body(context, ref, t, proxies, showResting)) : _body(context, ref, t, proxies, showResting),
     );
   }
 

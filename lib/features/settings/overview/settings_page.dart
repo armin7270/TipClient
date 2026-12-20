@@ -178,6 +178,15 @@ class SettingsPage extends HookConsumerWidget {
         child: Builder(
           builder: (context) {
             final sections = <Widget>[
+            // Live logs first inside Settings (Armin, 2026-12-20): sending
+            // logs was too hard buried at the bottom.
+            if (premiumAndroidEnabled())
+              SettingsSection(
+                title: t.pages.logs.liveTitle,
+                icon: Icons.terminal_rounded,
+                subtitle: Text(t.pages.logs.liveSubtitle),
+                namedLocation: context.namedLocation('logs'),
+              ),
             // TipCard(message: t.settings.experimentalMsg),
             SettingsSection(
               title: t.pages.settings.general.title,
@@ -255,11 +264,12 @@ class SettingsPage extends HookConsumerWidget {
                 ),
               ),
             if (Breakpoint(context).isMobile()) ...[
-              SettingsSection(
-                title: t.pages.logs.title,
-                icon: Icons.description_rounded,
-                namedLocation: context.namedLocation('logs'),
-              ),
+              if (!premiumAndroidEnabled())
+                SettingsSection(
+                  title: t.pages.logs.title,
+                  icon: Icons.description_rounded,
+                  namedLocation: context.namedLocation('logs'),
+                ),
               SettingsSection(
                 title: t.pages.about.title,
                 icon: Icons.info_rounded,

@@ -257,3 +257,18 @@ Future<bool> saveFileAs(
     return false;
   }
 }
+
+/// One-tap actions for the live-log page: copy, save and share the records
+/// currently shown, always through the export sanitizer.
+Future<void> copyLiveLogs(
+  List<LogRecord> records, {
+  required Translations t,
+  required InAppNotificationController notifications,
+}) => _copyLines(records, t: t, notifications: notifications);
+
+Future<void> saveLiveLogs(
+  List<LogRecord> records, {
+  required Translations t,
+  required InAppNotificationController notifications,
+  required LogPathResolver paths,
+}) => _exportLines(records, t: t, notifications: notifications, paths: paths);

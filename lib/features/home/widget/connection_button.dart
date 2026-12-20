@@ -165,6 +165,12 @@ class ConnectionButton extends HookConsumerWidget {
       // radar, the connecting and disconnecting waves keep moving. The system's reduce motion
       // stills the whole button.
       reduceFlow: ref.watch(Preferences.reduceAnimations),
+      discLabel: switch (look) {
+        _Look.connected || _Look.noProxies || _Look.hotReloading => t.connection.disconnect,
+        _Look.connecting || _Look.waiting || _Look.disconnecting => t.common.cancel,
+        _Look.failed => t.connection.tapToRetry,
+        _ => t.connection.connect,
+      },
     );
     return button;
   }
@@ -251,6 +257,7 @@ class _ConnectionButton extends HookWidget {
     required this.image,
     required this.useImage,
     required this.reduceFlow,
+    required this.discLabel,
   });
 
   final _Look look;
@@ -292,6 +299,7 @@ class _ConnectionButton extends HookWidget {
   /// it stopped, and only steps with the traffic; the logo stops breathing once it has settled.
   /// The other looks keep their motion.
   final bool reduceFlow;
+  final String discLabel;
 
   static const _size = 148.0;
 
@@ -334,7 +342,7 @@ class _ConnectionButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reduced = MediaQuery.disableAnimationsOf(context);
-    final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height);
+    final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height) * (premiumAndroidEnabled() ? 1.38 : 1);
     final clock = useMemoized(() => Stopwatch()..start());
     double now() => clock.elapsedMicroseconds / 1e6;
     // keyboard / TV remote focus: a ring round the button, so the face and its logo stay visible
@@ -603,6 +611,22 @@ class _ConnectionButton extends HookWidget {
                             ),
                           ),
                         ),
+                      if (premiumAndroidEnabled() && !useImage)
+                        Positioned.fill(
+                          child: PremiumDiscFace(
+                            state: switch (look) {
+                              _Look.connected => PremiumHaloState.connected,
+                              _Look.connecting ||
+                              _Look.waiting ||
+                              _Look.hotReloading ||
+                              _Look.disconnecting ||
+                              _Look.noProxies => PremiumHaloState.connecting,
+                              _ => PremiumHaloState.disconnected,
+                            },
+                            failed: look == _Look.failed,
+                            label: discLabel,
+                          ),
+                        ),
                       if (premiumWindowsEnabled())
                         Positioned(
                           left: -12,
@@ -704,6 +728,7 @@ class _ConnectionButton extends HookWidget {
               label,
               style: premiumUiEnabled()
                   ? theme.textTheme.headlineSmall?.copyWith(
+                      fontSize: premiumAndroidEnabled() ? 27 : null,
                       fontWeight: FontWeight.w800,
                       color: switch (look) {
                         _Look.connected => PremiumBrand.green,

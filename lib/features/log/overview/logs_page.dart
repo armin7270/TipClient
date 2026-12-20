@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/logger_setup.dart';
 import 'package:hiddify/core/logger/ring/log_ring.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
@@ -8,7 +9,9 @@ import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/log/data/log_data_providers.dart';
 import 'package:hiddify/features/log/model/log_level.dart' as engine;
+import 'package:hiddify/features/log/overview/logs_modals.dart';
 import 'package:hiddify/features/log/overview/logs_overview_notifier.dart';
 import 'package:hiddify/features/log/overview/logs_overview_state.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -130,28 +133,134 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
       ),
       // The controls sit under the list, next to the newest line rather than
       // the oldest one, which is the end everybody watches.
-      body: premiumWindowsEnabled()
+      body: premiumAndroidEnabled()
+          ? PremiumBackground(child: _androidLogsBody(t, state, notifier))
+          : premiumWindowsEnabled()
           ? PremiumBackground(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(28, 20, 28, 20),
-                child: PremiumGlassCard(
-                  radius: 24,
-                  padding: EdgeInsets.zero,
-                  child: _logsBody(t, state, notifier),
-                ),
+                child: PremiumGlassCard(radius: 24, padding: EdgeInsets.zero, child: _logsBody(t, state, notifier)),
               ),
             )
           : _logsBody(t, state, notifier),
     );
   }
 
-  Widget _logsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
-    return Column(
+  /// Approved preview: live log inside Settings with one-tap copy, save,
+  /// share and pause above a dark log box; filter/search stay below.
+  Widget _androidLogsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
+    final notifications = ref.watch(inAppNotificationControllerProvider);
+    final paths = ref.watch(logPathResolverProvider);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 104),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: _LogList(logs: state.logs, controller: _scroll),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.pages.logs.liveTitle, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+                    const SizedBox(height: 3),
+                    Text(
+                      t.pages.logs.liveSubtitle,
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                width: 9,
+                height: 9,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: state.paused ? PremiumBrand.amber : PremiumHalo.green,
+                  boxShadow: [
+                    BoxShadow(
+                      color: (state.paused ? PremiumBrand.amber : PremiumHalo.green).withValues(alpha: .65),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 7),
+              Text(
+                state.paused ? t.common.pause : t.pages.logs.live,
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: state.paused ? PremiumBrand.amber : PremiumBrand.green,
+                ),
+              ),
+            ],
           ),
-          const Divider(height: 1),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: PremiumLogToolButton(
+                  icon: Icons.copy_rounded,
+                  label: t.pages.logs.copyAll,
+                  onPressed: () => copyLiveLogs(state.logs, t: t, notifications: notifications),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: PremiumLogToolButton(
+                  icon: Icons.save_alt_rounded,
+                  label: t.common.save,
+                  onPressed: () => saveLiveLogs(state.logs, t: t, notifications: notifications, paths: paths),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: PremiumLogToolButton(
+                  icon: Icons.share_rounded,
+                  label: t.common.share,
+                  onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showLogsShare(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: PremiumLogToolButton(
+                  icon: state.paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                  label: state.paused ? t.common.resume : t.common.pause,
+                  onPressed: state.paused ? notifier.resume : notifier.pause,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF0B1F3F), Color(0xFF06142B)],
+                ),
+                border: Border.all(color: Colors.white.withValues(alpha: .14)),
+                boxShadow: premiumShadows(context, large: true),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    brightness: Brightness.dark,
+                    colorScheme: Theme.of(context).colorScheme.copyWith(
+                      brightness: Brightness.dark,
+                      onSurface: const Color(0xFFCDEBFF),
+                      onSurfaceVariant: const Color(0xFF7FA6C9),
+                      outlineVariant: Colors.white.withValues(alpha: .10),
+                    ),
+                  ),
+                  child: _LogList(logs: state.logs, controller: _scroll),
+                ),
+              ),
+            ),
+          ),
           LogFilterBar(
             category: state.category,
             minLevel: state.minLevel,
@@ -160,21 +269,47 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
             search: _search,
             onSearch: notifier.filterText,
             showCoreLevel: true,
-            // one tap to the developers: these logs with everything else that explains them
             action: FilledButton.tonalIcon(
-              onPressed: () => ref.read(dialogNotifierProvider.notifier).showReportProblem(),
-              icon: const Icon(Icons.report_problem_rounded, size: 16),
-              label: Text(t.pages.logs.fullReport),
-              style: FilledButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                textStyle: Theme.of(context).textTheme.labelMedium,
-              ),
+              onPressed: notifier.clear,
+              icon: const Icon(Icons.delete_sweep_outlined, size: 16),
+              label: Text(t.common.clear),
             ),
           ),
         ],
-      );
+      ),
+    );
+  }
+
+  Widget _logsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
+    return Column(
+      children: [
+        Expanded(
+          child: _LogList(logs: state.logs, controller: _scroll),
+        ),
+        const Divider(height: 1),
+        LogFilterBar(
+          category: state.category,
+          minLevel: state.minLevel,
+          onCategory: notifier.filterCategory,
+          onLevel: notifier.filterLevel,
+          search: _search,
+          onSearch: notifier.filterText,
+          showCoreLevel: true,
+          // one tap to the developers: these logs with everything else that explains them
+          action: FilledButton.tonalIcon(
+            onPressed: () => ref.read(dialogNotifierProvider.notifier).showReportProblem(),
+            icon: const Icon(Icons.report_problem_rounded, size: 16),
+            label: Text(t.pages.logs.fullReport),
+            style: FilledButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              textStyle: Theme.of(context).textTheme.labelMedium,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -494,7 +629,7 @@ class _LogRow extends ConsumerWidget {
     );
     if (picked != true) return;
 
-    await Clipboard.setData(ClipboardData(text: formatRecord(record)));
+    await Clipboard.setData(ClipboardData(text: sanitizeExportText(formatRecord(record))));
     ref.read(inAppNotificationControllerProvider).showSuccessToast(t.common.msg.export.clipboard.success);
   }
 

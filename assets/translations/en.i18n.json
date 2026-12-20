@@ -844,7 +844,11 @@
         "sameNetwork": "Your phone and this TV must be on the same Wi-Fi network.",
         "noNetwork": "This TV is not on a local network. Connect it to Wi-Fi to download the file on your phone.",
         "downloaded": "Downloaded to your phone"
-      }
+      },
+      "liveTitle": "Live logs",
+      "liveSubtitle": "App and core logs, ready to copy, save and share",
+      "copyAll": "Copy all",
+      "live": "Live"
     },
     "about": {
       "title": "About",
