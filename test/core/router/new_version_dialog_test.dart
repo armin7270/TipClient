@@ -19,8 +19,8 @@ void main() {
   // the app's own font: the test's default one draws every letter a full square wide
   setUpAll(() async {
     final loader = FontLoader(FontFamily.vazirmatn);
-    for (final style in ['Regular', 'Medium', 'Bold']) {
-      loader.addFont(rootBundle.load('assets/fonts/Hiddify-$style.ttf'));
+    for (final style in ['regular', 'medium', 'bold']) {
+      loader.addFont(rootBundle.load('assets/fonts/vazirmatn_ui_fd_$style.ttf'));
     }
     await loader.load();
   });

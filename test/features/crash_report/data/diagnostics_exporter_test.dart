@@ -70,7 +70,7 @@ void main() {
     expect(files.values.join(), isNot(contains('my secret words')));
     // the app's own crash, scrubbed as the core scrubs it
     final crash = files.entries.singleWhere((e) => e.key.startsWith('app/app-crash-')).value;
-    expect(crash, contains('lookup of <domain>.com from <ipv4> failed'));
+    expect(crash, contains('lookup of <package> from <ip> failed'));
   });
 }
 

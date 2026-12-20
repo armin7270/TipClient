@@ -97,19 +97,19 @@ void _localProxyEndpointTests() {
       final open = await endpoint({'service-mode': ServiceMode.proxy.key});
       expect(open, (port: 12334, user: null, password: null));
       final auth = await endpoint({'service-mode': ServiceMode.proxy.key, 'local-proxy-auth': true});
-      expect(auth, (port: 12334, user: 'hiddify', password: 's3cret'));
+      expect(auth, (port: 12334, user: 'tippro', password: 's3cret'));
     });
 
     test('the LAN sharing port on the same number always asks for the secret', () async {
       final shared = {'allow-connection-from-lan': true, 'lan-sharing-port': 12334};
       expect(
         await endpoint({'service-mode': ServiceMode.proxy.key, ...shared}),
-        (port: 12334, user: 'hiddify', password: 's3cret'),
+        (port: 12334, user: 'tippro', password: 's3cret'),
       );
       // open in VPN mode too, where the local port alone is closed
       expect(
         await endpoint({'service-mode': ServiceMode.tun.key, ...shared}),
-        (port: 12334, user: 'hiddify', password: 's3cret'),
+        (port: 12334, user: 'tippro', password: 's3cret'),
       );
       expect(await endpoint({'service-mode': ServiceMode.tun.key}), isNull);
       // on another number it does not touch the local port
