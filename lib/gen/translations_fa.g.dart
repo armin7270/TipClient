@@ -2179,6 +2179,20 @@ class Translations$pages$settings$chain$fa extends Translations$pages$settings$c
 	@override late final Translations$pages$settings$chain$warp$fa warp = Translations$pages$settings$chain$warp$fa._(_root);
 	@override late final Translations$pages$settings$chain$psiphon$fa psiphon = Translations$pages$settings$chain$psiphon$fa._(_root);
 	@override late final Translations$pages$settings$chain$profile$fa profile = Translations$pages$settings$chain$profile$fa._(_root);
+	@override late final Translations$pages$settings$chain$quickLocation$fa quickLocation = Translations$pages$settings$chain$quickLocation$fa._(_root);
+}
+
+// Path: pages.settings.chain.quickLocation
+class Translations$pages$settings$chain$quickLocation$fa extends Translations$pages$settings$chain$quickLocation$en {
+	Translations$pages$settings$chain$quickLocation$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get japanTitle => 'لوکیشن ژاپن';
+	@override String get japanSubtitle => 'با یک لمس: زنجیره امنیت بیشتر با خروجی ژاپن (Psiphon). خروجی فقط وقتی ژاپنی است که خود Psiphon روی این دستگاه وصل شود.';
+	@override String get japanActive => 'فعال';
+	@override String get hongKongNote => 'هنگ‌کنگ اینجا نیست: شبکه Psiphon خروجی هنگ‌کنگ ندارد، پس دکمه هنگ‌کنگ لوکیشن واقعی هنگ‌کنگ نمی‌شد. راه واقعی، سرور هنگ‌کنگ در اشتراک توست.';
 }
 
 // Path: pages.filternet.stages
@@ -5773,6 +5787,10 @@ extension on TranslationsFa {
 			'pages.settings.chain.quick.unblocker.notForPublic' => 'مناسب پروکسی عمومی نیست',
 			'pages.settings.chain.quick.unblocker.slower' => 'سرعت پروکسی کمی کم می‌شود',
 			'pages.settings.chain.title' => 'زنجیره',
+			'pages.settings.chain.quickLocation.japanTitle' => 'لوکیشن ژاپن',
+			'pages.settings.chain.quickLocation.japanSubtitle' => 'با یک لمس: زنجیره امنیت بیشتر با خروجی ژاپن (Psiphon). خروجی فقط وقتی ژاپنی است که خود Psiphon روی این دستگاه وصل شود.',
+			'pages.settings.chain.quickLocation.japanActive' => 'فعال',
+			'pages.settings.chain.quickLocation.hongKongNote' => 'هنگ‌کنگ اینجا نیست: شبکه Psiphon خروجی هنگ‌کنگ ندارد، پس دکمه هنگ‌کنگ لوکیشن واقعی هنگ‌کنگ نمی‌شد. راه واقعی، سرور هنگ‌کنگ در اشتراک توست.',
 			'pages.settings.chain.subtitle' => 'امنیت بیشتر و رفع مسدودیت',
 			'pages.settings.chain.needProfile' => 'برای استفاده از زنجیره، ابتدا یک پروفایل اضافه کنید',
 			'pages.settings.chain.finalIp' => 'IP نهایی',

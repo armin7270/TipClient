@@ -64,19 +64,21 @@ void main() {
 
   testWidgets('card toggle applies and clears the real chain preferences', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [translationsProvider.overrideWith((ref) => AppLocale.en.build())],
+    );
+    addTearDown(container.dispose);
+    await tester.runAsync(() async {
+      await container.read(sharedPreferencesProvider.future);
+      await container.read(translationsProvider.future);
+    });
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          translationsProvider.overrideWith((ref) => AppLocale.en.build()),
-        ],
+      UncontrolledProviderScope(
+        container: container,
         child: const MaterialApp(home: Scaffold(body: JapanQuickLocationCard())),
       ),
     );
     await tester.pumpAndSettle();
-
-    final container = ProviderScope.containerOf(tester.element(find.byType(JapanQuickLocationCard)));
     expect(container.read(ConfigOptions.chainStatus), ChainStatus.off);
     expect(find.byType(Switch), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);

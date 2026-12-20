@@ -4590,6 +4590,28 @@ class Translations$pages$settings$chain$en {
 	late final Translations$pages$settings$chain$warp$en warp = Translations$pages$settings$chain$warp$en.internal(_root);
 	late final Translations$pages$settings$chain$psiphon$en psiphon = Translations$pages$settings$chain$psiphon$en.internal(_root);
 	late final Translations$pages$settings$chain$profile$en profile = Translations$pages$settings$chain$profile$en.internal(_root);
+	late final Translations$pages$settings$chain$quickLocation$en quickLocation = Translations$pages$settings$chain$quickLocation$en.internal(_root);
+}
+
+// Path: pages.settings.chain.quickLocation
+class Translations$pages$settings$chain$quickLocation$en {
+	Translations$pages$settings$chain$quickLocation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Japan location'
+	String get japanTitle => 'Japan location';
+
+	/// en: 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.'
+	String get japanSubtitle => 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.';
+
+	/// en: 'Active'
+	String get japanActive => 'Active';
+
+	/// en: 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.'
+	String get hongKongNote => 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.';
 }
 
 // Path: pages.filternet.stages
@@ -10095,6 +10117,10 @@ extension on Translations {
 			'pages.settings.chain.quick.unblocker.notForPublic' => 'Not suited to public proxies',
 			'pages.settings.chain.quick.unblocker.slower' => 'The proxy gets a bit slower',
 			'pages.settings.chain.title' => 'Chain',
+			'pages.settings.chain.quickLocation.japanTitle' => 'Japan location',
+			'pages.settings.chain.quickLocation.japanSubtitle' => 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.',
+			'pages.settings.chain.quickLocation.japanActive' => 'Active',
+			'pages.settings.chain.quickLocation.hongKongNote' => 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.',
 			'pages.settings.chain.subtitle' => 'Extra security & unblocker',
 			'pages.settings.chain.needProfile' => 'Add a profile first to use Chain',
 			'pages.settings.chain.finalIp' => 'Final IP',
