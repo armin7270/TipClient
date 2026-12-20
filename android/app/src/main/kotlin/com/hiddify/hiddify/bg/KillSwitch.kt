@@ -6,6 +6,7 @@ import android.net.Uri
 import android.net.VpnService
 import com.hiddify.hiddify.MainActivity
 import com.hiddify.hiddify.Settings
+import com.hiddify.hiddify.constant.PerAppProxyMode
 
 /**
  * The kill switch (Settings.killSwitch): with it on, the VPN stops only from the app, by holding
@@ -46,9 +47,35 @@ object KillSwitch {
             .addDnsServer("172.19.0.2")
         for ((address, prefix) in ipv4Routes(if (allowLan) lan4 else emptyList())) builder.addRoute(address, prefix)
         if (allowLan) builder.addRoute("2000::", 3) else builder.addRoute("::", 0)
-        try {
-            builder.addDisallowedApplication(service.packageName)
-        } catch (_: Exception) {
+        // Direct apps stay direct even while everything else is blocked:
+        // in exclude mode the picked apps are outside the VPN by the user's
+        // choice; in include mode only the picked apps use the VPN, so only
+        // they are blocked and the rest was already direct. Android forbids
+        // mixing allowed and disallowed lists, hence the two shapes; in
+        // include mode this app is outside by not being allowed.
+        val includeMode = Settings.perAppProxyEnabled &&
+            Settings.perAppProxyMode == PerAppProxyMode.INCLUDE
+        if (includeMode) {
+            for (pkg in Settings.perAppProxyList) {
+                if (pkg == service.packageName) continue
+                try {
+                    builder.addAllowedApplication(pkg)
+                } catch (_: Exception) {
+                }
+            }
+        } else {
+            try {
+                builder.addDisallowedApplication(service.packageName)
+            } catch (_: Exception) {
+            }
+            if (Settings.perAppProxyEnabled) {
+                for (pkg in Settings.perAppProxyList) {
+                    try {
+                        builder.addDisallowedApplication(pkg)
+                    } catch (_: Exception) {
+                    }
+                }
+            }
         }
         return builder.establish()
     }

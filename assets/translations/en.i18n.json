@@ -1184,7 +1184,11 @@
               "one": "$n auto pick restored",
               "other": "$n auto picks restored"
             }
-          }
+          },
+          "directTitle": "Direct apps",
+          "directSubtitleOff": "Picked apps connect directly, outside the VPN",
+          "directSubtitleOn": "${n} apps direct, the rest through the VPN",
+          "applyReconnect": "Changes apply on the next connect. Reconnect now to apply them."
         },
         "region": "Region",
         "regions": {
@@ -1826,7 +1830,8 @@
         "vpn": "Runs in VPN mode with strict routes, so every app goes through the tunnel.",
         "region": "Sites of your region go through the proxy too, not around it.",
         "customRouting": "Custom routing is on: sites of your region and those your routing rules send direct go around the proxy and see your own IP.",
-        "drop": "While the VPN connects, and if it drops or TipPro stops by itself, traffic is blocked instead of going out directly."
+        "drop": "While the VPN connects, and if it drops or TipPro stops by itself, traffic is blocked instead of going out directly.",
+        "directApps": "Apps you picked as direct stay direct, even while the kill switch blocks everything else."
       },
       "options": "Options",
       "firewall": "Firewall block",

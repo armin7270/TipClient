@@ -1,14 +1,17 @@
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hiddify/core/localization/translations.dart';
-import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
-import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
-import 'package:hiddify/core/widget/premium_android.dart';
-import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
+import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/failures.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
+import 'package:hiddify/core/preferences/general_preferences.dart';
+import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
+import 'package:hiddify/features/app_based_routing/model/per_app_proxy_mode.dart';
+import 'package:hiddify/features/app_based_routing/overview/app_based_routing_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
@@ -178,105 +181,108 @@ class SettingsPage extends HookConsumerWidget {
         child: Builder(
           builder: (context) {
             final sections = <Widget>[
-            // Live logs first inside Settings (Armin, 2026-12-20): sending
-            // logs was too hard buried at the bottom. Windows too — it has
-            // no sidebar logs tab any more.
-            if (premiumUiEnabled())
-              SettingsSection(
-                title: t.pages.logs.liveTitle,
-                icon: Icons.terminal_rounded,
-                subtitle: Text(t.pages.logs.liveSubtitle),
-                namedLocation: context.namedLocation('logs'),
-              ),
-            // TipCard(message: t.settings.experimentalMsg),
-            SettingsSection(
-              title: t.pages.settings.general.title,
-              icon: Icons.layers_rounded,
-              namedLocation: context.namedLocation('general'),
-            ),
-            SettingsSection(
-              title: t.pages.settings.subscription.title,
-              icon: Icons.badge_rounded,
-              subtitle: Text(t.pages.settings.subscription.subtitle),
-              namedLocation: context.namedLocation('subscriptionOptions'),
-            ),
-            const KillSwitchSection(),
-            SettingsSection(
-              title: t.pages.settings.autoSelect.title,
-              icon: Icons.auto_awesome_rounded,
-              subtitle: Text(ref.watch(ConfigOptions.defaultProxy).present(t)),
-              namedLocation: context.namedLocation('autoSelect'),
-            ),
-            SettingsSection(
-              title: t.pages.settings.routing.title,
-              icon: Icons.route_rounded,
-              namedLocation: context.namedLocation('routingOptions'),
-            ),
-            SettingsSection(
-              title: t.pages.settings.dns.title,
-              icon: Icons.dns_rounded,
-              namedLocation: context.namedLocation('dnsOptions'),
-            ),
-            SettingsSection(
-              title: t.pages.settings.inbound.title,
-              icon: Icons.input_rounded,
-              namedLocation: context.namedLocation('inboundOptions'),
-            ),
-            SettingsSection(
-              title: t.pages.settings.tlsTricks.title,
-              icon: Icons.content_cut_rounded,
-              namedLocation: context.namedLocation('tlsTricks'),
-            ),
-            SettingsSection(
-              title: t.pages.settings.advanced.title,
-              icon: Icons.construction_rounded,
-              subtitle: Text(t.pages.settings.advanced.subtitle),
-              namedLocation: context.namedLocation('advanced'),
-            ),
-            if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
-                ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
-              Material(
-                child: ListTile(
-                  title: Text(t.pages.settings.resetTunnel),
-                  leading: const Icon(Icons.autorenew_rounded),
-                  onTap: () async {
-                    await ref.read(resetTunnelNotifierProvider.notifier).run();
-                  },
-                ),
-              ),
-            if (appInfo.release.allowCustomUpdateChecker)
-              Material(
-                child: ListTile(
-                  title: Text(t.pages.about.checkForUpdate),
-                  subtitle: Text('${t.common.version} ${appInfo.presentVersion}'),
-                  leading: const Icon(Icons.system_update_rounded),
-                  trailing: switch (appUpdate) {
-                    AppUpdateStateChecking() => const SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(),
-                    ),
-                    _ => const Icon(Icons.sync_rounded),
-                  },
-                  onTap: () async {
-                    manualCheck.value = true;
-                    await ref.read(appUpdateNotifierProvider.notifier).check();
-                  },
-                ),
-              ),
-            if (Breakpoint(context).isMobile()) ...[
-              if (!premiumUiEnabled())
+              // Live logs first inside Settings (Armin, 2026-12-20): sending
+              // logs was too hard buried at the bottom. Windows too — it has
+              // no sidebar logs tab any more.
+              if (premiumUiEnabled())
                 SettingsSection(
-                  title: t.pages.logs.title,
-                  icon: Icons.description_rounded,
+                  title: t.pages.logs.liveTitle,
+                  icon: Icons.terminal_rounded,
+                  subtitle: Text(t.pages.logs.liveSubtitle),
                   namedLocation: context.namedLocation('logs'),
                 ),
+              // TipCard(message: t.settings.experimentalMsg),
               SettingsSection(
-                title: t.pages.about.title,
-                icon: Icons.info_rounded,
-                namedLocation: context.namedLocation('about'),
+                title: t.pages.settings.general.title,
+                icon: Icons.layers_rounded,
+                namedLocation: context.namedLocation('general'),
               ),
-            ],
+              SettingsSection(
+                title: t.pages.settings.subscription.title,
+                icon: Icons.badge_rounded,
+                subtitle: Text(t.pages.settings.subscription.subtitle),
+                namedLocation: context.namedLocation('subscriptionOptions'),
+              ),
+              const KillSwitchSection(),
+              // Direct apps (Armin, 2026-12-20): picked apps bypass the VPN.
+              // Android only — the picker is the Android VPN app list.
+              if (PlatformUtils.isAndroid) const DirectAppsSection(),
+              SettingsSection(
+                title: t.pages.settings.autoSelect.title,
+                icon: Icons.auto_awesome_rounded,
+                subtitle: Text(ref.watch(ConfigOptions.defaultProxy).present(t)),
+                namedLocation: context.namedLocation('autoSelect'),
+              ),
+              SettingsSection(
+                title: t.pages.settings.routing.title,
+                icon: Icons.route_rounded,
+                namedLocation: context.namedLocation('routingOptions'),
+              ),
+              SettingsSection(
+                title: t.pages.settings.dns.title,
+                icon: Icons.dns_rounded,
+                namedLocation: context.namedLocation('dnsOptions'),
+              ),
+              SettingsSection(
+                title: t.pages.settings.inbound.title,
+                icon: Icons.input_rounded,
+                namedLocation: context.namedLocation('inboundOptions'),
+              ),
+              SettingsSection(
+                title: t.pages.settings.tlsTricks.title,
+                icon: Icons.content_cut_rounded,
+                namedLocation: context.namedLocation('tlsTricks'),
+              ),
+              SettingsSection(
+                title: t.pages.settings.advanced.title,
+                icon: Icons.construction_rounded,
+                subtitle: Text(t.pages.settings.advanced.subtitle),
+                namedLocation: context.namedLocation('advanced'),
+              ),
+              if ((PlatformUtils.isIOS || PlatformUtils.isMacOS) &&
+                  ref.watch(hiddifyCoreServiceProvider).core.hasVpnProfile)
+                Material(
+                  child: ListTile(
+                    title: Text(t.pages.settings.resetTunnel),
+                    leading: const Icon(Icons.autorenew_rounded),
+                    onTap: () async {
+                      await ref.read(resetTunnelNotifierProvider.notifier).run();
+                    },
+                  ),
+                ),
+              if (appInfo.release.allowCustomUpdateChecker)
+                Material(
+                  child: ListTile(
+                    title: Text(t.pages.about.checkForUpdate),
+                    subtitle: Text('${t.common.version} ${appInfo.presentVersion}'),
+                    leading: const Icon(Icons.system_update_rounded),
+                    trailing: switch (appUpdate) {
+                      AppUpdateStateChecking() => const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(),
+                      ),
+                      _ => const Icon(Icons.sync_rounded),
+                    },
+                    onTap: () async {
+                      manualCheck.value = true;
+                      await ref.read(appUpdateNotifierProvider.notifier).check();
+                    },
+                  ),
+                ),
+              if (Breakpoint(context).isMobile()) ...[
+                if (!premiumUiEnabled())
+                  SettingsSection(
+                    title: t.pages.logs.title,
+                    icon: Icons.description_rounded,
+                    namedLocation: context.namedLocation('logs'),
+                  ),
+                SettingsSection(
+                  title: t.pages.about.title,
+                  icon: Icons.info_rounded,
+                  namedLocation: context.namedLocation('about'),
+                ),
+              ],
             ];
             // Windows premium: settings sections in a two-column grid.
             if (premiumWindowsEnabled() && MediaQuery.sizeOf(context).width >= 1000) {
@@ -306,6 +312,36 @@ class SettingsPage extends HookConsumerWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/// The direct-apps row in Settings (Android): picked apps connect directly,
+/// outside the VPN; everything else goes through it. Tapping turns the
+/// exclude list on if it is off and opens the picker. An include list the
+/// user set up in Routing is left as it is.
+class DirectAppsSection extends ConsumerWidget {
+  const DirectAppsSection({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final abr = t.pages.settings.routing.appBasedRouting;
+    final mode = ref.watch(Preferences.perAppProxyModeInUse);
+    final directCount = ref.watch(Preferences.excludeApps).length;
+    return SettingsSection(
+      title: abr.directTitle,
+      icon: Icons.alt_route_rounded,
+      subtitle: Text(
+        mode == AppProxyMode.exclude && directCount > 0 ? abr.directSubtitleOn(n: directCount) : abr.directSubtitleOff,
+      ),
+      onTap: () async {
+        if (mode == null) {
+          await ref.read(Preferences.perAppProxyMode.notifier).update(AppProxyMode.exclude);
+          await ref.read(appBasedRoutingProvider.notifier).setEnabled(true);
+        }
+        if (context.mounted) context.goNamed('appList');
+      },
     );
   }
 }

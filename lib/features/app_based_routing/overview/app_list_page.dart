@@ -10,6 +10,8 @@ import 'package:hiddify/features/app_based_routing/data/selected_data_provider.d
 import 'package:hiddify/features/app_based_routing/model/app_package_info.dart';
 import 'package:hiddify/features/app_based_routing/model/pkg_flag.dart';
 import 'package:hiddify/features/app_based_routing/overview/app_list_notifier.dart';
+import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:installed_apps/installed_apps.dart';
@@ -314,44 +316,66 @@ class AppListPage extends HookConsumerWidget with PresLogger {
               child: const Icon(Icons.keyboard_arrow_up_rounded),
             )
           : null,
-      body: displayedApps.when(
-        data: (packages) => ListView.builder(
-          padding: const EdgeInsets.only(bottom: 88),
-          controller: scrollController,
-          itemBuilder: (context, index) {
-            final package = packages[index];
-            final flag = selectedApps.requireValue[package.packageName];
-            return CheckboxListTile.adaptive(
-              title: Row(
-                children: [
-                  Flexible(child: Text(package.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
-                  if (flag != null && PkgFlag.autoSelection.check(flag)) ...[
-                    const Gap(6),
-                    Text(
-                      t.pages.settings.routing.appBasedRouting.autoTag,
-                      style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary),
+      body: Column(
+        children: [
+          // The VPN app list is read when the TUN opens, so a change while
+          // connected needs a reconnect to take effect.
+          if (ref.watch(connectionNotifierProvider).value?.isRunning ?? false)
+            MaterialBanner(
+              content: Text(appBasedRouting.applyReconnect),
+              leading: const Icon(Icons.alt_route_rounded),
+              actions: [
+                TextButton(
+                  onPressed: () async {
+                    final profile = await ref.read(activeProfileProvider.future);
+                    await ref.read(connectionNotifierProvider.notifier).reconnect(profile);
+                  },
+                  child: Text(t.connection.reconnect),
+                ),
+              ],
+            ),
+          Expanded(
+            child: displayedApps.when(
+              data: (packages) => ListView.builder(
+                padding: const EdgeInsets.only(bottom: 88),
+                controller: scrollController,
+                itemBuilder: (context, index) {
+                  final package = packages[index];
+                  final flag = selectedApps.requireValue[package.packageName];
+                  return CheckboxListTile.adaptive(
+                    title: Row(
+                      children: [
+                        Flexible(child: Text(package.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        if (flag != null && PkgFlag.autoSelection.check(flag)) ...[
+                          const Gap(6),
+                          Text(
+                            t.pages.settings.routing.appBasedRouting.autoTag,
+                            style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.primary),
+                          ),
+                        ],
+                      ],
                     ),
-                  ],
-                ],
+                    subtitle: Text(
+                      package.packageName,
+                      style: Theme.of(context).textTheme.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    value: flag == null ? false : PkgFlag.checkboxValue(flag),
+                    tristate: true,
+                    onChanged: (_) => ref.read(appListProvider(mode).notifier).updatePkg(package.packageName),
+                    secondary: package.icon == null
+                        ? null
+                        : Image.memory(package.icon!, width: 48, height: 48, cacheWidth: 48, cacheHeight: 48),
+                  );
+                },
+                itemCount: packages.length,
               ),
-              subtitle: Text(
-                package.packageName,
-                style: Theme.of(context).textTheme.bodySmall,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              value: flag == null ? false : PkgFlag.checkboxValue(flag),
-              tristate: true,
-              onChanged: (_) => ref.read(appListProvider(mode).notifier).updatePkg(package.packageName),
-              secondary: package.icon == null
-                  ? null
-                  : Image.memory(package.icon!, width: 48, height: 48, cacheWidth: 48, cacheHeight: 48),
-            );
-          },
-          itemCount: packages.length,
-        ),
-        error: (error, _) => SliverErrorBodyPlaceholder(error.toString()),
-        loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, _) => SliverErrorBodyPlaceholder(error.toString()),
+              loading: () => const Center(child: CircularProgressIndicator()),
+            ),
+          ),
+        ],
       ),
     );
   }

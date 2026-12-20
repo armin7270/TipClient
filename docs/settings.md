@@ -83,6 +83,12 @@ only when the new options differ from the previous ones and from what was last s
 - Export is `SingboxConfigOption.toJson()`; import walks the `preferences` map. A key in one and
   not the other does not round-trip.
 - Per-app proxy on Android does not go through the core: `VPNService` reads its preference lists.
+  Settings also lists it directly as **Direct apps** (`DirectAppsSection`, Android only): tapping
+  turns the exclude list on and opens the picker, so picked apps connect directly and the rest go
+  through the VPN. The list is read when the TUN opens, so the picker shows a reconnect banner
+  while connected. While the kill switch blocks traffic (`KillSwitch.block`), direct apps stay
+  direct: exclude mode disallows them on the blocking TUN, include mode allows only the proxied
+  apps into it (Android forbids mixing the two lists).
 - A list setting kept as JSON (`lan-sharing-allowed-ips`, `lan-sharing-trusted-wifi`, with
   `mapFrom: decodeStringList, mapTo: jsonEncode`) does not import from an exported options file,
   whose value is a JSON list, not the stored string: the import skips it. A plain
