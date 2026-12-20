@@ -4,6 +4,24 @@ Audience: Hiddify maintainers who run the release pipeline and own the GitHub
 secrets. Nothing in this document changes the app logic; it is about how the
 Windows binaries are built, signed and attested.
 
+## TipPro signing identity (this fork)
+
+TipPro for Windows is signed with the same self-signed certificate as TipFree
+for Windows: Subject exactly `CN=TipsTopNetwork`, valid to 2036, pinned by the
+`WINDOWS_SIGNING_SHA1` secret (with `WINDOWS_SIGNING_KEY`,
+`WINDOWS_SIGNING_PASSWORD` and `WINDOWS_SIGNING_PUBLISHER=CN=TipsTopNetwork`).
+The identity is pinned in code, not only in secrets:
+`configure_windows_signing.ps1` and `sign_windows_artifacts.ps1` refuse any
+other Subject (above all the retired `CN=TipClient` certificate) or a
+thumbprint that differs from `WINDOWS_SIGNING_SHA1`, and
+`verify_windows_signing.ps1` re-checks the final Setup, portable zip and MSIX
+(signer Subject, thumbprint, CompanyName/ProductName/version metadata) before
+the artifact is uploaded. The MSIX `publisher` is `CN=TipsTopNetwork` to match;
+its `identity_name` stays `TipClient.App.Win` on purpose, because renaming the
+package identity would break MSIX upgrade from installed packages. The
+certificate is self-signed, so SmartScreen and AV engines give it no
+reputation; it only makes the publisher identity consistent and verifiable.
+
 ## Why the Windows builds were flagged
 
 The draft release assets (`Hiddify-Windows-Setup-x64.exe`,

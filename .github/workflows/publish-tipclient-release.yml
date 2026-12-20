@@ -208,7 +208,8 @@ jobs:
               echo "Windows packages are self-signed, so SmartScreen may warn on first run."
               echo
               echo "## Change Logs"
-              echo "- Repeated identical core log lines are collapsed with a count, so one endpoint error no longer floods the log or the diagnostics report."
+              echo "- Windows packages are now signed with the shared TipsTopNetwork certificate (Subject CN=TipsTopNetwork), the same identity as TipFree for Windows; Setup, the app, the portable launcher and the MSIX publisher all carry the TipPro / TipsTopNetwork name."
+              echo "- CI now rejects any Windows package that is unsigned or signed by a different certificate."
               echo
               echo "This is a Windows-only release; it contains no Android package."
               echo "No free servers; import your panel subscription with a tipstop:// link."

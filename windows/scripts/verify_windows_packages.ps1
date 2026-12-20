@@ -9,6 +9,9 @@
 #
 #   * silent install to the default folder, beside a fake Hiddify install
 #     that must survive install, upgrade and uninstall untouched;
+#   * with -PreviousSetupUrl: a fresh install + uninstall of the new Setup,
+#     then the previous published release installed and upgraded in place to
+#     the new one (the exact path a customer on the old version takes);
 #   * every installed file compared with the portable tree: same file list,
 #     same sizes, same SHA-256 for non-PE files (PE files are re-signed
 #     between the two packagings, so they are checked for a signature and
@@ -31,7 +34,13 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$SetupPath,
-    [Parameter(Mandatory = $true)][string]$PortablePath
+    [Parameter(Mandatory = $true)][string]$PortablePath,
+    # Previous published Windows Setup to upgrade from (release URL), with its
+    # version and the new version for the registry DisplayVersion checks.
+    [string]$PreviousSetupUrl = '',
+    [string]$PreviousVersion = '',
+    [string]$ExpectedVersion = '',
+    [string]$ExpectedSubject = $(if ($env:WINDOWS_SIGNING_PUBLISHER) { $env:WINDOWS_SIGNING_PUBLISHER } else { 'CN=TipsTopNetwork' })
 )
 
 $ErrorActionPreference = 'Stop'
@@ -121,12 +130,45 @@ function Compare-Trees {
     return $installed
 }
 
-function Invoke-Setup {
-    param([string]$Label)
-    $proc = Start-Process -FilePath $script:SetupFullPath -Wait -PassThru -ArgumentList @(
+function Invoke-SetupFile {
+    param([string]$FilePath, [string]$Label)
+    $proc = Start-Process -FilePath $FilePath -Wait -PassThru -ArgumentList @(
         '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=desktopicon'
     )
     Assert-True ($proc.ExitCode -eq 0) "$Label silent install exit code 0 (got $($proc.ExitCode))"
+}
+
+function Invoke-Setup {
+    param([string]$Label)
+    Invoke-SetupFile $script:SetupFullPath $Label
+}
+
+function Get-InstalledEntry {
+    $key = $UninstallKeyCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if ($null -eq $key) { return $null }
+    return Get-ItemProperty -LiteralPath $key
+}
+
+function Assert-DisplayVersion {
+    param([string]$Version, [string]$Label)
+    if (-not $Version) { return }
+    $entry = Get-InstalledEntry
+    Assert-True ($null -ne $entry) "$Label uninstall entry exists"
+    Assert-True ($entry.DisplayVersion -like "$Version*") `
+        "$Label DisplayVersion is $Version (got $($entry.DisplayVersion))"
+}
+
+function Invoke-Uninstall {
+    param([string]$Label)
+    $uninstaller = Join-Path $InstallDir 'unins000.exe'
+    Assert-True (Test-Path -LiteralPath $uninstaller) "$Label uninstaller exists"
+    $proc = Start-Process -FilePath $uninstaller -Wait -PassThru -ArgumentList @(
+        '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+    )
+    Assert-True ($proc.ExitCode -eq 0) "$Label silent uninstall exit code 0 (got $($proc.ExitCode))"
+    Start-Sleep -Seconds 2
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe'))) `
+        "$Label TipPro.exe removed by uninstall"
 }
 
 $script:SetupFullPath = (Resolve-Path -LiteralPath $SetupPath).Path
@@ -147,7 +189,27 @@ $fakeMarkerHash = (Get-FileHash -LiteralPath $fakeMarker -Algorithm SHA256).Hash
 try {
     Assert-True (-not (Test-Path -LiteralPath $InstallDir)) 'no pre-existing TipPro install on this runner'
 
-    Invoke-Setup 'fresh'
+    if ($PreviousSetupUrl) {
+        # Fresh install + uninstall of the new Setup first, so both paths are
+        # proven on the exact file that ships.
+        Invoke-Setup 'fresh'
+        Assert-DisplayVersion $ExpectedVersion 'fresh'
+        Invoke-Uninstall 'fresh'
+
+        $tempRoot = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
+        $previousSetup = Join-Path $tempRoot 'TipPro-Windows-Setup-previous.exe'
+        Write-Host "Downloading previous release Setup: $PreviousSetupUrl"
+        Invoke-WebRequest -Uri $PreviousSetupUrl -OutFile $previousSetup -UseBasicParsing
+        Assert-True ((Get-Item -LiteralPath $previousSetup).Length -gt 0) 'previous Setup downloaded'
+        Invoke-SetupFile $previousSetup 'previous release'
+        Assert-DisplayVersion $PreviousVersion 'previous release'
+        Invoke-Setup 'upgrade from previous release'
+        Assert-DisplayVersion $ExpectedVersion 'upgrade from previous release'
+    }
+    else {
+        Invoke-Setup 'fresh'
+        Assert-DisplayVersion $ExpectedVersion 'fresh'
+    }
     Assert-True (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe')) `
         "installed to the default folder $InstallDir"
 
@@ -170,6 +232,16 @@ try {
 
     $versionInfo = (Get-Item -LiteralPath (Join-Path $InstallDir 'TipPro.exe')).VersionInfo
     Assert-True ($versionInfo.ProductName -eq 'TipPro') "TipPro.exe ProductName is TipPro (got $($versionInfo.ProductName))"
+    Assert-True ($versionInfo.CompanyName -eq 'TipsTopNetwork') "TipPro.exe CompanyName is TipsTopNetwork (got $($versionInfo.CompanyName))"
+    Assert-True ($versionInfo.LegalCopyright -match 'TipsTopNetwork' -and $versionInfo.LegalCopyright -notmatch 'Hiddify|TipClient') `
+        "TipPro.exe LegalCopyright is TipsTopNetwork only (got $($versionInfo.LegalCopyright))"
+    if ($ExpectedVersion) {
+        Assert-True ($versionInfo.FileVersion -like "$ExpectedVersion*") `
+            "TipPro.exe FileVersion is $ExpectedVersion (got $($versionInfo.FileVersion))"
+    }
+    $appSigner = (Get-AuthenticodeSignature -LiteralPath (Join-Path $InstallDir 'TipPro.exe')).SignerCertificate
+    Assert-True ($null -ne $appSigner -and $appSigner.Subject -eq $ExpectedSubject) `
+        "installed TipPro.exe signer Subject is $ExpectedSubject (got $($appSigner.Subject))"
 
     # Shortcuts land in the common or the per-user shell folders depending on
     # the install mode; check both, require ours, forbid the old names.
@@ -273,15 +345,14 @@ if ($HoldSeconds -gt 0) { Start-Sleep -Seconds $HoldSeconds }
             "upgraded $relative SHA-256 identical to the fresh install"
     }
 
-    # Clean uninstall.
+    # Clean uninstall. The uninstaller itself must carry our signature: an
+    # unsigned unins000.exe in Program Files is what AV heuristics flag.
     $uninstaller = Join-Path $InstallDir 'unins000.exe'
     Assert-True (Test-Path -LiteralPath $uninstaller) 'uninstaller exists'
-    $proc = Start-Process -FilePath $uninstaller -Wait -PassThru -ArgumentList @(
-        '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
-    )
-    Assert-True ($proc.ExitCode -eq 0) "silent uninstall exit code 0 (got $($proc.ExitCode))"
-    Start-Sleep -Seconds 2
-    Assert-True (-not (Test-Path -LiteralPath (Join-Path $InstallDir 'TipPro.exe'))) 'TipPro.exe removed by uninstall'
+    $uninstSigner = (Get-AuthenticodeSignature -LiteralPath $uninstaller).SignerCertificate
+    Assert-True ($null -ne $uninstSigner -and $uninstSigner.Subject -eq $ExpectedSubject) `
+        "uninstaller signer Subject is $ExpectedSubject (got $($uninstSigner.Subject))"
+    Invoke-Uninstall 'final'
     Assert-True (-not (Test-Path -LiteralPath $script:UninstallKey)) 'uninstall registry entry removed'
     foreach ($shortcutDir in $shortcutDirs) {
         Assert-True (-not (Test-Path -LiteralPath (Join-Path $shortcutDir 'TipPro.lnk'))) `

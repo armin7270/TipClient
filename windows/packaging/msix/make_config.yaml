@@ -2,7 +2,7 @@
 display_name: TipPro
 publisher_display_name: TipsTopNetwork
 identity_name: TipClient.App.Win
-msix_version: 1.0.3.0
+msix_version: 1.0.19.0
 logo_path: windows\runner\resources\app_icon.ico
 capabilities: internetClient, internetClientServer, privateNetworkClientServer
 languages: ar, en-us, es-es, fa-ir, fr-fr, id-id, pt-br, ru-ru, tr-tr, zh-cn, zh-tw
@@ -10,12 +10,14 @@ protocol_activation: tipstop
 # "Open with" for the profile files (windows/runner/opened_files.cpp); never made the default
 file_extension: .ovpn, .conf, .zip
 execution_alias: tipclient
-# identity_name and publisher must equal Partner Center > Product identity. CI keeps
-# both as they are and signs the MSIX with a certificate whose Subject equals
-# `publisher` (windows/scripts/configure_windows_signing.ps1 checks it).
+# publisher is the signing-certificate Subject and must stay CN=TipsTopNetwork:
+# the same self-signed identity signs TipFree and TipPro for Windows, and CI
+# rejects any other Subject (windows/scripts/configure_windows_signing.ps1).
+# identity_name stays TipClient.App.Win on purpose: it is the package identity,
+# and renaming it would break MSIX upgrade from already-installed packages.
 certificate_path: windows\sign.pfx
 certificate_password:
-publisher: CN=TipClient
+publisher: CN=TipsTopNetwork
 install_certificate: "false"
 enable_at_startup: "true"
 startup_task:

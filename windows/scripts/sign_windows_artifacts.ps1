@@ -129,6 +129,10 @@ function Invoke-ArtifactSigningBackend {
 # ---------------------------------------------------------------------------
 # Backend: PFX + signtool
 # ---------------------------------------------------------------------------
+# The one Windows signing identity for TipPro (and TipFree); see
+# configure_windows_signing.ps1. The PFX backend refuses any other Subject,
+# and every file signed here is checked afterwards for this signer.
+$script:ExpectedPublisher = 'CN=TipsTopNetwork'
 $script:PfxCertificate = $null
 function Get-PfxCertificate2 {
     if ($script:PfxCertificate) { return $script:PfxCertificate }
@@ -137,6 +141,15 @@ function Get-PfxCertificate2 {
     $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($pfx, $Password)
     if (-not $cert.HasPrivateKey) { throw 'The PFX has no private key' }
     if ($cert.NotAfter -lt (Get-Date)) { throw "The signing certificate expired on $($cert.NotAfter)" }
+    if ($cert.Subject -ne $script:ExpectedPublisher) {
+        throw "PFX Subject '$($cert.Subject)' is not the TipPro signing identity '$($script:ExpectedPublisher)'. Refusing to sign."
+    }
+    if ($env:WINDOWS_SIGNING_PUBLISHER -and $env:WINDOWS_SIGNING_PUBLISHER -ne $cert.Subject) {
+        throw "WINDOWS_SIGNING_PUBLISHER '$($env:WINDOWS_SIGNING_PUBLISHER)' does not match the PFX Subject '$($cert.Subject)'."
+    }
+    if ($env:WINDOWS_SIGNING_SHA1 -and $cert.Thumbprint -ne $env:WINDOWS_SIGNING_SHA1.ToUpper()) {
+        throw 'WINDOWS_SIGNING_SHA1 does not match the PFX thumbprint. Refusing to sign with an unpinned certificate.'
+    }
     $script:PfxCertificate = $cert
     Write-Host "PFX certificate: $($cert.Subject) (issuer: $($cert.Issuer), thumbprint $($cert.Thumbprint), valid until $($cert.NotAfter))"
     if ($cert.Subject -eq $cert.Issuer) {
@@ -195,8 +208,22 @@ function Invoke-SignFiles {
     }
 
     # Verify. A self-signed PFX never verifies against a trusted root, so only warn there.
+    # The signer identity is always checked, trusted or not: an unsigned file, a
+    # Subject other than the TipPro identity, or (PFX backend) a thumbprint other
+    # than the pinned certificate fails the build instead of shipping.
     $strict = ($ActiveBackend -eq 'ArtifactSigning') -or -not (Test-PfxIsSelfSigned)
+    $expectedSubject = if ($ActiveBackend -eq 'ArtifactSigning') { $env:WINDOWS_SIGNING_PUBLISHER } else { $script:ExpectedPublisher }
     foreach ($file in $Files) {
+        $signature = Get-AuthenticodeSignature -LiteralPath $file
+        if (-not $signature.SignerCertificate) {
+            throw "No Authenticode signer on $file after signing (status $($signature.Status))"
+        }
+        if ($expectedSubject -and $signature.SignerCertificate.Subject -ne $expectedSubject) {
+            throw "Signer Subject '$($signature.SignerCertificate.Subject)' on $file is not '$expectedSubject'"
+        }
+        if ($ActiveBackend -eq 'Pfx' -and $signature.SignerCertificate.Thumbprint -ne (Get-PfxCertificate2).Thumbprint) {
+            throw "Signer thumbprint on $file is not the pinned PFX certificate"
+        }
         if (Test-IsTrustedSigned -SignTool $SignTool -FilePath $file) {
             Write-Host "Verified (trusted chain): $file"
         }

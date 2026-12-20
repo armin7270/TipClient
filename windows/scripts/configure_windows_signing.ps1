@@ -74,6 +74,12 @@ function Format-YamlString([string]$Value) {
     return '"' + $Value.Replace('\', '\\').Replace('"', '\"') + '"'
 }
 
+# The one Windows signing identity for TipPro (and TipFree): a self-signed
+# certificate with exactly this Subject. Changing the identity is a deliberate
+# code change here, never just a secret swap: a release signed by anything
+# else (above all the retired CN=TipClient certificate) must fail the build.
+$ExpectedPublisher = 'CN=TipsTopNetwork'
+
 $backend = 'None'
 $publisher = ''
 $selfSigned = $false
@@ -84,6 +90,9 @@ if ($env:AZURE_SIGNING_ENDPOINT -and $env:AZURE_SIGNING_ACCOUNT -and $env:AZURE_
     $publisher = $env:WINDOWS_SIGNING_PUBLISHER
     if (-not $publisher) {
         throw 'WINDOWS_SIGNING_PUBLISHER is required with Azure Artifact Signing: the exact certificate Subject of the certificate profile, compared with the MSIX Publisher.'
+    }
+    if ($publisher -ne $ExpectedPublisher) {
+        throw "WINDOWS_SIGNING_PUBLISHER '$publisher' is not the TipPro signing identity '$ExpectedPublisher'. Refusing to sign a release with a different Subject."
     }
     $certDescription = "Azure Artifact Signing account '$($env:AZURE_SIGNING_ACCOUNT)', profile '$($env:AZURE_SIGNING_CERT_PROFILE)'"
     if ($env:AZURE_CLIENT_SECRET) {
@@ -105,8 +114,17 @@ elseif ($env:WINDOWS_SIGNING_KEY) {
     $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($pfx, $env:WINDOWS_SIGNING_PASSWORD)
     if (-not $cert.HasPrivateKey) { throw 'WINDOWS_SIGNING_KEY has no private key' }
     if ($cert.NotAfter -lt (Get-Date)) { throw "Windows signing certificate expired on $($cert.NotAfter); update WINDOWS_SIGNING_KEY / WINDOWS_SIGNING_PASSWORD / WINDOWS_SIGNING_SHA1" }
-    if ($env:WINDOWS_SIGNING_SHA1 -and $cert.Thumbprint -ne $env:WINDOWS_SIGNING_SHA1.ToUpper()) {
-        Write-CiWarning 'WINDOWS_SIGNING_SHA1 does not match the certificate thumbprint'
+    if ($cert.Subject -ne $ExpectedPublisher) {
+        throw "WINDOWS_SIGNING_KEY Subject '$($cert.Subject)' is not the TipPro signing identity '$ExpectedPublisher'. Refusing to sign a release with a different Subject (the retired CN=TipClient certificate must never ship again)."
+    }
+    if ($env:WINDOWS_SIGNING_PUBLISHER -and $env:WINDOWS_SIGNING_PUBLISHER -ne $cert.Subject) {
+        throw "WINDOWS_SIGNING_PUBLISHER '$($env:WINDOWS_SIGNING_PUBLISHER)' does not match the certificate Subject '$($cert.Subject)'."
+    }
+    if (-not $env:WINDOWS_SIGNING_SHA1) {
+        throw 'WINDOWS_SIGNING_SHA1 is required with the PFX backend: the release gate pins the exact certificate thumbprint.'
+    }
+    if ($cert.Thumbprint -ne $env:WINDOWS_SIGNING_SHA1.ToUpper()) {
+        throw 'WINDOWS_SIGNING_SHA1 does not match the certificate thumbprint. Refusing to sign with an unpinned certificate.'
     }
     $publisher = $cert.Subject
     $selfSigned = ($cert.Subject -eq $cert.Issuer)

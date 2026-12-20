@@ -157,6 +157,8 @@ jobs:
         if: inputs.release && env.USE_SIGNPATH != 'true'
         env: &signing-env
           WINDOWS_SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PASSWORD }}
+          WINDOWS_SIGNING_SHA1: ${{ secrets.WINDOWS_SIGNING_SHA1 }}
+          WINDOWS_SIGNING_PUBLISHER: ${{ secrets.WINDOWS_SIGNING_PUBLISHER }}
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -271,10 +273,31 @@ jobs:
       # beside a fake Hiddify, full file-by-file hash comparison with the
       # portable tree, the core DLL really loads, upgrade over a locked DLL,
       # clean uninstall. See windows/scripts/verify_windows_packages.ps1.
+      # Silent install, upgrade over the previous published Windows release
+      # (bump the URL/version when a newer Windows release ships), locked-DLL
+      # upgrade and clean uninstall, on the final signed packages.
       - name: Verify Setup installs and portable extracts
         if: inputs.release
+        env:
+          WINDOWS_SIGNING_PUBLISHER: ${{ secrets.WINDOWS_SIGNING_PUBLISHER }}
         run: |
-          & .\windows\scripts\verify_windows_packages.ps1 -SetupPath out/TipPro-Windows-Setup-x64.exe -PortablePath out/TipPro-Windows-Portable-x64.zip
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version: *([^+]+)\+').Matches[0].Groups[1].Value
+          & .\windows\scripts\verify_windows_packages.ps1 -SetupPath out/TipPro-Windows-Setup-x64.exe -PortablePath out/TipPro-Windows-Portable-x64.zip -PreviousSetupUrl 'https://github.com/armin7270/TipClient/releases/download/v1.0.17/TipPro-Windows-Setup-x64.exe' -PreviousVersion '1.0.17' -ExpectedVersion $version
+
+      # Signing-identity gate on the final artifacts: unsigned, a Subject
+      # other than CN=TipsTopNetwork (above all the retired CN=TipClient
+      # certificate) or a thumbprint other than WINDOWS_SIGNING_SHA1 fails
+      # here, before the artifact is uploaded for publishing.
+      - name: Verify signing identity and metadata
+        if: inputs.release
+        env:
+          WINDOWS_SIGNING_SHA1: ${{ secrets.WINDOWS_SIGNING_SHA1 }}
+          WINDOWS_SIGNING_PUBLISHER: ${{ secrets.WINDOWS_SIGNING_PUBLISHER }}
+        run: |
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version: *([^+]+)\+').Matches[0].Groups[1].Value
+          $paths = @('out/TipPro-Windows-Setup-x64.exe', 'out/TipPro-Windows-Portable-x64.zip')
+          if (Test-Path 'out/TipPro-Windows-Setup-x64.Msix') { $paths += 'out/TipPro-Windows-Setup-x64.Msix' }
+          & .\windows\scripts\verify_windows_signing.ps1 -Path $paths -ExpectedVersion $version
 
       # SLSA build provenance for the Windows assets (verifiable with
       # `gh attestation verify <file> --repo hiddify/hiddify-app`). Lets users and AV vendors
