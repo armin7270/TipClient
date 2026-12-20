@@ -1,4 +1,22 @@
+import 'package:hiddify/core/logger/ring/log_ring.dart';
 import 'package:logging/logging.dart';
+
+/// The level floor the log page opens with.
+///
+/// The saved floor defaults to WARNING, which hides the INFO/DEBUG lines
+/// normal testing produces. The Windows live-log toolbar filters with the
+/// level-bucket chips below and has no floor dropdown, so opening on the
+/// saved floor left the page looking empty with no way to lower it. Windows
+/// therefore always opens on everything (the chips narrow from there);
+/// other surfaces keep the saved floor beside their dropdown.
+Level initialLiveLogMinLevel({required bool windowsLiveLog, required Level saved}) =>
+    windowsLiveLog ? Level.FINEST : saved;
+
+/// The category the log page opens with. Same reasoning as
+/// [initialLiveLogMinLevel]: a category saved from an earlier session must
+/// not silently hide the lines the user just came to watch on Windows.
+LogCategory? initialLiveLogCategory({required bool windowsLiveLog, required LogCategory? saved}) =>
+    windowsLiveLog ? null : saved;
 
 /// Level buckets of the live-log toolbar chips (approved Windows preview:
 /// All / DEBUG / INFO / WARN / ERROR).

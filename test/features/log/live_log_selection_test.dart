@@ -1,10 +1,47 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hiddify/core/logger/ring/log_ring.dart';
 import 'package:hiddify/features/log/overview/live_log_selection.dart';
 import 'package:logging/logging.dart';
 
 LogRecord record(Level level, String message) => LogRecord(level, message, 'app.test');
 
 void main() {
+  group('opening filters (empty live log regression)', () {
+    test('windows opens on everything, ignoring the saved WARNING floor', () {
+      expect(initialLiveLogMinLevel(windowsLiveLog: true, saved: Level.WARNING), Level.FINEST);
+      expect(initialLiveLogCategory(windowsLiveLog: true, saved: LogCategory.core), isNull);
+    });
+
+    test('other surfaces keep the saved floor and category', () {
+      expect(initialLiveLogMinLevel(windowsLiveLog: false, saved: Level.WARNING), Level.WARNING);
+      expect(initialLiveLogCategory(windowsLiveLog: false, saved: LogCategory.core), LogCategory.core);
+    });
+
+    test('buffered records preload and new records append to the view', () {
+      final ring = LogRing(100)
+        ..add(record(Level.FINE, 'debug before open'))
+        ..add(record(Level.INFO, 'info before open'))
+        ..add(LogRecord(Level.INFO, 'core before open', 'core.singbox'));
+
+      // What the Windows page draws on open: buffered history, all levels.
+      final floor = initialLiveLogMinLevel(windowsLiveLog: true, saved: Level.WARNING);
+      final category = initialLiveLogCategory(windowsLiveLog: true, saved: LogCategory.core);
+      var view = ring.view(minLevel: floor, category: category);
+      expect(view.map((r) => r.message), ['debug before open', 'info before open', 'core before open']);
+
+      // The old saved floor is exactly what made the page look empty.
+      expect(ring.view(minLevel: Level.WARNING), isEmpty);
+
+      // Live stream: a record arriving after open shows on the next poll,
+      // which keys off the revision bump.
+      final drawn = ring.revision;
+      ring.add(record(Level.INFO, 'info after open'));
+      expect(ring.revision, greaterThan(drawn));
+      view = ring.view(minLevel: floor, category: category);
+      expect(view.last.message, 'info after open');
+    });
+  });
+
   group('level chips', () {
     final records = [
       record(Level.FINEST, 'trace line'),

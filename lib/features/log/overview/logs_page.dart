@@ -58,6 +58,13 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
+    // One real line through the same ring the page reads, so opening the
+    // Windows live log proves app logs flow into it even before the user
+    // does anything else — an empty page then means a broken pipeline,
+    // not a quiet app.
+    if (premiumWindowsEnabled()) {
+      loggy.info('live log opened (${logRing.length} buffered records)');
+    }
   }
 
   @override

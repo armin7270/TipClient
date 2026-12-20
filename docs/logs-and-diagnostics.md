@@ -63,7 +63,13 @@ address masking). Windows adds click-to-select rows with copy
 selected-or-last-100, level-bucket chips (`live_log_selection.dart`), a
 `tippro.log` save dialog, platform share with a copy fallback, and a
 send-to-support action that copies the sanitized log and says so — it never
-claims a send that did not happen.
+claims a send that did not happen. The Windows page always opens on the whole
+buffered ring (all levels, all categories): its toolbar has level-bucket
+chips but no floor dropdown, so the saved WARNING floor that other surfaces
+open with hid normal INFO/DEBUG lines and made the page look empty
+(`initialLiveLogMinLevel` in `live_log_selection.dart`). Opening it also
+writes one INFO line through the ring, so an empty page means a broken
+pipeline, not a quiet app.
 
 ## Rules
 
