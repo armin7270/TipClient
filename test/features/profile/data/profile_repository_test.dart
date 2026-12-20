@@ -131,11 +131,16 @@ class _Repo extends ProfileRepositoryImpl {
   bool? tempFileSeen;
 
   @override
-  TaskEither<ProfileFailure, Unit> validateConfig(String path, String tempPath, String? profileOverride, bool debug) =>
-      TaskEither(() async {
-        tempFileSeen = File(tempPath).existsSync();
-        return valid ? right(unit) : left(const ProfileFailure.invalidConfig());
-      });
+  TaskEither<ProfileFailure, Unit> validateConfig(
+    String path,
+    String tempPath,
+    String? profileOverride,
+    bool debug, {
+    bool stripRawWireGuard = true,
+  }) => TaskEither(() async {
+    tempFileSeen = File(tempPath).existsSync();
+    return valid ? right(unit) : left(const ProfileFailure.invalidConfig());
+  });
 }
 
 void main() {
@@ -295,7 +300,11 @@ void main() {
       final source = _FakeDataSource(remoteEntry.copyWith(url: const Value('https://example.com/sub?user=2')));
       final asked = <ProfileEntity>[];
       final result = await _Repo(source, paths)
-          .upsertRemote(remoteEntry.url!, activate: true, onDuplicate: answer(DuplicateProfileChoice.useExisting, asked))
+          .upsertRemote(
+            remoteEntry.url!,
+            activate: true,
+            onDuplicate: answer(DuplicateProfileChoice.useExisting, asked),
+          )
           .run();
       expect(result.isRight(), true);
       expect(asked, isEmpty);
@@ -306,7 +315,11 @@ void main() {
       final source = _FakeDataSource();
       final asked = <ProfileEntity>[];
       final result = await _Repo(source, paths)
-          .upsertRemote('https://example.com/sub', activate: true, onDuplicate: answer(DuplicateProfileChoice.useExisting, asked))
+          .upsertRemote(
+            'https://example.com/sub',
+            activate: true,
+            onDuplicate: answer(DuplicateProfileChoice.useExisting, asked),
+          )
           .run();
       expect(result.isRight(), true);
       expect(asked, isEmpty);
@@ -337,10 +350,7 @@ void main() {
     test("keeps the link with the credentials once the update succeeds", () async {
       final source = _FakeDataSource(remoteEntry);
       const withCredentials = 'https://user:pass@example.com/sub';
-      final result = await _Repo(
-        source,
-        paths,
-      ).upsertRemote(withCredentials, profileId: remoteEntry.id).run();
+      final result = await _Repo(source, paths).upsertRemote(withCredentials, profileId: remoteEntry.id).run();
       expect(result.isRight(), true);
       expect(source.inserts, isEmpty);
       expect(source.edits.map((edit) => edit.$2.url), contains(const Value(withCredentials)));

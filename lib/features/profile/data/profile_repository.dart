@@ -70,7 +70,17 @@ abstract interface class ProfileRepository {
   /// Adds [content] as a local profile; returns its id.
   TaskEither<ProfileFailure, String> addLocal(String content, {UserOverride? userOverride});
   TaskEither<ProfileFailure, Unit> offlineUpdate(ProfileEntity nProfile, String nContent);
-  TaskEither<ProfileFailure, Unit> validateConfig(String path, String tempPath, String? profileOverride, bool debug);
+
+  /// [stripRawWireGuard] is true only for a remote subscription: a stale
+  /// panel profile must not store raw WireGuard on Android. A local profile
+  /// the user added by hand keeps its WireGuard (manual WG capability).
+  TaskEither<ProfileFailure, Unit> validateConfig(
+    String path,
+    String tempPath,
+    String? profileOverride,
+    bool debug, {
+    bool stripRawWireGuard = true,
+  });
   TaskEither<ProfileFailure, String> generateConfig(String id);
   TaskEither<ProfileFailure, String> getRawConfig(String id);
 }
@@ -307,7 +317,7 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
                   // server sends: it is read before the new one takes its place
                   (profEntity) => _storedConfig(file).flatMap(
                     (before) =>
-                        _validate(
+                        validateConfig(
                               file.path,
                               tempFile.path,
                               ProfileParser.profileOverrideHelper(profile: profEntity),
@@ -343,7 +353,7 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
                 )
                 .flatMap(
                   (profEntity) =>
-                      _validate(
+                      validateConfig(
                             file.path,
                             tempFile.path,
                             ProfileParser.profileOverrideHelper(profile: profEntity),
@@ -383,7 +393,7 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
               .addLocal(id: id, content: content, tempFilePath: tempFile.path, userOverride: userOverride)
               .flatMap(
                 (profEntity) =>
-                    _validate(
+                    validateConfig(
                           file.path,
                           tempFile.path,
                           ProfileParser.profileOverrideHelper(profile: profEntity),
@@ -427,7 +437,7 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
                     ),
                   ).flatMap(
                     (profEntity) =>
-                        _validate(
+                        validateConfig(
                               file.path,
                               tempFile.path,
                               ProfileParser.profileOverrideHelper(profile: profEntity),
@@ -492,18 +502,12 @@ class ProfileRepositoryImpl with ExceptionHandler, InfraLogger implements Profil
   };
 
   @override
-  TaskEither<ProfileFailure, Unit> validateConfig(String path, String tempPath, String? profileOverride, bool debug) =>
-      _validate(path, tempPath, profileOverride, debug, stripRawWireGuard: true);
-
-  /// [stripRawWireGuard] is true only for a remote subscription: a stale
-  /// panel profile must not store raw WireGuard on Android. A local profile
-  /// the user added by hand keeps its WireGuard (manual WG capability).
-  TaskEither<ProfileFailure, Unit> _validate(
+  TaskEither<ProfileFailure, Unit> validateConfig(
     String path,
     String tempPath,
     String? profileOverride,
     bool debug, {
-    required bool stripRawWireGuard,
+    bool stripRawWireGuard = true,
   }) => TaskEither.fromEither(_configOptionRepo.fullOptionsOverrided(profileOverride))
       .mapLeft((configOptionFailure) => ProfileFailure.invalidConfig(null, configOptionFailure))
       .flatMap(
