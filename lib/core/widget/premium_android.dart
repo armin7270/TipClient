@@ -766,11 +766,16 @@ class PremiumLogToolButton extends StatelessWidget {
                 Icon(icon, size: 17, color: foreground),
                 const SizedBox(width: 5),
                 Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: foreground),
+                  // Scale down instead of ellipsizing: the Persian share
+                  // label truncated to 'اشتراک‌گ…' in a quarter-width pill.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: foreground),
+                    ),
                   ),
                 ),
               ],

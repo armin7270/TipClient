@@ -7,14 +7,14 @@ LogRecord record(Level level, String message) => LogRecord(level, message, 'app.
 
 void main() {
   group('opening filters (empty live log regression)', () {
-    test('windows opens on everything, ignoring the saved WARNING floor', () {
-      expect(initialLiveLogMinLevel(windowsLiveLog: true, saved: Level.WARNING), Level.FINEST);
-      expect(initialLiveLogCategory(windowsLiveLog: true, saved: LogCategory.core), isNull);
+    test('live log opens on everything, ignoring the saved WARNING floor', () {
+      expect(initialLiveLogMinLevel(liveLog: true, saved: Level.WARNING), Level.FINEST);
+      expect(initialLiveLogCategory(liveLog: true, saved: LogCategory.core), isNull);
     });
 
     test('other surfaces keep the saved floor and category', () {
-      expect(initialLiveLogMinLevel(windowsLiveLog: false, saved: Level.WARNING), Level.WARNING);
-      expect(initialLiveLogCategory(windowsLiveLog: false, saved: LogCategory.core), LogCategory.core);
+      expect(initialLiveLogMinLevel(liveLog: false, saved: Level.WARNING), Level.WARNING);
+      expect(initialLiveLogCategory(liveLog: false, saved: LogCategory.core), LogCategory.core);
     });
 
     test('buffered records preload and new records append to the view', () {
@@ -24,8 +24,8 @@ void main() {
         ..add(LogRecord(Level.INFO, 'core before open', 'core.singbox'));
 
       // What the Windows page draws on open: buffered history, all levels.
-      final floor = initialLiveLogMinLevel(windowsLiveLog: true, saved: Level.WARNING);
-      final category = initialLiveLogCategory(windowsLiveLog: true, saved: LogCategory.core);
+      final floor = initialLiveLogMinLevel(liveLog: true, saved: Level.WARNING);
+      final category = initialLiveLogCategory(liveLog: true, saved: LogCategory.core);
       var view = ring.view(minLevel: floor, category: category);
       expect(view.map((r) => r.message), ['debug before open', 'info before open', 'core before open']);
 

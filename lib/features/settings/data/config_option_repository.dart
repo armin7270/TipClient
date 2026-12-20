@@ -65,9 +65,12 @@ abstract class ConfigOptions {
     mapTo: (value) => value.key,
   );
   // static final blockAds = PreferencesNotifier.create<bool, bool>("block-ads", false);
+  // Android records the core at info by default: at warn the live-log page
+  // has almost no core lines to show while testing. A level the user picks
+  // is saved and still wins; other platforms keep the warn default.
   static final logLevel = PreferencesNotifier.create<LogLevel, String>(
     "log-level",
-    LogLevel.warn,
+    PlatformUtils.isAndroid ? LogLevel.info : LogLevel.warn,
     mapFrom: LogLevel.values.byName,
     mapTo: (value) => value.name,
   );

@@ -849,6 +849,7 @@
       "liveSubtitle": "App and core logs, ready to copy, save and share",
       "copyAll": "Copy all",
       "live": "Live",
+      "emptyLive": "No log lines yet. Connect or disconnect and the app and core lines appear here live; if you set a filter, clear it to see everything.",
       "backToSettings": "Back to Settings",
       "copySelectedOrLast": "Copy selected / 100",
       "saveFile": "Save file",

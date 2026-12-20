@@ -62,7 +62,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     // Windows live log proves app logs flow into it even before the user
     // does anything else — an empty page then means a broken pipeline,
     // not a quiet app.
-    if (premiumWindowsEnabled()) {
+    if (premiumWindowsEnabled() || premiumAndroidEnabled()) {
       loggy.info('live log opened (${logRing.length} buffered records)');
     }
   }
@@ -119,9 +119,10 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     _stickToBottom();
 
     return Scaffold(
-      // Windows premium: the page carries its own header (back to Settings,
-      // title, live state) like the approved preview, so no app bar.
-      appBar: premiumWindowsEnabled()
+      // Premium live log carries its own header (title, live state) like
+      // the approved preview, so no legacy app bar duplicating pause /
+      // clear / share above it.
+      appBar: premiumWindowsEnabled() || premiumAndroidEnabled()
           ? null
           : AppBar(
               title: Text(t.pages.logs.title),
@@ -254,10 +255,19 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
             search: _search,
             onSearch: notifier.filterText,
             showCoreLevel: true,
-            action: FilledButton.tonalIcon(
-              onPressed: notifier.clear,
-              icon: const Icon(Icons.delete_sweep_outlined, size: 16),
-              label: Text(t.common.clear),
+            // The buffer size lived in the removed legacy app bar; it stays
+            // reachable beside clear instead of disappearing with it.
+            action: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FilledButton.tonalIcon(
+                  onPressed: notifier.clear,
+                  icon: const Icon(Icons.delete_sweep_outlined, size: 16),
+                  label: Text(t.common.clear),
+                ),
+                const SizedBox(width: 6),
+                const _BufferChip(),
+              ],
             ),
           ),
         ],
@@ -919,7 +929,28 @@ class _LogList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (logs.isEmpty) {
       final t = ref.watch(translationsProvider).requireValue;
-      return Center(child: Text(t.common.empty, style: Theme.of(context).textTheme.bodySmall));
+      // A blank dark box reads as broken; say plainly that nothing is
+      // recorded yet (or the filters hide it) and how lines arrive.
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.terminal_rounded, size: 30, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              const SizedBox(height: 10),
+              Text(
+                t.pages.logs.emptyLive,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  height: 1.6,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
     }
 
     return ListView.separated(

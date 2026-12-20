@@ -4,19 +4,19 @@ import 'package:logging/logging.dart';
 /// The level floor the log page opens with.
 ///
 /// The saved floor defaults to WARNING, which hides the INFO/DEBUG lines
-/// normal testing produces. The Windows live-log toolbar filters with the
-/// level-bucket chips below and has no floor dropdown, so opening on the
-/// saved floor left the page looking empty with no way to lower it. Windows
-/// therefore always opens on everything (the chips narrow from there);
-/// other surfaces keep the saved floor beside their dropdown.
-Level initialLiveLogMinLevel({required bool windowsLiveLog, required Level saved}) =>
-    windowsLiveLog ? Level.FINEST : saved;
+/// normal testing produces, so opening on it left the live-log page looking
+/// empty while the app was being tested (Windows first, then Android: the
+/// dropdown showed warn and the console stayed blank). The live-log page
+/// therefore always opens on everything; its own filter controls narrow
+/// from there. Other surfaces keep the saved floor beside their dropdown.
+Level initialLiveLogMinLevel({required bool liveLog, required Level saved}) =>
+    liveLog ? Level.FINEST : saved;
 
 /// The category the log page opens with. Same reasoning as
 /// [initialLiveLogMinLevel]: a category saved from an earlier session must
-/// not silently hide the lines the user just came to watch on Windows.
-LogCategory? initialLiveLogCategory({required bool windowsLiveLog, required LogCategory? saved}) =>
-    windowsLiveLog ? null : saved;
+/// not silently hide the lines the user just came to watch.
+LogCategory? initialLiveLogCategory({required bool liveLog, required LogCategory? saved}) =>
+    liveLog ? null : saved;
 
 /// Level buckets of the live-log toolbar chips (approved Windows preview:
 /// All / DEBUG / INFO / WARN / ERROR).

@@ -160,6 +160,39 @@ void main() {
     expect(taps, 2);
   });
 
+  testWidgets('persian log tool labels fit a narrow phone row without truncation', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  for (final label in ['کپی همه', 'ذخیره', 'اشتراک‌گذاری', 'مکث']) ...[
+                    Expanded(
+                      child: PremiumLogToolButton(icon: Icons.share_rounded, label: label, onPressed: () {}),
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    // The full label is laid out (scaled), never ellipsized away.
+    expect(find.text('اشتراک‌گذاری'), findsOneWidget);
+    final share = tester.widget<Text>(find.text('اشتراک‌گذاری'));
+    expect(share.overflow, isNot(TextOverflow.ellipsis));
+  });
+
   testWidgets('primary and support log tool buttons render and report taps', (tester) async {
     var taps = 0;
     await tester.pumpWidget(

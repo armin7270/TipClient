@@ -41,19 +41,14 @@ class LogsOverviewNotifier extends _$LogsOverviewNotifier with AppLogger {
     // Read, not watched: the filters below write these preferences, and a
     // watch would rebuild the notifier on every pick, losing the search text.
     _drawn = logRing.revision;
-    // Windows live log opens on everything already in the ring: its toolbar
-    // has level-bucket chips but no floor dropdown, so the saved WARNING
-    // floor (and a saved category) hid normal INFO/DEBUG lines and the page
-    // looked empty while the app was being tested. See live_log_selection.
+    // The live-log page (Windows and Android) opens on everything already
+    // in the ring: the saved WARNING floor (and a saved category) hid
+    // normal INFO/DEBUG lines and the page looked empty while the app was
+    // being tested. See live_log_selection.
+    final liveLog = PlatformUtils.isWindows || PlatformUtils.isAndroid;
     final initial = LogsOverviewState(
-      minLevel: initialLiveLogMinLevel(
-        windowsLiveLog: PlatformUtils.isWindows,
-        saved: ref.read(Preferences.logFilterLevel),
-      ),
-      category: initialLiveLogCategory(
-        windowsLiveLog: PlatformUtils.isWindows,
-        saved: ref.read(Preferences.logFilterCategory),
-      ),
+      minLevel: initialLiveLogMinLevel(liveLog: liveLog, saved: ref.read(Preferences.logFilterLevel)),
+      category: initialLiveLogCategory(liveLog: liveLog, saved: ref.read(Preferences.logFilterCategory)),
     );
     return initial.copyWith(
       logs: logRing.view(minLevel: initial.minLevel, category: initial.category),
