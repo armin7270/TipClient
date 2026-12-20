@@ -1,3 +1,4 @@
+import 'package:hiddify/core/http_client/http_client_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
@@ -105,21 +106,32 @@ enum TerminalShell { posix, powershell, cmd }
   if (!ref.read(ConfigOptions.enableMixedPort)) return null;
   final mode = ref.read(ConfigOptions.killSwitch) ? ServiceMode.tun : ref.read(ConfigOptions.serviceMode);
   final vpn = mode == ServiceMode.tun || mode == ServiceMode.router;
-  if (vpn && !ref.read(ConfigOptions.localProxyInVpn)) return null;
-  // the port asks for the secret only when the user asked for it, and never as the system proxy
-  final secret = ref.read(ConfigOptions.lanSharingPassword);
-  final auth = ref.read(ConfigOptions.localProxyAuth) && mode != ServiceMode.systemProxy && secret.isNotEmpty;
+  final port = ref.read(ConfigOptions.mixedPort);
+  // the LAN sharing port on the same number takes the local one, and always asks for the secret
+  // (hiddify-core proxyListeners; the same rule as connectionRouteOf)
+  final lanPort = ref.read(ConfigOptions.lanSharingPort);
+  final shared = ref.read(ConfigOptions.allowConnectionFromLan) && lanPort > 0 && lanPort == port;
+  if (vpn && !shared && !ref.read(ConfigOptions.localProxyInVpn)) return null;
+  final secret = ref.read(localPortSecretProvider);
+  final auth = secret.isNotEmpty;
   return (
-    port: ref.read(ConfigOptions.mixedPort),
+    port: port,
     user: auth ? 'tippro' : null,
     password: auth ? secret : null,
   );
 }
 
+/// Percent-encodes [s] for the user-info part of a URL. [Uri.encodeComponent] leaves `! ' ( ) * ~`, which a shell
+/// reads as syntax, so they are encoded too: what is left is safe unquoted in POSIX shells, PowerShell and cmd.
+String _encodeSecret(String s) => Uri.encodeComponent(s).replaceAllMapped(
+  RegExp(r"[!'()*~]"),
+  (m) => '%${m[0]!.codeUnitAt(0).toRadixString(16).toUpperCase()}',
+);
+
 /// The command that sets the proxy in [shell] for the programs started from it, to the local
 /// port [port] (HTTP, which curl, git, npm, pip and most others read from these variables).
 String terminalProxyCommand(TerminalShell shell, int port, {String? user, String? password}) {
-  final credentials = user == null ? '' : '${Uri.encodeComponent(user)}:${Uri.encodeComponent(password ?? '')}@';
+  final credentials = user == null ? '' : '${_encodeSecret(user)}:${_encodeSecret(password ?? '')}@';
   final http = 'http://${credentials}127.0.0.1:$port';
   final socks = 'socks5://${credentials}127.0.0.1:$port';
   const local = 'localhost,127.0.0.1,::1';

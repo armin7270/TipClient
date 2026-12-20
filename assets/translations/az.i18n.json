@@ -930,7 +930,9 @@
       "failed": "Yenilənməni quraşdırmaq alınmadı.",
       "openPage": "Buraxılış səhifəsini aç",
       "tryAgain": "Yenidən cəhd et",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Yeniləmə endirildi və quraşdırmağa hazırdır.",
+      "install": "Quraşdır"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Hesabatı bot çatına əlavə edib göndərin",
         "attachHow": "Faylı içəri sürüşdürün və ya skrepka işarəsindən istifadə edin",
         "dropInIssueHow": "Faylı Additional Context xanasına sürüşdürün və ya həmin xananın altındakı zolağa toxunun",
-        "ready": "Hesabat hazırdır"
+        "ready": "Hesabat hazırdır",
+        "saveUnencryptedCopy": "Şifrələnməmiş nüsxəni saxla"
       },
       "trace": {
         "offerTitle": "Problemi elə anında tutun",
@@ -1166,7 +1169,10 @@
         "stop": "Dayandır",
         "ended": "Ətraflı loglar bitdi. Hesabatı “Problem bildir” bölməsindən göndərin."
       },
-      "send": "Hesabatı göndər"
+      "send": "Hesabatı göndər",
+      "encryptingLogs": "Loglar şifrələnir",
+      "sendTipPro": "TipPro-a göndər",
+      "sendTipProMsg": "Tətbiq hesabatı özü yükləyir"
     },
     "keepTop": {
       "title": "Böyük abunəlik",

@@ -19,14 +19,15 @@ class KillSwitchSection extends ConsumerWidget {
     final k = ref.watch(translationsProvider).requireValue.pages.killSwitch;
     final on = ref.watch(ConfigOptions.killSwitch);
     final theme = Theme.of(context);
-    // the disc is 1.5x the glyph, so 16 lands on 24: the width of the other
-    // rows' icons, which keeps this row's icon and text aligned with them
+    // the glyph is 24 and has no disc, as the other rows' icons, so it looks as big as theirs and
+    // this row's text stays in line with theirs; its rose colour shows it is on (#2959)
     return ListTile(
-      leading: KillSwitchIcon(on: on, size: 16),
+      leading: KillSwitchIcon(on: on, disc: false),
       title: Text(k.title),
+      // up to two lines, as the other rows' subtitles: the "on" text does not fit one line on a phone
       subtitle: Text(
         on ? '${k.on} · ${k.tipBlocks}' : k.subtitle,
-        maxLines: 1,
+        maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: on ? TextStyle(color: killSwitchColor, fontWeight: theme.textTheme.bodyMedium?.fontWeight) : null,
       ),

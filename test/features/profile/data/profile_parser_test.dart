@@ -575,6 +575,7 @@ void main() {
           }),
           (rp) {
             expect(rp.subInfo!.isExpired, isFalse, reason: "expire=$expire");
+            expect(rp.subInfo!.hasNoExpiry, isTrue, reason: "expire=$expire");
             expect(
               rp.subInfo!.expire,
               equals(DateTime.fromMillisecondsSinceEpoch(ProfileParser.infiniteTimeThreshold * 1000)),
@@ -595,6 +596,7 @@ void main() {
           (rp) {
             expect(rp.subInfo!.expire, equals(DateTime.fromMillisecondsSinceEpoch(expire * 1000)));
             expect(rp.subInfo!.isExpired, equals(expired));
+            expect(rp.subInfo!.hasNoExpiry, isFalse);
           },
         );
       }

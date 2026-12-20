@@ -3,12 +3,14 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/home/widget/desktop_dashboard.dart';
 import 'package:hiddify/features/home/widget/local_proxy_hint.dart';
+import 'package:hiddify/features/home/widget/switch_profile_hint.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
@@ -58,7 +60,8 @@ class HomePage extends HookConsumerWidget {
           //     material: (context, platform) => MaterialIconButtonData(
           //           tooltip: t.profile.add.buttonText,
           //         )),
-          if (ref.watch(serviceRunningProvider))
+          // wider than a phone, the side menu has it
+          if (ref.watch(serviceRunningProvider) && (ref.watch(isMobileBreakpointProvider) ?? true))
             premium
                 ? PremiumRoundIconButton(
                     tooltip: t.pages.connections.title,
@@ -197,6 +200,7 @@ class HomePage extends HookConsumerWidget {
                               ),
                               _ => const Text(""),
                             },
+                            const SliverToBoxAdapter(child: SwitchProfileHint()),
                             SliverFillRemaining(
                               hasScrollBody: false,
                               child: Column(

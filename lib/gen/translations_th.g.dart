@@ -680,6 +680,8 @@ class Translations$dialogs$newVersion$th extends Translations$dialogs$newVersion
 	@override String get openPage => 'เปิดหน้ารุ่นที่เผยแพร่';
 	@override String get tryAgain => 'ลองอีกครั้ง';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง';
+	@override String get install => 'ติดตั้ง';
 }
 
 // Path: dialogs.confirmation
@@ -879,6 +881,7 @@ class Translations$dialogs$crashReport$th extends Translations$dialogs$crashRepo
 	@override String get chooseHow => 'คุณต้องการส่งด้วยวิธีใด?';
 	@override late final Translations$dialogs$crashReport$steps$th steps = Translations$dialogs$crashReport$steps$th._(_root);
 	@override late final Translations$dialogs$crashReport$trace$th trace = Translations$dialogs$crashReport$trace$th._(_root);
+	@override String get encryptingLogs => 'กำลังเข้ารหัสบันทึก';
 }
 
 // Path: dialogs.keepTop
@@ -2228,6 +2231,7 @@ class Translations$pages$killSwitch$releaseFailed$th extends Translations$pages$
 	@override String get title => 'ไฟร์วอลล์ยังเปิดอยู่';
 	@override String get msg => 'บริการ VPN ของ TipPro ไม่ตอบสนอง กฎไฟร์วอลล์จึงอาจยังบล็อกอินเทอร์เน็ตของคุณอยู่ TipPro จะพยายามต่อไปเมื่อบริการเริ่มทำงานอีกครั้ง หากต้องการลบตอนนี้ ให้เริ่ม TipPro ใหม่ในฐานะผู้ดูแลระบบ';
 	@override String get ok => 'ตกลง';
+	@override String get retry => 'ลองอีกครั้ง';
 }
 
 // Path: dialogs.sortProfiles.sort
@@ -2540,6 +2544,7 @@ class Translations$dialogs$crashReport$steps$th extends Translations$dialogs$cra
 	@override String get attachHow => 'ลากไฟล์เข้ามา หรือใช้ไอคอนคลิปหนีบกระดาษ';
 	@override String get dropInIssueHow => 'ลากไฟล์ไปที่ Additional Context หรือแตะแถบใต้ช่องนั้น';
 	@override String get ready => 'รายงานพร้อมแล้ว';
+	@override String get saveUnencryptedCopy => 'บันทึกสำเนาที่ไม่เข้ารหัส';
 }
 
 // Path: dialogs.crashReport.trace
@@ -5151,6 +5156,7 @@ extension on TranslationsTh {
 			'pages.killSwitch.releaseFailed.title' => 'ไฟร์วอลล์ยังเปิดอยู่',
 			'pages.killSwitch.releaseFailed.msg' => 'บริการ VPN ของ TipPro ไม่ตอบสนอง กฎไฟร์วอลล์จึงอาจยังบล็อกอินเทอร์เน็ตของคุณอยู่ TipPro จะพยายามต่อไปเมื่อบริการเริ่มทำงานอีกครั้ง หากต้องการลบตอนนี้ ให้เริ่ม TipPro ใหม่ในฐานะผู้ดูแลระบบ',
 			'pages.killSwitch.releaseFailed.ok' => 'ตกลง',
+			'pages.killSwitch.releaseFailed.retry' => 'ลองอีกครั้ง',
 			'components.stats.connection' => 'การเชื่อมต่อ',
 			'components.stats.traffic' => 'ทราฟฟิก',
 			'components.stats.trafficLive' => 'ทราฟฟิกขณะนี้',
@@ -5195,6 +5201,8 @@ extension on TranslationsTh {
 			'dialogs.newVersion.openPage' => 'เปิดหน้ารุ่นที่เผยแพร่',
 			'dialogs.newVersion.tryAgain' => 'ลองอีกครั้ง',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง',
+			'dialogs.newVersion.install' => 'ติดตั้ง',
 			'dialogs.confirmation.settings.import.msg' => 'การดำเนินการนี้จะเขียนทับตัวเลือกการกำหนดค่าทั้งหมดด้วยค่าที่ระบุ คุณแน่ใจหรือไม่?',
 			'dialogs.confirmation.profile.delete.title' => 'ลบโปรไฟล์',
 			'dialogs.confirmation.profile.delete.msg' => 'คุณแน่ใจหรือไม่ว่าต้องการลบโปรไฟล์นี้อย่างถาวร?',
@@ -5431,6 +5439,7 @@ extension on TranslationsTh {
 			'dialogs.crashReport.steps.attachHow' => 'ลากไฟล์เข้ามา หรือใช้ไอคอนคลิปหนีบกระดาษ',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'ลากไฟล์ไปที่ Additional Context หรือแตะแถบใต้ช่องนั้น',
 			'dialogs.crashReport.steps.ready' => 'รายงานพร้อมแล้ว',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'บันทึกสำเนาที่ไม่เข้ารหัส',
 			'dialogs.crashReport.trace.offerTitle' => 'จับปัญหาขณะที่เกิดขึ้น',
 			'dialogs.crashReport.trace.offerMsg' => 'เปิดการบันทึกโดยละเอียด ทำให้ปัญหาเกิดขึ้นอีกครั้ง แล้วส่ง วิธีนี้ช่วยให้เราพบสาเหตุได้เร็วขึ้นมาก',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'การบันทึกโดยละเอียดจะเปิดเป็นเวลา ${minutes} นาที',
@@ -5451,6 +5460,7 @@ extension on TranslationsTh {
 			'dialogs.crashReport.trace.bannerMsg' => 'อธิบายสิ่งที่เกิดขึ้นแล้วกดดำเนินการต่อ',
 			'dialogs.crashReport.trace.stop' => 'หยุด',
 			'dialogs.crashReport.trace.ended' => 'การบันทึกโดยละเอียดสิ้นสุดแล้ว ส่งได้จากรายงานปัญหา',
+			'dialogs.crashReport.encryptingLogs' => 'กำลังเข้ารหัสบันทึก',
 			'dialogs.keepTop.title' => 'การสมัครใช้งานขนาดใหญ่',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => 'พร็อกซี ${count} ตัว · การเปิดทั้งหมดสิ้นเปลืองแบตเตอรี่ อินเทอร์เน็ต และหน่วยความจำ',
 			'dialogs.keepTop.hint' => 'ยกเลิกได้ทุกเมื่อจากท้ายรายการ',
@@ -5559,13 +5569,13 @@ extension on TranslationsTh {
 			'connection.health.allGood' => 'ทราฟฟิกของคุณผ่านได้',
 			'connection.health.pickDead' => 'พร็อกซีที่เลือกไม่ตอบสนอง',
 			'connection.health.hopPending' => ({required Object chain}) => '${chain} กำลังเชื่อมต่อ…',
+			_ => null,
+		} ?? switch (path) {
 			'connection.health.hopFailed' => ({required Object chain}) => '${chain} เชื่อมต่อไม่ได้',
 			'connection.health.coreTesting' => 'กำลังทดสอบเซิร์ฟเวอร์…',
 			'connection.health.coreNone' => 'ไม่มีเซิร์ฟเวอร์ใดตอบสนอง',
 			'connection.health.fastest' => 'เซิร์ฟเวอร์ที่เร็วที่สุด',
 			'connection.health.yourServer' => 'พร็อกซีที่เลือก',
-			_ => null,
-		} ?? switch (path) {
 			'connection.health.notResponding' => 'ไม่ตอบสนอง',
 			'connection.health.testing' => 'กำลังทดสอบ…',
 			'connection.health.useFastest' => 'เปลี่ยนไปใช้ตัวที่เร็วที่สุด',

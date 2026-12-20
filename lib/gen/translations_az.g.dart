@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$az extends Translations$dialogs$newVersion
 	@override String get openPage => 'Buraxılış səhifəsini aç';
 	@override String get tryAgain => 'Yenidən cəhd et';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Yeniləmə endirildi və quraşdırmağa hazırdır.';
+	@override String get install => 'Quraşdır';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$az extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$az steps = Translations$dialogs$crashReport$steps$az._(_root);
 	@override late final Translations$dialogs$crashReport$trace$az trace = Translations$dialogs$crashReport$trace$az._(_root);
 	@override String get send => 'Hesabatı göndər';
+	@override String get encryptingLogs => 'Loglar şifrələnir';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$az extends Translations$dialogs$cra
 	@override String get attachHow => 'Faylı içəri sürüşdürün və ya skrepka işarəsindən istifadə edin';
 	@override String get dropInIssueHow => 'Faylı Additional Context xanasına sürüşdürün və ya həmin xananın altındakı zolağa toxunun';
 	@override String get ready => 'Hesabat hazırdır';
+	@override String get saveUnencryptedCopy => 'Şifrələnməmiş nüsxəni saxla';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsAz {
 			'dialogs.newVersion.openPage' => 'Buraxılış səhifəsini aç',
 			'dialogs.newVersion.tryAgain' => 'Yenidən cəhd et',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Yeniləmə endirildi və quraşdırmağa hazırdır.',
+			'dialogs.newVersion.install' => 'Quraşdır',
 			'dialogs.confirmation.settings.import.msg' => 'Bu, bütün konfiqurasiya parametrlərini idxal edilən dəyərlərlə əvəz edir. Davam edilsin?',
 			'dialogs.confirmation.profile.delete.title' => 'Profili sil',
 			'dialogs.confirmation.profile.delete.msg' => 'Bu profil silinsin? Bunu geri qaytarmaq olmaz.',
@@ -3692,6 +3698,7 @@ extension on TranslationsAz {
 			'dialogs.crashReport.steps.attachHow' => 'Faylı içəri sürüşdürün və ya skrepka işarəsindən istifadə edin',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Faylı Additional Context xanasına sürüşdürün və ya həmin xananın altındakı zolağa toxunun',
 			'dialogs.crashReport.steps.ready' => 'Hesabat hazırdır',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Şifrələnməmiş nüsxəni saxla',
 			'dialogs.crashReport.trace.offerTitle' => 'Problemi elə anında tutun',
 			'dialogs.crashReport.trace.offerMsg' => 'Ətraflı logları açın, problemi bir daha təkrarlayın, sonra göndərin. Belə səbəbi daha tez tapırıq.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Ətraflı loglar ${minutes} dəqiqəlik açılır',
@@ -3713,6 +3720,7 @@ extension on TranslationsAz {
 			'dialogs.crashReport.trace.stop' => 'Dayandır',
 			'dialogs.crashReport.trace.ended' => 'Ətraflı loglar bitdi. Hesabatı “Problem bildir” bölməsindən göndərin.',
 			'dialogs.crashReport.send' => 'Hesabatı göndər',
+			'dialogs.crashReport.encryptingLogs' => 'Loglar şifrələnir',
 			'dialogs.keepTop.title' => 'Böyük abunəlik',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proksi · hamısını işlətmək batareya, trafik və yaddaş sərf edir',
 			'dialogs.keepTop.hint' => 'İstədiyiniz vaxt siyahının sonundan geri ala bilərsiniz.',
@@ -3885,12 +3893,12 @@ extension on TranslationsAz {
 			'errors.download.dns.title' => 'Serverin ünvanı tapılmadı',
 			'errors.download.dns.why' => 'Serverin adı tapılmadı.',
 			'errors.download.dns.tips.0' => 'Keçiddə yazı səhvlərini yoxlayın',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Şəbəkəniz bu ünvanı bloklayır ola bilər: başqa şəbəkə sınayın, məsələn, Wi-Fi əvəzinə mobil internet',
 			'errors.download.dns.tips.2' => 'VPN provayderinizdən başqa keçid istəyin',
 			'errors.download.certificate.title' => 'Serverin sertifikatına etibar edilmir',
 			'errors.download.certificate.why' => 'Serverin təhlükəsizlik sertifikatı etibarsızdır və ya şəbəkənizdə nəsə bağlantını ələ keçirir.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Cihazınızın tarix və saatının düzgün olduğunu yoxlayın',
 			'errors.download.certificate.tips.1' => 'Başqa şəbəkə sınayın',
 			'errors.download.certificate.tips.2' => 'VPN provayderinizlə əlaqə saxlayın',

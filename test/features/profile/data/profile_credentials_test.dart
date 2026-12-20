@@ -22,6 +22,38 @@ void main() {
   Map<String, dynamic> endpoint(String json) =>
       ((jsonDecode(json) as Map<String, dynamic>)['endpoints'] as List).first as Map<String, dynamic>;
 
+  group('SSTP', () {
+    String sstp({String username = '', List<String>? pinned}) => jsonEncode({
+      'endpoints': [
+        {
+          'type': 'sstp-client',
+          'tag': 'vpn',
+          if (username.isNotEmpty) 'username': username,
+          if (username.isNotEmpty) 'password': 'old',
+          'tls': {'enabled': true, if (pinned != null) 'certificate_sha256': pinned},
+        },
+      ],
+    });
+
+    test('keeps the credentials and the trusted certificate like OpenVPN, pinned by certificate_sha256', () {
+      expect(ProfileCredentials.hasOvpnEndpoint(sstp()), isTrue);
+      final saved = ProfileCredentials.ovpnJsonWithCredentials(sstp(), 'vpn', (username: 'u', password: 'p'))!;
+      expect(endpoint(saved)['username'], 'u');
+      expect(ProfileCredentials.ovpnUsername(saved, 'vpn'), 'u');
+      final trusted = endpoint(ProfileCredentials.ovpnJsonTrusting(sstp(), 'vpn', fingerprint)!)['tls'] as Map;
+      expect(trusted['certificate_sha256'], [fingerprint]);
+      expect(trusted.containsKey('peer_fingerprint'), isFalse);
+    });
+
+    test('an update keeps what the user gave', () {
+      final old = sstp(username: 'u', pinned: [fingerprint]);
+      final carried = endpoint(ProfileCredentials.carryOvpnUserEdits(old, sstp()));
+      expect(carried['username'], 'u');
+      expect(carried['password'], 'old');
+      expect((carried['tls'] as Map)['certificate_sha256'], [fingerprint]);
+    });
+  });
+
   group('basic auth', () {
     test('puts the credentials in the link, encoded, and reads them back', () {
       final url = ProfileCredentials.withBasicAuth('https://sub.example.com/x?a=1#n', (username: 'a@b', password: 'p:w d'));
@@ -84,6 +116,34 @@ void main() {
       expect(ProfileCredentials.carryOvpnUserEdits(stored(username: 'u'), serverSent), serverSent);
       final providerPinned = stored(certificate: null, pinned: [List.filled(32, 'cd').join()]);
       expect(ProfileCredentials.carryOvpnUserEdits(old.replaceAll('"username":"u",', ''), providerPinned), isNot(contains(fingerprint)));
+    });
+
+    // The trust replaces the server's certificate authority. An update keeps it, update after
+    // update, while the server sends the same authority; once the server sends another one, that
+    // one is used, and the user is asked again only if it does not verify the server either.
+    test('an update keeps the trust only while the server sends the same certificate authority', () {
+      final digests = ProfileCredentials.ovpnCasReplaced(stored(), 'vpn');
+      expect(digests.keys, ['vpn']);
+      // the core may store a list of one as the value alone: the same authority
+      expect(ProfileCredentials.ovpnCasReplaced(stored().replaceAll('["CA"]', '"CA"'), 'vpn'), digests);
+
+      final trusted = ProfileCredentials.ovpnJsonTrusting(stored(), 'vpn', fingerprint)!;
+      var update = ProfileCredentials.carryOvpnEdits(trusted, stored(), casReplaced: digests);
+      expect((endpoint(update.json)['tls'] as Map)['peer_fingerprint'], [fingerprint]);
+      expect(update.casReplaced, digests);
+      // and again at the next update, from the profile the last one stored
+      update = ProfileCredentials.carryOvpnEdits(update.json, stored(), casReplaced: update.casReplaced);
+      expect((endpoint(update.json)['tls'] as Map)['peer_fingerprint'], [fingerprint]);
+
+      final changed = stored(certificate: ['NEW CA']);
+      final next = ProfileCredentials.carryOvpnEdits(update.json, changed, casReplaced: update.casReplaced);
+      expect(next.json, changed, reason: 'the new authority is used, not the old trust');
+      expect(next.casReplaced, isEmpty);
+
+      // a trust kept by an older version, with no digest: carried, and its authority remembered
+      final legacy = ProfileCredentials.carryOvpnEdits(trusted, stored());
+      expect((endpoint(legacy.json)['tls'] as Map)['peer_fingerprint'], [fingerprint]);
+      expect(legacy.casReplaced, digests);
     });
 
     test('an update gives a server nothing of the one that had its tag before', () {

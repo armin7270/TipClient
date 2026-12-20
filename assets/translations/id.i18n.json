@@ -374,6 +374,21 @@
         "adminPreferencePreferAdmin": "Selalu gunakan izin administrator",
         "adminPreferencePreferNoAdmin": "Selalu lanjutkan tanpa izin administrator",
         "adminPreferenceReset": "Tanya setiap kali soal izin administrator"
+      },
+      "filter": {
+        "title": "Filter",
+        "subtitle": "Diterapkan setelah setiap pembaruan langganan",
+        "keepNames": "Hanya nama yang cocok",
+        "dropNames": "Hapus nama yang cocok",
+        "namesHint": "Satu per baris: teks atau ekspresi reguler",
+        "protocols": "Protokol",
+        "countries": "Negara (menurut bendera di nama)",
+        "onlyThese": "Hanya ini",
+        "removeThese": "Hapus ini",
+        "dropInsecure": "Hapus proxy yang tidak aman",
+        "dropDuplicates": "Hapus duplikat",
+        "dropDuplicatesHint": "Proxy yang sama dengan nama lain",
+        "noneLeft": "Jika filter tidak menyisakan proxy, semuanya dipakai."
       }
     },
     "logs": {
@@ -954,7 +969,9 @@
       "failed": "Pembaruan tidak dapat dipasang.",
       "openPage": "Buka halaman rilis",
       "tryAgain": "Coba lagi",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Pembaruan sudah diunduh dan siap dipasang.",
+      "install": "Pasang"
     },
     "confirmation": {
       "settings": {
@@ -1166,7 +1183,8 @@
         "attachInChat": "Lampirkan laporan di chat bot lalu kirim",
         "attachHow": "Seret file ke dalam, atau gunakan ikon klip kertas",
         "dropInIssueHow": "Seret file ke Additional Context, atau ketuk bilah di bawah kotak itu",
-        "ready": "Laporan siap"
+        "ready": "Laporan siap",
+        "saveUnencryptedCopy": "Simpan salinan tanpa enkripsi"
       },
       "trace": {
         "offerTitle": "Tangkap masalahnya saat terjadi",
@@ -1190,7 +1208,10 @@
         "stop": "Hentikan",
         "ended": "Log terperinci selesai. Kirim laporan lewat “Laporkan masalah”."
       },
-      "send": "Kirim laporan"
+      "send": "Kirim laporan",
+      "encryptingLogs": "Mengenkripsi log",
+      "sendTipPro": "Kirim ke TipPro",
+      "sendTipProMsg": "Aplikasi mengunggah laporan sendiri"
     },
     "keepTop": {
       "title": "Langganan besar",

@@ -521,6 +521,8 @@ class Translations$dialogs$newVersion$hy extends Translations$dialogs$newVersion
 	@override String get openPage => 'Բացել թողարկման էջը';
 	@override String get tryAgain => 'Կրկին փորձել';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Թարմացումը ներբեռնված է և պատրաստ է տեղադրման։';
+	@override String get install => 'Տեղադրել';
 }
 
 // Path: dialogs.confirmation
@@ -696,6 +698,7 @@ class Translations$dialogs$crashReport$hy extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$hy steps = Translations$dialogs$crashReport$steps$hy._(_root);
 	@override late final Translations$dialogs$crashReport$trace$hy trace = Translations$dialogs$crashReport$trace$hy._(_root);
 	@override String get send => 'Ուղարկել հաշվետվությունը';
+	@override String get encryptingLogs => 'Լոգերի գաղտնագրում';
 }
 
 // Path: dialogs.keepTop
@@ -1613,6 +1616,7 @@ class Translations$dialogs$crashReport$steps$hy extends Translations$dialogs$cra
 	@override String get attachHow => 'Քաշեք ֆայլը ներս կամ օգտվեք ամրակից';
 	@override String get dropInIssueHow => 'Քաշեք ֆայլը Additional Context դաշտ կամ սեղմեք այդ դաշտի տակի գոտին';
 	@override String get ready => 'Զեկույցը պատրաստ է';
+	@override String get saveUnencryptedCopy => 'Պահել չգաղտնագրված պատճենը';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3538,6 +3542,8 @@ extension on TranslationsHy {
 			'dialogs.newVersion.openPage' => 'Բացել թողարկման էջը',
 			'dialogs.newVersion.tryAgain' => 'Կրկին փորձել',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Թարմացումը ներբեռնված է և պատրաստ է տեղադրման։',
+			'dialogs.newVersion.install' => 'Տեղադրել',
 			'dialogs.confirmation.settings.import.msg' => 'Սա վերագրում է կոնֆիգուրացիայի բոլոր կարգավորումները ներմուծված արժեքներով։ Շարունակե՞լ',
 			'dialogs.confirmation.profile.delete.title' => 'Ջնջել պրոֆիլը',
 			'dialogs.confirmation.profile.delete.msg' => 'Ջնջե՞լ այս պրոֆիլը։ Սա հնարավոր չի լինի հետարկել։',
@@ -3691,6 +3697,7 @@ extension on TranslationsHy {
 			'dialogs.crashReport.steps.attachHow' => 'Քաշեք ֆայլը ներս կամ օգտվեք ամրակից',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Քաշեք ֆայլը Additional Context դաշտ կամ սեղմեք այդ դաշտի տակի գոտին',
 			'dialogs.crashReport.steps.ready' => 'Զեկույցը պատրաստ է',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Պահել չգաղտնագրված պատճենը',
 			'dialogs.crashReport.trace.offerTitle' => 'Բռնեք խնդիրը հենց պահին',
 			'dialogs.crashReport.trace.offerMsg' => 'Միացրեք մանրամասն լոգերը, կրկնեք խնդիրը ևս մեկ անգամ, հետո ուղարկեք։ Այդպես պատճառը շատ ավելի արագ կգտնենք։',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Մանրամասն լոգերը միանում են ${minutes} րոպեով',
@@ -3712,6 +3719,7 @@ extension on TranslationsHy {
 			'dialogs.crashReport.trace.stop' => 'Կանգնեցնել',
 			'dialogs.crashReport.trace.ended' => 'Մանրամասն լոգերն ավարտվեցին։ Ուղարկեք հաշվետվությունը «Հաղորդել խնդրի մասին»-ից։',
 			'dialogs.crashReport.send' => 'Ուղարկել հաշվետվությունը',
+			'dialogs.crashReport.encryptingLogs' => 'Լոգերի գաղտնագրում',
 			'dialogs.keepTop.title' => 'Մեծ բաժանորդագրություն',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} պրոքսի · բոլորի աշխատանքը ծախսում է մարտկոց, տվյալներ և հիշողություն',
 			'dialogs.keepTop.hint' => 'Հետարկեք ցանկացած պահի ցանկի վերջից։',
@@ -3884,12 +3892,12 @@ extension on TranslationsHy {
 			'errors.download.dns.title' => 'Սերվերի հասցեն չի գտնվել',
 			'errors.download.dns.why' => 'Սերվերի անունը չի գտնվել։',
 			'errors.download.dns.tips.0' => 'Ստուգեք հղումը՝ վրիպակներ կան արդյոք',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Հնարավոր է՝ ձեր ցանցն արգելափակում է այս հասցեն. փորձեք այլ ցանց, օրինակ՝ Wi-Fi-ի փոխարեն բջջային ինտերնետ',
 			'errors.download.dns.tips.2' => 'Խնդրեք ձեր VPN մատակարարին մեկ այլ հղում',
 			'errors.download.certificate.title' => 'Սերվերի վկայականին չի վստահվում',
 			'errors.download.certificate.why' => 'Սերվերի անվտանգության վկայականը վավեր չէ, կամ ձեր ցանցում ինչ-որ բան կասեցնում է կապը։',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Ստուգեք, որ ձեր սարքի ամսաթիվն ու ժամանակը ճիշտ են',
 			'errors.download.certificate.tips.1' => 'Փորձեք այլ ցանց',
 			'errors.download.certificate.tips.2' => 'Կապվեք ձեր VPN մատակարարի հետ',

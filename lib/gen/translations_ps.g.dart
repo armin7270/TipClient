@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$ps extends Translations$dialogs$newVersion
 	@override String get openPage => 'د خپرېدو پاڼه پرانیستل';
 	@override String get tryAgain => 'بیا هڅه وکړئ';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'تازه‌کول ښکته شوی او د نصبولو لپاره چمتو دی.';
+	@override String get install => 'نصب';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$ps extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$ps steps = Translations$dialogs$crashReport$steps$ps._(_root);
 	@override late final Translations$dialogs$crashReport$trace$ps trace = Translations$dialogs$crashReport$trace$ps._(_root);
 	@override String get send => 'راپور لېږل';
+	@override String get encryptingLogs => 'لاګونه کوډ کېږي';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$ps extends Translations$dialogs$cra
 	@override String get attachHow => 'فایل دننه راکش کړئ، یا د پېپر کلیپ نښه وکاروئ';
 	@override String get dropInIssueHow => 'فایل Additional Context ته راکش کړئ، یا د هغه بکس لاندې پټۍ ته کېکاږئ';
 	@override String get ready => 'راپور چمتو دی';
+	@override String get saveUnencryptedCopy => 'نا کوډ شوې کاپي خوندي کړئ';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsPs {
 			'dialogs.newVersion.openPage' => 'د خپرېدو پاڼه پرانیستل',
 			'dialogs.newVersion.tryAgain' => 'بیا هڅه وکړئ',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'تازه‌کول ښکته شوی او د نصبولو لپاره چمتو دی.',
+			'dialogs.newVersion.install' => 'نصب',
 			'dialogs.confirmation.settings.import.msg' => 'دا ټول د ترتیب انتخابونه د واردو شویو ارزښتونو سره بدلوي. دوام ورکړو؟',
 			'dialogs.confirmation.profile.delete.title' => 'پروفایل حذف کول',
 			'dialogs.confirmation.profile.delete.msg' => 'دا پروفایل حذف کړو؟ دا بیرته نه شي کېدای.',
@@ -3692,6 +3698,7 @@ extension on TranslationsPs {
 			'dialogs.crashReport.steps.attachHow' => 'فایل دننه راکش کړئ، یا د پېپر کلیپ نښه وکاروئ',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'فایل Additional Context ته راکش کړئ، یا د هغه بکس لاندې پټۍ ته کېکاږئ',
 			'dialogs.crashReport.steps.ready' => 'راپور چمتو دی',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'نا کوډ شوې کاپي خوندي کړئ',
 			'dialogs.crashReport.trace.offerTitle' => 'ستونزه همغه شېبه ونیسئ',
 			'dialogs.crashReport.trace.offerMsg' => 'مفصل لاګونه چالان کړئ، ستونزه یو ځل بیا راپېښه کړئ، بیا یې ولېږئ. داسې لامل ډېر ژر پیدا کوو.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'مفصل لاګونه د ${minutes} دقیقو لپاره چالانېږي',
@@ -3713,6 +3720,7 @@ extension on TranslationsPs {
 			'dialogs.crashReport.trace.stop' => 'ودرول',
 			'dialogs.crashReport.trace.ended' => 'مفصل لاګونه پای ته ورسېدل. راپور له «ستونزه راپور کړئ» ولېږئ.',
 			'dialogs.crashReport.send' => 'راپور لېږل',
+			'dialogs.crashReport.encryptingLogs' => 'لاګونه کوډ کېږي',
 			'dialogs.keepTop.title' => 'لوی اشتراک',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} پروکسي · د ټولو چلول بیټرۍ، ډېټا او حافظه مصرفوي',
 			'dialogs.keepTop.hint' => 'هر وخت یې د لیست له پای څخه بیرته کولی شئ.',
@@ -3885,12 +3893,12 @@ extension on TranslationsPs {
 			'errors.download.dns.title' => 'د سرور پته ونه موندل شوه',
 			'errors.download.dns.why' => 'د سرور نوم ونه موندل شو.',
 			'errors.download.dns.tips.0' => 'لینک د ټایپ تېروتنو لپاره وګورئ',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'ښايي ستاسو شبکه دا پته بندوي: بله شبکه وازمايئ، لکه د Wi-Fi پر ځای موبايل ډاټا',
 			'errors.download.dns.tips.2' => 'له خپل د VPN وړاندې کوونکي بل لینک وغواړئ',
 			'errors.download.certificate.title' => 'د سرور سند باوري نه دی',
 			'errors.download.certificate.why' => 'د سرور امنیتي سند معتبر نه دی، یا ستاسو په شبکه کې یو څه اړیکه رهګیري کوي.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'وګورئ چې ستاسو د وسیلې نېټه او وخت سم دي',
 			'errors.download.certificate.tips.1' => 'بله شبکه وازمايئ',
 			'errors.download.certificate.tips.2' => 'له خپل د VPN وړاندې کوونکي سره اړیکه ونیسئ',

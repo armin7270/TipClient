@@ -9,6 +9,7 @@ import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/premium_desktop.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/proxy/keep_top/keep_top_widgets.dart';
+import 'package:hiddify/features/proxy/keep_top/proxies_filter_dialog.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
 import 'package:hiddify/features/proxy/overview/proxies_overview_notifier.dart';
 import 'package:hiddify/features/proxy/overview/proxy_protocol_groups.dart';
@@ -31,6 +32,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
 
     final proxies = ref.watch(proxiesOverviewNotifierProvider);
     final sortBy = ref.watch(proxiesSortNotifierProvider);
+    final filter = ref.watch(proxiesFilterNotifierProvider);
     // the proxies keep top left at rest, under the list: shown at first, then folded or not as the user left them
     final showResting = ref.watch(Preferences.showSleepingProxies);
 
@@ -42,7 +44,8 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
       appBar: AppBar(
         title: Text(t.pages.proxies.title),
         actions: [
-          const KeepTopAction(),
+          // one filter: the profile's, which the core applies (keep top), and the list's "invalid"
+          const ProxiesFilterAction(),
           PopupMenuButton<ProxiesSort>(
             initialValue: sortBy,
             onSelected: ref.read(proxiesSortNotifierProvider.notifier).update,
@@ -74,7 +77,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                 }
               },
               tooltip: t.pages.proxies.speedTest.title,
-              child: const Icon(Icons.speed_rounded, size: 26),
+              child: const Icon(Icons.speed_rounded),
             ),
           const Gap(12),
           FloatingActionButton(
@@ -86,11 +89,11 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           ),
         ],
       ),
-      body: premiumUiEnabled() ? PremiumBackground(child: _body(context, ref, t, proxies, showResting)) : _body(context, ref, t, proxies, showResting),
+      body: premiumUiEnabled() ? PremiumBackground(child: _body(context, ref, t, proxies, showResting, filter)) : _body(context, ref, t, proxies, showResting, filter),
     );
   }
 
-  Widget _body(BuildContext context, WidgetRef ref, Translations t, AsyncValue<OutboundGroup?> proxies, bool showResting) {
+  Widget _body(BuildContext context, WidgetRef ref, Translations t, AsyncValue<OutboundGroup?> proxies, bool showResting, ProxiesFilter filter) {
     return proxies.when(
         data: (group) => group != null
             ? LayoutBuilder(
@@ -105,8 +108,8 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                       ? 1
                       : max(1, (width / 420).floor());
                   // the proxies in use, then, folded, the ones keep top left at rest
-                  final inUse = group.items.where((e) => !e.resting).toList();
-                  final resting = group.items.where((e) => e.resting).toList();
+                  final inUse = filter.apply(group.items.where((e) => !e.resting).toList(), selectedTag: group.selected);
+                  final resting = filter.apply(group.items.where((e) => e.resting).toList(), selectedTag: group.selected);
                   // a routing rule's group has its own auto groups, "lowest §rule-1§": by their shown name
                   final listed = inUse
                       .where((e) => !(e.isGroup && (e.tagDisplay == lowestGroupTag || e.tagDisplay == balanceGroupTag)))
@@ -222,6 +225,13 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                             groups: groups,
                             shown: group.tag,
                             onShow: ref.read(proxiesOverviewNotifierProvider.notifier).showGroup,
+                          ),
+                        ),
+                      if (filter.active && inUse.isEmpty && resting.isEmpty)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(t.pages.proxies.filter.noMatch, textAlign: TextAlign.center),
                           ),
                         ),
                       // under the proxies that run; over the ones still being tested, none of which
@@ -347,8 +357,16 @@ class _GroupSwitcher extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: 8),
                     child: ChoiceChip(
-                      avatar: isRuleGroupTag(group.tag) ? const Icon(Icons.alt_route_rounded, size: 18) : null,
-                      label: Text(isRuleGroupTag(group.tag) ? groupTagName(group.tag) : t.pages.proxies.mainGroup),
+                      avatar: isRuleGroupTag(group.tag)
+                          ? const Icon(Icons.alt_route_rounded, size: 18)
+                          : isChainProfileGroupTag(group.tag)
+                          ? const Icon(Icons.link_rounded, size: 18)
+                          : null,
+                      label: Text(
+                        isRuleGroupTag(group.tag) || isChainProfileGroupTag(group.tag)
+                            ? groupTagName(group.tag)
+                            : t.pages.proxies.mainGroup,
+                      ),
                       selected: group.tag == shown,
                       onSelected: (_) => onShow(group.tag),
                     ),
@@ -386,12 +404,16 @@ class _ProxiesMenu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
     final selectedFlag = ref.watch(proxyFlagNotifierProvider);
+    final signal = ref.watch(proxyPingStyleNotifierProvider) == ProxyPingStyle.signal;
     return MenuAnchor(
       menuChildren: [
-        CheckboxMenuButton(
-          value: ref.watch(proxyPingStyleNotifierProvider) == ProxyPingStyle.signal,
-          onChanged: (_) => ref.read(proxyPingStyleNotifierProvider.notifier).toggle(),
-          child: Text(t.pages.proxies.signalStyle),
+        // an icon in front and a check behind, as in the flag's menu, not a checkbox: a checkbox
+        // is wider than the other items' icons and pushed this item's text out of line with theirs
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.signal_cellular_alt_rounded),
+          trailingIcon: signal ? const Icon(Icons.check_rounded, size: 20) : null,
+          onPressed: () => ref.read(proxyPingStyleNotifierProvider.notifier).toggle(),
+          child: Semantics(toggled: signal, child: Text(t.pages.proxies.signalStyle)),
         ),
         // the marks of the proxies picked before (the history icon) go, of every profile.
         // Only while connected: the core that runs the proxies keeps the marks, and with

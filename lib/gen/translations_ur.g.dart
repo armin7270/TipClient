@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$ur extends Translations$dialogs$newVersion
 	@override String get openPage => 'ریلیز کا صفحہ کھولیں';
 	@override String get tryAgain => 'دوبارہ کوشش کریں';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے اور انسٹال کے لیے تیار ہے۔';
+	@override String get install => 'انسٹال کریں';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$ur extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$ur steps = Translations$dialogs$crashReport$steps$ur._(_root);
 	@override late final Translations$dialogs$crashReport$trace$ur trace = Translations$dialogs$crashReport$trace$ur._(_root);
 	@override String get send => 'رپورٹ بھیجیں';
+	@override String get encryptingLogs => 'لاگز انکرپٹ ہو رہے ہیں';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$ur extends Translations$dialogs$cra
 	@override String get attachHow => 'فائل کو گھسیٹ کر ڈالیں، یا پیپر کلپ استعمال کریں';
 	@override String get dropInIssueHow => 'فائل کو Additional Context میں گھسیٹیں، یا اس باکس کے نیچے والی بار دبائیں';
 	@override String get ready => 'رپورٹ تیار ہے';
+	@override String get saveUnencryptedCopy => 'غیر خفیہ کردہ کاپی محفوظ کریں';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsUr {
 			'dialogs.newVersion.openPage' => 'ریلیز کا صفحہ کھولیں',
 			'dialogs.newVersion.tryAgain' => 'دوبارہ کوشش کریں',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے اور انسٹال کے لیے تیار ہے۔',
+			'dialogs.newVersion.install' => 'انسٹال کریں',
 			'dialogs.confirmation.settings.import.msg' => 'اس سے تمام کنفیگریشن آپشنز امپورٹ کی گئی قدروں سے بدل جائیں گے۔ جاری رکھیں؟',
 			'dialogs.confirmation.profile.delete.title' => 'پروفائل حذف کریں',
 			'dialogs.confirmation.profile.delete.msg' => 'یہ پروفائل حذف کریں؟ یہ عمل واپس نہیں ہو سکتا۔',
@@ -3692,6 +3698,7 @@ extension on TranslationsUr {
 			'dialogs.crashReport.steps.attachHow' => 'فائل کو گھسیٹ کر ڈالیں، یا پیپر کلپ استعمال کریں',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'فائل کو Additional Context میں گھسیٹیں، یا اس باکس کے نیچے والی بار دبائیں',
 			'dialogs.crashReport.steps.ready' => 'رپورٹ تیار ہے',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'غیر خفیہ کردہ کاپی محفوظ کریں',
 			'dialogs.crashReport.trace.offerTitle' => 'مسئلے کو عین موقع پر پکڑیں',
 			'dialogs.crashReport.trace.offerMsg' => 'تفصیلی لاگز آن کریں، مسئلہ ایک بار پھر پیدا کریں، پھر بھیجیں۔ اس طرح ہم وجہ بہت جلد ڈھونڈ لیتے ہیں۔',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'تفصیلی لاگز ${minutes} منٹ کے لیے آن ہوں گے',
@@ -3713,6 +3720,7 @@ extension on TranslationsUr {
 			'dialogs.crashReport.trace.stop' => 'روکیں',
 			'dialogs.crashReport.trace.ended' => 'تفصیلی لاگز ختم ہو گئے۔ رپورٹ “مسئلہ رپورٹ کریں” سے بھیجیں۔',
 			'dialogs.crashReport.send' => 'رپورٹ بھیجیں',
+			'dialogs.crashReport.encryptingLogs' => 'لاگز انکرپٹ ہو رہے ہیں',
 			'dialogs.keepTop.title' => 'ایک بڑی سبسکرپشن',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} پراکسیز · سب کو چلانے سے بیٹری، ڈیٹا اور میموری خرچ ہوتی ہے',
 			'dialogs.keepTop.hint' => 'فہرست کے آخر سے کسی بھی وقت واپس کریں۔',
@@ -3885,12 +3893,12 @@ extension on TranslationsUr {
 			'errors.download.dns.title' => 'سرور کا پتہ نہیں ملا',
 			'errors.download.dns.why' => 'سرور کا نام نہیں مل سکا۔',
 			'errors.download.dns.tips.0' => 'لنک میں ٹائپنگ کی غلطی چیک کریں',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'ہو سکتا ہے آپ کا نیٹ ورک اس پتے کو بلاک کر رہا ہو: کوئی دوسرا نیٹ ورک آزمائیں، مثلاً Wi-Fi کی جگہ موبائل ڈیٹا',
 			'errors.download.dns.tips.2' => 'اپنے VPN فراہم کنندہ سے دوسرا لنک مانگیں',
 			'errors.download.certificate.title' => 'سرور کے سرٹیفکیٹ پر بھروسا نہیں کیا جا سکتا',
 			'errors.download.certificate.why' => 'سرور کا سیکیورٹی سرٹیفکیٹ درست نہیں ہے، یا آپ کے نیٹ ورک میں کوئی چیز کنکشن کو بیچ میں روک رہی ہے۔',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'چیک کریں کہ آپ کے آلے کی تاریخ اور وقت درست ہیں',
 			'errors.download.certificate.tips.1' => 'کوئی دوسرا نیٹ ورک آزمائیں',
 			'errors.download.certificate.tips.2' => 'اپنے VPN فراہم کنندہ سے رابطہ کریں',

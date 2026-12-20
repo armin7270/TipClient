@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$de extends Translations$dialogs$newVersion
 	@override String get openPage => 'Seite der Version öffnen';
 	@override String get tryAgain => 'Erneut versuchen';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Das Update ist heruntergeladen und bereit zur Installation.';
+	@override String get install => 'Installieren';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$de extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$de steps = Translations$dialogs$crashReport$steps$de._(_root);
 	@override late final Translations$dialogs$crashReport$trace$de trace = Translations$dialogs$crashReport$trace$de._(_root);
 	@override String get send => 'Bericht senden';
+	@override String get encryptingLogs => 'Logs werden verschlüsselt';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$de extends Translations$dialogs$cra
 	@override String get attachHow => 'Ziehen Sie die Datei hinein oder nutzen Sie die Büroklammer';
 	@override String get dropInIssueHow => 'Ziehen Sie die Datei in Additional Context oder tippen Sie auf die Leiste unter diesem Feld';
 	@override String get ready => 'Bericht bereit';
+	@override String get saveUnencryptedCopy => 'Unverschlüsselte Kopie speichern';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsDe {
 			'dialogs.newVersion.openPage' => 'Seite der Version öffnen',
 			'dialogs.newVersion.tryAgain' => 'Erneut versuchen',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Das Update ist heruntergeladen und bereit zur Installation.',
+			'dialogs.newVersion.install' => 'Installieren',
 			'dialogs.confirmation.settings.import.msg' => 'Dadurch werden alle Konfigurationsoptionen mit den importierten Werten überschrieben. Fortfahren?',
 			'dialogs.confirmation.profile.delete.title' => 'Profil löschen',
 			'dialogs.confirmation.profile.delete.msg' => 'Dieses Profil löschen? Das lässt sich nicht rückgängig machen.',
@@ -3692,6 +3698,7 @@ extension on TranslationsDe {
 			'dialogs.crashReport.steps.attachHow' => 'Ziehen Sie die Datei hinein oder nutzen Sie die Büroklammer',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Ziehen Sie die Datei in Additional Context oder tippen Sie auf die Leiste unter diesem Feld',
 			'dialogs.crashReport.steps.ready' => 'Bericht bereit',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Unverschlüsselte Kopie speichern',
 			'dialogs.crashReport.trace.offerTitle' => 'Das Problem auf frischer Tat ertappen',
 			'dialogs.crashReport.trace.offerMsg' => 'Schalte ausführliche Logs ein, lass das Problem noch einmal auftreten und sende dann. So finden wir die Ursache viel schneller.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Ausführliche Logs laufen ${minutes} Minuten lang',
@@ -3713,6 +3720,7 @@ extension on TranslationsDe {
 			'dialogs.crashReport.trace.stop' => 'Stoppen',
 			'dialogs.crashReport.trace.ended' => 'Ausführliche Logs beendet. Sende den Bericht über „Problem melden“.',
 			'dialogs.crashReport.send' => 'Bericht senden',
+			'dialogs.crashReport.encryptingLogs' => 'Logs werden verschlüsselt',
 			'dialogs.keepTop.title' => 'Ein großes Abo',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} Proxys · alle gleichzeitig zu betreiben kostet Akku, Daten und Speicher',
 			'dialogs.keepTop.hint' => 'Jederzeit am Ende der Liste rückgängig zu machen.',
@@ -3885,12 +3893,12 @@ extension on TranslationsDe {
 			'errors.download.dns.title' => 'Serveradresse nicht gefunden',
 			'errors.download.dns.why' => 'Der Name des Servers konnte nicht gefunden werden.',
 			'errors.download.dns.tips.0' => 'Prüfen Sie den Link auf Tippfehler',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Ihr Netzwerk blockiert diese Adresse möglicherweise: Versuchen Sie ein anderes Netzwerk, zum Beispiel mobile Daten statt WLAN',
 			'errors.download.dns.tips.2' => 'Bitten Sie Ihren VPN-Anbieter um einen anderen Link',
 			'errors.download.certificate.title' => 'Dem Zertifikat des Servers wird nicht vertraut',
 			'errors.download.certificate.why' => 'Das Sicherheitszertifikat des Servers ist ungültig, oder etwas in Ihrem Netzwerk fängt die Verbindung ab.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Prüfen Sie, ob Datum und Uhrzeit Ihres Geräts stimmen',
 			'errors.download.certificate.tips.1' => 'Versuchen Sie ein anderes Netzwerk',
 			'errors.download.certificate.tips.2' => 'Kontaktieren Sie Ihren VPN-Anbieter',

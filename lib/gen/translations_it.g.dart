@@ -521,6 +521,8 @@ class Translations$dialogs$newVersion$it extends Translations$dialogs$newVersion
 	@override String get openPage => 'Apri la pagina della versione';
 	@override String get tryAgain => 'Riprova';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'L\'aggiornamento è stato scaricato ed è pronto per l\'installazione.';
+	@override String get install => 'Installa';
 }
 
 // Path: dialogs.confirmation
@@ -696,6 +698,7 @@ class Translations$dialogs$crashReport$it extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$it steps = Translations$dialogs$crashReport$steps$it._(_root);
 	@override late final Translations$dialogs$crashReport$trace$it trace = Translations$dialogs$crashReport$trace$it._(_root);
 	@override String get send => 'Invia il rapporto';
+	@override String get encryptingLogs => 'Cifratura dei log';
 }
 
 // Path: dialogs.keepTop
@@ -1613,6 +1616,7 @@ class Translations$dialogs$crashReport$steps$it extends Translations$dialogs$cra
 	@override String get attachHow => 'Trascina il file qui dentro, oppure usa la graffetta';
 	@override String get dropInIssueHow => 'Trascina il file in Additional Context, oppure tocca la barra sotto quel riquadro';
 	@override String get ready => 'Rapporto pronto';
+	@override String get saveUnencryptedCopy => 'Salva una copia non cifrata';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3538,6 +3542,8 @@ extension on TranslationsIt {
 			'dialogs.newVersion.openPage' => 'Apri la pagina della versione',
 			'dialogs.newVersion.tryAgain' => 'Riprova',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'L\'aggiornamento è stato scaricato ed è pronto per l\'installazione.',
+			'dialogs.newVersion.install' => 'Installa',
 			'dialogs.confirmation.settings.import.msg' => 'Questa operazione sovrascrive tutte le opzioni di configurazione con i valori importati. Vuoi continuare?',
 			'dialogs.confirmation.profile.delete.title' => 'Elimina il profilo',
 			'dialogs.confirmation.profile.delete.msg' => 'Vuoi eliminare questo profilo? L’operazione non può essere annullata.',
@@ -3691,6 +3697,7 @@ extension on TranslationsIt {
 			'dialogs.crashReport.steps.attachHow' => 'Trascina il file qui dentro, oppure usa la graffetta',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Trascina il file in Additional Context, oppure tocca la barra sotto quel riquadro',
 			'dialogs.crashReport.steps.ready' => 'Rapporto pronto',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Salva una copia non cifrata',
 			'dialogs.crashReport.trace.offerTitle' => 'Cogli il problema sul fatto',
 			'dialogs.crashReport.trace.offerMsg' => 'Attiva i log dettagliati, fai ripresentare il problema, poi invia. Così troviamo la causa molto prima.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'I log dettagliati restano attivi per ${minutes} minuti',
@@ -3712,6 +3719,7 @@ extension on TranslationsIt {
 			'dialogs.crashReport.trace.stop' => 'Interrompi',
 			'dialogs.crashReport.trace.ended' => 'Log dettagliati terminati. Invia il rapporto da «Segnala un problema».',
 			'dialogs.crashReport.send' => 'Invia il rapporto',
+			'dialogs.crashReport.encryptingLogs' => 'Cifratura dei log',
 			'dialogs.keepTop.title' => 'Un abbonamento grande',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxy · tenerli tutti attivi consuma batteria, dati e memoria',
 			'dialogs.keepTop.hint' => 'Puoi annullare in qualsiasi momento dalla fine dell’elenco.',
@@ -3884,12 +3892,12 @@ extension on TranslationsIt {
 			'errors.download.dns.title' => 'Indirizzo del server non trovato',
 			'errors.download.dns.why' => 'Non è stato possibile trovare il nome del server.',
 			'errors.download.dns.tips.0' => 'Controlla che il link non abbia errori di battitura',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'La tua rete potrebbe bloccare questo indirizzo: prova un’altra rete, ad esempio i dati mobili invece del Wi-Fi',
 			'errors.download.dns.tips.2' => 'Chiedi un altro link al tuo fornitore VPN',
 			'errors.download.certificate.title' => 'Il certificato del server non è attendibile',
 			'errors.download.certificate.why' => 'Il certificato di sicurezza del server non è valido, oppure qualcosa nella tua rete sta intercettando la connessione.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Controlla che data e ora del dispositivo siano corrette',
 			'errors.download.certificate.tips.1' => 'Prova un’altra rete',
 			'errors.download.certificate.tips.2' => 'Contatta il tuo fornitore VPN',

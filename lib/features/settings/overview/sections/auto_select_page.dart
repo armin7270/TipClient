@@ -37,6 +37,8 @@ class AutoSelectPage extends ConsumerWidget {
                 for (final choice in DefaultProxy.values)
                   RadioListTile<DefaultProxy>.adaptive(
                     value: choice,
+                    // the goal's icon first and the radio last, so the text lines up with the other rows
+                    controlAffinity: ListTileControlAffinity.trailing,
                     secondary: Icon(choice.icon),
                     title: Text(choice.present(t)),
                     subtitle: Text(choice.describe(t)),
@@ -189,5 +191,6 @@ extension DefaultProxyIcon on DefaultProxy {
     DefaultProxy.firstAlive => Icons.looks_one_rounded,
     DefaultProxy.gaming => Icons.sports_esports_rounded,
     DefaultProxy.streaming => Icons.live_tv_rounded,
+    DefaultProxy.speed => Icons.speed_rounded,
   };
 }

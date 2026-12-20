@@ -930,7 +930,9 @@
       "failed": "Չհաջողվեց տեղադրել թարմացումը։",
       "openPage": "Բացել թողարկման էջը",
       "tryAgain": "Կրկին փորձել",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Թարմացումը ներբեռնված է և պատրաստ է տեղադրման։",
+      "install": "Տեղադրել"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Կցեք հաշվետվությունը բոտի զրույցում և ուղարկեք",
         "attachHow": "Քաշեք ֆայլը ներս կամ օգտվեք ամրակից",
         "dropInIssueHow": "Քաշեք ֆայլը Additional Context դաշտ կամ սեղմեք այդ դաշտի տակի գոտին",
-        "ready": "Զեկույցը պատրաստ է"
+        "ready": "Զեկույցը պատրաստ է",
+        "saveUnencryptedCopy": "Պահել չգաղտնագրված պատճենը"
       },
       "trace": {
         "offerTitle": "Բռնեք խնդիրը հենց պահին",
@@ -1166,7 +1169,10 @@
         "stop": "Կանգնեցնել",
         "ended": "Մանրամասն լոգերն ավարտվեցին։ Ուղարկեք հաշվետվությունը «Հաղորդել խնդրի մասին»-ից։"
       },
-      "send": "Ուղարկել հաշվետվությունը"
+      "send": "Ուղարկել հաշվետվությունը",
+      "encryptingLogs": "Լոգերի գաղտնագրում",
+      "sendTipPro": "Ուղարկել TipPro-ին",
+      "sendTipProMsg": "Հավելվածն ինքն է վերբեռնում հաշվետվությունը"
     },
     "keepTop": {
       "title": "Մեծ բաժանորդագրություն",

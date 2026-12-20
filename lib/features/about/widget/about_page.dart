@@ -12,6 +12,7 @@ import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/adaptive_icon.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/premium_desktop.dart';
+import 'package:hiddify/features/about/widget/build_versions.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
 import 'package:hiddify/gen/assets.gen.dart';
@@ -192,6 +193,8 @@ class AboutPage extends HookConsumerWidget {
                           Text(t.common.appTitle, style: Theme.of(context).textTheme.titleLarge),
                           const Gap(4),
                           Text("${t.common.version} ${appInfo.presentVersion}"),
+                          const Gap(2),
+                          const BuildVersions(),
                         ],
                       ),
                     ],

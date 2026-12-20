@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$ko extends Translations$dialogs$newVersion
 	@override String get openPage => '릴리스 페이지 열기';
 	@override String get tryAgain => '다시 시도';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => '업데이트를 다운로드했으며 설치할 준비가 되었습니다.';
+	@override String get install => '설치';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$ko extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$ko steps = Translations$dialogs$crashReport$steps$ko._(_root);
 	@override late final Translations$dialogs$crashReport$trace$ko trace = Translations$dialogs$crashReport$trace$ko._(_root);
 	@override String get send => '보고서 보내기';
+	@override String get encryptingLogs => '로그 암호화 중';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$ko extends Translations$dialogs$cra
 	@override String get attachHow => '파일을 끌어다 놓거나 클립 아이콘을 사용하세요';
 	@override String get dropInIssueHow => '파일을 Additional Context에 끌어다 놓거나 그 입력란 아래의 막대를 누르세요';
 	@override String get ready => '보고서 준비됨';
+	@override String get saveUnencryptedCopy => '암호화되지 않은 사본 저장';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsKo {
 			'dialogs.newVersion.openPage' => '릴리스 페이지 열기',
 			'dialogs.newVersion.tryAgain' => '다시 시도',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => '업데이트를 다운로드했으며 설치할 준비가 되었습니다.',
+			'dialogs.newVersion.install' => '설치',
 			'dialogs.confirmation.settings.import.msg' => '모든 구성 옵션을 가져온 값으로 덮어씁니다. 계속할까요?',
 			'dialogs.confirmation.profile.delete.title' => '프로필 삭제',
 			'dialogs.confirmation.profile.delete.msg' => '이 프로필을 삭제할까요? 되돌릴 수 없습니다.',
@@ -3692,6 +3698,7 @@ extension on TranslationsKo {
 			'dialogs.crashReport.steps.attachHow' => '파일을 끌어다 놓거나 클립 아이콘을 사용하세요',
 			'dialogs.crashReport.steps.dropInIssueHow' => '파일을 Additional Context에 끌어다 놓거나 그 입력란 아래의 막대를 누르세요',
 			'dialogs.crashReport.steps.ready' => '보고서 준비됨',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => '암호화되지 않은 사본 저장',
 			'dialogs.crashReport.trace.offerTitle' => '문제가 생기는 순간을 잡아 주세요',
 			'dialogs.crashReport.trace.offerMsg' => '상세 로그를 켜고 문제를 한 번 더 재현한 다음 보내 주세요. 이렇게 하면 원인을 훨씬 빨리 찾을 수 있습니다.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => '상세 로그가 ${minutes}분 동안 켜집니다',
@@ -3713,6 +3720,7 @@ extension on TranslationsKo {
 			'dialogs.crashReport.trace.stop' => '중지',
 			'dialogs.crashReport.trace.ended' => '상세 로그가 끝났습니다. ‘문제 신고’에서 보고서를 보내 주세요.',
 			'dialogs.crashReport.send' => '보고서 보내기',
+			'dialogs.crashReport.encryptingLogs' => '로그 암호화 중',
 			'dialogs.keepTop.title' => '큰 구독',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '프록시 ${count}개 · 모두 실행하면 배터리, 데이터, 메모리를 소모합니다',
 			'dialogs.keepTop.hint' => '목록 끝에서 언제든지 되돌릴 수 있습니다.',
@@ -3885,12 +3893,12 @@ extension on TranslationsKo {
 			'errors.download.dns.title' => '서버 주소를 찾을 수 없습니다',
 			'errors.download.dns.why' => '서버 이름을 찾을 수 없습니다.',
 			'errors.download.dns.tips.0' => '링크에 오타가 없는지 확인하세요',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => '네트워크가 이 주소를 차단하고 있을 수 있습니다. Wi-Fi 대신 모바일 데이터처럼 다른 네트워크를 사용해 보세요',
 			'errors.download.dns.tips.2' => 'VPN 제공자에 다른 링크를 요청하세요',
 			'errors.download.certificate.title' => '서버 인증서를 신뢰할 수 없습니다',
 			'errors.download.certificate.why' => '서버의 보안 인증서가 유효하지 않거나, 네트워크의 무언가가 연결을 가로채고 있습니다.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => '기기의 날짜와 시간이 올바른지 확인하세요',
 			'errors.download.certificate.tips.1' => '다른 네트워크를 사용해 보세요',
 			'errors.download.certificate.tips.2' => 'VPN 제공자에 문의하세요',

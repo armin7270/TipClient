@@ -408,7 +408,9 @@ class ProfileActionsMenu extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
-    final lock = ref.watch(profileLockProvider(profile)).value ?? ProfileLock.open;
+    // null while it loads, which it does again after every change of the profile (an update): what
+    // a protected profile must not offer is left out until then, and Share asks for it when tapped
+    final lock = ref.watch(profileLockProvider(profile)).value;
 
     final menuItems = [
       AdaptiveMenuItem(
@@ -432,7 +434,8 @@ class ProfileActionsMenu extends HookConsumerWidget {
         leadingIcon: Icon(AdaptiveIcon(context).share),
         onTap: () async {
           final dialogs = ref.read(dialogNotifierProvider.notifier);
-          if (lock.isProtected) {
+          final ProfileLock current = lock ?? await ref.read(profileLockProvider(profile).future);
+          if (current.isProtected) {
             // an encrypted profile is shared only as the encrypted text it came as
             final encrypted = switch (profile) {
               RemoteProfileEntity(:final url) => url,
@@ -452,7 +455,7 @@ class ProfileActionsMenu extends HookConsumerWidget {
           );
         },
       ),
-      if (lock.canEdit)
+      if (lock?.canEdit ?? false)
         AdaptiveMenuItem(
           leadingIcon: const Icon(Icons.edit_rounded),
           title: t.common.edit,
@@ -461,7 +464,21 @@ class ProfileActionsMenu extends HookConsumerWidget {
             context.goNamed('profileDetails', pathParameters: {'id': profile.id});
           },
         ),
-      if (lock.content != ProfileProtection.none)
+      // the profile page, asking at once which duplicate, insecure or unreadable proxies to remove
+      if (lock?.canEdit ?? false)
+        AdaptiveMenuItem(
+          leadingIcon: const Icon(Icons.cleaning_services_outlined),
+          title: t.pages.configEditor.cleanUp.title,
+          onTap: () {
+            if (Breakpoint(context).isMobile()) context.pop();
+            context.goNamed(
+              'profileDetails',
+              pathParameters: {'id': profile.id},
+              queryParameters: {'cleanUp': '1'},
+            );
+          },
+        ),
+      if (lock != null && lock.content != ProfileProtection.none)
         AdaptiveMenuItem(
           leadingIcon: const Icon(Icons.lock_open_rounded),
           title: t.pages.profiles.protection.unlock,

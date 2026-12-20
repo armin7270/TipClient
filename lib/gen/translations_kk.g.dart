@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$kk extends Translations$dialogs$newVersion
 	@override String get openPage => 'Шығарылым бетін ашу';
 	@override String get tryAgain => 'Қайталау';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Жаңарту жүктеліп алынды және орнатуға дайын.';
+	@override String get install => 'Орнату';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$kk extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$kk steps = Translations$dialogs$crashReport$steps$kk._(_root);
 	@override late final Translations$dialogs$crashReport$trace$kk trace = Translations$dialogs$crashReport$trace$kk._(_root);
 	@override String get send => 'Есепті жіберу';
+	@override String get encryptingLogs => 'Логтар шифрлануда';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$kk extends Translations$dialogs$cra
 	@override String get attachHow => 'Файлды ішке сүйреңіз немесе қыстырғышты пайдаланыңыз';
 	@override String get dropInIssueHow => 'Файлды Additional Context өрісіне сүйреңіз немесе сол өрістің астындағы жолақты басыңыз';
 	@override String get ready => 'Есеп дайын';
+	@override String get saveUnencryptedCopy => 'Шифрланбаған көшірмені сақтау';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsKk {
 			'dialogs.newVersion.openPage' => 'Шығарылым бетін ашу',
 			'dialogs.newVersion.tryAgain' => 'Қайталау',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Жаңарту жүктеліп алынды және орнатуға дайын.',
+			'dialogs.newVersion.install' => 'Орнату',
 			'dialogs.confirmation.settings.import.msg' => 'Бұл барлық конфигурация баптауларын импортталған мәндермен ауыстырады. Жалғастырасыз ба?',
 			'dialogs.confirmation.profile.delete.title' => 'Профильді жою',
 			'dialogs.confirmation.profile.delete.msg' => 'Бұл профиль жойылсын ба? Мұны қайтару мүмкін емес.',
@@ -3692,6 +3698,7 @@ extension on TranslationsKk {
 			'dialogs.crashReport.steps.attachHow' => 'Файлды ішке сүйреңіз немесе қыстырғышты пайдаланыңыз',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Файлды Additional Context өрісіне сүйреңіз немесе сол өрістің астындағы жолақты басыңыз',
 			'dialogs.crashReport.steps.ready' => 'Есеп дайын',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Шифрланбаған көшірмені сақтау',
 			'dialogs.crashReport.trace.offerTitle' => 'Мәселені сол сәтте ұстаңыз',
 			'dialogs.crashReport.trace.offerMsg' => 'Толық логтарды қосып, мәселені тағы бір рет қайталаңыз, сосын жіберіңіз. Осылай себебін әлдеқайда тез табамыз.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Толық логтар ${minutes} минутқа қосылады',
@@ -3713,6 +3720,7 @@ extension on TranslationsKk {
 			'dialogs.crashReport.trace.stop' => 'Тоқтату',
 			'dialogs.crashReport.trace.ended' => 'Толық логтар аяқталды. Есепті «Мәселе туралы хабарлау» арқылы жіберіңіз.',
 			'dialogs.crashReport.send' => 'Есепті жіберу',
+			'dialogs.crashReport.encryptingLogs' => 'Логтар шифрлануда',
 			'dialogs.keepTop.title' => 'Үлкен жазылым',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} прокси · барлығын қосу батарея, трафик және жад жұмсайды',
 			'dialogs.keepTop.hint' => 'Тізім соңынан кез келген уақытта қайтаруға болады.',
@@ -3885,12 +3893,12 @@ extension on TranslationsKk {
 			'errors.download.dns.title' => 'Сервер мекенжайы табылмады',
 			'errors.download.dns.why' => 'Сервердің атауы табылмады.',
 			'errors.download.dns.tips.0' => 'Сілтемеде қате бар-жоғын тексеріңіз',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Желіңіз бұл мекенжайды бұғаттап тұруы мүмкін: басқа желіні қолданып көріңіз, мысалы, Wi-Fi орнына мобильді интернетті',
 			'errors.download.dns.tips.2' => 'VPN провайдеріңізден басқа сілтеме сұраңыз',
 			'errors.download.certificate.title' => 'Сервер сертификатына сенім жоқ',
 			'errors.download.certificate.why' => 'Сервердің қауіпсіздік сертификаты жарамсыз немесе желіңіздегі бір нәрсе байланысты ұстап тұр.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Құрылғыдағы күн мен уақыттың дұрыстығын тексеріңіз',
 			'errors.download.certificate.tips.1' => 'Басқа желіні қолданып көріңіз',
 			'errors.download.certificate.tips.2' => 'VPN провайдеріңізбен байланысыңыз',

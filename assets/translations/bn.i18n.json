@@ -930,7 +930,9 @@
       "failed": "আপডেট ইনস্টল করা যায়নি।",
       "openPage": "রিলিজ পেজ খুলুন",
       "tryAgain": "আবার চেষ্টা করুন",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "আপডেট ডাউনলোড হয়েছে এবং ইনস্টলের জন্য প্রস্তুত।",
+      "install": "ইনস্টল করুন"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "বটের চ্যাটে রিপোর্টটি সংযুক্ত করে পাঠান",
         "attachHow": "ফাইলটি টেনে আনুন, অথবা পেপারক্লিপ ব্যবহার করুন",
         "dropInIssueHow": "ফাইলটি Additional Context-এ টেনে আনুন, অথবা সেই বক্সের নিচের বারে চাপুন",
-        "ready": "রিপোর্ট প্রস্তুত"
+        "ready": "রিপোর্ট প্রস্তুত",
+        "saveUnencryptedCopy": "এনক্রিপ্ট না করা কপি সংরক্ষণ করুন"
       },
       "trace": {
         "offerTitle": "সমস্যাটা হাতেনাতে ধরুন",
@@ -1166,7 +1169,10 @@
         "stop": "থামান",
         "ended": "বিস্তারিত লগ শেষ হয়েছে। রিপোর্ট “সমস্যা জানান” থেকে পাঠান।"
       },
-      "send": "রিপোর্ট পাঠান"
+      "send": "রিপোর্ট পাঠান",
+      "encryptingLogs": "লগ এনক্রিপ্ট করা হচ্ছে",
+      "sendTipPro": "TipPro-এ পাঠান",
+      "sendTipProMsg": "অ্যাপ নিজেই রিপোর্টটি আপলোড করে"
     },
     "keepTop": {
       "title": "একটি বড় সাবস্ক্রিপশন",

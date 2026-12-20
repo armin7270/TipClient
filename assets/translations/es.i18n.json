@@ -376,6 +376,21 @@
         "adminPreferencePreferAdmin": "Usar siempre el permiso de administrador",
         "adminPreferencePreferNoAdmin": "Continuar siempre sin permiso de administrador",
         "adminPreferenceReset": "Preguntar cada vez por el permiso de administrador"
+      },
+      "filter": {
+        "title": "Filtro",
+        "subtitle": "Se aplica tras cada actualización de la suscripción",
+        "keepNames": "Solo nombres que coincidan",
+        "dropNames": "Quitar nombres que coincidan",
+        "namesHint": "Uno por línea: texto o expresión regular",
+        "protocols": "Protocolos",
+        "countries": "Países (por la bandera del nombre)",
+        "onlyThese": "Solo estos",
+        "removeThese": "Quitar estos",
+        "dropInsecure": "Quitar proxies inseguros",
+        "dropDuplicates": "Quitar duplicados",
+        "dropDuplicatesHint": "El mismo proxy con otro nombre",
+        "noneLeft": "Si el filtro no deja ningún proxy, se usan todos."
       }
     },
     "logs": {
@@ -956,7 +971,9 @@
       "failed": "No se pudo instalar la actualización.",
       "openPage": "Abrir la página de la versión",
       "tryAgain": "Reintentar",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "La actualización se descargó y está lista para instalarse.",
+      "install": "Instalar"
     },
     "confirmation": {
       "settings": {
@@ -1168,7 +1185,8 @@
         "attachInChat": "Adjunta el informe en el chat del bot y envíalo",
         "attachHow": "Arrastra el archivo o usa el clip",
         "dropInIssueHow": "Arrastra el archivo a Additional Context o toca la barra bajo ese cuadro",
-        "ready": "Informe listo"
+        "ready": "Informe listo",
+        "saveUnencryptedCopy": "Guardar una copia sin cifrar"
       },
       "trace": {
         "offerTitle": "Pilla el problema en el acto",
@@ -1192,7 +1210,10 @@
         "stop": "Detener",
         "ended": "Los registros detallados terminaron. Envía el informe desde «Informar de un problema»."
       },
-      "send": "Enviar informe"
+      "send": "Enviar informe",
+      "encryptingLogs": "Cifrando los registros",
+      "sendTipPro": "Enviar a TipPro",
+      "sendTipProMsg": "La app sube el informe por sí sola"
     },
     "keepTop": {
       "title": "Una suscripción grande",

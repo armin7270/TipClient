@@ -343,6 +343,7 @@ class Translations$pages$profileDetails$id extends Translations$pages$profileDet
 	@override String get title => 'Profil';
 	@override String get lastUpdate => 'Terakhir diperbarui';
 	@override late final Translations$pages$profileDetails$form$id form = Translations$pages$profileDetails$form$id._(_root);
+	@override late final Translations$pages$profileDetails$filter$id filter = Translations$pages$profileDetails$filter$id._(_root);
 }
 
 // Path: pages.logs
@@ -523,6 +524,8 @@ class Translations$dialogs$newVersion$id extends Translations$dialogs$newVersion
 	@override String get openPage => 'Buka halaman rilis';
 	@override String get tryAgain => 'Coba lagi';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Pembaruan sudah diunduh dan siap dipasang.';
+	@override String get install => 'Pasang';
 }
 
 // Path: dialogs.confirmation
@@ -698,6 +701,7 @@ class Translations$dialogs$crashReport$id extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$id steps = Translations$dialogs$crashReport$steps$id._(_root);
 	@override late final Translations$dialogs$crashReport$trace$id trace = Translations$dialogs$crashReport$trace$id._(_root);
 	@override String get send => 'Kirim laporan';
+	@override String get encryptingLogs => 'Mengenkripsi log';
 }
 
 // Path: dialogs.keepTop
@@ -1308,6 +1312,28 @@ class Translations$pages$profileDetails$form$id extends Translations$pages$profi
 	@override String get adminPreferenceReset => 'Tanya setiap kali soal izin administrator';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$id extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Filter';
+	@override String get subtitle => 'Diterapkan setelah setiap pembaruan langganan';
+	@override String get keepNames => 'Hanya nama yang cocok';
+	@override String get dropNames => 'Hapus nama yang cocok';
+	@override String get namesHint => 'Satu per baris: teks atau ekspresi reguler';
+	@override String get protocols => 'Protokol';
+	@override String get countries => 'Negara (menurut bendera di nama)';
+	@override String get onlyThese => 'Hanya ini';
+	@override String get removeThese => 'Hapus ini';
+	@override String get dropInsecure => 'Hapus proxy yang tidak aman';
+	@override String get dropDuplicates => 'Hapus duplikat';
+	@override String get dropDuplicatesHint => 'Proxy yang sama dengan nama lain';
+	@override String get noneLeft => 'Jika filter tidak menyisakan proxy, semuanya dipakai.';
+}
+
 // Path: pages.settings.options
 class Translations$pages$settings$options$id extends Translations$pages$settings$options$en {
 	Translations$pages$settings$options$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1649,6 +1675,7 @@ class Translations$dialogs$crashReport$steps$id extends Translations$dialogs$cra
 	@override String get attachHow => 'Seret file ke dalam, atau gunakan ikon klip kertas';
 	@override String get dropInIssueHow => 'Seret file ke Additional Context, atau ketuk bilah di bawah kotak itu';
 	@override String get ready => 'Laporan siap';
+	@override String get saveUnencryptedCopy => 'Simpan salinan tanpa enkripsi';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3183,6 +3210,19 @@ extension on TranslationsId {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Selalu gunakan izin administrator',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Selalu lanjutkan tanpa izin administrator',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Tanya setiap kali soal izin administrator',
+			'pages.profileDetails.filter.title' => 'Filter',
+			'pages.profileDetails.filter.subtitle' => 'Diterapkan setelah setiap pembaruan langganan',
+			'pages.profileDetails.filter.keepNames' => 'Hanya nama yang cocok',
+			'pages.profileDetails.filter.dropNames' => 'Hapus nama yang cocok',
+			'pages.profileDetails.filter.namesHint' => 'Satu per baris: teks atau ekspresi reguler',
+			'pages.profileDetails.filter.protocols' => 'Protokol',
+			'pages.profileDetails.filter.countries' => 'Negara (menurut bendera di nama)',
+			'pages.profileDetails.filter.onlyThese' => 'Hanya ini',
+			'pages.profileDetails.filter.removeThese' => 'Hapus ini',
+			'pages.profileDetails.filter.dropInsecure' => 'Hapus proxy yang tidak aman',
+			'pages.profileDetails.filter.dropDuplicates' => 'Hapus duplikat',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'Proxy yang sama dengan nama lain',
+			'pages.profileDetails.filter.noneLeft' => 'Jika filter tidak menyisakan proxy, semuanya dipakai.',
 			'pages.logs.title' => 'Log',
 			'pages.logs.category' => 'Kategori',
 			'pages.logs.level' => 'Level',
@@ -3409,6 +3449,8 @@ extension on TranslationsId {
 			'pages.settings.inbound.directPort' => 'Port langsung',
 			'pages.settings.inbound.redirectPort' => 'Port pengalihan',
 			'pages.settings.inbound.lanSharing' => 'Berbagi VPN yang aman',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.inbound.connectionSharing' => 'Berbagi koneksi',
 			'pages.settings.inbound.qrCode' => 'Kode QR',
 			'pages.settings.inbound.closedInVpn' => 'tertutup di mode VPN, kecuali dibagikan',
@@ -3422,8 +3464,6 @@ extension on TranslationsId {
 			'pages.settings.inbound.localProxyInVpnHint' => 'Aplikasi sudah memakai VPN; hanya untuk aplikasi yang diatur ke proksi',
 			'pages.settings.inbound.localProxyAuth' => 'Wajibkan kata sandi',
 			'pages.settings.inbound.localProxyAuthHint' => 'Sebagian aplikasi, seperti peramban, tidak bisa mengirim kata sandi SOCKS',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.notAsSystemProxy' => 'Tidak diminta sebagai proksi sistem, yang tidak bisa mengirimnya',
 			'pages.settings.inbound.lanGroup' => 'Berbagi di jaringan lokal',
 			'pages.settings.inbound.lanSharingPort' => 'Port berbagi',
@@ -3600,6 +3640,8 @@ extension on TranslationsId {
 			'dialogs.newVersion.openPage' => 'Buka halaman rilis',
 			'dialogs.newVersion.tryAgain' => 'Coba lagi',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Pembaruan sudah diunduh dan siap dipasang.',
+			'dialogs.newVersion.install' => 'Pasang',
 			'dialogs.confirmation.settings.import.msg' => 'Ini menimpa semua opsi konfigurasi dengan nilai yang diimpor. Lanjutkan?',
 			'dialogs.confirmation.profile.delete.title' => 'Hapus profil',
 			'dialogs.confirmation.profile.delete.msg' => 'Hapus profil ini? Tindakan ini tidak dapat dibatalkan.',
@@ -3753,6 +3795,7 @@ extension on TranslationsId {
 			'dialogs.crashReport.steps.attachHow' => 'Seret file ke dalam, atau gunakan ikon klip kertas',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Seret file ke Additional Context, atau ketuk bilah di bawah kotak itu',
 			'dialogs.crashReport.steps.ready' => 'Laporan siap',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Simpan salinan tanpa enkripsi',
 			'dialogs.crashReport.trace.offerTitle' => 'Tangkap masalahnya saat terjadi',
 			'dialogs.crashReport.trace.offerMsg' => 'Nyalakan log terperinci, buat masalahnya terjadi sekali lagi, lalu kirim. Dengan begini kami menemukan penyebabnya jauh lebih cepat.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Log terperinci menyala selama ${minutes} menit',
@@ -3774,6 +3817,7 @@ extension on TranslationsId {
 			'dialogs.crashReport.trace.stop' => 'Hentikan',
 			'dialogs.crashReport.trace.ended' => 'Log terperinci selesai. Kirim laporan lewat “Laporkan masalah”.',
 			'dialogs.crashReport.send' => 'Kirim laporan',
+			'dialogs.crashReport.encryptingLogs' => 'Mengenkripsi log',
 			'dialogs.keepTop.title' => 'Langganan besar',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxy · menjalankan semuanya menghabiskan baterai, data, dan memori',
 			'dialogs.keepTop.hint' => 'Anda bisa menjalankan semuanya lagi kapan saja dari akhir daftar proxy.',
@@ -3919,6 +3963,8 @@ extension on TranslationsId {
 			'errors.download.serverError.title' => 'Server penyedia VPN bermasalah',
 			'errors.download.serverError.why' => ({required Object code}) => 'Server penyedia VPN Anda menjawab dengan kesalahan (kode ${code}). Perangkat dan aplikasi Anda baik-baik saja.',
 			'errors.download.serverError.tips.0' => 'Coba lagi beberapa menit lagi',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.serverError.tips.1' => 'Jika terus terjadi, hubungi penyedia VPN Anda',
 			'errors.download.notFound.title' => 'Langganan tidak ditemukan',
 			'errors.download.notFound.why' => 'Tidak ada langganan di tautan ini.',
@@ -3936,8 +3982,6 @@ extension on TranslationsId {
 			'errors.download.badStatus.tips.0' => 'Periksa tautan',
 			'errors.download.badStatus.tips.1' => 'Hubungi penyedia VPN Anda',
 			'errors.download.tooLarge.title' => 'Langganan terlalu besar',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.tooLarge.why' => 'Server mengirim data lebih banyak daripada yang bisa dibaca aplikasi.',
 			'errors.download.tooLarge.tips.0' => 'Pastikan ini adalah tautan langganan',
 			'errors.download.tooLarge.tips.1' => 'Hubungi penyedia VPN Anda',

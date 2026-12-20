@@ -421,6 +421,12 @@ class Translations$connection$en {
 	String get reconnectMsg => 'Reconnecting to apply changes…';
 
 	late final Translations$connection$health$en health = Translations$connection$health$en.internal(_root);
+
+	/// en: 'A link asks TipPro to connect. Connect now?'
+	String get linkConnectAsk => 'A link asks TipPro to connect. Connect now?';
+
+	/// en: 'A link asks TipPro to disconnect. Disconnect now?'
+	String get linkDisconnectAsk => 'A link asks TipPro to disconnect. Disconnect now?';
 }
 
 // Path: errors
@@ -509,6 +515,9 @@ class Translations$pages$home$en {
 	String get quickSettingsEditDone => 'Done';
 
 	late final Translations$pages$home$desktop$en desktop = Translations$pages$home$desktop$en.internal(_root);
+
+	/// en: 'Tap the profile to switch profiles'
+	String get tapProfileToSwitch => 'Tap the profile to switch profiles';
 }
 
 // Path: pages.homeWidget
@@ -609,6 +618,10 @@ class Translations$pages$proxies$en {
 	late final Translations$pages$proxies$single$en single = Translations$pages$proxies$single$en.internal(_root);
 	late final Translations$pages$proxies$insecure$en insecure = Translations$pages$proxies$insecure$en.internal(_root);
 	late final Translations$pages$proxies$serverUpgrade$en serverUpgrade = Translations$pages$proxies$serverUpgrade$en.internal(_root);
+	late final Translations$pages$proxies$filter$en filter = Translations$pages$proxies$filter$en.internal(_root);
+
+	/// en: 'This config has an error, so it can’t connect'
+	String get invalidConfig => 'This config has an error, so it can’t connect';
 }
 
 // Path: pages.profiles
@@ -718,6 +731,7 @@ class Translations$pages$profileDetails$en {
 	String get lastUpdate => 'Last update';
 
 	late final Translations$pages$profileDetails$form$en form = Translations$pages$profileDetails$form$en.internal(_root);
+	late final Translations$pages$profileDetails$filter$en filter = Translations$pages$profileDetails$filter$en.internal(_root);
 }
 
 // Path: pages.configEditor
@@ -914,6 +928,7 @@ class Translations$pages$configEditor$en {
 	late final Translations$pages$configEditor$category$en category = Translations$pages$configEditor$category$en.internal(_root);
 	late final Translations$pages$configEditor$wizard$en wizard = Translations$pages$configEditor$wizard$en.internal(_root);
 	late final Translations$pages$configEditor$manual$en manual = Translations$pages$configEditor$manual$en.internal(_root);
+	late final Translations$pages$configEditor$cleanUp$en cleanUp = Translations$pages$configEditor$cleanUp$en.internal(_root);
 }
 
 // Path: pages.logs
@@ -1099,6 +1114,12 @@ class Translations$pages$about$en {
 
 	/// en: 'Send the logs and app state to the developers'
 	String get reportProblemMsg => 'Send the logs and app state to the developers';
+
+	/// en: 'App commit'
+	String get appCommit => 'App commit';
+
+	/// en: 'Core'
+	String get coreVersion => 'Core';
 }
 
 // Path: pages.settings
@@ -1315,6 +1336,15 @@ class Translations$pages$connections$en {
 	String get showProgramsMsg => 'Asks the system which program opened each connection. Uses a little more CPU, and reconnects.';
 
 	late final Translations$pages$connections$routeTest$en routeTest = Translations$pages$connections$routeTest$en.internal(_root);
+
+	/// en: 'No connection to ${query} right now. Test where one would go:'
+	String noMatch({required Object query}) => 'No connection to ${query} right now. Test where one would go:';
+
+	/// en: 'Test route'
+	String get testRoute => 'Test route';
+
+	/// en: 'Route of ${query}'
+	String routeOf({required Object query}) => 'Route of ${query}';
 }
 
 // Path: pages.killSwitch
@@ -1706,6 +1736,12 @@ class Translations$dialogs$newVersion$en {
 
 	/// en: 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.'
 	String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+
+	/// en: 'The update is downloaded and ready to install.'
+	String get ready => 'The update is downloaded and ready to install.';
+
+	/// en: 'Install'
+	String get install => 'Install';
 }
 
 // Path: dialogs.confirmation
@@ -2038,8 +2074,8 @@ class Translations$dialogs$crashReport$en {
 	/// en: 'Send to TipPro'
 	String get sendTipPro => 'Send to TipPro';
 
-	/// en: 'The app uploads the report itself, encrypted so only TipPro support can open it.'
-	String get sendTipProMsg => 'The app uploads the report itself, encrypted so only TipPro support can open it.';
+	/// en: 'The app uploads the report itself'
+	String get sendTipProMsg => 'The app uploads the report itself';
 
 	/// en: 'Report sent. Thank you!'
 	String get sent => 'Report sent. Thank you!';
@@ -2076,6 +2112,9 @@ class Translations$dialogs$crashReport$en {
 
 	/// en: 'Report encrypted for TipPro support'
 	String get encrypted => 'Report encrypted for TipPro support';
+
+	/// en: 'Encrypting logs'
+	String get encryptingLogs => 'Encrypting logs';
 }
 
 // Path: dialogs.keepTop
@@ -3384,6 +3423,45 @@ class Translations$pages$proxies$serverUpgrade$en {
 	String get profile => 'A server of this profile needs an update';
 }
 
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Filter proxies'
+	String get title => 'Filter proxies';
+
+	/// en: 'Only matching proxies run. Slower ones rest.'
+	String get subtitle => 'Only matching proxies run. Slower ones rest.';
+
+	/// en: 'Highest ping (ms)'
+	String get maxPing => 'Highest ping (ms)';
+
+	/// en: 'Protocol'
+	String get protocol => 'Protocol';
+
+	/// en: 'Any'
+	String get any => 'Any';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'No proxy matches the filter'
+	String get noMatch => 'No proxy matches the filter';
+
+	/// en: 'Hide'
+	String get hide => 'Hide';
+
+	/// en: 'Insecure'
+	String get insecure => 'Insecure';
+
+	/// en: 'Invalid'
+	String get invalid => 'Invalid';
+}
+
 // Path: pages.profiles.fromPhone
 class Translations$pages$profiles$fromPhone$en {
 	Translations$pages$profiles$fromPhone$en.internal(this._root);
@@ -3580,6 +3658,9 @@ class Translations$pages$profiles$credentials$en {
 
 	/// en: 'Could not save it in the profile'
 	String get saveFailed => 'Could not save it in the profile';
+
+	/// en: 'Sign in to the SSTP server'
+	String get sstpTitle => 'Sign in to the SSTP server';
 }
 
 // Path: pages.profiles.protection
@@ -3833,6 +3914,54 @@ class Translations$pages$profileDetails$form$en {
 	String get adminPreferenceReset => 'Ask each time about administrator permission';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Filter'
+	String get title => 'Filter';
+
+	/// en: 'Applies after each subscription update'
+	String get subtitle => 'Applies after each subscription update';
+
+	/// en: 'Only names matching'
+	String get keepNames => 'Only names matching';
+
+	/// en: 'Remove names matching'
+	String get dropNames => 'Remove names matching';
+
+	/// en: 'One per line: text or a regular expression'
+	String get namesHint => 'One per line: text or a regular expression';
+
+	/// en: 'Protocols'
+	String get protocols => 'Protocols';
+
+	/// en: 'Countries (by the flag in the name)'
+	String get countries => 'Countries (by the flag in the name)';
+
+	/// en: 'Only these'
+	String get onlyThese => 'Only these';
+
+	/// en: 'Remove these'
+	String get removeThese => 'Remove these';
+
+	/// en: 'Remove insecure proxies'
+	String get dropInsecure => 'Remove insecure proxies';
+
+	/// en: 'Remove duplicates'
+	String get dropDuplicates => 'Remove duplicates';
+
+	/// en: 'The same proxy under another name'
+	String get dropDuplicatesHint => 'The same proxy under another name';
+
+	/// en: 'If the filter leaves no proxy, all of them are used.'
+	String get noneLeft => 'If the filter leaves no proxy, all of them are used.';
+}
+
 // Path: pages.configEditor.category
 class Translations$pages$configEditor$category$en {
 	Translations$pages$configEditor$category$en.internal(this._root);
@@ -3987,6 +4116,54 @@ class Translations$pages$configEditor$manual$en {
 
 	/// en: 'Add at least one proxy first.'
 	String get empty => 'Add at least one proxy first.';
+}
+
+// Path: pages.configEditor.cleanUp
+class Translations$pages$configEditor$cleanUp$en {
+	Translations$pages$configEditor$cleanUp$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Clean up proxies'
+	String get title => 'Clean up proxies';
+
+	/// en: 'Duplicates'
+	String get duplicates => 'Duplicates';
+
+	/// en: 'Same settings as an earlier proxy, under another name. The first one stays.'
+	String get duplicatesHint => 'Same settings as an earlier proxy, under another name. The first one stays.';
+
+	/// en: 'Same as “$name”'
+	String duplicateOf({required Object name}) => 'Same as “${name}”';
+
+	/// en: 'Insecure'
+	String get insecure => 'Insecure';
+
+	/// en: 'Anyone on the way can read or change their traffic'
+	String get insecureHint => 'Anyone on the way can read or change their traffic';
+
+	/// en: 'Unreadable'
+	String get unreadable => 'Unreadable';
+
+	/// en: 'No protocol, or one this app doesn’t know'
+	String get unreadableHint => 'No protocol, or one this app doesn’t know';
+
+	/// en: 'No duplicate, insecure or unreadable proxies'
+	String get nothing => 'No duplicate, insecure or unreadable proxies';
+
+	/// en: '(one) {Remove $count proxy} (other) {Remove $count proxies}'
+	String remove({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
+		one: 'Remove ${count} proxy',
+		other: 'Remove ${count} proxies',
+	);
+
+	/// en: '(one) {$count proxy removed} (other) {$count proxies removed}'
+	String removed({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
+		one: '${count} proxy removed',
+		other: '${count} proxies removed',
+	);
 }
 
 // Path: pages.logs.toPhone
@@ -4296,6 +4473,12 @@ class Translations$pages$settings$autoSelect$en {
 
 	/// en: 'several servers'
 	String get spreadNow => 'several servers';
+
+	/// en: 'Highest speed'
+	String get speed => 'Highest speed';
+
+	/// en: 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data'
+	String get speedDescription => 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data';
 }
 
 // Path: pages.settings.routing
@@ -4355,6 +4538,14 @@ class Translations$pages$settings$routing$en {
 
 	/// en: 'Apps use TCP at once; a subscription can turn it off for its servers'
 	String get blockQuicHint => 'Apps use TCP at once; a subscription can turn it off for its servers';
+
+	/// en: 'Connections with no app'
+	String get unownedTun => 'Connections with no app';
+
+	/// en: 'An app left out of the VPN can still bind its connection to the VPN network on purpose. Android then reports no app for that connection, and it leaves through your server, which shows the server address to that app. Block refuses such connections. Bypass sends them direct, outside the proxy. Android 10 or newer only; if some traffic stops working, turn it off.'
+	String get unownedTunHelp => 'An app left out of the VPN can still bind its connection to the VPN network on purpose. Android then reports no app for that connection, and it leaves through your server, which shows the server address to that app.\n\nBlock refuses such connections. Bypass sends them direct, outside the proxy. Android 10 or newer only; if some traffic stops working, turn it off.';
+
+	late final Translations$pages$settings$routing$unownedTunModes$en unownedTunModes = Translations$pages$settings$routing$unownedTunModes$en.internal(_root);
 }
 
 // Path: pages.settings.dns
@@ -5423,6 +5614,9 @@ class Translations$pages$killSwitch$releaseFailed$en {
 
 	/// en: 'OK'
 	String get ok => 'OK';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
 }
 
 // Path: components.subscriptionInfo.updatedShort
@@ -6055,6 +6249,9 @@ class Translations$dialogs$crashReport$steps$en {
 
 	/// en: 'Report ready'
 	String get ready => 'Report ready';
+
+	/// en: 'Save an unencrypted copy'
+	String get saveUnencryptedCopy => 'Save an unencrypted copy';
 }
 
 // Path: dialogs.crashReport.trace
@@ -7235,6 +7432,33 @@ class Translations$pages$settings$routing$ipv6Modes$en {
 	String get preferIpv6Description => 'IPv6 first, only through a proxy verified to carry it.';
 }
 
+// Path: pages.settings.routing.unownedTunModes
+class Translations$pages$settings$routing$unownedTunModes$en {
+	Translations$pages$settings$routing$unownedTunModes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Off'
+	String get off => 'Off';
+
+	/// en: 'Block'
+	String get block => 'Block';
+
+	/// en: 'Bypass'
+	String get bypass => 'Bypass';
+
+	/// en: 'Follow the usual rules.'
+	String get offDescription => 'Follow the usual rules.';
+
+	/// en: 'Refuse connections Android cannot trace to an app.'
+	String get blockDescription => 'Refuse connections Android cannot trace to an app.';
+
+	/// en: 'Send connections Android cannot trace to an app direct, not through the proxy.'
+	String get bypassDescription => 'Send connections Android cannot trace to an app direct, not through the proxy.';
+}
+
 // Path: pages.settings.dns.domainStrategy
 class Translations$pages$settings$dns$domainStrategy$en {
 	Translations$pages$settings$dns$domainStrategy$en.internal(this._root);
@@ -7404,6 +7628,18 @@ class Translations$pages$settings$tlsTricks$spoof$en {
 
 	/// en: 'Needs root permission, which TipPro has only in VPN mode: in proxy mode the SNI spoof stays off.'
 	String get needsVpnMode => 'Needs root permission, which TipPro has only in VPN mode: in proxy mode the SNI spoof stays off.';
+
+	/// en: 'SNI spoof TTL'
+	String get ttl => 'SNI spoof TTL';
+
+	/// en: 'Default (8)'
+	String get ttlDefault => 'Default (8)';
+
+	/// en: 'fake-ttl needs no root permission. The fake is sent with a small TTL so it never reaches the server: set the TTL lower than the number of hops to the server. If connections fail, lower it.'
+	String get fakeTtlInfo => 'fake-ttl needs no root permission. The fake is sent with a small TTL so it never reaches the server: set the TTL lower than the number of hops to the server. If connections fail, lower it.';
+
+	/// en: 'Choose the fake-ttl method: it works here without root permission. The other methods need root, so with them the SNI spoof stays off.'
+	String get useFakeTtl => 'Choose the fake-ttl method: it works here without root permission. The other methods need root, so with them the SNI spoof stays off.';
 }
 
 // Path: pages.settings.chain.quick
@@ -7505,6 +7741,12 @@ class Translations$pages$settings$chain$psiphon$en {
 	String get beastModeMsg => 'Search hard from the start: every protocol and more servers at once. Uses more battery and data.';
 
 	late final Translations$pages$settings$chain$psiphon$regions$en regions = Translations$pages$settings$chain$psiphon$regions$en.internal(_root);
+
+	/// en: 'Keep the same Psiphon exit IP'
+	String get keepServer => 'Keep the same Psiphon exit IP';
+
+	/// en: 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.'
+	String get keepServerMsg => 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.';
 }
 
 // Path: pages.settings.chain.profile
@@ -9154,6 +9396,7 @@ extension on Translations {
 			'pages.home.desktop.location' => 'Location',
 			'pages.home.desktop.serverName' => 'Server',
 			'pages.home.desktop.connectionsSubtitle' => 'What goes through the VPN',
+			'pages.home.tapProfileToSwitch' => 'Tap the profile to switch profiles',
 			'pages.homeWidget.openApp' => 'Open TipPro',
 			'pages.homeWidget.tapAgainToStop' => 'Tap again to stop',
 			'pages.homeWidget.actions.connect' => 'Connect',
@@ -9324,6 +9567,17 @@ extension on Translations {
 			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on ${date}.',
 			'pages.proxies.serverUpgrade.advice' => 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don\'t, send this message to your provider.',
 			'pages.proxies.serverUpgrade.profile' => 'A server of this profile needs an update',
+			'pages.proxies.filter.title' => 'Filter proxies',
+			'pages.proxies.filter.subtitle' => 'Only matching proxies run. Slower ones rest.',
+			'pages.proxies.filter.maxPing' => 'Highest ping (ms)',
+			'pages.proxies.filter.protocol' => 'Protocol',
+			'pages.proxies.filter.any' => 'Any',
+			'pages.proxies.filter.clear' => 'Clear',
+			'pages.proxies.filter.noMatch' => 'No proxy matches the filter',
+			'pages.proxies.filter.hide' => 'Hide',
+			'pages.proxies.filter.insecure' => 'Insecure',
+			'pages.proxies.filter.invalid' => 'Invalid',
+			'pages.proxies.invalidConfig' => 'This config has an error, so it can’t connect',
 			'pages.profiles.title' => 'Profiles',
 			'pages.profiles.add' => 'Add profile',
 			'pages.profiles.fromPhone.title' => 'Add from your phone',
@@ -9417,6 +9671,7 @@ extension on Translations {
 			'pages.profiles.credentials.trust' => 'Trust',
 			'pages.profiles.credentials.saved' => 'Saved, reconnecting',
 			'pages.profiles.credentials.saveFailed' => 'Could not save it in the profile',
+			'pages.profiles.credentials.sstpTitle' => 'Sign in to the SSTP server',
 			'pages.profiles.protection.fullMsg' => 'This profile is encrypted by its provider. You can connect with it, but its config cannot be viewed, edited or shared.',
 			'pages.profiles.protection.fieldsMsg' => 'The servers, addresses and secrets of this profile are encrypted. You can change its other settings.',
 			'pages.profiles.protection.cannotUnderstand' => 'I do not understand this link. If it is encrypted content, enter its password.',
@@ -9546,6 +9801,8 @@ extension on Translations {
 			'pages.profiles.updateAll.doneTitle' => 'Update finished',
 			'pages.profiles.updateAll.preparing' => 'Getting ready…',
 			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} of ${total}',
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.updateAll.background' => 'Continue in background',
 			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Updating ${done}/${total}',
 			'pages.profiles.updateAll.pillDone' => 'Update finished',
@@ -9559,8 +9816,6 @@ extension on Translations {
 			'pages.profiles.updateAll.allGood' => 'Every subscription is up to date',
 			'pages.profiles.updateAll.none' => 'There are no subscriptions to update',
 			'pages.profiles.updateAll.stale.title' => 'Failing for over 3 days',
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.updateAll.stale.hint' => 'These subscriptions have not updated for more than 3 days. Delete them?',
 			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since ${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Delete ${count}', other: 'Delete ${count}', ), 
@@ -9587,6 +9842,19 @@ extension on Translations {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Always use administrator permission',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Always continue without administrator permission',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Ask each time about administrator permission',
+			'pages.profileDetails.filter.title' => 'Filter',
+			'pages.profileDetails.filter.subtitle' => 'Applies after each subscription update',
+			'pages.profileDetails.filter.keepNames' => 'Only names matching',
+			'pages.profileDetails.filter.dropNames' => 'Remove names matching',
+			'pages.profileDetails.filter.namesHint' => 'One per line: text or a regular expression',
+			'pages.profileDetails.filter.protocols' => 'Protocols',
+			'pages.profileDetails.filter.countries' => 'Countries (by the flag in the name)',
+			'pages.profileDetails.filter.onlyThese' => 'Only these',
+			'pages.profileDetails.filter.removeThese' => 'Remove these',
+			'pages.profileDetails.filter.dropInsecure' => 'Remove insecure proxies',
+			'pages.profileDetails.filter.dropDuplicates' => 'Remove duplicates',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'The same proxy under another name',
+			'pages.profileDetails.filter.noneLeft' => 'If the filter leaves no proxy, all of them are used.',
 			'pages.configEditor.proxies' => 'Proxies',
 			'pages.configEditor.endpoints' => 'Endpoints',
 			'pages.configEditor.addProxy' => 'Add proxy',
@@ -9690,6 +9958,17 @@ extension on Translations {
 			'pages.configEditor.manual.subscriptionTitle' => 'Subscription link',
 			'pages.configEditor.manual.nameHint' => 'Such as My servers',
 			'pages.configEditor.manual.empty' => 'Add at least one proxy first.',
+			'pages.configEditor.cleanUp.title' => 'Clean up proxies',
+			'pages.configEditor.cleanUp.duplicates' => 'Duplicates',
+			'pages.configEditor.cleanUp.duplicatesHint' => 'Same settings as an earlier proxy, under another name. The first one stays.',
+			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => 'Same as “${name}”',
+			'pages.configEditor.cleanUp.insecure' => 'Insecure',
+			'pages.configEditor.cleanUp.insecureHint' => 'Anyone on the way can read or change their traffic',
+			'pages.configEditor.cleanUp.unreadable' => 'Unreadable',
+			'pages.configEditor.cleanUp.unreadableHint' => 'No protocol, or one this app doesn’t know',
+			'pages.configEditor.cleanUp.nothing' => 'No duplicate, insecure or unreadable proxies',
+			'pages.configEditor.cleanUp.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Remove ${count} proxy', other: 'Remove ${count} proxies', ), 
+			'pages.configEditor.cleanUp.removed' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} proxy removed', other: '${count} proxies removed', ), 
 			'pages.logs.title' => 'Logs',
 			'pages.logs.category' => 'Category',
 			'pages.logs.level' => 'Level',
@@ -9750,6 +10029,8 @@ extension on Translations {
 			'pages.about.privacyPolicy' => 'Privacy policy',
 			'pages.about.reportProblem' => 'Report a problem',
 			'pages.about.reportProblemMsg' => 'Send the logs and app state to the developers',
+			'pages.about.appCommit' => 'App commit',
+			'pages.about.coreVersion' => 'Core',
 			'pages.settings.title' => 'Settings',
 			'pages.settings.resetTunnel' => 'Reset VPN profile',
 			'pages.settings.hotkeys.title' => 'Keyboard shortcuts',
@@ -9844,6 +10125,8 @@ extension on Translations {
 			'pages.settings.autoSelect.manualNote' => 'A server you pick by hand on the proxies page is kept until you choose a goal here again.',
 			'pages.settings.autoSelect.balanceGroup' => 'Auto',
 			'pages.settings.autoSelect.spreadNow' => 'several servers',
+			'pages.settings.autoSelect.speed' => 'Highest speed',
+			'pages.settings.autoSelect.speedDescription' => 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data',
 			'pages.settings.routing.title' => 'Routing',
 			'pages.settings.routing.routeRule.add' => 'Add rule',
 			'pages.settings.routing.routeRule.delete' => 'Delete rule',
@@ -10015,6 +10298,14 @@ extension on Translations {
 			'pages.settings.routing.blockQuic' => 'Block QUIC',
 			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) runs over UDP. When the connection to your server runs over TCP (XHTTP, WebSocket or gRPC, for example), QUIC inside it is slow, and apps wait before they fall back to TCP.\n\nBlocking QUIC refuses it at once, so apps use TCP right away. Traffic that goes direct keeps its QUIC.\n\nOn by default. A subscription that needs QUIC can turn it off for its own servers with a "block-quic: false" header.',
 			'pages.settings.routing.blockQuicHint' => 'Apps use TCP at once; a subscription can turn it off for its servers',
+			'pages.settings.routing.unownedTun' => 'Connections with no app',
+			'pages.settings.routing.unownedTunHelp' => 'An app left out of the VPN can still bind its connection to the VPN network on purpose. Android then reports no app for that connection, and it leaves through your server, which shows the server address to that app.\n\nBlock refuses such connections. Bypass sends them direct, outside the proxy. Android 10 or newer only; if some traffic stops working, turn it off.',
+			'pages.settings.routing.unownedTunModes.off' => 'Off',
+			'pages.settings.routing.unownedTunModes.block' => 'Block',
+			'pages.settings.routing.unownedTunModes.bypass' => 'Bypass',
+			'pages.settings.routing.unownedTunModes.offDescription' => 'Follow the usual rules.',
+			'pages.settings.routing.unownedTunModes.blockDescription' => 'Refuse connections Android cannot trace to an app.',
+			'pages.settings.routing.unownedTunModes.bypassDescription' => 'Send connections Android cannot trace to an app direct, not through the proxy.',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'Remote DNS',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Remote DNS domain strategy',
@@ -10024,6 +10315,8 @@ extension on Translations {
 			'pages.settings.dns.domainStrategy.auto' => 'Auto',
 			'pages.settings.dns.domainStrategy.preferIpv6' => 'Prefer IPv6',
 			'pages.settings.dns.domainStrategy.preferIpv4' => 'Prefer IPv4',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.dns.domainStrategy.ipv4Only' => 'IPv4 only',
 			'pages.settings.dns.domainStrategy.ipv6Only' => 'IPv6 only',
 			'pages.settings.inbound.title' => 'Inbound',
@@ -10073,8 +10366,6 @@ extension on Translations {
 			'pages.settings.inbound.localProxyInVpn' => 'Keep open in VPN mode',
 			'pages.settings.inbound.localProxyInVpnHint' => 'Apps already use the VPN; only for apps set to use the proxy',
 			'pages.settings.inbound.localProxyAuth' => 'Require password',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.localProxyAuthHint' => 'Some apps, like browsers, can\'t send a SOCKS password',
 			'pages.settings.inbound.notAsSystemProxy' => 'Not asked as the system proxy, which can\'t send one',
 			'pages.settings.inbound.lanGroup' => 'Local network sharing',
@@ -10103,6 +10394,10 @@ extension on Translations {
 			'pages.settings.tlsTricks.spoof.needsAdmin' => 'Needs administrator (root) permission. TipPro asks for it when you connect, unless you chose to connect without it; without it the SNI spoof stays off.',
 			'pages.settings.tlsTricks.spoof.needsRoot' => 'Needs root permission, which TipPro does not have on this device: the SNI spoof stays off.',
 			'pages.settings.tlsTricks.spoof.needsVpnMode' => 'Needs root permission, which TipPro has only in VPN mode: in proxy mode the SNI spoof stays off.',
+			'pages.settings.tlsTricks.spoof.ttl' => 'SNI spoof TTL',
+			'pages.settings.tlsTricks.spoof.ttlDefault' => 'Default (8)',
+			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'fake-ttl needs no root permission. The fake is sent with a small TTL so it never reaches the server: set the TTL lower than the number of hops to the server. If connections fail, lower it.',
+			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'Choose the fake-ttl method: it works here without root permission. The other methods need root, so with them the SNI spoof stays off.',
 			'pages.settings.chain.quick.off' => 'Off',
 			'pages.settings.chain.quick.extraSecurity.title' => 'Extra security',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'When you don\'t trust the proxy',
@@ -10226,6 +10521,8 @@ extension on Translations {
 			'pages.settings.chain.psiphon.regions.sg' => 'Singapore (sg)',
 			'pages.settings.chain.psiphon.regions.sk' => 'Slovakia (sk)',
 			'pages.settings.chain.psiphon.regions.us' => 'United States (us)',
+			'pages.settings.chain.psiphon.keepServer' => 'Keep the same Psiphon exit IP',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.',
 			'pages.settings.chain.profile.selectProfile' => 'Select profile',
 			'pages.settings.chain.profile.conduitPairingId' => 'Conduit pairing ID',
 			'pages.filternet.title' => 'Analyse filternet',
@@ -10470,6 +10767,9 @@ extension on Translations {
 			'pages.connections.routeTest.dnsHijack' => 'Answered by the app\'s own DNS',
 			'pages.connections.routeTest.error' => ({required Object message}) => 'Could not test: ${message}',
 			'pages.connections.routeTest.note' => 'Assumes the site\'s name is seen in the request. A real connection may differ, for example one the app cannot read.',
+			'pages.connections.noMatch' => ({required Object query}) => 'No connection to ${query} right now. Test where one would go:',
+			'pages.connections.testRoute' => 'Test route',
+			'pages.connections.routeOf' => ({required Object query}) => 'Route of ${query}',
 			'pages.killSwitch.title' => 'Kill switch',
 			'pages.killSwitch.subtitle' => 'No leaks, even if the VPN drops',
 			'pages.killSwitch.on' => 'On',
@@ -10526,12 +10826,15 @@ extension on Translations {
 			'pages.killSwitch.releaseFailed.title' => 'The firewall is still on',
 			'pages.killSwitch.releaseFailed.msg' => 'TipPro\'s VPN service didn\'t answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.',
 			'pages.killSwitch.releaseFailed.ok' => 'OK',
+			'pages.killSwitch.releaseFailed.retry' => 'Try again',
 			'components.stats.connection' => 'Connection',
 			'components.stats.traffic' => 'Traffic',
 			'components.stats.trafficLive' => 'Live traffic',
 			'components.stats.trafficTotal' => 'Total traffic',
 			'components.stats.uplink' => 'Uplink',
 			'components.stats.downlink' => 'Downlink',
+			_ => null,
+		} ?? switch (path) {
 			'components.stats.speed' => 'Speed',
 			'components.stats.totalTransferred' => 'Total transferred',
 			'components.subscriptionInfo.upload' => 'Upload',
@@ -10591,10 +10894,10 @@ extension on Translations {
 			'dialogs.newVersion.allowInstall' => 'Allow TipPro to install apps in the settings that opened, then try again.',
 			'dialogs.newVersion.failed' => 'The update could not be installed.',
 			'dialogs.newVersion.openPage' => 'Open the release page',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.newVersion.tryAgain' => 'Try again',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'The update is downloaded and ready to install.',
+			'dialogs.newVersion.install' => 'Install',
 			'dialogs.confirmation.settings.import.msg' => 'This overwrites all configuration options with the imported values. Continue?',
 			'dialogs.confirmation.profile.delete.title' => 'Delete profile',
 			'dialogs.confirmation.profile.delete.msg' => 'Delete this profile? You can’t undo this.',
@@ -10808,7 +11111,7 @@ extension on Translations {
 			'dialogs.crashReport.title' => 'TipPro crashed last time',
 			'dialogs.crashReport.msg' => 'Send a report so we can fix it. The logs come along.',
 			'dialogs.crashReport.sendTipPro' => 'Send to TipPro',
-			'dialogs.crashReport.sendTipProMsg' => 'The app uploads the report itself, encrypted so only TipPro support can open it.',
+			'dialogs.crashReport.sendTipProMsg' => 'The app uploads the report itself',
 			'dialogs.crashReport.sent' => 'Report sent. Thank you!',
 			'dialogs.crashReport.sendFailed' => 'Could not send the report. Try email or Telegram instead.',
 			'dialogs.crashReport.subject' => 'TipPro crash report',
@@ -10841,6 +11144,7 @@ extension on Translations {
 			'dialogs.crashReport.steps.attachHow' => 'Drag the file in, or use the paperclip',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Drag the file into Additional Context, or tap the bar under that box',
 			'dialogs.crashReport.steps.ready' => 'Report ready',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Save an unencrypted copy',
 			'dialogs.crashReport.trace.offerTitle' => 'Catch the problem in the act',
 			'dialogs.crashReport.trace.offerMsg' => 'Turn on detailed logging, make the problem happen once more, then send. We find the cause much faster this way.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Detailed logging turns on for ${minutes} minutes',
@@ -10862,6 +11166,7 @@ extension on Translations {
 			'dialogs.crashReport.trace.stop' => 'Stop',
 			'dialogs.crashReport.trace.ended' => 'Detailed logging ended. Send it from Report a problem.',
 			'dialogs.crashReport.encrypted' => 'Report encrypted for TipPro support',
+			'dialogs.crashReport.encryptingLogs' => 'Encrypting logs',
 			'dialogs.keepTop.title' => 'A big subscription',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxies · running them all costs battery, data and memory',
 			'dialogs.keepTop.hint' => 'Undo any time from the end of the list.',
@@ -11002,6 +11307,8 @@ extension on Translations {
 			'connection.health.retry' => 'Test again',
 			'connection.health.change' => 'Change',
 			'connection.health.turnOff' => 'Turn off',
+			'connection.linkConnectAsk' => 'A link asks TipPro to connect. Connect now?',
+			'connection.linkDisconnectAsk' => 'A link asks TipPro to disconnect. Disconnect now?',
 			'errors.githubUnreachable' => 'Couldn’t download from GitHub, which may be blocked on this network. Connect to a proxy and try again, or set a GitHub proxy in Settings › Routing.',
 			'errors.tryAgain' => 'Try again',
 			'errors.unexpected' => 'Unexpected error',
@@ -11040,6 +11347,8 @@ extension on Translations {
 			'errors.download.side.network' => 'Your connection',
 			'errors.download.side.unknown' => 'Unknown cause',
 			'errors.download.path.title' => 'Where it stopped',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.path.device' => 'Your device',
 			'errors.download.path.internet' => 'Internet',
 			'errors.download.path.provider' => 'VPN provider',
@@ -11105,8 +11414,6 @@ extension on Translations {
 			'errors.download.unknown.title' => 'Couldn’t download the subscription',
 			'errors.download.unknown.why' => 'Something went wrong while downloading the subscription.',
 			'errors.download.unknown.tips.0' => 'Check your internet connection and the link, then try again',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.unknown.tips.1' => 'If it keeps failing, copy the details and send them to your VPN provider',
 			'errors.connectivity.unexpected' => 'Unexpected failure',
 			'errors.connectivity.missingVpnPermission' => 'Missing VPN permission',

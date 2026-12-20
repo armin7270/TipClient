@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$my extends Translations$dialogs$newVersion
 	@override String get openPage => 'ထုတ်ဝေမှုစာမျက်နှာကို ဖွင့်ရန်';
 	@override String get tryAgain => 'ထပ်စမ်းရန်';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ၊ ထည့်သွင်းရန် အသင့်ဖြစ်ပါပြီ။';
+	@override String get install => 'ထည့်သွင်းရန်';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$my extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$my steps = Translations$dialogs$crashReport$steps$my._(_root);
 	@override late final Translations$dialogs$crashReport$trace$my trace = Translations$dialogs$crashReport$trace$my._(_root);
 	@override String get send => 'အစီရင်ခံစာ ပို့ရန်';
+	@override String get encryptingLogs => 'log များ စာဝှက်နေသည်';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$my extends Translations$dialogs$cra
 	@override String get attachHow => 'ဖိုင်ကို ဆွဲထည့်ပါ၊ သို့မဟုတ် စက္ကူညှပ်ကို သုံးပါ';
 	@override String get dropInIssueHow => 'ဖိုင်ကို Additional Context ထဲ ဆွဲထည့်ပါ၊ သို့မဟုတ် ထိုအကွက်အောက်ရှိ ဘားကို နှိပ်ပါ';
 	@override String get ready => 'အစီရင်ခံစာ အသင့်ဖြစ်ပြီ';
+	@override String get saveUnencryptedCopy => 'စာဝှက်မထားသော မိတ္တူကို သိမ်းရန်';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsMy {
 			'dialogs.newVersion.openPage' => 'ထုတ်ဝေမှုစာမျက်နှာကို ဖွင့်ရန်',
 			'dialogs.newVersion.tryAgain' => 'ထပ်စမ်းရန်',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ၊ ထည့်သွင်းရန် အသင့်ဖြစ်ပါပြီ။',
+			'dialogs.newVersion.install' => 'ထည့်သွင်းရန်',
 			'dialogs.confirmation.settings.import.msg' => '၎င်းသည် ဖွဲ့စည်းမှု ရွေးချယ်စရာအားလုံးကို ထည့်သွင်းသည့်တန်ဖိုးများဖြင့် ထပ်ရေးပါမည်။ ဆက်လုပ်မလား။',
 			'dialogs.confirmation.profile.delete.title' => 'ပရိုဖိုင် ဖျက်ရန်',
 			'dialogs.confirmation.profile.delete.msg' => 'ဤပရိုဖိုင်ကို ဖျက်မလား။ ပြန်ရယူ၍ မရပါ။',
@@ -3692,6 +3698,7 @@ extension on TranslationsMy {
 			'dialogs.crashReport.steps.attachHow' => 'ဖိုင်ကို ဆွဲထည့်ပါ၊ သို့မဟုတ် စက္ကူညှပ်ကို သုံးပါ',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'ဖိုင်ကို Additional Context ထဲ ဆွဲထည့်ပါ၊ သို့မဟုတ် ထိုအကွက်အောက်ရှိ ဘားကို နှိပ်ပါ',
 			'dialogs.crashReport.steps.ready' => 'အစီရင်ခံစာ အသင့်ဖြစ်ပြီ',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'စာဝှက်မထားသော မိတ္တူကို သိမ်းရန်',
 			'dialogs.crashReport.trace.offerTitle' => 'ပြဿနာကို ဖြစ်နေချိန်မှာ ဖမ်းပါ',
 			'dialogs.crashReport.trace.offerMsg' => 'အသေးစိတ် log ကို ဖွင့်ပါ၊ ပြဿနာကို နောက်တစ်ကြိမ် ဖြစ်အောင်လုပ်ပါ၊ ပြီးမှ ပို့ပါ။ ဒီလိုဆိုရင် အကြောင်းရင်းကို ပိုမြန်မြန် ရှာတွေ့ပါတယ်။',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'အသေးစိတ် log ကို ${minutes} မိနစ် ဖွင့်ထားမည်',
@@ -3713,6 +3720,7 @@ extension on TranslationsMy {
 			'dialogs.crashReport.trace.stop' => 'ရပ်ရန်',
 			'dialogs.crashReport.trace.ended' => 'အသေးစိတ် log ပြီးသွားပါပြီ။ အစီရင်ခံစာကို “ပြဿနာ တင်ပြရန်” မှ ပို့ပါ။',
 			'dialogs.crashReport.send' => 'အစီရင်ခံစာ ပို့ရန်',
+			'dialogs.crashReport.encryptingLogs' => 'log များ စာဝှက်နေသည်',
 			'dialogs.keepTop.title' => 'စာရင်းသွင်းမှု ကြီးမားသည်',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => 'ပရောက်စီ ${count} ခု · အားလုံးကို လည်ပတ်ခြင်းသည် ဘက်ထရီ၊ ဒေတာနှင့် မှတ်ဉာဏ် ကုန်စေသည်',
 			'dialogs.keepTop.hint' => 'စာရင်း၏ အဆုံးမှ အချိန်မရွေး ပြန်ဖျက်နိုင်ပါသည်။',
@@ -3885,12 +3893,12 @@ extension on TranslationsMy {
 			'errors.download.dns.title' => 'ဆာဗာလိပ်စာ မတွေ့ပါ',
 			'errors.download.dns.why' => 'ဆာဗာ၏ အမည်ကို မတွေ့နိုင်ပါ။',
 			'errors.download.dns.tips.0' => 'လင့်ခ်တွင် စာလုံးပေါင်းအမှား ရှိမရှိ စစ်ဆေးပါ',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'သင့်ကွန်ရက်က ဤလိပ်စာကို ပိတ်ဆို့ထားနိုင်သည်။ Wi-Fi အစား မိုဘိုင်းဒေတာကဲ့သို့ အခြားကွန်ရက်ကို စမ်းကြည့်ပါ',
 			'errors.download.dns.tips.2' => 'သင့် VPN ဝန်ဆောင်မှုပေးသူထံ အခြားလင့်ခ် တောင်းပါ',
 			'errors.download.certificate.title' => 'ဆာဗာ၏ လက်မှတ်ကို မယုံကြည်ပါ',
 			'errors.download.certificate.why' => 'ဆာဗာ၏ လုံခြုံရေးလက်မှတ် မမှန်ကန်ပါ၊ သို့မဟုတ် သင့်ကွန်ရက်ထဲရှိ တစ်စုံတစ်ခုက ချိတ်ဆက်မှုကို ကြားဖြတ်နေသည်။',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'သင့်စက်၏ ရက်စွဲနှင့် အချိန် မှန်ကန်ကြောင်း စစ်ဆေးပါ',
 			'errors.download.certificate.tips.1' => 'အခြားကွန်ရက်ကို စမ်းကြည့်ပါ',
 			'errors.download.certificate.tips.2' => 'သင့် VPN ဝန်ဆောင်မှုပေးသူကို ဆက်သွယ်ပါ',

@@ -349,6 +349,7 @@ class Translations$pages$profileDetails$ar extends Translations$pages$profileDet
 	@override String get title => 'الملف الشخصي';
 	@override String get lastUpdate => 'آخر تحديث';
 	@override late final Translations$pages$profileDetails$form$ar form = Translations$pages$profileDetails$form$ar._(_root);
+	@override late final Translations$pages$profileDetails$filter$ar filter = Translations$pages$profileDetails$filter$ar._(_root);
 }
 
 // Path: pages.logs
@@ -533,6 +534,8 @@ class Translations$dialogs$newVersion$ar extends Translations$dialogs$newVersion
 	@override String get openPage => 'فتح صفحة الإصدار';
 	@override String get tryAgain => 'إعادة المحاولة';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'تم تنزيل التحديث وهو جاهز للتثبيت.';
+	@override String get install => 'تثبيت';
 }
 
 // Path: dialogs.confirmation
@@ -708,6 +711,7 @@ class Translations$dialogs$crashReport$ar extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$ar steps = Translations$dialogs$crashReport$steps$ar._(_root);
 	@override late final Translations$dialogs$crashReport$trace$ar trace = Translations$dialogs$crashReport$trace$ar._(_root);
 	@override String get send => 'إرسال التقرير';
+	@override String get encryptingLogs => 'تشفير السجلات';
 }
 
 // Path: dialogs.keepTop
@@ -1326,6 +1330,28 @@ class Translations$pages$profileDetails$form$ar extends Translations$pages$profi
 	@override String get adminPreferenceReset => 'اسأل في كل مرة عن صلاحية المسؤول';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$ar extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'التصفية';
+	@override String get subtitle => 'تُطبَّق بعد كل تحديث للاشتراك';
+	@override String get keepNames => 'الأسماء المطابقة فقط';
+	@override String get dropNames => 'إزالة الأسماء المطابقة';
+	@override String get namesHint => 'واحد في كل سطر: نص أو تعبير نمطي';
+	@override String get protocols => 'البروتوكولات';
+	@override String get countries => 'الدول (حسب العلم في الاسم)';
+	@override String get onlyThese => 'هذه فقط';
+	@override String get removeThese => 'إزالة هذه';
+	@override String get dropInsecure => 'إزالة الوكلاء غير الآمنين';
+	@override String get dropDuplicates => 'إزالة المكررات';
+	@override String get dropDuplicatesHint => 'الوكيل نفسه باسم آخر';
+	@override String get noneLeft => 'إذا لم تُبقِ التصفية أي وكيل، فسيُستخدم الجميع.';
+}
+
 // Path: pages.settings.options
 class Translations$pages$settings$options$ar extends Translations$pages$settings$options$en {
 	Translations$pages$settings$options$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1667,6 +1693,7 @@ class Translations$dialogs$crashReport$steps$ar extends Translations$dialogs$cra
 	@override String get attachHow => 'اسحب الملف إلى هنا أو استخدم أيقونة المشبك';
 	@override String get dropInIssueHow => 'اسحب الملف إلى Additional Context أو اضغط على الشريط أسفل ذلك المربع';
 	@override String get ready => 'التقرير جاهز';
+	@override String get saveUnencryptedCopy => 'حفظ نسخة غير مشفرة';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3226,6 +3253,19 @@ extension on TranslationsAr {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'استخدم صلاحية المسؤول دائمًا',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'تابع دائمًا دون صلاحية المسؤول',
 			'pages.profileDetails.form.adminPreferenceReset' => 'اسأل في كل مرة عن صلاحية المسؤول',
+			'pages.profileDetails.filter.title' => 'التصفية',
+			'pages.profileDetails.filter.subtitle' => 'تُطبَّق بعد كل تحديث للاشتراك',
+			'pages.profileDetails.filter.keepNames' => 'الأسماء المطابقة فقط',
+			'pages.profileDetails.filter.dropNames' => 'إزالة الأسماء المطابقة',
+			'pages.profileDetails.filter.namesHint' => 'واحد في كل سطر: نص أو تعبير نمطي',
+			'pages.profileDetails.filter.protocols' => 'البروتوكولات',
+			'pages.profileDetails.filter.countries' => 'الدول (حسب العلم في الاسم)',
+			'pages.profileDetails.filter.onlyThese' => 'هذه فقط',
+			'pages.profileDetails.filter.removeThese' => 'إزالة هذه',
+			'pages.profileDetails.filter.dropInsecure' => 'إزالة الوكلاء غير الآمنين',
+			'pages.profileDetails.filter.dropDuplicates' => 'إزالة المكررات',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'الوكيل نفسه باسم آخر',
+			'pages.profileDetails.filter.noneLeft' => 'إذا لم تُبقِ التصفية أي وكيل، فسيُستخدم الجميع.',
 			'pages.logs.title' => 'السجلات',
 			'pages.logs.category' => 'الفئة',
 			'pages.logs.level' => 'المستوى',
@@ -3452,6 +3492,8 @@ extension on TranslationsAr {
 			'pages.settings.inbound.directPort' => 'منفذ مباشر',
 			'pages.settings.inbound.redirectPort' => 'منفذ إعادة التوجيه',
 			'pages.settings.inbound.lanSharing' => 'مشاركة VPN آمنة',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.inbound.connectionSharing' => 'مشاركة الاتصال',
 			'pages.settings.inbound.qrCode' => 'رمز QR',
 			'pages.settings.inbound.closedInVpn' => 'مغلق في وضع VPN ما لم تتم المشاركة',
@@ -3465,8 +3507,6 @@ extension on TranslationsAr {
 			'pages.settings.inbound.localProxyInVpnHint' => 'التطبيقات تستخدم VPN أصلًا؛ فقط للتطبيقات المضبوطة على الوكيل',
 			'pages.settings.inbound.localProxyAuth' => 'طلب كلمة المرور',
 			'pages.settings.inbound.localProxyAuthHint' => 'بعض التطبيقات، مثل المتصفحات، لا تستطيع إرسال كلمة مرور SOCKS',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.notAsSystemProxy' => 'لا تُطلب للوكيل العام للنظام، فهو لا يرسلها',
 			'pages.settings.inbound.lanGroup' => 'المشاركة على الشبكة المحلية',
 			'pages.settings.inbound.lanSharingPort' => 'منفذ المشاركة',
@@ -3643,6 +3683,8 @@ extension on TranslationsAr {
 			'dialogs.newVersion.openPage' => 'فتح صفحة الإصدار',
 			'dialogs.newVersion.tryAgain' => 'إعادة المحاولة',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'تم تنزيل التحديث وهو جاهز للتثبيت.',
+			'dialogs.newVersion.install' => 'تثبيت',
 			'dialogs.confirmation.settings.import.msg' => 'يستبدل هذا جميع خيارات التكوين بالقيم المستوردة. هل تريد المتابعة؟',
 			'dialogs.confirmation.profile.delete.title' => 'حذف الملف الشخصي',
 			'dialogs.confirmation.profile.delete.msg' => 'حذف هذا الملف الشخصي؟ لا يمكن التراجع عن هذا الإجراء.',
@@ -3796,6 +3838,7 @@ extension on TranslationsAr {
 			'dialogs.crashReport.steps.attachHow' => 'اسحب الملف إلى هنا أو استخدم أيقونة المشبك',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'اسحب الملف إلى Additional Context أو اضغط على الشريط أسفل ذلك المربع',
 			'dialogs.crashReport.steps.ready' => 'التقرير جاهز',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'حفظ نسخة غير مشفرة',
 			'dialogs.crashReport.trace.offerTitle' => 'امسك المشكلة لحظة حدوثها',
 			'dialogs.crashReport.trace.offerMsg' => 'شغّل السجلات المفصّلة، واجعل المشكلة تحدث مرة أخرى، ثم أرسل. هكذا نجد السبب أسرع بكثير.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'تعمل السجلات المفصّلة لمدة ${minutes} دقائق',
@@ -3817,6 +3860,7 @@ extension on TranslationsAr {
 			'dialogs.crashReport.trace.stop' => 'إيقاف',
 			'dialogs.crashReport.trace.ended' => 'انتهت السجلات المفصّلة. أرسل التقرير من «الإبلاغ عن مشكلة».',
 			'dialogs.crashReport.send' => 'إرسال التقرير',
+			'dialogs.crashReport.encryptingLogs' => 'تشفير السجلات',
 			'dialogs.keepTop.title' => 'اشتراك كبير',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} بروكسي · تشغيلها كلها يستهلك البطارية والبيانات والذاكرة',
 			'dialogs.keepTop.hint' => 'يمكنك تشغيلها كلها مجددًا في أي وقت، من نهاية قائمة الوكلاء.',
@@ -3962,6 +4006,8 @@ extension on TranslationsAr {
 			'errors.download.serverError.title' => 'خادم مزوّد VPN لديه مشكلة',
 			'errors.download.serverError.why' => ({required Object code}) => 'ردّ خادم مزوّد VPN الخاص بك بخطأ (الرمز ${code}). جهازك والتطبيق بخير.',
 			'errors.download.serverError.tips.0' => 'حاول مرة أخرى بعد بضع دقائق',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.serverError.tips.1' => 'إذا تكرر ذلك، تواصل مع مزوّد VPN',
 			'errors.download.notFound.title' => 'الاشتراك غير موجود',
 			'errors.download.notFound.why' => 'لا يوجد اشتراك في هذا الرابط.',
@@ -3979,8 +4025,6 @@ extension on TranslationsAr {
 			'errors.download.badStatus.tips.0' => 'تحقق من الرابط',
 			'errors.download.badStatus.tips.1' => 'تواصل مع مزوّد VPN',
 			'errors.download.tooLarge.title' => 'الاشتراك كبير جدًا',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.tooLarge.why' => 'أرسل الخادم بيانات أكثر مما يستطيع التطبيق قراءته.',
 			'errors.download.tooLarge.tips.0' => 'تأكد من أن هذا رابط اشتراك',
 			'errors.download.tooLarge.tips.1' => 'تواصل مع مزود خدمة VPN',

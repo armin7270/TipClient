@@ -238,6 +238,16 @@ class ConnectionButton extends HookConsumerWidget {
   }
 }
 
+/// The traffic the connect button's light shows while it stands still. Where only reduced motion
+/// stills it, it steps with the traffic, so it repaints only when the traffic changes a lot. In the
+/// background (a desktop window without focus, a low battery) it shows none and stays as it is: a
+/// light that stood still and then jumped with the traffic once a second looked as if the app lagged
+/// (#2975).
+@visibleForTesting
+EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) => background
+    ? const EclipseTraffic()
+    : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
+
 class _ConnectionButton extends HookWidget {
   const _ConnectionButton({
     required this.look,
@@ -321,9 +331,6 @@ class _ConnectionButton extends HookWidget {
   /// ripple, the error's shake. What follows only drifts. A button that waits for a tap has only
   /// its colour to ease into, and nothing moves in it after.
   static double _settleAfter(EclipseLook look) => look == EclipseLook.idle ? 1 : 3;
-
-  static EclipseTraffic _stepped(EclipseTraffic t) =>
-      EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
 
   static double _scaleFor(double height) =>
       _smallest + (1 - _smallest) * ((height - _smallFrom) / (_fullFrom - _smallFrom)).clamp(0.0, 1.0);
@@ -424,11 +431,9 @@ class _ConnectionButton extends HookWidget {
     final busy = const {EclipseLook.starting, EclipseLook.waiting, EclipseLook.stopping}.contains(eclipseLook);
     final ambient = busy || allowed;
     final ticking = tickerOn && ambient;
-    // with reduce animations, and where the endless motion may not run (the window without focus,
-    // a low battery), the light stands still, as it was, and only steps with the traffic
+    // where the endless motion may not run (the window without focus, a low battery), the light
+    // stands still, as it was, and shows no traffic (see stillLightTraffic)
     final still = reduced || !ambient;
-    // reduce animations: connected shows the still light, after its own connect motion has played
-    final flowStill = reduceFlow && eclipseLook == EclipseLook.connected;
     // Once a look has settled, the light and the breathing move slowly enough for 20 fps; the
     // changes between looks keep 30. What a frame costs is mostly the frame itself, the whole
     // window drawn again, so this is a third less of it for as long as the app stays connected.
@@ -438,9 +443,8 @@ class _ConnectionButton extends HookWidget {
     // from a long wait to connected stopped the clock on the connect motion's first frame
     final calm = useValueListenable(settled) && now() - change.value.at > _settleAfter(eclipseLook);
     final interval = calm ? AmbientClock.decoration : AmbientClock.lively;
-    // still, nothing ticks; nor once connected has settled with the flowing light reduced, nor in
-    // a button that waits for a tap
-    final moving = !still && ticking && !(flowStill && calm) && !(eclipseLook == EclipseLook.idle && calm);
+    // still, nothing ticks; nor in a button that waits for a tap
+    final moving = !still && ticking && !(eclipseLook == EclipseLook.idle && calm);
     // counts the frames asked for: all it says is that the button is to be drawn again
     final frame = useValueNotifier(0);
     useEffect(() {
@@ -513,13 +517,12 @@ class _ConnectionButton extends HookWidget {
                                       previousColor: c.previousColor,
                                     ),
                                     radius: _size / 2,
-                                    // in steps, so it repaints only when the traffic changes a lot
-                                    traffic: still || flowStill ? _stepped(target) : light.traffic,
+                                    traffic: still ? stillLightTraffic(target, background: !ambient) : light.traffic,
                                     dark: theme.brightness == Brightness.dark,
                                     drawLogo: !useImage,
                                     logoOpacity: look == _Look.loading ? .38 : 1,
                                     pixelRatio: MediaQuery.devicePixelRatioOf(context),
-                                    simple: still || flowStill,
+                                    simple: still,
                                   ),
                                 );
                               },

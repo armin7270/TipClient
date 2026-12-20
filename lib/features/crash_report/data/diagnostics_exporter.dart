@@ -7,8 +7,10 @@ import 'package:hiddify/core/logger/logger_setup.dart';
 import 'package:hiddify/features/crash_report/data/app_diagnostics.dart';
 import 'package:hiddify/features/crash_report/data/crash_excerpt.dart';
 import 'package:hiddify/features/crash_report/data/diagnostics_crypto.dart';
+import 'package:hiddify/features/crash_report/data/readable_report.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
+import 'package:hiddify/hiddifycore/hiddify_core_service.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -49,7 +51,8 @@ class DiagnosticsExporter {
   /// key, so only TipPro support can open it; [unencrypted] asks for the local in-the-clear
   /// copy instead. Other platforms keep the previous in-the-clear form for now.
   Future<DiagnosticsReport> export({String? description, bool unencrypted = false}) async {
-    final core = _ref.read(hiddifyCoreServiceProvider).core;
+    final coreService = _ref.read(hiddifyCoreServiceProvider);
+    final core = coreService.core;
     // extraFiles go in sensitive/; genericFiles stay at the top level. Both are sanitized again
     // when the final TipPro zip is rebuilt.
     final extraFiles = <String, List<int>>{};
@@ -62,8 +65,9 @@ class DiagnosticsExporter {
       );
     }
 
+    Map<String, Object?> info = const {};
     try {
-      final info = await collectAppDiagnostics(_ref);
+      info = await collectAppDiagnostics(_ref);
       extraFiles['app-info.json'] = utf8.encode(const JsonEncoder.withIndent('  ').convert(info));
     } catch (e, stack) {
       _log.warning('collecting the app diagnostics failed: $e', e, stack);
@@ -118,9 +122,23 @@ class DiagnosticsExporter {
       _log.info('no diagnostics from the background core: $e');
     }
 
-    final response = await core.fgClient.exportDiagnostics(
-      ExportDiagnosticsRequest(extraFiles: extraFiles.entries, genericFiles: genericFiles.entries, unencrypted: true),
-    );
+    final ExportDiagnosticsResponse response;
+    try {
+      response = await coreService.exportDiagnostics(
+        ExportDiagnosticsRequest(extraFiles: extraFiles.entries, genericFiles: genericFiles.entries, unencrypted: true),
+      );
+    } on CoreSetupFailure catch (failure) {
+      // A core that cannot be set up writes nothing: the readable part alone,
+      // with why the setup failed, is the report a user most needs to send then.
+      _log.warning('the core cannot be set up, the report holds only what is readable: $failure');
+      final file = await writeReadableReport(
+        directory: _ref.read(appDirectoriesProvider).requireValue.tempDir,
+        setupError: failure.message,
+        appInfo: info,
+        genericFiles: genericFiles,
+      );
+      return (file: file, encrypted: false);
+    }
     final coreFile = File(response.path);
     try {
       if (response.encrypted) {

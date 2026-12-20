@@ -930,7 +930,9 @@
       "failed": "Impossibile installare l’aggiornamento.",
       "openPage": "Apri la pagina della versione",
       "tryAgain": "Riprova",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "L'aggiornamento è stato scaricato ed è pronto per l'installazione.",
+      "install": "Installa"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Allega il report nella chat del bot e invialo",
         "attachHow": "Trascina il file qui dentro, oppure usa la graffetta",
         "dropInIssueHow": "Trascina il file in Additional Context, oppure tocca la barra sotto quel riquadro",
-        "ready": "Rapporto pronto"
+        "ready": "Rapporto pronto",
+        "saveUnencryptedCopy": "Salva una copia non cifrata"
       },
       "trace": {
         "offerTitle": "Cogli il problema sul fatto",
@@ -1166,7 +1169,10 @@
         "stop": "Interrompi",
         "ended": "Log dettagliati terminati. Invia il rapporto da «Segnala un problema»."
       },
-      "send": "Invia il rapporto"
+      "send": "Invia il rapporto",
+      "encryptingLogs": "Cifratura dei log",
+      "sendTipPro": "Invia a TipPro",
+      "sendTipProMsg": "L'app carica il report da sola"
     },
     "keepTop": {
       "title": "Un abbonamento grande",

@@ -10,6 +10,7 @@ import 'package:hiddify/core/model/failures.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/features/profile/config_editor/widgets/config_editor.dart';
 import 'package:hiddify/features/profile/details/profile_details_notifier.dart';
+import 'package:hiddify/features/profile/details/profile_filter_section.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/model/profile_protection.dart';
 import 'package:hiddify/features/profile/widget/subscription_info_text.dart';
@@ -18,9 +19,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
-  const ProfileDetailsPage({super.key, required this.id});
+  const ProfileDetailsPage({super.key, required this.id, this.cleanUp = false});
 
   final String id;
+
+  /// Opened from "Clean up proxies" in the profile's menu: the editor asks what to remove at once.
+  final bool cleanUp;
 
   String _genSliderText(Translations t, int sliderValue) {
     if (sliderValue == 0) {
@@ -39,6 +43,11 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
     final t = ref.watch(translationsProvider).requireValue;
     final formKey = useMemoized(() => GlobalKey<FormState>());
     final provider = profileDetailsNotifierProvider(id);
+    // "Clean up proxies" asks once per opening of the page, not each time the editor is built again
+    final cleanUpPending = useRef(cleanUp);
+    // the lock as last read: a change to the profile (its name, a filter) reads it again, and the editor
+    // stays meanwhile, with its undo, instead of a spinner taking its place
+    final lastLock = useRef<ProfileLock?>(null);
 
     return ref
         .watch(profileDetailsNotifierProvider(id))
@@ -46,7 +55,8 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
           data: (data) {
             final isLoading = data.loadingState is AsyncLoading;
             // an encrypted config is run, never shown; an encrypted link is never shown
-            final lock = ref.watch(profileLockProvider(data.profile)).value;
+            final lock = ref.watch(profileLockProvider(data.profile)).value ?? lastLock.value;
+            lastLock.value = lock;
             final userOverride = data.profile.userOverride ?? const UserOverride();
             final sliderFocusNode = useFocusNode(
               onKeyEvent: (node, event) {
@@ -209,6 +219,12 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                                 ),
                                 const Divider(indent: 16, endIndent: 16),
                               ],
+                              ProfileFilterSection(
+                                profileId: id,
+                                userOverride: userOverride,
+                                onChanged: ref.read(profileDetailsNotifierProvider(id).notifier).setUserOverride,
+                              ),
+                              const Divider(indent: 16, endIndent: 16),
                               if (Platform.isWindows || Platform.isLinux)
                                 ListTile(
                                   title: Text(t.pages.profileDetails.form.adminPreference),
@@ -335,7 +351,9 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                                             children: [
                                               _buildSubProp(
                                                 Icons.timer_off_outlined,
-                                                subInfo.expire.format(),
+                                                subInfo.hasNoExpiry
+                                                    ? t.components.subscriptionInfo.remainingUnlimited
+                                                    : subInfo.expire.format(),
                                                 t.components.subscriptionInfo.expireDate,
                                               ),
                                             ],
@@ -373,6 +391,9 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                               // the proxies as a list, each edited in a form built from the core's schema
                               ? ConfigEditor(
                                   json: config.text,
+                                  openCleanUp: cleanUpPending.value,
+                                  onCleanUpAsked: () => cleanUpPending.value = false,
+                                  canShare: lock.canShareConfig,
                                   onChanged: (json) => ref.read(provider.notifier).setContent(json),
                                 )
                               : TextFormField(

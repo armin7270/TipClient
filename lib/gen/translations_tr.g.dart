@@ -344,6 +344,7 @@ class Translations$pages$profileDetails$tr extends Translations$pages$profileDet
 	@override String get title => 'Profil';
 	@override String get lastUpdate => 'Son güncelleme';
 	@override late final Translations$pages$profileDetails$form$tr form = Translations$pages$profileDetails$form$tr._(_root);
+	@override late final Translations$pages$profileDetails$filter$tr filter = Translations$pages$profileDetails$filter$tr._(_root);
 }
 
 // Path: pages.logs
@@ -524,6 +525,8 @@ class Translations$dialogs$newVersion$tr extends Translations$dialogs$newVersion
 	@override String get openPage => 'Sürüm sayfasını aç';
 	@override String get tryAgain => 'Tekrar dene';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Güncelleme indirildi ve yüklenmeye hazır.';
+	@override String get install => 'Yükle';
 }
 
 // Path: dialogs.confirmation
@@ -699,6 +702,7 @@ class Translations$dialogs$crashReport$tr extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$tr steps = Translations$dialogs$crashReport$steps$tr._(_root);
 	@override late final Translations$dialogs$crashReport$trace$tr trace = Translations$dialogs$crashReport$trace$tr._(_root);
 	@override String get send => 'Raporu gönder';
+	@override String get encryptingLogs => 'Günlükler şifreleniyor';
 }
 
 // Path: dialogs.keepTop
@@ -1311,6 +1315,28 @@ class Translations$pages$profileDetails$form$tr extends Translations$pages$profi
 	@override String get adminPreferenceReset => 'Yönetici izni için her seferinde sor';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$tr extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Filtre';
+	@override String get subtitle => 'Her abonelik güncellemesinden sonra uygulanır';
+	@override String get keepNames => 'Yalnızca eşleşen adlar';
+	@override String get dropNames => 'Eşleşen adları kaldır';
+	@override String get namesHint => 'Her satıra bir tane: metin veya düzenli ifade';
+	@override String get protocols => 'Protokoller';
+	@override String get countries => 'Ülkeler (addaki bayrağa göre)';
+	@override String get onlyThese => 'Yalnızca bunlar';
+	@override String get removeThese => 'Bunları kaldır';
+	@override String get dropInsecure => 'Güvensiz proxy\'leri kaldır';
+	@override String get dropDuplicates => 'Yinelenenleri kaldır';
+	@override String get dropDuplicatesHint => 'Başka adla aynı proxy';
+	@override String get noneLeft => 'Filtre hiç proxy bırakmazsa hepsi kullanılır.';
+}
+
 // Path: pages.settings.options
 class Translations$pages$settings$options$tr extends Translations$pages$settings$options$en {
 	Translations$pages$settings$options$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1652,6 +1678,7 @@ class Translations$dialogs$crashReport$steps$tr extends Translations$dialogs$cra
 	@override String get attachHow => 'Dosyayı içeri sürükleyin ya da ataş simgesini kullanın';
 	@override String get dropInIssueHow => 'Dosyayı Additional Context alanına sürükleyin ya da o kutunun altındaki çubuğa dokunun';
 	@override String get ready => 'Rapor hazır';
+	@override String get saveUnencryptedCopy => 'Şifrelenmemiş kopyayı kaydet';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3186,6 +3213,19 @@ extension on TranslationsTr {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Her zaman yönetici izni kullan',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Her zaman yönetici izni olmadan devam et',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Yönetici izni için her seferinde sor',
+			'pages.profileDetails.filter.title' => 'Filtre',
+			'pages.profileDetails.filter.subtitle' => 'Her abonelik güncellemesinden sonra uygulanır',
+			'pages.profileDetails.filter.keepNames' => 'Yalnızca eşleşen adlar',
+			'pages.profileDetails.filter.dropNames' => 'Eşleşen adları kaldır',
+			'pages.profileDetails.filter.namesHint' => 'Her satıra bir tane: metin veya düzenli ifade',
+			'pages.profileDetails.filter.protocols' => 'Protokoller',
+			'pages.profileDetails.filter.countries' => 'Ülkeler (addaki bayrağa göre)',
+			'pages.profileDetails.filter.onlyThese' => 'Yalnızca bunlar',
+			'pages.profileDetails.filter.removeThese' => 'Bunları kaldır',
+			'pages.profileDetails.filter.dropInsecure' => 'Güvensiz proxy\'leri kaldır',
+			'pages.profileDetails.filter.dropDuplicates' => 'Yinelenenleri kaldır',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'Başka adla aynı proxy',
+			'pages.profileDetails.filter.noneLeft' => 'Filtre hiç proxy bırakmazsa hepsi kullanılır.',
 			'pages.logs.title' => 'Loglar',
 			'pages.logs.category' => 'Kategori',
 			'pages.logs.level' => 'Seviye',
@@ -3412,6 +3452,8 @@ extension on TranslationsTr {
 			'pages.settings.inbound.directPort' => 'Direct portu',
 			'pages.settings.inbound.redirectPort' => 'Yönlendirme portu',
 			'pages.settings.inbound.lanSharing' => 'Güvenli VPN paylaşımı',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.inbound.connectionSharing' => 'Bağlantı paylaşımı',
 			'pages.settings.inbound.qrCode' => 'QR kod',
 			'pages.settings.inbound.closedInVpn' => 'VPN modunda kapalı, paylaşılmadıkça',
@@ -3425,8 +3467,6 @@ extension on TranslationsTr {
 			'pages.settings.inbound.localProxyInVpnHint' => 'Uygulamalar zaten VPN\'i kullanır; yalnızca proxy\'ye ayarlanmış uygulamalar için',
 			'pages.settings.inbound.localProxyAuth' => 'Parola iste',
 			'pages.settings.inbound.localProxyAuthHint' => 'Tarayıcılar gibi bazı uygulamalar SOCKS parolası gönderemez',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.notAsSystemProxy' => 'Sistem proxy\'si için istenmez, çünkü onu gönderemez',
 			'pages.settings.inbound.lanGroup' => 'Yerel ağda paylaşım',
 			'pages.settings.inbound.lanSharingPort' => 'Paylaşım portu',
@@ -3603,6 +3643,8 @@ extension on TranslationsTr {
 			'dialogs.newVersion.openPage' => 'Sürüm sayfasını aç',
 			'dialogs.newVersion.tryAgain' => 'Tekrar dene',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Güncelleme indirildi ve yüklenmeye hazır.',
+			'dialogs.newVersion.install' => 'Yükle',
 			'dialogs.confirmation.settings.import.msg' => 'Bu işlem tüm yapılandırma seçeneklerinin üzerine içe aktarılan değerleri yazar. Devam edilsin mi?',
 			'dialogs.confirmation.profile.delete.title' => 'Profili sil',
 			'dialogs.confirmation.profile.delete.msg' => 'Bu profil silinsin mi? Bu işlem geri alınamaz.',
@@ -3756,6 +3798,7 @@ extension on TranslationsTr {
 			'dialogs.crashReport.steps.attachHow' => 'Dosyayı içeri sürükleyin ya da ataş simgesini kullanın',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Dosyayı Additional Context alanına sürükleyin ya da o kutunun altındaki çubuğa dokunun',
 			'dialogs.crashReport.steps.ready' => 'Rapor hazır',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Şifrelenmemiş kopyayı kaydet',
 			'dialogs.crashReport.trace.offerTitle' => 'Sorunu iş üstünde yakalayın',
 			'dialogs.crashReport.trace.offerMsg' => 'Ayrıntılı günlükleri açın, sorunu bir kez daha yaşayın, sonra gönderin. Böylece nedeni çok daha hızlı buluruz.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Ayrıntılı günlükler ${minutes} dakikalığına açılır',
@@ -3777,6 +3820,7 @@ extension on TranslationsTr {
 			'dialogs.crashReport.trace.stop' => 'Durdur',
 			'dialogs.crashReport.trace.ended' => 'Ayrıntılı günlükler bitti. Raporu “Sorun bildir” üzerinden gönderin.',
 			'dialogs.crashReport.send' => 'Raporu gönder',
+			'dialogs.crashReport.encryptingLogs' => 'Günlükler şifreleniyor',
 			'dialogs.keepTop.title' => 'Büyük bir abonelik',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxy · hepsini çalıştırmak pil, veri ve bellek harcar',
 			'dialogs.keepTop.hint' => 'İstediğiniz zaman proxy listesinin sonundan hepsini yeniden çalıştırabilirsiniz.',
@@ -3922,6 +3966,8 @@ extension on TranslationsTr {
 			'errors.download.serverError.title' => 'VPN sağlayıcının sunucusunda bir sorun var',
 			'errors.download.serverError.why' => ({required Object code}) => 'VPN sağlayıcınızın sunucusu bir hatayla yanıt verdi (kod ${code}). Cihazınızda ve uygulamada sorun yok.',
 			'errors.download.serverError.tips.0' => 'Birkaç dakika sonra tekrar deneyin',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.serverError.tips.1' => 'Sorun devam ederse VPN sağlayıcınızla iletişime geçin',
 			'errors.download.notFound.title' => 'Abonelik bulunamadı',
 			'errors.download.notFound.why' => 'Bu bağlantıda abonelik yok.',
@@ -3939,8 +3985,6 @@ extension on TranslationsTr {
 			'errors.download.badStatus.tips.0' => 'Bağlantıyı kontrol edin',
 			'errors.download.badStatus.tips.1' => 'VPN sağlayıcınızla iletişime geçin',
 			'errors.download.tooLarge.title' => 'Abonelik çok büyük',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.tooLarge.why' => 'Sunucu, uygulamanın okuyabileceğinden fazla veri gönderdi.',
 			'errors.download.tooLarge.tips.0' => 'Bunun bir abonelik bağlantısı olduğundan emin olun',
 			'errors.download.tooLarge.tips.1' => 'VPN sağlayıcınızla iletişime geçin',

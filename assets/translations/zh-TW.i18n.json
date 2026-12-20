@@ -393,6 +393,21 @@
         "adminPreferencePreferAdmin": "一律使用管理員權限",
         "adminPreferencePreferNoAdmin": "一律不使用管理員權限繼續",
         "adminPreferenceReset": "每次詢問是否使用管理員權限"
+      },
+      "filter": {
+        "title": "篩選",
+        "subtitle": "每次訂閱更新後套用",
+        "keepNames": "僅保留相符的名稱",
+        "dropNames": "移除相符的名稱",
+        "namesHint": "每行一個：文字或正規表示式",
+        "protocols": "協定",
+        "countries": "國家（依名稱中的旗幟）",
+        "onlyThese": "僅這些",
+        "removeThese": "移除這些",
+        "dropInsecure": "移除不安全的代理",
+        "dropDuplicates": "移除重複項",
+        "dropDuplicatesHint": "同一代理的不同名稱",
+        "noneLeft": "如果篩選後沒有剩下任何代理，則全部使用。"
       }
     },
     "logs": {
@@ -980,7 +995,9 @@
       "failed": "無法安裝更新。",
       "openPage": "開啟發布頁面",
       "tryAgain": "重試",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "更新已下載，可以安裝。",
+      "install": "安裝"
     },
     "confirmation": {
       "settings": {
@@ -1193,7 +1210,8 @@
         "attachInChat": "在機器人聊天中附上報告並傳送",
         "attachHow": "把檔案拖進來，或使用迴紋針",
         "dropInIssueHow": "把檔案拖到 Additional Context，或點一下該欄位下方的列",
-        "ready": "報告已就緒"
+        "ready": "報告已就緒",
+        "saveUnencryptedCopy": "儲存未加密副本"
       },
       "trace": {
         "offerTitle": "當場抓住問題",
@@ -1217,7 +1235,10 @@
         "stop": "停止",
         "ended": "詳細日誌已結束。請從「回報問題」傳送報告。"
       },
-      "send": "傳送報告"
+      "send": "傳送報告",
+      "encryptingLogs": "正在加密日誌",
+      "sendTipPro": "傳送給 TipPro",
+      "sendTipProMsg": "應用程式會自行上傳報告"
     },
     "keepTop": {
       "title": "大型訂閱",

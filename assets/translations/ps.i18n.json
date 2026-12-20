@@ -930,7 +930,9 @@
       "failed": "تازه کېدل نه شو نصب.",
       "openPage": "د خپرېدو پاڼه پرانیستل",
       "tryAgain": "بیا هڅه وکړئ",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "تازه‌کول ښکته شوی او د نصبولو لپاره چمتو دی.",
+      "install": "نصب"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "راپور د بوټ په چت کې ضمیمه کړئ او ولېږئ",
         "attachHow": "فایل دننه راکش کړئ، یا د پېپر کلیپ نښه وکاروئ",
         "dropInIssueHow": "فایل Additional Context ته راکش کړئ، یا د هغه بکس لاندې پټۍ ته کېکاږئ",
-        "ready": "راپور چمتو دی"
+        "ready": "راپور چمتو دی",
+        "saveUnencryptedCopy": "نا کوډ شوې کاپي خوندي کړئ"
       },
       "trace": {
         "offerTitle": "ستونزه همغه شېبه ونیسئ",
@@ -1166,7 +1169,10 @@
         "stop": "ودرول",
         "ended": "مفصل لاګونه پای ته ورسېدل. راپور له «ستونزه راپور کړئ» ولېږئ."
       },
-      "send": "راپور لېږل"
+      "send": "راپور لېږل",
+      "encryptingLogs": "لاګونه کوډ کېږي",
+      "sendTipPro": "TipPro ته ولېږئ",
+      "sendTipProMsg": "اپ پخپله راپور پورته کوي"
     },
     "keepTop": {
       "title": "لوی اشتراک",

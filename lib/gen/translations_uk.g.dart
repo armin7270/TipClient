@@ -527,6 +527,8 @@ class Translations$dialogs$newVersion$uk extends Translations$dialogs$newVersion
 	@override String get openPage => 'Відкрити сторінку випуску';
 	@override String get tryAgain => 'Спробувати ще раз';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Оновлення завантажено й готове до встановлення.';
+	@override String get install => 'Встановити';
 }
 
 // Path: dialogs.confirmation
@@ -702,6 +704,7 @@ class Translations$dialogs$crashReport$uk extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$uk steps = Translations$dialogs$crashReport$steps$uk._(_root);
 	@override late final Translations$dialogs$crashReport$trace$uk trace = Translations$dialogs$crashReport$trace$uk._(_root);
 	@override String get send => 'Надіслати звіт';
+	@override String get encryptingLogs => 'Шифруємо логи';
 }
 
 // Path: dialogs.keepTop
@@ -1621,6 +1624,7 @@ class Translations$dialogs$crashReport$steps$uk extends Translations$dialogs$cra
 	@override String get attachHow => 'Перетягніть файл або скористайтеся скріпкою';
 	@override String get dropInIssueHow => 'Перетягніть файл у поле Additional Context або торкніться смуги під цим полем';
 	@override String get ready => 'Звіт готовий';
+	@override String get saveUnencryptedCopy => 'Зберегти незашифровану копію';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3564,6 +3568,8 @@ extension on TranslationsUk {
 			'dialogs.newVersion.openPage' => 'Відкрити сторінку випуску',
 			'dialogs.newVersion.tryAgain' => 'Спробувати ще раз',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Оновлення завантажено й готове до встановлення.',
+			'dialogs.newVersion.install' => 'Встановити',
 			'dialogs.confirmation.settings.import.msg' => 'Це перезапише всі параметри конфігурації імпортованими значеннями. Продовжити?',
 			'dialogs.confirmation.profile.delete.title' => 'Видалити профіль',
 			'dialogs.confirmation.profile.delete.msg' => 'Видалити цей профіль? Цю дію не можна скасувати.',
@@ -3717,6 +3723,7 @@ extension on TranslationsUk {
 			'dialogs.crashReport.steps.attachHow' => 'Перетягніть файл або скористайтеся скріпкою',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Перетягніть файл у поле Additional Context або торкніться смуги під цим полем',
 			'dialogs.crashReport.steps.ready' => 'Звіт готовий',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Зберегти незашифровану копію',
 			'dialogs.crashReport.trace.offerTitle' => 'Спіймати проблему на гарячому',
 			'dialogs.crashReport.trace.offerMsg' => 'Увімкніть детальні логи, повторіть проблему ще раз і надішліть звіт. Так ми знайдемо причину значно швидше.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Детальні логи ввімкнуться на ${minutes} хвилин',
@@ -3738,6 +3745,7 @@ extension on TranslationsUk {
 			'dialogs.crashReport.trace.stop' => 'Зупинити',
 			'dialogs.crashReport.trace.ended' => 'Детальні логи вимкнено. Надішліть звіт через «Повідомити про проблему».',
 			'dialogs.crashReport.send' => 'Надіслати звіт',
+			'dialogs.crashReport.encryptingLogs' => 'Шифруємо логи',
 			'dialogs.keepTop.title' => 'Велика підписка',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => 'Проксі: ${count} · робота всіх одразу витрачає заряд, трафік і пам’ять',
 			'dialogs.keepTop.hint' => 'Скасувати можна будь-коли в кінці списку.',
@@ -3910,12 +3918,12 @@ extension on TranslationsUk {
 			'errors.download.dns.title' => 'Адресу сервера не знайдено',
 			'errors.download.dns.why' => 'Не вдалося знайти ім’я сервера.',
 			'errors.download.dns.tips.0' => 'Перевірте посилання на помилки в написанні',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Ваша мережа може блокувати цю адресу: спробуйте іншу мережу, наприклад мобільний інтернет замість Wi-Fi',
 			'errors.download.dns.tips.2' => 'Попросіть у вашого VPN-провайдера інше посилання',
 			'errors.download.certificate.title' => 'Сертифікат сервера не викликає довіри',
 			'errors.download.certificate.why' => 'Сертифікат безпеки сервера недійсний, або щось у вашій мережі перехоплює з’єднання.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Перевірте, чи на пристрої правильні дата й час',
 			'errors.download.certificate.tips.1' => 'Спробуйте іншу мережу',
 			'errors.download.certificate.tips.2' => 'Зв’яжіться з вашим VPN-провайдером',

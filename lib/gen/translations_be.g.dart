@@ -521,6 +521,8 @@ class Translations$dialogs$newVersion$be extends Translations$dialogs$newVersion
 	@override String get openPage => 'Адкрыць старонку выпуску';
 	@override String get tryAgain => 'Паспрабаваць яшчэ раз';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Абнаўленне спампавана і гатова да ўсталявання.';
+	@override String get install => 'Усталяваць';
 }
 
 // Path: dialogs.confirmation
@@ -696,6 +698,7 @@ class Translations$dialogs$crashReport$be extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$be steps = Translations$dialogs$crashReport$steps$be._(_root);
 	@override late final Translations$dialogs$crashReport$trace$be trace = Translations$dialogs$crashReport$trace$be._(_root);
 	@override String get send => 'Адправіць справаздачу';
+	@override String get encryptingLogs => 'Шыфраванне логаў';
 }
 
 // Path: dialogs.keepTop
@@ -1613,6 +1616,7 @@ class Translations$dialogs$crashReport$steps$be extends Translations$dialogs$cra
 	@override String get attachHow => 'Перацягніце файл або скарыстайцеся сашчэпкай';
 	@override String get dropInIssueHow => 'Перацягніце файл у поле Additional Context або націсніце на панэль пад гэтым полем';
 	@override String get ready => 'Справаздача гатовая';
+	@override String get saveUnencryptedCopy => 'Захаваць незашыфраваную копію';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3538,6 +3542,8 @@ extension on TranslationsBe {
 			'dialogs.newVersion.openPage' => 'Адкрыць старонку выпуску',
 			'dialogs.newVersion.tryAgain' => 'Паспрабаваць яшчэ раз',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Абнаўленне спампавана і гатова да ўсталявання.',
+			'dialogs.newVersion.install' => 'Усталяваць',
 			'dialogs.confirmation.settings.import.msg' => 'Гэта перапіша ўсе параметры канфігурацыі імпартаванымі значэннямі. Працягнуць?',
 			'dialogs.confirmation.profile.delete.title' => 'Выдаліць профіль',
 			'dialogs.confirmation.profile.delete.msg' => 'Выдаліць гэты профіль? Гэта нельга адрабіць.',
@@ -3691,6 +3697,7 @@ extension on TranslationsBe {
 			'dialogs.crashReport.steps.attachHow' => 'Перацягніце файл або скарыстайцеся сашчэпкай',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Перацягніце файл у поле Additional Context або націсніце на панэль пад гэтым полем',
 			'dialogs.crashReport.steps.ready' => 'Справаздача гатовая',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Захаваць незашыфраваную копію',
 			'dialogs.crashReport.trace.offerTitle' => 'Злавіць праблему на гарачым',
 			'dialogs.crashReport.trace.offerMsg' => 'Уключыце падрабязныя логі, паўтарыце праблему яшчэ раз і адпраўце справаздачу. Так мы знойдзем прычыну значна хутчэй.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Падрабязныя логі ўключацца на ${minutes} хвілін',
@@ -3712,6 +3719,7 @@ extension on TranslationsBe {
 			'dialogs.crashReport.trace.stop' => 'Спыніць',
 			'dialogs.crashReport.trace.ended' => 'Падрабязныя логі выключаны. Адпраўце справаздачу праз «Паведаміць пра праблему».',
 			'dialogs.crashReport.send' => 'Адправіць справаздачу',
+			'dialogs.crashReport.encryptingLogs' => 'Шыфраванне логаў',
 			'dialogs.keepTop.title' => 'Вялікая падпіска',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => 'Проксі: ${count} · іх запуск з’ядае зарад, трафік і памяць',
 			'dialogs.keepTop.hint' => 'Можна адрабіць у любы час у канцы спісу.',
@@ -3884,12 +3892,12 @@ extension on TranslationsBe {
 			'errors.download.dns.title' => 'Адрас сервера не знойдзены',
 			'errors.download.dns.why' => 'Не ўдалося знайсці імя сервера.',
 			'errors.download.dns.tips.0' => 'Праверце спасылку на памылкі ў напісанні',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Ваша сетка можа блакаваць гэты адрас: паспрабуйце іншую сетку, напрыклад мабільны інтэрнэт замест Wi-Fi',
 			'errors.download.dns.tips.2' => 'Папрасіце ў вашага VPN-правайдара іншую спасылку',
 			'errors.download.certificate.title' => 'Сертыфікат сервера не выклікае даверу',
 			'errors.download.certificate.why' => 'Сертыфікат бяспекі сервера несапраўдны, або нешта ў вашай сетцы перахоплівае злучэнне.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Праверце, ці правільныя дата і час на прыладзе',
 			'errors.download.certificate.tips.1' => 'Паспрабуйце іншую сетку',
 			'errors.download.certificate.tips.2' => 'Звяжыцеся з вашым VPN-правайдарам',

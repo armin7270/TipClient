@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$tg extends Translations$dialogs$newVersion
 	@override String get openPage => 'Кушодани саҳифаи нашр';
 	@override String get tryAgain => 'Бори дигар кӯшиш кардан';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Навсозӣ боргирӣ шуд ва барои насб омода аст.';
+	@override String get install => 'Насб';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$tg extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$tg steps = Translations$dialogs$crashReport$steps$tg._(_root);
 	@override late final Translations$dialogs$crashReport$trace$tg trace = Translations$dialogs$crashReport$trace$tg._(_root);
 	@override String get send => 'Фиристодани ҳисобот';
+	@override String get encryptingLogs => 'Рамзгузории логҳо';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$tg extends Translations$dialogs$cra
 	@override String get attachHow => 'Файлро ба дарун кашед ё аз скрепка истифода баред';
 	@override String get dropInIssueHow => 'Файлро ба Additional Context кашед ё ба навори зери он қутти пахш кунед';
 	@override String get ready => 'Ҳисобот омода аст';
+	@override String get saveUnencryptedCopy => 'Нусхаи рамзнашударо нигоҳ доред';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsTg {
 			'dialogs.newVersion.openPage' => 'Кушодани саҳифаи нашр',
 			'dialogs.newVersion.tryAgain' => 'Бори дигар кӯшиш кардан',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Навсозӣ боргирӣ шуд ва барои насб омода аст.',
+			'dialogs.newVersion.install' => 'Насб',
 			'dialogs.confirmation.settings.import.msg' => 'Ин ҳамаи танзимотро бо қиматҳои воридшуда иваз мекунад. Идома медиҳед?',
 			'dialogs.confirmation.profile.delete.title' => 'Нест кардани профил',
 			'dialogs.confirmation.profile.delete.msg' => 'Ин профил нест карда шавад? Инро бозгардонида наметавонед.',
@@ -3692,6 +3698,7 @@ extension on TranslationsTg {
 			'dialogs.crashReport.steps.attachHow' => 'Файлро ба дарун кашед ё аз скрепка истифода баред',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Файлро ба Additional Context кашед ё ба навори зери он қутти пахш кунед',
 			'dialogs.crashReport.steps.ready' => 'Ҳисобот омода аст',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Нусхаи рамзнашударо нигоҳ доред',
 			'dialogs.crashReport.trace.offerTitle' => 'Мушкилро дар лаҳзааш дастгир кунед',
 			'dialogs.crashReport.trace.offerMsg' => 'Логҳои муфассалро фаъол кунед, мушкилро боз як бор такрор кунед, баъд фиристед. Ҳамин тавр сабабро хеле зудтар меёбем.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Логҳои муфассал ба муддати ${minutes} дақиқа фаъол мешаванд',
@@ -3713,6 +3720,7 @@ extension on TranslationsTg {
 			'dialogs.crashReport.trace.stop' => 'Қатъ кардан',
 			'dialogs.crashReport.trace.ended' => 'Логҳои муфассал ба охир расиданд. Ҳисоботро аз «Хабар додан дар бораи мушкил» фиристед.',
 			'dialogs.crashReport.send' => 'Фиристодани ҳисобот',
+			'dialogs.crashReport.encryptingLogs' => 'Рамзгузории логҳо',
 			'dialogs.keepTop.title' => 'Обунаи калон',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} прокси · кори ҳамаи онҳо батарея, трафик ва хотираро сарф мекунад',
 			'dialogs.keepTop.hint' => 'Ҳар вақт аз охири рӯйхат бозгардонед.',
@@ -3885,12 +3893,12 @@ extension on TranslationsTg {
 			'errors.download.dns.title' => 'Суроғаи сервер ёфт нашуд',
 			'errors.download.dns.why' => 'Номи сервер ёфт нашуд.',
 			'errors.download.dns.tips.0' => 'Истиноддро аз ҷиҳати хатогии имлоӣ санҷед',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Шояд шабакаи шумо ин суроғаро масдуд карда бошад: шабакаи дигарро санҷед, масалан, интернети мобилӣ ба ҷои Wi-Fi',
 			'errors.download.dns.tips.2' => 'Аз провайдери VPN-и худ истиноди дигар талаб кунед',
 			'errors.download.certificate.title' => 'Сертификати сервер боварӣ надорад',
 			'errors.download.certificate.why' => 'Сертификати амнияти сервер эътибор надорад ё чизе дар шабакаи шумо пайвастшавиро боздошта истодааст.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Санҷед, ки сана ва вақти дастгоҳи шумо дуруст аст',
 			'errors.download.certificate.tips.1' => 'Шабакаи дигарро санҷед',
 			'errors.download.certificate.tips.2' => 'Бо провайдери VPN-и худ тамос гиред',

@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$ky extends Translations$dialogs$newVersion
 	@override String get openPage => 'Чыгарылыш бетин ачуу';
 	@override String get tryAgain => 'Кайра аракет кылуу';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Жаңыртуу жүктөлдү жана орнотууга даяр.';
+	@override String get install => 'Орнотуу';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$ky extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$ky steps = Translations$dialogs$crashReport$steps$ky._(_root);
 	@override late final Translations$dialogs$crashReport$trace$ky trace = Translations$dialogs$crashReport$trace$ky._(_root);
 	@override String get send => 'Отчет жөнөтүү';
+	@override String get encryptingLogs => 'Логдор шифрленүүдө';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$ky extends Translations$dialogs$cra
 	@override String get attachHow => 'Файлды ичине сүйрөңүз же кыстыргычты колдонуңуз';
 	@override String get dropInIssueHow => 'Файлды Additional Context талаасына сүйрөңүз же ошол талаанын астындагы тилкени басыңыз';
 	@override String get ready => 'Отчет даяр';
+	@override String get saveUnencryptedCopy => 'Шифрленбеген көчүрмөнү сактоо';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsKy {
 			'dialogs.newVersion.openPage' => 'Чыгарылыш бетин ачуу',
 			'dialogs.newVersion.tryAgain' => 'Кайра аракет кылуу',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Жаңыртуу жүктөлдү жана орнотууга даяр.',
+			'dialogs.newVersion.install' => 'Орнотуу',
 			'dialogs.confirmation.settings.import.msg' => 'Бул бардык конфигурация жөндөөлөрүн импорттолгон маанилер менен алмаштырат. Улантасызбы?',
 			'dialogs.confirmation.profile.delete.title' => 'Профилди өчүрүү',
 			'dialogs.confirmation.profile.delete.msg' => 'Бул профиль өчүрүлсүнбү? Муну кайтаруу мүмкүн эмес.',
@@ -3692,6 +3698,7 @@ extension on TranslationsKy {
 			'dialogs.crashReport.steps.attachHow' => 'Файлды ичине сүйрөңүз же кыстыргычты колдонуңуз',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Файлды Additional Context талаасына сүйрөңүз же ошол талаанын астындагы тилкени басыңыз',
 			'dialogs.crashReport.steps.ready' => 'Отчет даяр',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Шифрленбеген көчүрмөнү сактоо',
 			'dialogs.crashReport.trace.offerTitle' => 'Көйгөйдү так ошол учурда кармаңыз',
 			'dialogs.crashReport.trace.offerMsg' => 'Толук логдорду күйгүзүп, көйгөйдү дагы бир жолу кайталап, анан жөнөтүңүз. Ошентип себебин бир топ тез табабыз.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Толук логдор ${minutes} мүнөткө күйөт',
@@ -3713,6 +3720,7 @@ extension on TranslationsKy {
 			'dialogs.crashReport.trace.stop' => 'Токтотуу',
 			'dialogs.crashReport.trace.ended' => 'Толук логдор бүттү. Отчетту «Көйгөй тууралуу билдирүү» аркылуу жөнөтүңүз.',
 			'dialogs.crashReport.send' => 'Отчет жөнөтүү',
+			'dialogs.crashReport.encryptingLogs' => 'Логдор шифрленүүдө',
 			'dialogs.keepTop.title' => 'Чоң жазылуу',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} прокси · баарын иштетүү батареяны, трафикти жана эс тутумду сарптайт',
 			'dialogs.keepTop.hint' => 'Каалаган убакта тизменин аягынан кайтарыңыз.',
@@ -3885,12 +3893,12 @@ extension on TranslationsKy {
 			'errors.download.dns.title' => 'Сервердин дареги табылган жок',
 			'errors.download.dns.why' => 'Сервердин аты табылган жок.',
 			'errors.download.dns.tips.0' => 'Шилтемеде ката бар-жогун текшериңиз',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Тармагыңыз бул даректи тосуп жаткан болушу мүмкүн: башка тармакты сынап көрүңүз, мисалы, Wi-Fi ордуна мобилдик интернетти',
 			'errors.download.dns.tips.2' => 'VPN провайдериңизден башка шилтеме сураңыз',
 			'errors.download.certificate.title' => 'Сервердин сертификатына ишеним жок',
 			'errors.download.certificate.why' => 'Сервердин коопсуздук сертификаты жараксыз же тармагыңыздагы бир нерсе байланышты кармап жатат.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Түзмөгүңүздөгү күн жана убакыт туура экенин текшериңиз',
 			'errors.download.certificate.tips.1' => 'Башка тармакты сынап көрүңүз',
 			'errors.download.certificate.tips.2' => 'VPN провайдериңиз менен байланышыңыз',

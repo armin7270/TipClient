@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$tk extends Translations$dialogs$newVersion
 	@override String get openPage => 'Çykaryş sahypasyny aç';
 	@override String get tryAgain => 'Gaýtadan synanyş';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Täzelenme ýüklendi we gurmaga taýýar.';
+	@override String get install => 'Gurnamak';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$tk extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$tk steps = Translations$dialogs$crashReport$steps$tk._(_root);
 	@override late final Translations$dialogs$crashReport$trace$tk trace = Translations$dialogs$crashReport$trace$tk._(_root);
 	@override String get send => 'Hasabaty iber';
+	@override String get encryptingLogs => 'Loglar şifrlenýär';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$tk extends Translations$dialogs$cra
 	@override String get attachHow => 'Faýly içine süýräň ýa-da ilgeç nyşanyny ulanyň';
 	@override String get dropInIssueHow => 'Faýly Additional Context meýdanyna süýräň ýa-da şol meýdanyň aşagyndaky zolaga basyň';
 	@override String get ready => 'Hasabat taýýar';
+	@override String get saveUnencryptedCopy => 'Şifrlenmedik nusgany sakla';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsTk {
 			'dialogs.newVersion.openPage' => 'Çykaryş sahypasyny aç',
 			'dialogs.newVersion.tryAgain' => 'Gaýtadan synanyş',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Täzelenme ýüklendi we gurmaga taýýar.',
+			'dialogs.newVersion.install' => 'Gurnamak',
 			'dialogs.confirmation.settings.import.msg' => 'Bu ähli konfigurasiýa sazlamalaryny import edilen bahalar bilen çalyşýar. Dowam edýärsiňizmi?',
 			'dialogs.confirmation.profile.delete.title' => 'Profili poz',
 			'dialogs.confirmation.profile.delete.msg' => 'Bu profil pozulsynmy? Muny yzyna alyp bolmaz.',
@@ -3692,6 +3698,7 @@ extension on TranslationsTk {
 			'dialogs.crashReport.steps.attachHow' => 'Faýly içine süýräň ýa-da ilgeç nyşanyny ulanyň',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Faýly Additional Context meýdanyna süýräň ýa-da şol meýdanyň aşagyndaky zolaga basyň',
 			'dialogs.crashReport.steps.ready' => 'Hasabat taýýar',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Şifrlenmedik nusgany sakla',
 			'dialogs.crashReport.trace.offerTitle' => 'Meseläni şol pursatda tutuň',
 			'dialogs.crashReport.trace.offerMsg' => 'Jikme-jik loglary açyň, meseläni ýene bir gezek gaýtalaň, soňra iberiň. Şeýdip sebäbini has çalt taparys.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Jikme-jik loglar ${minutes} minutlyk açylýar',
@@ -3713,6 +3720,7 @@ extension on TranslationsTk {
 			'dialogs.crashReport.trace.stop' => 'Togtat',
 			'dialogs.crashReport.trace.ended' => 'Jikme-jik loglar gutardy. Hasabaty “Mesele barada habar ber” arkaly iberiň.',
 			'dialogs.crashReport.send' => 'Hasabaty iber',
+			'dialogs.crashReport.encryptingLogs' => 'Loglar şifrlenýär',
 			'dialogs.keepTop.title' => 'Uly abunalyk',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proksi · hemmesini işletmek batareýa, trafik we ýat sarp edýär',
 			'dialogs.keepTop.hint' => 'Islendik wagt sanawyň ahyryndan yzyna alyp bilersiňiz.',
@@ -3885,12 +3893,12 @@ extension on TranslationsTk {
 			'errors.download.dns.title' => 'Serweriň salgysy tapylmady',
 			'errors.download.dns.why' => 'Serweriň ady tapylmady.',
 			'errors.download.dns.tips.0' => 'Baglanyşykda ýalňyşlyk bar-ýokdugyny barlaň',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Ulgamyňyz bu salgyny petiklän bolmagy mümkin: başga ulgam synap görüň, meselem, Wi-Fi ýerine mobil internet',
 			'errors.download.dns.tips.2' => 'VPNüpjünedijiňizden başga baglanyşyk soraň',
 			'errors.download.certificate.title' => 'Serweriň sertifikatyna ynanylmaýar',
 			'errors.download.certificate.why' => 'Serweriň howpsuzlyk sertifikaty ýaramsyz ýa-da ulgamyňyzdaky bir zat birikmäni saklaýar.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Enjamyňyzyň senesiniň we wagtynyň dogrudygyny barlaň',
 			'errors.download.certificate.tips.1' => 'Başga ulgam synap görüň',
 			'errors.download.certificate.tips.2' => 'VPNüpjünedijiňiz bilen habarlaşyň',

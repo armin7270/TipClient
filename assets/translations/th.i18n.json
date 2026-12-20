@@ -1443,7 +1443,8 @@
       "releaseFailed": {
         "title": "ไฟร์วอลล์ยังเปิดอยู่",
         "msg": "บริการ VPN ของ TipPro ไม่ตอบสนอง กฎไฟร์วอลล์จึงอาจยังบล็อกอินเทอร์เน็ตของคุณอยู่ TipPro จะพยายามต่อไปเมื่อบริการเริ่มทำงานอีกครั้ง หากต้องการลบตอนนี้ ให้เริ่ม TipPro ใหม่ในฐานะผู้ดูแลระบบ",
-        "ok": "ตกลง"
+        "ok": "ตกลง",
+        "retry": "ลองอีกครั้ง"
       }
     }
   },
@@ -1511,7 +1512,9 @@
       "failed": "ติดตั้งการอัปเดตไม่ได้",
       "openPage": "เปิดหน้ารุ่นที่เผยแพร่",
       "tryAgain": "ลองอีกครั้ง",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง",
+      "install": "ติดตั้ง"
     },
     "confirmation": {
       "settings": {
@@ -1824,7 +1827,8 @@
         "attachInChat": "แนบรายงานในแชตกับบอตแล้วส่ง",
         "attachHow": "ลากไฟล์เข้ามา หรือใช้ไอคอนคลิปหนีบกระดาษ",
         "dropInIssueHow": "ลากไฟล์ไปที่ Additional Context หรือแตะแถบใต้ช่องนั้น",
-        "ready": "รายงานพร้อมแล้ว"
+        "ready": "รายงานพร้อมแล้ว",
+        "saveUnencryptedCopy": "บันทึกสำเนาที่ไม่เข้ารหัส"
       },
       "trace": {
         "offerTitle": "จับปัญหาขณะที่เกิดขึ้น",
@@ -1847,7 +1851,10 @@
         "bannerMsg": "อธิบายสิ่งที่เกิดขึ้นแล้วกดดำเนินการต่อ",
         "stop": "หยุด",
         "ended": "การบันทึกโดยละเอียดสิ้นสุดแล้ว ส่งได้จากรายงานปัญหา"
-      }
+      },
+      "encryptingLogs": "กำลังเข้ารหัสบันทึก",
+      "sendTipPro": "ส่งให้ TipPro",
+      "sendTipProMsg": "แอปจะอัปโหลดรายงานเอง"
     },
     "keepTop": {
       "title": "การสมัครใช้งานขนาดใหญ่",

@@ -930,7 +930,9 @@
       "failed": "Täzelenmäni gurup bolmady.",
       "openPage": "Çykaryş sahypasyny aç",
       "tryAgain": "Gaýtadan synanyş",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Täzelenme ýüklendi we gurmaga taýýar.",
+      "install": "Gurnamak"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Hasabaty bot bilen çatda goşup iberiň",
         "attachHow": "Faýly içine süýräň ýa-da ilgeç nyşanyny ulanyň",
         "dropInIssueHow": "Faýly Additional Context meýdanyna süýräň ýa-da şol meýdanyň aşagyndaky zolaga basyň",
-        "ready": "Hasabat taýýar"
+        "ready": "Hasabat taýýar",
+        "saveUnencryptedCopy": "Şifrlenmedik nusgany sakla"
       },
       "trace": {
         "offerTitle": "Meseläni şol pursatda tutuň",
@@ -1166,7 +1169,10 @@
         "stop": "Togtat",
         "ended": "Jikme-jik loglar gutardy. Hasabaty “Mesele barada habar ber” arkaly iberiň."
       },
-      "send": "Hasabaty iber"
+      "send": "Hasabaty iber",
+      "encryptingLogs": "Loglar şifrlenýär",
+      "sendTipPro": "TipPro-a iber",
+      "sendTipProMsg": "Programma hasabaty özi ýükleýär"
     },
     "keepTop": {
       "title": "Uly abunalyk",

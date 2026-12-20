@@ -76,13 +76,17 @@ Future<void> _systemFollows(ProviderReader read) => read(
 ).core.killSwitchChanged(on: read(ConfigOptions.killSwitch), allowLan: read(ConfigOptions.killSwitchAllowLan));
 
 /// Removes the firewall rule, with the administrator prompt if the service does not answer; when
-/// even that fails, says how to remove it by hand. The reconciler keeps trying meanwhile.
+/// even that fails (the prompt cancelled, the service down), offers to try again until the user
+/// stops asking: the user never has to remove the rule by hand. The reconciler keeps trying meanwhile.
 Future<void> _releaseFirewall(ProviderReader read) async {
-  if (await read(killSwitchFirewallReleaseProvider)(elevate: true)) return;
-  final k = read(translationsProvider).requireValue.pages.killSwitch;
-  await read(
-    dialogNotifierProvider.notifier,
-  ).showConfirmation(title: k.releaseFailed.title, message: k.releaseFailed.msg, positiveBtnTxt: k.releaseFailed.ok);
+  final release = read(killSwitchFirewallReleaseProvider);
+  while (!await release(elevate: true)) {
+    final k = read(translationsProvider).requireValue.pages.killSwitch.releaseFailed;
+    final again = await read(
+      dialogNotifierProvider.notifier,
+    ).showConfirmation(title: k.title, message: k.msg, positiveBtnTxt: k.retry);
+    if (!again) return;
+  }
 }
 
 /// The kill switch in the quick settings, a row like extra security and the unblocker above it: a
@@ -123,7 +127,15 @@ class KillSwitchQuickRow extends HookConsumerWidget {
       children: [
         if (divider) const Divider(height: 2, thickness: 2),
         ListTile(
-          leading: KillSwitchIcon(on: on),
+          // the same 22 px slot as the chain rows above, so the titles line up; the disc may spill out of it
+          leading: SizedBox.square(
+            dimension: 22,
+            child: OverflowBox(
+              maxWidth: 36,
+              maxHeight: 36,
+              child: KillSwitchIcon(on: on, size: 20),
+            ),
+          ),
           title: Text(k.title),
           subtitle: SlidingText(
             on ? tips[tip.value % tips.length] : k.subtitle,
@@ -146,15 +158,36 @@ class KillSwitchQuickRow extends HookConsumerWidget {
 /// An open shield, grey, while off; on, it closes with a check, in the kill switch's colour on a
 /// soft disc of it.
 class KillSwitchIcon extends StatelessWidget {
-  const KillSwitchIcon({super.key, required this.on, this.size = 24});
+  const KillSwitchIcon({super.key, required this.on, this.size = 24, this.disc = true});
   final bool on;
   final double size;
+
+  /// Whether a rose disc (1.5x the glyph) is drawn around the glyph while on. A list row leaves it
+  /// out: there the glyph must look as big as the other rows' icons, and its colour shows it is on.
+  final bool disc;
 
   static const _duration = Duration(milliseconds: 320);
 
   @override
   Widget build(BuildContext context) {
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final glyph = AnimatedSwitcher(
+      duration: _duration,
+      switchInCurve: Curves.easeOutBack,
+      switchOutCurve: Curves.easeInCubic,
+      transitionBuilder: (child, animation) => ScaleTransition(
+        scale: Tween(begin: .6, end: 1.0).animate(animation),
+        child: FadeTransition(opacity: animation, child: child),
+      ),
+      child: Icon(
+        // a globe cut off, not a shield: the shield is extra security's; the power button is connect
+        Icons.public_off_rounded,
+        key: ValueKey(on),
+        size: size,
+        color: on ? killSwitchColor : muted,
+      ),
+    );
+    if (!disc) return SizedBox.square(dimension: size, child: glyph);
     return AnimatedContainer(
       duration: _duration,
       curve: Curves.easeOutCubic,
@@ -164,22 +197,7 @@ class KillSwitchIcon extends StatelessWidget {
         shape: BoxShape.circle,
         color: on ? killSwitchColor.withValues(alpha: .16) : Colors.transparent,
       ),
-      child: AnimatedSwitcher(
-        duration: _duration,
-        switchInCurve: Curves.easeOutBack,
-        switchOutCurve: Curves.easeInCubic,
-        transitionBuilder: (child, animation) => ScaleTransition(
-          scale: Tween(begin: .6, end: 1.0).animate(animation),
-          child: FadeTransition(opacity: animation, child: child),
-        ),
-        child: Icon(
-          // a globe cut off, not a shield: the shield is extra security's; the power button is connect
-          Icons.public_off_rounded,
-          key: ValueKey(on),
-          size: size,
-          color: on ? killSwitchColor : muted,
-        ),
-      ),
+      child: glyph,
     );
   }
 }

@@ -1,7 +1,7 @@
 name: hiddify
 description: Cross Platform Multi Protocol Proxy Frontend.
 publish_to: "none"
-version: 1.0.22+10022
+version: 1.0.23+10023
 
 environment:
   sdk: ^3.10.4
@@ -9,7 +9,7 @@ environment:
   # This SDK version is strictly required and must not be removed.
   # It is parsed/grep-ed by Makefile and Dockerfile to configure the build environment.
   # Ensure this matches the target Flutter version.
-  flutter: ^3.50.1
+  flutter: ^3.50.3
   
 dependencies:
   flutter:
@@ -182,6 +182,14 @@ flutter:
     - assets/images/tray_icon_dark.png
     - assets/images/tray_icon_connected.ico
     - assets/images/tray_icon_connected.png
+    - assets/images/tray_icon_connected_vpn.ico
+    - assets/images/tray_icon_connected_vpn.png
+    - assets/images/tray_icon_connected_proxy.ico
+    - assets/images/tray_icon_connected_proxy.png
+    - assets/images/tray_icon_connected_system_proxy.ico
+    - assets/images/tray_icon_connected_system_proxy.png
+    - assets/images/tray_icon_connected_router.ico
+    - assets/images/tray_icon_connected_router.png
     - assets/images/tray_icon_connected_light.png
     - assets/images/tray_icon_connected_dark.png
     - assets/images/tray_icon_disconnected.ico

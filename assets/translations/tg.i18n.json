@@ -930,7 +930,9 @@
       "failed": "Навсозиро насб кардан муваффақ нашуд.",
       "openPage": "Кушодани саҳифаи нашр",
       "tryAgain": "Бори дигар кӯшиш кардан",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Навсозӣ боргирӣ шуд ва барои насб омода аст.",
+      "install": "Насб"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Ҳисоботро дар чати бот замима карда, фиристед",
         "attachHow": "Файлро ба дарун кашед ё аз скрепка истифода баред",
         "dropInIssueHow": "Файлро ба Additional Context кашед ё ба навори зери он қутти пахш кунед",
-        "ready": "Ҳисобот омода аст"
+        "ready": "Ҳисобот омода аст",
+        "saveUnencryptedCopy": "Нусхаи рамзнашударо нигоҳ доред"
       },
       "trace": {
         "offerTitle": "Мушкилро дар лаҳзааш дастгир кунед",
@@ -1166,7 +1169,10 @@
         "stop": "Қатъ кардан",
         "ended": "Логҳои муфассал ба охир расиданд. Ҳисоботро аз «Хабар додан дар бораи мушкил» фиристед."
       },
-      "send": "Фиристодани ҳисобот"
+      "send": "Фиристодани ҳисобот",
+      "encryptingLogs": "Рамзгузории логҳо",
+      "sendTipPro": "Ба TipPro фиристодан",
+      "sendTipProMsg": "Барнома ҳисоботро худаш бор мекунад"
     },
     "keepTop": {
       "title": "Обунаи калон",

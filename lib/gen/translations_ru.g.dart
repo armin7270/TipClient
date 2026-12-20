@@ -159,6 +159,7 @@ class Translations$pages$ru extends Translations$pages$en {
 	@override late final Translations$pages$leakTest$ru leakTest = Translations$pages$leakTest$ru._(_root);
 	@override late final Translations$pages$connections$ru connections = Translations$pages$connections$ru._(_root);
 	@override late final Translations$pages$killSwitch$ru killSwitch = Translations$pages$killSwitch$ru._(_root);
+	@override late final Translations$pages$filternet$ru filternet = Translations$pages$filternet$ru._(_root);
 }
 
 // Path: components
@@ -245,6 +246,8 @@ class Translations$connection$ru extends Translations$connection$en {
 	@override String get reconnect => 'Переподключить';
 	@override String get reconnectMsg => 'Переподключение для применения изменений…';
 	@override late final Translations$connection$health$ru health = Translations$connection$health$ru._(_root);
+	@override String get linkConnectAsk => 'Ссылка просит TipPro подключиться. Подключиться?';
+	@override String get linkDisconnectAsk => 'Ссылка просит TipPro отключиться. Отключиться?';
 }
 
 // Path: errors
@@ -314,6 +317,7 @@ class Translations$pages$home$ru extends Translations$pages$home$en {
 	@override String get quickSettingsEdit => 'Выберите настройки для этой панели';
 	@override String get quickSettingsCustomize => 'Настроить';
 	@override String get quickSettingsEditDone => 'Готово';
+	@override String get tapProfileToSwitch => 'Нажмите на профиль, чтобы переключить профили';
 }
 
 // Path: pages.homeWidget
@@ -366,6 +370,8 @@ class Translations$pages$proxies$ru extends Translations$pages$proxies$en {
 	@override late final Translations$pages$proxies$single$ru single = Translations$pages$proxies$single$ru._(_root);
 	@override late final Translations$pages$proxies$insecure$ru insecure = Translations$pages$proxies$insecure$ru._(_root);
 	@override late final Translations$pages$proxies$serverUpgrade$ru serverUpgrade = Translations$pages$proxies$serverUpgrade$ru._(_root);
+	@override late final Translations$pages$proxies$filter$ru filter = Translations$pages$proxies$filter$ru._(_root);
+	@override String get testFailed => 'Не удалось проверить прокси. Попробуйте ещё раз.';
 }
 
 // Path: pages.profiles
@@ -411,6 +417,7 @@ class Translations$pages$profileDetails$ru extends Translations$pages$profileDet
 	@override String get title => 'Профиль';
 	@override String get lastUpdate => 'Последнее обновление';
 	@override late final Translations$pages$profileDetails$form$ru form = Translations$pages$profileDetails$form$ru._(_root);
+	@override late final Translations$pages$profileDetails$filter$ru filter = Translations$pages$profileDetails$filter$ru._(_root);
 }
 
 // Path: pages.configEditor
@@ -542,6 +549,8 @@ class Translations$pages$about$ru extends Translations$pages$about$en {
 	@override String get privacyPolicy => 'Политика конфиденциальности';
 	@override String get reportProblem => 'Сообщить о проблеме';
 	@override String get reportProblemMsg => 'Отправить разработчикам логи и состояние приложения';
+	@override String get appCommit => 'Сборка приложения';
+	@override String get coreVersion => 'Ядро';
 }
 
 // Path: pages.settings
@@ -563,6 +572,7 @@ class Translations$pages$settings$ru extends Translations$pages$settings$en {
 	@override late final Translations$pages$settings$inbound$ru inbound = Translations$pages$settings$inbound$ru._(_root);
 	@override late final Translations$pages$settings$tlsTricks$ru tlsTricks = Translations$pages$settings$tlsTricks$ru._(_root);
 	@override late final Translations$pages$settings$chain$ru chain = Translations$pages$settings$chain$ru._(_root);
+	@override late final Translations$pages$settings$advanced$ru advanced = Translations$pages$settings$advanced$ru._(_root);
 }
 
 // Path: pages.networkCheck
@@ -635,6 +645,9 @@ class Translations$pages$connections$ru extends Translations$pages$connections$e
 	@override String get showPrograms => 'Показывать имена программ';
 	@override String get showProgramsMsg => 'Запрашивает у системы, какая программа открыла каждое соединение. Немного больше нагрузки на процессор и переподключение.';
 	@override late final Translations$pages$connections$routeTest$ru routeTest = Translations$pages$connections$routeTest$ru._(_root);
+	@override String noMatch({required Object query}) => 'Нет соединения с ${query}. Проверьте, куда бы оно пошло:';
+	@override String get testRoute => 'Проверить маршрут';
+	@override String routeOf({required Object query}) => 'Маршрут для ${query}';
 }
 
 // Path: pages.killSwitch
@@ -682,6 +695,34 @@ class Translations$pages$killSwitch$ru extends Translations$pages$killSwitch$en 
 	@override String get bySystem => 'Поддерживается системой';
 	@override String get bySystemSubtitle => 'VPN от Apple направляет весь трафик в туннель и блокирует его, пока туннель не работает. Правило брандмауэра и права администратора не нужны.';
 	@override late final Translations$pages$killSwitch$releaseFailed$ru releaseFailed = Translations$pages$killSwitch$releaseFailed$ru._(_root);
+	@override String get tipCustomRouting => 'Режим VPN, строгие маршруты, Ваши правила маршрутизации';
+}
+
+// Path: pages.filternet
+class Translations$pages$filternet$ru extends Translations$pages$filternet$en {
+	Translations$pages$filternet$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Анализ FilterNet';
+	@override String get entrySubtitle => 'Отчёт о Вашем интернете и блокировках — сохраните или приложите к жалобе';
+	@override String get intro => 'Проверяет Ваш интернет с этого устройства без VPN и составляет отчёт: его можно открыть в браузере, сохранить в PDF или отправить с жалобой. Занимает минуту-две и скачивает несколько тестовых файлов для замера скорости.';
+	@override String get checks => 'Проверяет DNS (и подмену ответов), DoH, TLS, QUIC и DoQ, блокировки по имени сайта (SNI), доступность Fastly и облачных сервисов, а также сравнивает скорость до серверов в Вашей стране и за рубежом. По результатам отличает проблемы с антенной, модемом или Wi-Fi от фильтрации интернет-провайдера и подсказывает, что может обойти блокировки.';
+	@override String get privacy => 'Ваш IP-адрес скрыт в отчёте. Ничего никуда не отправляется: отчёт остаётся на этом устройстве, пока Вы сами им не поделитесь.';
+	@override String get credit => 'На базе FilterNet';
+	@override String get creditSubtitle => 'Автор — Aiden Azad (V7lthronyx), открытый код под лицензией MIT. Нажмите, чтобы открыть проект.';
+	@override String get disconnectFirst => 'Сначала отключите VPN: пока он включён, проверки идут через него и ничего не говорят о Вашем интернете.';
+	@override String get start => 'Анализировать';
+	@override String get again => 'Анализировать снова';
+	@override String get stop => 'Остановить';
+	@override String running({required Object percent}) => 'Анализ: ${percent}%';
+	@override late final Translations$pages$filternet$stages$ru stages = Translations$pages$filternet$stages$ru._(_root);
+	@override String get done => 'Отчёт готов.';
+	@override String get open => 'Открыть отчёт';
+	@override String get save => 'Сохранить';
+	@override String failed({required Object error}) => 'Анализ не завершён: ${error}';
+	@override String get noReport => 'ядро завершилось без отчёта';
 }
 
 // Path: components.stats
@@ -815,6 +856,8 @@ class Translations$dialogs$newVersion$ru extends Translations$dialogs$newVersion
 	@override String get openPage => 'Открыть страницу релиза';
 	@override String get tryAgain => 'Повторить';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Обновление загружено и готово к установке.';
+	@override String get install => 'Установить';
 }
 
 // Path: dialogs.confirmation
@@ -1015,6 +1058,7 @@ class Translations$dialogs$crashReport$ru extends Translations$dialogs$crashRepo
 	@override String get chooseHow => 'Как Вы хотите отправить его?';
 	@override late final Translations$dialogs$crashReport$steps$ru steps = Translations$dialogs$crashReport$steps$ru._(_root);
 	@override late final Translations$dialogs$crashReport$trace$ru trace = Translations$dialogs$crashReport$trace$ru._(_root);
+	@override String get encryptingLogs => 'Шифруем логи';
 }
 
 // Path: dialogs.keepTop
@@ -1253,6 +1297,7 @@ class Translations$errors$download$ru extends Translations$errors$download$en {
 	@override late final Translations$errors$download$refused$ru refused = Translations$errors$download$refused$ru._(_root);
 	@override late final Translations$errors$download$timeout$ru timeout = Translations$errors$download$timeout$ru._(_root);
 	@override late final Translations$errors$download$unknown$ru unknown = Translations$errors$download$unknown$ru._(_root);
+	@override late final Translations$errors$download$authRequired$ru authRequired = Translations$errors$download$authRequired$ru._(_root);
 }
 
 // Path: errors.connectivity
@@ -1479,6 +1524,7 @@ class Translations$pages$proxies$flag$ru extends Translations$pages$proxies$flag
 	@override String get both => 'Сервер и выход';
 	@override String get server => 'Страна сервера';
 	@override String get exit => 'Страна выхода';
+	@override String get bubble => 'Выход, сервер в пузыре';
 }
 
 // Path: pages.proxies.keepTop
@@ -1622,6 +1668,22 @@ class Translations$pages$proxies$serverUpgrade$ru extends Translations$pages$pro
 	@override String get profile => 'Сервер этого профиля требует обновления';
 }
 
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$ru extends Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Фильтр прокси';
+	@override String get subtitle => 'Работают только подходящие прокси. Более медленные приостанавливаются.';
+	@override String get maxPing => 'Максимальный пинг (мс)';
+	@override String get protocol => 'Протокол';
+	@override String get any => 'Любой';
+	@override String get clear => 'Сбросить';
+	@override String get noMatch => 'Ни один прокси не соответствует фильтру';
+}
+
 // Path: pages.profiles.fromPhone
 class Translations$pages$profiles$fromPhone$ru extends Translations$pages$profiles$fromPhone$en {
 	Translations$pages$profiles$fromPhone$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -1731,6 +1793,7 @@ class Translations$pages$profiles$credentials$ru extends Translations$pages$prof
 	@override String get trust => 'Доверять';
 	@override String get saved => 'Сохранено, переподключение';
 	@override String get saveFailed => 'Не удалось сохранить в профиле';
+	@override String get sstpTitle => 'Вход на сервер SSTP';
 }
 
 // Path: pages.profiles.protection
@@ -1861,6 +1924,28 @@ class Translations$pages$profileDetails$form$ru extends Translations$pages$profi
 	@override String get adminPreferencePreferAdmin => 'Всегда с правами администратора';
 	@override String get adminPreferencePreferNoAdmin => 'Всегда продолжать без прав администратора';
 	@override String get adminPreferenceReset => 'Спрашивать каждый раз о правах администратора';
+}
+
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$ru extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Фильтр';
+	@override String get subtitle => 'Применяется после каждого обновления подписки';
+	@override String get keepNames => 'Только совпадающие имена';
+	@override String get dropNames => 'Убрать совпадающие имена';
+	@override String get namesHint => 'По одному в строке: текст или регулярное выражение';
+	@override String get protocols => 'Протоколы';
+	@override String get countries => 'Страны (по флагу в имени)';
+	@override String get onlyThese => 'Только эти';
+	@override String get removeThese => 'Убрать эти';
+	@override String get dropInsecure => 'Убрать небезопасные прокси';
+	@override String get dropDuplicates => 'Убрать дубликаты';
+	@override String get dropDuplicatesHint => 'Тот же прокси под другим именем';
+	@override String get noneLeft => 'Если фильтр не оставит ни одного прокси, используются все.';
 }
 
 // Path: pages.configEditor.category
@@ -2072,6 +2157,8 @@ class Translations$pages$settings$autoSelect$ru extends Translations$pages$setti
 	@override String get manualNote => 'Сервер, выбранный вручную на странице прокси, сохраняется, пока Вы снова не выберете цель здесь.';
 	@override String get balanceGroup => 'Авто';
 	@override String get spreadNow => 'несколько серверов';
+	@override String get speed => 'Самая высокая скорость';
+	@override String get speedDescription => 'Выбирает сервер с самой быстрой загрузкой, а не с самым низким пингом: после каждой проверки самые быстрые серверы по очереди скачивают от 512 КБ. Расходует больше трафика.';
 }
 
 // Path: pages.settings.routing
@@ -2100,6 +2187,9 @@ class Translations$pages$settings$routing$ru extends Translations$pages$settings
 	@override String get blockQuic => 'Блокировать QUIC';
 	@override String get blockQuicHelp => 'QUIC (HTTP/3) работает поверх UDP. Когда соединение с сервером идёт по TCP (XHTTP, WebSocket, gRPC), QUIC внутри него медленный, и приложения ждут, прежде чем перейти на TCP.\n\nБлокировка отклоняет QUIC сразу, и приложения сразу используют TCP. Для трафика напрямую QUIC сохраняется.';
 	@override String get blockQuicHint => 'Приложения сразу используют TCP; подписка может отключить это для своих серверов';
+	@override String get unownedTun => 'Соединения без приложения';
+	@override String get unownedTunHelp => 'Приложение, исключённое из VPN, может намеренно привязать соединение к сети VPN. Тогда Android не сообщает, какое приложение его открыло, и соединение идёт через Ваш сервер, раскрывая приложению адрес сервера.\n\n«Блок.» отклоняет такие соединения, «Обход» отправляет их напрямую, без прокси. Только для Android 10+; трафик перестал работать — отключите.';
+	@override late final Translations$pages$settings$routing$unownedTunModes$ru unownedTunModes = Translations$pages$settings$routing$unownedTunModes$ru._(_root);
 }
 
 // Path: pages.settings.dns
@@ -2204,6 +2294,17 @@ class Translations$pages$settings$chain$ru extends Translations$pages$settings$c
 	@override late final Translations$pages$settings$chain$warp$ru warp = Translations$pages$settings$chain$warp$ru._(_root);
 	@override late final Translations$pages$settings$chain$psiphon$ru psiphon = Translations$pages$settings$chain$psiphon$ru._(_root);
 	@override late final Translations$pages$settings$chain$profile$ru profile = Translations$pages$settings$chain$profile$ru._(_root);
+}
+
+// Path: pages.settings.advanced
+class Translations$pages$settings$advanced$ru extends Translations$pages$settings$advanced$en {
+	Translations$pages$settings$advanced$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Дополнительно';
+	@override String get subtitle => 'Инструменты для анализа Вашей сети';
 }
 
 // Path: pages.networkCheck.checks
@@ -2612,6 +2713,20 @@ class Translations$pages$killSwitch$releaseFailed$ru extends Translations$pages$
 	@override String get title => 'Брандмауэр всё ещё включён';
 	@override String get msg => 'VPN-служба TipPro не ответила, поэтому её правило брандмауэра может всё ещё блокировать Ваш интернет. TipPro повторит попытку, когда служба снова запустится. Чтобы удалить правило сейчас, перезапустите TipPro от имени администратора.';
 	@override String get ok => 'OK';
+	@override String get retry => 'Повторить';
+}
+
+// Path: pages.filternet.stages
+class Translations$pages$filternet$stages$ru extends Translations$pages$filternet$stages$en {
+	Translations$pages$filternet$stages$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get region => 'Подготовка';
+	@override String get probes => 'Проверка DNS, TLS, QUIC и заблокированных сайтов';
+	@override String get speedtest => 'Сравнение внутренней и международной скорости';
+	@override String get analyze => 'Составление отчёта';
 }
 
 // Path: components.subscriptionInfo.updatedShort
@@ -2953,6 +3068,7 @@ class Translations$dialogs$crashReport$steps$ru extends Translations$dialogs$cra
 	@override String get attachHow => 'Перетащите файл или используйте скрепку';
 	@override String get dropInIssueHow => 'Перетащите файл в «Additional Context» или нажмите на полосу под этим полем';
 	@override String get ready => 'Отчёт готов';
+	@override String get saveUnencryptedCopy => 'Сохранить незашифрованную копию';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3246,6 +3362,21 @@ class Translations$errors$download$unknown$ru extends Translations$errors$downlo
 	];
 }
 
+// Path: errors.download.authRequired
+class Translations$errors$download$authRequired$ru extends Translations$errors$download$authRequired$en {
+	Translations$errors$download$authRequired$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Для этой ссылки нужны имя пользователя и пароль';
+	@override String get why => 'Сервер этой подписки просит войти в систему.';
+	@override List<String> get tips => [
+		'Добавьте ссылку снова и введите имя пользователя и пароль, которые дал Вам VPN-провайдер',
+		'Если их нет, свяжитесь с VPN-провайдером',
+	];
+}
+
 // Path: common.msg.export.clipboard
 class Translations$common$msg$export$clipboard$ru extends Translations$common$msg$export$clipboard$en {
 	Translations$common$msg$export$clipboard$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3419,6 +3550,7 @@ class Translations$pages$profiles$msg$add$ru extends Translations$pages$profiles
 
 	// Translations
 	@override String get failure => 'Не удалось добавить профиль';
+	@override String filesPartial({required Object added, required Object failed, required Object names}) => 'Добавлено: ${added}\nНе удалось: ${failed}: ${names}';
 }
 
 // Path: pages.profiles.msg.update
@@ -3645,6 +3777,21 @@ class Translations$pages$settings$routing$ipv6Modes$ru extends Translations$page
 	@override String get preferIpv6Description => 'Сначала IPv6, только через прокси, для которого проверена его поддержка.';
 }
 
+// Path: pages.settings.routing.unownedTunModes
+class Translations$pages$settings$routing$unownedTunModes$ru extends Translations$pages$settings$routing$unownedTunModes$en {
+	Translations$pages$settings$routing$unownedTunModes$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get off => 'Выкл.';
+	@override String get block => 'Блок.';
+	@override String get bypass => 'Обход';
+	@override String get offDescription => 'Следовать обычным правилам.';
+	@override String get blockDescription => 'Отклонять соединения без приложения.';
+	@override String get bypassDescription => 'Отправлять соединения без приложения напрямую, без прокси.';
+}
+
 // Path: pages.settings.dns.domainStrategy
 class Translations$pages$settings$dns$domainStrategy$ru extends Translations$pages$settings$dns$domainStrategy$en {
 	Translations$pages$settings$dns$domainStrategy$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3748,6 +3895,10 @@ class Translations$pages$settings$tlsTricks$spoof$ru extends Translations$pages$
 	@override String get needsAdmin => 'Нужны права администратора (root). TipPro запросит их при подключении, если Вы не выбрали работу без них; иначе подмена SNI останется выключенной.';
 	@override String get needsRoot => 'Нужны права root, которых у TipPro нет на этом устройстве: подмена SNI остаётся выключенной.';
 	@override String get needsVpnMode => 'Нужны права root, которые есть у TipPro только в режиме VPN: в режиме прокси подмена SNI остаётся выключенной.';
+	@override String get ttl => 'TTL подмены SNI';
+	@override String get ttlDefault => 'По умолчанию (8)';
+	@override String get fakeTtlInfo => 'fake-ttl не требует прав root: поддельный пакет отправляется с малым TTL, чтобы не дойти до сервера. Задайте TTL меньше числа переходов до сервера; если соединения не работают, уменьшите его.';
+	@override String get useFakeTtl => 'Выберите метод fake-ttl: он работает без прав root. Остальные методы требуют root, поэтому с ними подмена SNI выключена.';
 }
 
 // Path: pages.settings.chain.quick
@@ -3813,6 +3964,8 @@ class Translations$pages$settings$chain$psiphon$ru extends Translations$pages$se
 	@override String get beastMode => 'Режим зверя';
 	@override String get beastModeMsg => 'Интенсивный поиск с самого начала: все протоколы и больше серверов одновременно. Расходует больше батареи и трафика.';
 	@override late final Translations$pages$settings$chain$psiphon$regions$ru regions = Translations$pages$settings$chain$psiphon$regions$ru._(_root);
+	@override String get keepServer => 'Сохранять выходной IP Psiphon';
+	@override String get keepServerMsg => 'При переподключении дольше ждать прежний сервер Psiphon, чтобы выходной IP не менялся. Действует и для Psiphon из Вашей подписки. Переподключение медленнее, если тот сервер больше не работает.';
 }
 
 // Path: pages.settings.chain.profile
@@ -4872,6 +5025,7 @@ extension on TranslationsRu {
 			'pages.home.quickSettingsEdit' => 'Выберите настройки для этой панели',
 			'pages.home.quickSettingsCustomize' => 'Настроить',
 			'pages.home.quickSettingsEditDone' => 'Готово',
+			'pages.home.tapProfileToSwitch' => 'Нажмите на профиль, чтобы переключить профили',
 			'pages.homeWidget.openApp' => 'Открыть TipPro',
 			'pages.homeWidget.tapAgainToStop' => 'Нажмите ещё раз, чтобы остановить',
 			'pages.homeWidget.actions.connect' => 'Подключиться',
@@ -4950,6 +5104,7 @@ extension on TranslationsRu {
 			'pages.proxies.flag.both' => 'Сервер и выход',
 			'pages.proxies.flag.server' => 'Страна сервера',
 			'pages.proxies.flag.exit' => 'Страна выхода',
+			'pages.proxies.flag.bubble' => 'Выход, сервер в пузыре',
 			'pages.proxies.keepTop.picking' => ({required Object keep, required Object count}) => 'Поиск ${keep} самых быстрых из ${count}…',
 			'pages.proxies.keepTop.pickingBody' => 'Все прокси проверяются один раз, потом активны только самые быстрые.',
 			'pages.proxies.keepTop.thenFastest' => ({required Object keep, required Object where}) => 'После теста продолжат работать только ${keep} самых быстрых${where}.',
@@ -5037,6 +5192,14 @@ extension on TranslationsRu {
 			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'Этот сервер использует режим совместимости (${id}), который будет удалён ${date}.',
 			'pages.proxies.serverUpgrade.advice' => 'Если это Ваш сервер, обновите ядро Xray до последней версии (в 3x-ui, Marzban или своей панели). Если нет — отправьте это сообщение провайдеру.',
 			'pages.proxies.serverUpgrade.profile' => 'Сервер этого профиля требует обновления',
+			'pages.proxies.filter.title' => 'Фильтр прокси',
+			'pages.proxies.filter.subtitle' => 'Работают только подходящие прокси. Более медленные приостанавливаются.',
+			'pages.proxies.filter.maxPing' => 'Максимальный пинг (мс)',
+			'pages.proxies.filter.protocol' => 'Протокол',
+			'pages.proxies.filter.any' => 'Любой',
+			'pages.proxies.filter.clear' => 'Сбросить',
+			'pages.proxies.filter.noMatch' => 'Ни один прокси не соответствует фильтру',
+			'pages.proxies.testFailed' => 'Не удалось проверить прокси. Попробуйте ещё раз.',
 			'pages.profiles.title' => 'Профили',
 			'pages.profiles.add' => 'Добавить профиль',
 			'pages.profiles.fromPhone.title' => 'Добавить с телефона',
@@ -5130,6 +5293,7 @@ extension on TranslationsRu {
 			'pages.profiles.credentials.trust' => 'Доверять',
 			'pages.profiles.credentials.saved' => 'Сохранено, переподключение',
 			'pages.profiles.credentials.saveFailed' => 'Не удалось сохранить в профиле',
+			'pages.profiles.credentials.sstpTitle' => 'Вход на сервер SSTP',
 			'pages.profiles.protection.fullMsg' => 'Профиль зашифрован провайдером. Подключаться можно, но конфигурацию нельзя посмотреть, изменить или отправить.',
 			'pages.profiles.protection.fieldsMsg' => 'Серверы, адреса и секреты профиля зашифрованы. Остальные настройки можно менять.',
 			'pages.profiles.protection.cannotUnderstand' => 'Не удалось распознать ссылку. Если содержимое зашифровано, введите пароль.',
@@ -5236,6 +5400,7 @@ extension on TranslationsRu {
 			'pages.profiles.msg.save.success' => 'Профиль сохранён',
 			'pages.profiles.msg.invalidUrl' => 'Неверный URL',
 			'pages.profiles.msg.add.failure' => 'Не удалось добавить профиль',
+			'pages.profiles.msg.add.filesPartial' => ({required Object added, required Object failed, required Object names}) => 'Добавлено: ${added}\nНе удалось: ${failed}: ${names}',
 			'pages.profiles.msg.update.success' => 'Профиль обновлён',
 			'pages.profiles.msg.update.failure' => 'Не удалось обновить профиль',
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => 'Не удалось обновить «${name}»',
@@ -5290,6 +5455,21 @@ extension on TranslationsRu {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Всегда с правами администратора',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Всегда продолжать без прав администратора',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Спрашивать каждый раз о правах администратора',
+			'pages.profileDetails.filter.title' => 'Фильтр',
+			'pages.profileDetails.filter.subtitle' => 'Применяется после каждого обновления подписки',
+			'pages.profileDetails.filter.keepNames' => 'Только совпадающие имена',
+			_ => null,
+		} ?? switch (path) {
+			'pages.profileDetails.filter.dropNames' => 'Убрать совпадающие имена',
+			'pages.profileDetails.filter.namesHint' => 'По одному в строке: текст или регулярное выражение',
+			'pages.profileDetails.filter.protocols' => 'Протоколы',
+			'pages.profileDetails.filter.countries' => 'Страны (по флагу в имени)',
+			'pages.profileDetails.filter.onlyThese' => 'Только эти',
+			'pages.profileDetails.filter.removeThese' => 'Убрать эти',
+			'pages.profileDetails.filter.dropInsecure' => 'Убрать небезопасные прокси',
+			'pages.profileDetails.filter.dropDuplicates' => 'Убрать дубликаты',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'Тот же прокси под другим именем',
+			'pages.profileDetails.filter.noneLeft' => 'Если фильтр не оставит ни одного прокси, используются все.',
 			'pages.configEditor.proxies' => 'Прокси',
 			'pages.configEditor.endpoints' => 'Конечные точки',
 			'pages.configEditor.addProxy' => 'Добавить прокси',
@@ -5305,8 +5485,6 @@ extension on TranslationsRu {
 			'pages.configEditor.invalidJson' => ({required Object error}) => 'Неверный JSON: ${error}',
 			'pages.configEditor.notAnObject' => 'Конфигурация должна быть JSON-объектом.',
 			'pages.configEditor.unparsable' => 'Эта конфигурация не является JSON, поэтому показана как текст.',
-			_ => null,
-		} ?? switch (path) {
 			'pages.configEditor.learnMore' => 'Подробнее',
 			'pages.configEditor.docs' => 'Документация',
 			'pages.configEditor.newItem' => ({required Object protocol}) => 'Новый ${protocol}',
@@ -5435,6 +5613,8 @@ extension on TranslationsRu {
 			'pages.about.privacyPolicy' => 'Политика конфиденциальности',
 			'pages.about.reportProblem' => 'Сообщить о проблеме',
 			'pages.about.reportProblemMsg' => 'Отправить разработчикам логи и состояние приложения',
+			'pages.about.appCommit' => 'Сборка приложения',
+			'pages.about.coreVersion' => 'Ядро',
 			'pages.settings.title' => 'Настройки',
 			'pages.settings.resetTunnel' => 'Сбросить профиль VPN',
 			'pages.settings.hotkeys.title' => 'Сочетания клавиш',
@@ -5529,6 +5709,8 @@ extension on TranslationsRu {
 			'pages.settings.autoSelect.manualNote' => 'Сервер, выбранный вручную на странице прокси, сохраняется, пока Вы снова не выберете цель здесь.',
 			'pages.settings.autoSelect.balanceGroup' => 'Авто',
 			'pages.settings.autoSelect.spreadNow' => 'несколько серверов',
+			'pages.settings.autoSelect.speed' => 'Самая высокая скорость',
+			'pages.settings.autoSelect.speedDescription' => 'Выбирает сервер с самой быстрой загрузкой, а не с самым низким пингом: после каждой проверки самые быстрые серверы по очереди скачивают от 512 КБ. Расходует больше трафика.',
 			'pages.settings.routing.title' => 'Маршрутизация',
 			'pages.settings.routing.routeRule.add' => 'Добавить правило',
 			'pages.settings.routing.routeRule.delete' => 'Удалить правило',
@@ -5678,6 +5860,14 @@ extension on TranslationsRu {
 			'pages.settings.routing.blockQuic' => 'Блокировать QUIC',
 			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) работает поверх UDP. Когда соединение с сервером идёт по TCP (XHTTP, WebSocket, gRPC), QUIC внутри него медленный, и приложения ждут, прежде чем перейти на TCP.\n\nБлокировка отклоняет QUIC сразу, и приложения сразу используют TCP. Для трафика напрямую QUIC сохраняется.',
 			'pages.settings.routing.blockQuicHint' => 'Приложения сразу используют TCP; подписка может отключить это для своих серверов',
+			'pages.settings.routing.unownedTun' => 'Соединения без приложения',
+			'pages.settings.routing.unownedTunHelp' => 'Приложение, исключённое из VPN, может намеренно привязать соединение к сети VPN. Тогда Android не сообщает, какое приложение его открыло, и соединение идёт через Ваш сервер, раскрывая приложению адрес сервера.\n\n«Блок.» отклоняет такие соединения, «Обход» отправляет их напрямую, без прокси. Только для Android 10+; трафик перестал работать — отключите.',
+			'pages.settings.routing.unownedTunModes.off' => 'Выкл.',
+			'pages.settings.routing.unownedTunModes.block' => 'Блок.',
+			'pages.settings.routing.unownedTunModes.bypass' => 'Обход',
+			'pages.settings.routing.unownedTunModes.offDescription' => 'Следовать обычным правилам.',
+			'pages.settings.routing.unownedTunModes.blockDescription' => 'Отклонять соединения без приложения.',
+			'pages.settings.routing.unownedTunModes.bypassDescription' => 'Отправлять соединения без приложения напрямую, без прокси.',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'Удалённый DNS',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Стратегия домена удалённого DNS',
@@ -5762,6 +5952,10 @@ extension on TranslationsRu {
 			'pages.settings.tlsTricks.spoof.needsAdmin' => 'Нужны права администратора (root). TipPro запросит их при подключении, если Вы не выбрали работу без них; иначе подмена SNI останется выключенной.',
 			'pages.settings.tlsTricks.spoof.needsRoot' => 'Нужны права root, которых у TipPro нет на этом устройстве: подмена SNI остаётся выключенной.',
 			'pages.settings.tlsTricks.spoof.needsVpnMode' => 'Нужны права root, которые есть у TipPro только в режиме VPN: в режиме прокси подмена SNI остаётся выключенной.',
+			'pages.settings.tlsTricks.spoof.ttl' => 'TTL подмены SNI',
+			'pages.settings.tlsTricks.spoof.ttlDefault' => 'По умолчанию (8)',
+			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'fake-ttl не требует прав root: поддельный пакет отправляется с малым TTL, чтобы не дойти до сервера. Задайте TTL меньше числа переходов до сервера; если соединения не работают, уменьшите его.',
+			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'Выберите метод fake-ttl: он работает без прав root. Остальные методы требуют root, поэтому с ними подмена SNI выключена.',
 			'pages.settings.chain.quick.off' => 'Выключено',
 			'pages.settings.chain.quick.extraSecurity.title' => 'Дополнительная защита',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'Когда Вы не доверяете прокси',
@@ -5778,6 +5972,8 @@ extension on TranslationsRu {
 			'pages.settings.chain.title' => 'Цепь',
 			'pages.settings.chain.subtitle' => 'Дополнительная защита и обход блокировок',
 			'pages.settings.chain.needProfile' => 'Сначала добавьте профиль, чтобы использовать цепочку',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.finalIp' => 'Конечный IP',
 			'pages.settings.chain.levels.app.title' => 'Приложение',
 			'pages.settings.chain.levels.app.msg' => 'Точка входа: здесь трафик приложения попадает в цепочку и проходит через следующие слои.',
@@ -5819,8 +6015,6 @@ extension on TranslationsRu {
 			'pages.settings.chain.warp.scanner.timeout' => 'Тайм-аут проверки (мс)',
 			'pages.settings.chain.warp.scanner.count' => 'Адресов для проверки',
 			'pages.settings.chain.warp.scanner.concurrency' => 'Параллельных проверок',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.warp.scanner.ports' => 'Порты',
 			'pages.settings.chain.warp.scanner.cidrs' => 'Диапазоны',
 			'pages.settings.chain.warp.masque.title' => 'MASQUE',
@@ -5883,8 +6077,12 @@ extension on TranslationsRu {
 			'pages.settings.chain.psiphon.regions.sg' => 'Сингапур (sg)',
 			'pages.settings.chain.psiphon.regions.sk' => 'Словакия (sk)',
 			'pages.settings.chain.psiphon.regions.us' => 'США (us)',
+			'pages.settings.chain.psiphon.keepServer' => 'Сохранять выходной IP Psiphon',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'При переподключении дольше ждать прежний сервер Psiphon, чтобы выходной IP не менялся. Действует и для Psiphon из Вашей подписки. Переподключение медленнее, если тот сервер больше не работает.',
 			'pages.settings.chain.profile.selectProfile' => 'Выберите профиль',
 			'pages.settings.chain.profile.conduitPairingId' => 'ID сопряжения Conduit',
+			'pages.settings.advanced.title' => 'Дополнительно',
+			'pages.settings.advanced.subtitle' => 'Инструменты для анализа Вашей сети',
 			'pages.networkCheck.title' => 'Проверка сети',
 			'pages.networkCheck.entry' => 'Проверить сеть',
 			'pages.networkCheck.intro' => 'Проверки идут с этого устройства без VPN: они показывают, что пропускает Ваша сеть, и подсказывают подходящий тип прокси. Занимает несколько секунд и около десятка соединений.',
@@ -6105,6 +6303,9 @@ extension on TranslationsRu {
 			'pages.connections.routeTest.dnsHijack' => 'Отвечено собственным DNS приложения',
 			'pages.connections.routeTest.error' => ({required Object message}) => 'Не удалось протестировать: ${message}',
 			'pages.connections.routeTest.note' => 'Предполагается, что имя сайта видно в запросе. Реальное соединение может отличаться, например если приложение не может его прочитать.',
+			'pages.connections.noMatch' => ({required Object query}) => 'Нет соединения с ${query}. Проверьте, куда бы оно пошло:',
+			'pages.connections.testRoute' => 'Проверить маршрут',
+			'pages.connections.routeOf' => ({required Object query}) => 'Маршрут для ${query}',
 			'pages.killSwitch.title' => 'Kill switch',
 			'pages.killSwitch.subtitle' => 'Никаких утечек, даже если VPN отключится',
 			'pages.killSwitch.on' => 'Вкл.',
@@ -6159,6 +6360,29 @@ extension on TranslationsRu {
 			'pages.killSwitch.releaseFailed.title' => 'Брандмауэр всё ещё включён',
 			'pages.killSwitch.releaseFailed.msg' => 'VPN-служба TipPro не ответила, поэтому её правило брандмауэра может всё ещё блокировать Ваш интернет. TipPro повторит попытку, когда служба снова запустится. Чтобы удалить правило сейчас, перезапустите TipPro от имени администратора.',
 			'pages.killSwitch.releaseFailed.ok' => 'OK',
+			'pages.killSwitch.releaseFailed.retry' => 'Повторить',
+			'pages.killSwitch.tipCustomRouting' => 'Режим VPN, строгие маршруты, Ваши правила маршрутизации',
+			'pages.filternet.title' => 'Анализ FilterNet',
+			'pages.filternet.entrySubtitle' => 'Отчёт о Вашем интернете и блокировках — сохраните или приложите к жалобе',
+			'pages.filternet.intro' => 'Проверяет Ваш интернет с этого устройства без VPN и составляет отчёт: его можно открыть в браузере, сохранить в PDF или отправить с жалобой. Занимает минуту-две и скачивает несколько тестовых файлов для замера скорости.',
+			'pages.filternet.checks' => 'Проверяет DNS (и подмену ответов), DoH, TLS, QUIC и DoQ, блокировки по имени сайта (SNI), доступность Fastly и облачных сервисов, а также сравнивает скорость до серверов в Вашей стране и за рубежом. По результатам отличает проблемы с антенной, модемом или Wi-Fi от фильтрации интернет-провайдера и подсказывает, что может обойти блокировки.',
+			'pages.filternet.privacy' => 'Ваш IP-адрес скрыт в отчёте. Ничего никуда не отправляется: отчёт остаётся на этом устройстве, пока Вы сами им не поделитесь.',
+			'pages.filternet.credit' => 'На базе FilterNet',
+			'pages.filternet.creditSubtitle' => 'Автор — Aiden Azad (V7lthronyx), открытый код под лицензией MIT. Нажмите, чтобы открыть проект.',
+			'pages.filternet.disconnectFirst' => 'Сначала отключите VPN: пока он включён, проверки идут через него и ничего не говорят о Вашем интернете.',
+			'pages.filternet.start' => 'Анализировать',
+			'pages.filternet.again' => 'Анализировать снова',
+			'pages.filternet.stop' => 'Остановить',
+			'pages.filternet.running' => ({required Object percent}) => 'Анализ: ${percent}%',
+			'pages.filternet.stages.region' => 'Подготовка',
+			'pages.filternet.stages.probes' => 'Проверка DNS, TLS, QUIC и заблокированных сайтов',
+			'pages.filternet.stages.speedtest' => 'Сравнение внутренней и международной скорости',
+			'pages.filternet.stages.analyze' => 'Составление отчёта',
+			'pages.filternet.done' => 'Отчёт готов.',
+			'pages.filternet.open' => 'Открыть отчёт',
+			'pages.filternet.save' => 'Сохранить',
+			'pages.filternet.failed' => ({required Object error}) => 'Анализ не завершён: ${error}',
+			'pages.filternet.noReport' => 'ядро завершилось без отчёта',
 			'components.stats.connection' => 'Соединение',
 			'components.stats.traffic' => 'Трафик',
 			'components.stats.trafficLive' => 'Текущий трафик',
@@ -6212,6 +6436,8 @@ extension on TranslationsRu {
 			'dialogs.newVersion.openPage' => 'Открыть страницу релиза',
 			'dialogs.newVersion.tryAgain' => 'Повторить',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Обновление загружено и готово к установке.',
+			'dialogs.newVersion.install' => 'Установить',
 			'dialogs.confirmation.settings.import.msg' => 'Это перезапишет все параметры конфигурации импортированными значениями. Продолжить?',
 			'dialogs.confirmation.profile.delete.title' => 'Удалить профиль',
 			'dialogs.confirmation.profile.delete.msg' => 'Удалить этот профиль? Это действие нельзя отменить.',
@@ -6260,6 +6486,8 @@ extension on TranslationsRu {
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.pros.2' => 'Работает рядом с другими сетевыми инструментами на Вашем компьютере.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.0' => 'Приложения, которые игнорируют системный прокси, например Telegram, многие игры и некоторые средства обновления, не защищены.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.1' => 'Если они перестанут работать, выберите режим VPN.',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.adminBgService.vpnNeedsAdmin.routerMode' => 'Режим роутера',
 			'dialogs.adminBgService.vpnNeedsAdmin.routerCovers' => 'Этот компьютер и устройства, использующие его как шлюз',
 			'dialogs.adminBgService.vpnNeedsAdmin.useRouter' => 'Использовать режим роутера',
@@ -6333,8 +6561,6 @@ extension on TranslationsRu {
 			'dialogs.serviceCheck.categories.social' => 'Соцсети',
 			'dialogs.serviceCheck.categories.ipReputation' => 'Репутация IP',
 			'dialogs.serviceCheck.status.checking' => 'Проверка…',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.serviceCheck.status.available' => 'Доступно',
 			'dialogs.serviceCheck.status.partial' => 'Частично',
 			'dialogs.serviceCheck.status.blocked' => 'Заблокировано',
@@ -6460,6 +6686,7 @@ extension on TranslationsRu {
 			'dialogs.crashReport.steps.attachHow' => 'Перетащите файл или используйте скрепку',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Перетащите файл в «Additional Context» или нажмите на полосу под этим полем',
 			'dialogs.crashReport.steps.ready' => 'Отчёт готов',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Сохранить незашифрованную копию',
 			'dialogs.crashReport.trace.offerTitle' => 'Поймать проблему с поличным',
 			'dialogs.crashReport.trace.offerMsg' => 'Включите подробные логи, повторите проблему ещё раз и отправьте отчёт. Так мы найдём причину гораздо быстрее.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Подробные логи включатся на ${minutes} минут',
@@ -6480,6 +6707,7 @@ extension on TranslationsRu {
 			'dialogs.crashReport.trace.bannerMsg' => 'Опишите, что произошло, и нажмите «Продолжить»',
 			'dialogs.crashReport.trace.stop' => 'Остановить',
 			'dialogs.crashReport.trace.ended' => 'Подробные логи выключены. Отправьте отчёт через «Сообщить о проблеме».',
+			'dialogs.crashReport.encryptingLogs' => 'Шифруем логи',
 			'dialogs.keepTop.title' => 'Большая подписка',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => 'Прокси: ${count} · если запускать все, расходуются батарея, трафик и память',
 			'dialogs.keepTop.hint' => 'Вернуть все можно в любой момент — в конце списка прокси.',
@@ -6620,6 +6848,8 @@ extension on TranslationsRu {
 			'connection.health.retry' => 'Проверить снова',
 			'connection.health.change' => 'Изменить',
 			'connection.health.turnOff' => 'Выключить',
+			'connection.linkConnectAsk' => 'Ссылка просит TipPro подключиться. Подключиться?',
+			'connection.linkDisconnectAsk' => 'Ссылка просит TipPro отключиться. Отключиться?',
 			'errors.githubUnreachable' => 'Не удалось загрузить с GitHub: возможно, он заблокирован в этой сети. Подключитесь к прокси и повторите или укажите прокси для GitHub в «Настройки › Маршрутизация».',
 			'errors.tryAgain' => 'Попробовать снова',
 			'errors.unexpected' => 'Непредвиденная ошибка',
@@ -6720,6 +6950,10 @@ extension on TranslationsRu {
 			'errors.download.unknown.why' => 'Что-то пошло не так при загрузке подписки.',
 			'errors.download.unknown.tips.0' => 'Проверьте подключение к интернету и ссылку, затем повторите попытку',
 			'errors.download.unknown.tips.1' => 'Если не получается, скопируйте подробности и отправьте их Вашему VPN-провайдеру',
+			'errors.download.authRequired.title' => 'Для этой ссылки нужны имя пользователя и пароль',
+			'errors.download.authRequired.why' => 'Сервер этой подписки просит войти в систему.',
+			'errors.download.authRequired.tips.0' => 'Добавьте ссылку снова и введите имя пользователя и пароль, которые дал Вам VPN-провайдер',
+			'errors.download.authRequired.tips.1' => 'Если их нет, свяжитесь с VPN-провайдером',
 			'errors.connectivity.unexpected' => 'Непредвиденный сбой',
 			'errors.connectivity.missingVpnPermission' => 'Отсутствует разрешение на VPN',
 			'errors.connectivity.missingNotificationPermission' => 'Отсутствует разрешение на уведомления',

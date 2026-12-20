@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$uz extends Translations$dialogs$newVersion
 	@override String get openPage => 'Reliz sahifasini ochish';
 	@override String get tryAgain => 'Qayta urinib ko‘rish';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'Yangilanish yuklab olindi va oʻrnatishga tayyor.';
+	@override String get install => 'Oʻrnatish';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$uz extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$uz steps = Translations$dialogs$crashReport$steps$uz._(_root);
 	@override late final Translations$dialogs$crashReport$trace$uz trace = Translations$dialogs$crashReport$trace$uz._(_root);
 	@override String get send => 'Hisobotni yuborish';
+	@override String get encryptingLogs => 'Loglar shifrlanmoqda';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$uz extends Translations$dialogs$cra
 	@override String get attachHow => 'Faylni ichiga torting yoki skrepka belgisidan foydalaning';
 	@override String get dropInIssueHow => 'Faylni Additional Context maydoniga torting yoki shu maydon ostidagi chiziqni bosing';
 	@override String get ready => 'Hisobot tayyor';
+	@override String get saveUnencryptedCopy => 'Shifrlanmagan nusxani saqlash';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsUz {
 			'dialogs.newVersion.openPage' => 'Reliz sahifasini ochish',
 			'dialogs.newVersion.tryAgain' => 'Qayta urinib ko‘rish',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'Yangilanish yuklab olindi va oʻrnatishga tayyor.',
+			'dialogs.newVersion.install' => 'Oʻrnatish',
 			'dialogs.confirmation.settings.import.msg' => 'Bu barcha konfiguratsiya sozlamalarini import qilingan qiymatlar bilan almashtiradi. Davom etasizmi?',
 			'dialogs.confirmation.profile.delete.title' => 'Profilni o‘chirish',
 			'dialogs.confirmation.profile.delete.msg' => 'Bu profil o‘chirilsinmi? Buni qaytarib bo‘lmaydi.',
@@ -3692,6 +3698,7 @@ extension on TranslationsUz {
 			'dialogs.crashReport.steps.attachHow' => 'Faylni ichiga torting yoki skrepka belgisidan foydalaning',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Faylni Additional Context maydoniga torting yoki shu maydon ostidagi chiziqni bosing',
 			'dialogs.crashReport.steps.ready' => 'Hisobot tayyor',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Shifrlanmagan nusxani saqlash',
 			'dialogs.crashReport.trace.offerTitle' => 'Muammoni ayni paytida ushlang',
 			'dialogs.crashReport.trace.offerMsg' => 'Batafsil loglarni yoqing, muammoni yana bir bor takrorlang, keyin yuboring. Shunda sababini ancha tez topamiz.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Batafsil loglar ${minutes} daqiqaga yoqiladi',
@@ -3713,6 +3720,7 @@ extension on TranslationsUz {
 			'dialogs.crashReport.trace.stop' => 'Toʻxtatish',
 			'dialogs.crashReport.trace.ended' => 'Batafsil loglar tugadi. Hisobotni «Muammo haqida xabar berish» orqali yuboring.',
 			'dialogs.crashReport.send' => 'Hisobotni yuborish',
+			'dialogs.crashReport.encryptingLogs' => 'Loglar shifrlanmoqda',
 			'dialogs.keepTop.title' => 'Katta obuna',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} ta proksi · hammasini ishlatish batareya, trafik va xotirani sarflaydi',
 			'dialogs.keepTop.hint' => 'Istalgan vaqt ro‘yxat oxiridan qaytarishingiz mumkin.',
@@ -3885,12 +3893,12 @@ extension on TranslationsUz {
 			'errors.download.dns.title' => 'Server manzili topilmadi',
 			'errors.download.dns.why' => 'Server nomi topilmadi.',
 			'errors.download.dns.tips.0' => 'Havolada xatolar yo‘qligini tekshiring',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Tarmog‘ingiz bu manzilni bloklayotgan bo‘lishi mumkin: boshqa tarmoqni sinab ko‘ring, masalan, Wi-Fi o‘rniga mobil internet',
 			'errors.download.dns.tips.2' => 'VPN provayderingizdan boshqa havola so‘rang',
 			'errors.download.certificate.title' => 'Server sertifikatiga ishonib bo‘lmaydi',
 			'errors.download.certificate.why' => 'Serverning xavfsizlik sertifikati yaroqsiz yoki tarmog‘ingizdagi nimadir ulanishni to‘sib qo‘ymoqda.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Qurilmangizdagi sana va vaqt to‘g‘riligini tekshiring',
 			'errors.download.certificate.tips.1' => 'Boshqa tarmoqni sinab ko‘ring',
 			'errors.download.certificate.tips.2' => 'VPN provayderingiz bilan bog‘laning',

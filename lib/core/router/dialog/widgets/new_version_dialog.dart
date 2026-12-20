@@ -1,3 +1,4 @@
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -29,6 +30,11 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
     final theme = Theme.of(context);
     final updater = ref.watch(appUpdaterProvider);
     final busy = updater is AppUpdaterDownloading || updater is AppUpdaterInstalling;
+    // this release downloaded before, by a run the system ended since: "Install", not a new download
+    useEffect(() {
+      Future.microtask(() => ref.read(appUpdaterProvider.notifier).findDownloaded(newVersion));
+      return null;
+    }, [newVersion]);
 
     Future<void> openPage() => UriUtils.tryLaunch(Uri.parse(newVersion.url));
     Future<void> update() async {
@@ -100,6 +106,7 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
                   const Gap(16),
                   Text(text.allowInstall, style: theme.textTheme.bodySmall),
                 ],
+                AppUpdaterReady() => [const Gap(16), Text(text.ready, style: theme.textTheme.bodySmall)],
                 AppUpdaterFailed(:final error) => [
                   const Gap(16),
                   Text(
@@ -112,7 +119,27 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
                   const Gap(16),
                   Text(text.portableReady, style: theme.textTheme.bodySmall),
                 ],
-                AppUpdaterIdle() => const <Widget>[],
+                AppUpdaterIdle() => [
+                  if (canIgnore) ...[
+                    const Gap(8),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        key: const Key('new_version_ignore'),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          visualDensity: VisualDensity.compact,
+                          foregroundColor: theme.colorScheme.onSurfaceVariant,
+                        ),
+                        onPressed: () async {
+                          await ref.read(appUpdateNotifierProvider.notifier).ignoreRelease(newVersion);
+                          if (context.mounted) context.pop();
+                        },
+                        child: Text(t.common.ignore),
+                      ),
+                    ),
+                  ],
+                ],
               },
             ],
           ),
@@ -131,15 +158,13 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
             TextButton(onPressed: update, child: Text(text.tryAgain)),
           ],
           AppUpdaterPortableReady() => [FilledButton(onPressed: context.pop, child: Text(t.common.ok))],
+          AppUpdaterReady() => [
+            TextButton(onPressed: context.pop, child: Text(t.common.later)),
+            FilledButton(onPressed: update, child: Text(text.install)),
+          ],
+          // "ignore" is in the content: three buttons did not fit one row on a phone in longer
+          // languages (Persian, Russian), and the dialog stacked them
           AppUpdaterIdle() => [
-            if (canIgnore)
-              TextButton(
-                onPressed: () async {
-                  await ref.read(appUpdateNotifierProvider.notifier).ignoreRelease(newVersion);
-                  if (context.mounted) context.pop();
-                },
-                child: Text(t.common.ignore),
-              ),
             TextButton(onPressed: context.pop, child: Text(t.common.later)),
             FilledButton(onPressed: update, child: Text(text.updateNow)),
           ],

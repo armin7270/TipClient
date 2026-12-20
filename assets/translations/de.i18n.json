@@ -930,7 +930,9 @@
       "failed": "Das Update konnte nicht installiert werden.",
       "openPage": "Seite der Version öffnen",
       "tryAgain": "Erneut versuchen",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Das Update ist heruntergeladen und bereit zur Installation.",
+      "install": "Installieren"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Hängen Sie den Bericht im Bot-Chat an und senden Sie ihn ab",
         "attachHow": "Ziehen Sie die Datei hinein oder nutzen Sie die Büroklammer",
         "dropInIssueHow": "Ziehen Sie die Datei in Additional Context oder tippen Sie auf die Leiste unter diesem Feld",
-        "ready": "Bericht bereit"
+        "ready": "Bericht bereit",
+        "saveUnencryptedCopy": "Unverschlüsselte Kopie speichern"
       },
       "trace": {
         "offerTitle": "Das Problem auf frischer Tat ertappen",
@@ -1166,7 +1169,10 @@
         "stop": "Stoppen",
         "ended": "Ausführliche Logs beendet. Sende den Bericht über „Problem melden“."
       },
-      "send": "Bericht senden"
+      "send": "Bericht senden",
+      "encryptingLogs": "Logs werden verschlüsselt",
+      "sendTipPro": "An TipPro senden",
+      "sendTipProMsg": "Die App lädt den Bericht selbst hoch"
     },
     "keepTop": {
       "title": "Ein großes Abo",

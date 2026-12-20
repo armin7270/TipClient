@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$hi extends Translations$dialogs$newVersion
 	@override String get openPage => 'रिलीज़ पेज खोलें';
 	@override String get tryAgain => 'दोबारा कोशिश करें';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'अपडेट डाउनलोड हो गया है और इंस्टॉल के लिए तैयार है।';
+	@override String get install => 'इंस्टॉल करें';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$hi extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$hi steps = Translations$dialogs$crashReport$steps$hi._(_root);
 	@override late final Translations$dialogs$crashReport$trace$hi trace = Translations$dialogs$crashReport$trace$hi._(_root);
 	@override String get send => 'रिपोर्ट भेजें';
+	@override String get encryptingLogs => 'लॉग एन्क्रिप्ट हो रहे हैं';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$hi extends Translations$dialogs$cra
 	@override String get attachHow => 'फ़ाइल को खींचकर डालें, या पेपरक्लिप का उपयोग करें';
 	@override String get dropInIssueHow => 'फ़ाइल को Additional Context में खींचें, या उस बॉक्स के नीचे की बार दबाएँ';
 	@override String get ready => 'रिपोर्ट तैयार है';
+	@override String get saveUnencryptedCopy => 'बिना एन्क्रिप्शन वाली कॉपी सहेजें';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsHi {
 			'dialogs.newVersion.openPage' => 'रिलीज़ पेज खोलें',
 			'dialogs.newVersion.tryAgain' => 'दोबारा कोशिश करें',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'अपडेट डाउनलोड हो गया है और इंस्टॉल के लिए तैयार है।',
+			'dialogs.newVersion.install' => 'इंस्टॉल करें',
 			'dialogs.confirmation.settings.import.msg' => 'इससे सभी कॉन्फ़िगरेशन विकल्प इंपोर्ट किए गए मानों से बदल जाएँगे। जारी रखें?',
 			'dialogs.confirmation.profile.delete.title' => 'प्रोफ़ाइल हटाएँ',
 			'dialogs.confirmation.profile.delete.msg' => 'यह प्रोफ़ाइल हटाएँ? इसे वापस नहीं लाया जा सकता।',
@@ -3692,6 +3698,7 @@ extension on TranslationsHi {
 			'dialogs.crashReport.steps.attachHow' => 'फ़ाइल को खींचकर डालें, या पेपरक्लिप का उपयोग करें',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'फ़ाइल को Additional Context में खींचें, या उस बॉक्स के नीचे की बार दबाएँ',
 			'dialogs.crashReport.steps.ready' => 'रिपोर्ट तैयार है',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'बिना एन्क्रिप्शन वाली कॉपी सहेजें',
 			'dialogs.crashReport.trace.offerTitle' => 'समस्या को होते हुए पकड़ें',
 			'dialogs.crashReport.trace.offerMsg' => 'विस्तृत लॉग चालू करें, समस्या एक बार फिर होने दें, फिर भेजें। इससे हम वजह बहुत जल्दी ढूँढ लेते हैं।',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'विस्तृत लॉग ${minutes} मिनट के लिए चालू होंगे',
@@ -3713,6 +3720,7 @@ extension on TranslationsHi {
 			'dialogs.crashReport.trace.stop' => 'रोकें',
 			'dialogs.crashReport.trace.ended' => 'विस्तृत लॉग खत्म हो गए। रिपोर्ट “समस्या की रिपोर्ट करें” से भेजें।',
 			'dialogs.crashReport.send' => 'रिपोर्ट भेजें',
+			'dialogs.crashReport.encryptingLogs' => 'लॉग एन्क्रिप्ट हो रहे हैं',
 			'dialogs.keepTop.title' => 'बड़ा सब्सक्रिप्शन',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} प्रॉक्सी · सबको चलाने में बैटरी, डेटा और मेमोरी लगती है',
 			'dialogs.keepTop.hint' => 'सूची के आखिर से कभी भी पहले जैसा कर सकते हैं।',
@@ -3885,12 +3893,12 @@ extension on TranslationsHi {
 			'errors.download.dns.title' => 'सर्वर का पता नहीं मिला',
 			'errors.download.dns.why' => 'सर्वर का नाम नहीं मिल सका।',
 			'errors.download.dns.tips.0' => 'लिंक में टाइपिंग की गलती जाँचें',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'हो सकता है आपका नेटवर्क इस पते को ब्लॉक कर रहा हो: कोई दूसरा नेटवर्क आज़माएँ, जैसे Wi-Fi की जगह मोबाइल डेटा',
 			'errors.download.dns.tips.2' => 'अपने VPN प्रदाता से दूसरा लिंक माँगें',
 			'errors.download.certificate.title' => 'सर्वर के सर्टिफ़िकेट पर भरोसा नहीं किया जा सकता',
 			'errors.download.certificate.why' => 'सर्वर का सुरक्षा सर्टिफ़िकेट मान्य नहीं है, या आपके नेटवर्क में कुछ कनेक्शन को बीच में रोक रहा है।',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'जाँचें कि आपके डिवाइस की तारीख़ और समय सही हैं',
 			'errors.download.certificate.tips.1' => 'कोई दूसरा नेटवर्क आज़माएँ',
 			'errors.download.certificate.tips.2' => 'अपने VPN प्रदाता से संपर्क करें',

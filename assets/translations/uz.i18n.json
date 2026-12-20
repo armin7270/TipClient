@@ -930,7 +930,9 @@
       "failed": "Yangilanishni o‘rnatib bo‘lmadi.",
       "openPage": "Reliz sahifasini ochish",
       "tryAgain": "Qayta urinib ko‘rish",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Yangilanish yuklab olindi va oʻrnatishga tayyor.",
+      "install": "Oʻrnatish"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Hisobotni bot chatiga biriktirib, yuboring",
         "attachHow": "Faylni ichiga torting yoki skrepka belgisidan foydalaning",
         "dropInIssueHow": "Faylni Additional Context maydoniga torting yoki shu maydon ostidagi chiziqni bosing",
-        "ready": "Hisobot tayyor"
+        "ready": "Hisobot tayyor",
+        "saveUnencryptedCopy": "Shifrlanmagan nusxani saqlash"
       },
       "trace": {
         "offerTitle": "Muammoni ayni paytida ushlang",
@@ -1166,7 +1169,10 @@
         "stop": "Toʻxtatish",
         "ended": "Batafsil loglar tugadi. Hisobotni «Muammo haqida xabar berish» orqali yuboring."
       },
-      "send": "Hisobotni yuborish"
+      "send": "Hisobotni yuborish",
+      "encryptingLogs": "Loglar shifrlanmoqda",
+      "sendTipPro": "TipPro'ga yuborish",
+      "sendTipProMsg": "Ilova hisobotni oʻzi yuklaydi"
     },
     "keepTop": {
       "title": "Katta obuna",

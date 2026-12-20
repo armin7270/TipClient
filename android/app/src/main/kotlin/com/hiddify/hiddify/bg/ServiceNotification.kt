@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
+import android.os.PowerManager
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
@@ -16,6 +17,7 @@ import androidx.core.app.ServiceCompat
 import androidx.lifecycle.MutableLiveData
 import com.hiddify.core.api.v2.hcommon.Empty
 import com.hiddify.core.api.v2.hcore.CoreClient
+import com.hiddify.core.api.v2.hcore.GrpcCoreClient
 import com.hiddify.core.api.v2.hcore.SystemInfo
 import com.hiddify.hiddify.Application
 import com.hiddify.hiddify.MainActivity
@@ -24,7 +26,7 @@ import com.hiddify.hiddify.Settings
 import com.hiddify.hiddify.constant.Action
 import com.hiddify.hiddify.constant.ServiceMode
 import com.hiddify.hiddify.constant.Status
-import com.hiddify.core.libbox.Libbox
+import com.hiddify.core.formatBytes
 import com.hiddify.hiddify.utils.GrpcClientProvider
 import com.hiddify.hiddify.widget.HomeWidget
 import kotlinx.coroutines.CoroutineScope
@@ -170,9 +172,16 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
     suspend fun start(mutualTls: Boolean) {
         this.mutualTls = mutualTls
         if (!checkPermission()) return
-        startPolling()
-        withContext(Dispatchers.Main) { registerReceiver() }
+        withContext(Dispatchers.Main) {
+            registerReceiver()
+            // A service started with the screen off (always-on VPN, the tile on the lock screen)
+            // waits for the screen to come on: nobody sees the notification until then.
+            if (screenOn()) startPolling()
+        }
     }
+
+    private fun screenOn(): Boolean =
+        (service.getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
 
     private fun registerReceiver() {
         service.registerReceiver(this, IntentFilter().apply {
@@ -191,6 +200,7 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
 
     fun close() {
         stopPolling()
+        coreClient = null // the next start sets up a new core server
         synchronized(lock) {
             active = false
             shown = null
@@ -206,23 +216,41 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
         }
     }
 
+    /**
+     * The polls' client, kept while the screen goes off and on: a new one is a new connection (and
+     * a TLS handshake with mTLS) at every screen on. Made by the first poll, not earlier: with mTLS
+     * it needs the core's server certificate, which exists only once the core is set up.
+     */
+    @Volatile
+    private var coreClient: CoreClient? = null
+
+    /**
+     * Polls the core while the screen is on (the screen broadcasts stop and start it): every
+     * [speedInterval] for the live speed, else every [idleInterval] for the outbound.
+     */
     private fun startPolling() {
         pollJob?.cancel()
         val showSpeed = Settings.dynamicNotification
         val interval = if (showSpeed) speedInterval else idleInterval
         pollJob = scope.launch {
-            // Made inside the loop: with mTLS the client needs the core's server certificate, which
-            // exists only once the core is set up, so building it early fails until then.
-            var coreClient: CoreClient? = null
             var previous: SystemInfo? = null
+            // A failed poll makes the next wait longer, up to idleInterval: a core that does not
+            // answer is not asked every second while the screen is on.
+            var wait = interval
             while (isActive) {
                 try {
+                    // The Wire client class made directly, not with GrpcClient.create(CoreClient::class):
+                    // that finds it by name with reflection, and R8 renames CoreClient in a release
+                    // build, so every poll failed and the notification never showed speed or the
+                    // outbound (hiddify-app#2949). The gomobile core's AAR used to keep the class
+                    // by chance (its `-keep class com.hiddify.core.**` covered com.hiddify.core.api).
                     val client = coreClient
-                        ?: GrpcClientProvider.grpcClient(mutualTls).create(CoreClient::class).also { coreClient = it }
+                        ?: GrpcCoreClient(GrpcClientProvider.grpcClient(mutualTls)).also { coreClient = it }
                     val info = client.GetSystemInfo().executeBlocking(Empty())
                     if (!isActive) break // stopped while the call was in flight
                     update(previous, info, showSpeed)
                     previous = info
+                    wait = interval
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -230,9 +258,9 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
                     Log.d("notification", "SystemInfo not available yet: ${e.message}")
                     previous = null
                     coreClient = null // built again, in case the core changed its certificate
-
+                    wait = (wait * 2).coerceAtMost(maxOf(interval, idleInterval))
                 }
-                delay(interval)
+                delay(wait)
             }
         }
     }
@@ -246,8 +274,8 @@ class ServiceNotification(private val status: MutableLiveData<Status>, private v
         val outbound = OutboundText.shown(info.current_outbound, ::groupName)
             .ifBlank { service.getString(R.string.status_started) }
         val text = if (showSpeed && previous != null) {
-            val up = Libbox.formatBytes(info.uplink_total - previous.uplink_total)
-            val down = Libbox.formatBytes(info.downlink_total - previous.downlink_total)
+            val up = formatBytes(info.uplink_total - previous.uplink_total)
+            val down = formatBytes(info.downlink_total - previous.downlink_total)
             "$outbound  ·  ↑ $up/s  ↓ $down/s"
         } else {
             outbound

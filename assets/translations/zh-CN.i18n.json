@@ -393,6 +393,21 @@
         "adminPreferencePreferAdmin": "始终使用管理员权限",
         "adminPreferencePreferNoAdmin": "始终不使用管理员权限继续",
         "adminPreferenceReset": "每次询问是否使用管理员权限"
+      },
+      "filter": {
+        "title": "筛选",
+        "subtitle": "每次订阅更新后生效",
+        "keepNames": "仅保留匹配的名称",
+        "dropNames": "移除匹配的名称",
+        "namesHint": "每行一个：文本或正则表达式",
+        "protocols": "协议",
+        "countries": "国家（按名称中的旗帜）",
+        "onlyThese": "仅这些",
+        "removeThese": "移除这些",
+        "dropInsecure": "移除不安全的代理",
+        "dropDuplicates": "移除重复项",
+        "dropDuplicatesHint": "同一代理的不同名称",
+        "noneLeft": "如果筛选后没有剩下任何代理，则全部使用。"
       }
     },
     "logs": {
@@ -995,7 +1010,9 @@
       "failed": "无法安装更新。",
       "openPage": "打开发布页面",
       "tryAgain": "重试",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "更新已下载，可以安装。",
+      "install": "安装"
     },
     "confirmation": {
       "settings": {
@@ -1208,7 +1225,8 @@
         "attachInChat": "在机器人聊天中附上报告并发送",
         "attachHow": "把文件拖进来，或使用回形针",
         "dropInIssueHow": "把文件拖到 Additional Context，或点按该框下方的栏",
-        "ready": "报告已就绪"
+        "ready": "报告已就绪",
+        "saveUnencryptedCopy": "保存未加密副本"
       },
       "trace": {
         "offerTitle": "当场抓住问题",
@@ -1232,7 +1250,10 @@
         "stop": "停止",
         "ended": "详细日志已结束。请从“报告问题”发送报告。"
       },
-      "send": "发送报告"
+      "send": "发送报告",
+      "encryptingLogs": "正在加密日志",
+      "sendTipPro": "发送给 TipPro",
+      "sendTipProMsg": "应用会自行上传报告"
     },
     "keepTop": {
       "title": "大型订阅",

@@ -376,6 +376,21 @@
         "adminPreferencePreferAdmin": "Toujours utiliser l’autorisation administrateur",
         "adminPreferencePreferNoAdmin": "Toujours continuer sans autorisation administrateur",
         "adminPreferenceReset": "Demander à chaque fois l’autorisation administrateur"
+      },
+      "filter": {
+        "title": "Filtre",
+        "subtitle": "S’applique après chaque mise à jour de l’abonnement",
+        "keepNames": "Seulement les noms correspondants",
+        "dropNames": "Retirer les noms correspondants",
+        "namesHint": "Un par ligne : texte ou expression régulière",
+        "protocols": "Protocoles",
+        "countries": "Pays (selon le drapeau du nom)",
+        "onlyThese": "Seulement ceux-ci",
+        "removeThese": "Retirer ceux-ci",
+        "dropInsecure": "Retirer les proxys non sécurisés",
+        "dropDuplicates": "Retirer les doublons",
+        "dropDuplicatesHint": "Le même proxy sous un autre nom",
+        "noneLeft": "Si le filtre ne laisse aucun proxy, tous sont utilisés."
       }
     },
     "logs": {
@@ -956,7 +971,9 @@
       "failed": "La mise à jour n'a pas pu être installée.",
       "openPage": "Ouvrir la page de la version",
       "tryAgain": "Réessayer",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "La mise à jour est téléchargée et prête à être installée.",
+      "install": "Installer"
     },
     "confirmation": {
       "settings": {
@@ -1168,7 +1185,8 @@
         "attachInChat": "Joignez le rapport dans la discussion avec le bot et envoyez-le",
         "attachHow": "Glissez le fichier ici ou utilisez le trombone",
         "dropInIssueHow": "Glissez le fichier dans Additional Context ou appuyez sur la barre sous ce champ",
-        "ready": "Rapport prêt"
+        "ready": "Rapport prêt",
+        "saveUnencryptedCopy": "Enregistrer une copie non chiffrée"
       },
       "trace": {
         "offerTitle": "Prendre le problème sur le fait",
@@ -1192,7 +1210,10 @@
         "stop": "Arrêter",
         "ended": "Journaux détaillés terminés. Envoyez le rapport via « Signaler un problème »."
       },
-      "send": "Envoyer le rapport"
+      "send": "Envoyer le rapport",
+      "encryptingLogs": "Chiffrement des journaux",
+      "sendTipPro": "Envoyer à TipPro",
+      "sendTipProMsg": "L'app envoie elle-même le rapport"
     },
     "keepTop": {
       "title": "Un gros abonnement",

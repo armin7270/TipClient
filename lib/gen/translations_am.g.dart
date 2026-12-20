@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$am extends Translations$dialogs$newVersion
 	@override String get openPage => 'የልቀት ገጹን ክፈት';
 	@override String get tryAgain => 'እንደገና ሞክር';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'ዝማኔው ወርዷል እና ለመጫን ዝግጁ ነው።';
+	@override String get install => 'ጫን';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$am extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$am steps = Translations$dialogs$crashReport$steps$am._(_root);
 	@override late final Translations$dialogs$crashReport$trace$am trace = Translations$dialogs$crashReport$trace$am._(_root);
 	@override String get send => 'ሪፖርት ላክ';
+	@override String get encryptingLogs => 'መዝገቦችን በማመስጠር ላይ';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$am extends Translations$dialogs$cra
 	@override String get attachHow => 'ፋይሉን ወደ ውስጥ ይጎትቱ ወይም የወረቀት ማያያዣውን ይጠቀሙ';
 	@override String get dropInIssueHow => 'ፋይሉን ወደ Additional Context ይጎትቱ ወይም ከሳጥኑ በታች ያለውን አሞሌ ይንኩ';
 	@override String get ready => 'ሪፖርቱ ዝግጁ ነው';
+	@override String get saveUnencryptedCopy => 'ያልተመሰጠረ ቅጂ አስቀምጥ';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsAm {
 			'dialogs.newVersion.openPage' => 'የልቀት ገጹን ክፈት',
 			'dialogs.newVersion.tryAgain' => 'እንደገና ሞክር',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'ዝማኔው ወርዷል እና ለመጫን ዝግጁ ነው።',
+			'dialogs.newVersion.install' => 'ጫን',
 			'dialogs.confirmation.settings.import.msg' => 'ይህ ሁሉንም የውቅር አማራጮች በተመጡት እሴቶች ይተካል። ይቀጥሉ?',
 			'dialogs.confirmation.profile.delete.title' => 'መገለጫ ሰርዝ',
 			'dialogs.confirmation.profile.delete.msg' => 'ይህ መገለጫ ይሰረዝ? ይህን መመለስ አይችሉም።',
@@ -3692,6 +3698,7 @@ extension on TranslationsAm {
 			'dialogs.crashReport.steps.attachHow' => 'ፋይሉን ወደ ውስጥ ይጎትቱ ወይም የወረቀት ማያያዣውን ይጠቀሙ',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'ፋይሉን ወደ Additional Context ይጎትቱ ወይም ከሳጥኑ በታች ያለውን አሞሌ ይንኩ',
 			'dialogs.crashReport.steps.ready' => 'ሪፖርቱ ዝግጁ ነው',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'ያልተመሰጠረ ቅጂ አስቀምጥ',
 			'dialogs.crashReport.trace.offerTitle' => 'ችግሩን በሚከሰትበት ቅጽበት ይያዙት',
 			'dialogs.crashReport.trace.offerMsg' => 'ዝርዝር መዝገቦችን ያብሩ፣ ችግሩን አንድ ጊዜ እንደገና ያስከስቱ፣ ከዚያ ይላኩ። በዚህ መንገድ ምክንያቱን በጣም በፍጥነት እናገኛለን።',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'ዝርዝር መዝገቦች ለ ${minutes} ደቂቃ ይበራሉ',
@@ -3713,6 +3720,7 @@ extension on TranslationsAm {
 			'dialogs.crashReport.trace.stop' => 'አቁም',
 			'dialogs.crashReport.trace.ended' => 'ዝርዝር መዝገብ አብቅቷል። ሪፖርቱን ከ«ችግር ሪፖርት ያድርጉ» ይላኩ።',
 			'dialogs.crashReport.send' => 'ሪፖርት ላክ',
+			'dialogs.crashReport.encryptingLogs' => 'መዝገቦችን በማመስጠር ላይ',
 			'dialogs.keepTop.title' => 'ትልቅ ምዝገባ',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} ፕሮክሲዎች · ሁሉንም ማሄድ ባትሪ፣ ዳታና ማህደረ ትውስታ ያስወጣል',
 			'dialogs.keepTop.hint' => 'ከዝርዝሩ መጨረሻ በማንኛውም ጊዜ ይመልሱ።',
@@ -3885,12 +3893,12 @@ extension on TranslationsAm {
 			'errors.download.dns.title' => 'የአገልጋዩ አድራሻ አልተገኘም',
 			'errors.download.dns.why' => 'የአገልጋዩ ስም ሊገኝ አልቻለም።',
 			'errors.download.dns.tips.0' => 'አገናኙን የፊደል ስህተት ካለ ያረጋግጡ',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'አውታረ መረብዎ ይህን አድራሻ እየከለከለ ሊሆን ይችላል፤ ሌላ አውታረ መረብ ይሞክሩ፣ ለምሳሌ ከዋይ-ፋይ ይልቅ የሞባይል ዳታ',
 			'errors.download.dns.tips.2' => 'ከVPN አገልግሎት አቅራቢዎ ሌላ አገናኝ ይጠይቁ',
 			'errors.download.certificate.title' => 'የአገልጋዩ ሰርተፊኬት የታመነ አይደለም',
 			'errors.download.certificate.why' => 'የአገልጋዩ የደህንነት ሰርተፊኬት ትክክል አይደለም፣ ወይም በአውታረ መረብዎ ውስጥ ያለ አንድ ነገር ግንኙነቱን እየጠለፈ ነው።',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'የመሣሪያዎ ቀንና ሰዓት ትክክል መሆኑን ያረጋግጡ',
 			'errors.download.certificate.tips.1' => 'ሌላ አውታረ መረብ ይሞክሩ',
 			'errors.download.certificate.tips.2' => 'የVPN አገልግሎት አቅራቢዎን ያነጋግሩ',

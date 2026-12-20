@@ -521,6 +521,8 @@ class Translations$dialogs$newVersion$nl extends Translations$dialogs$newVersion
 	@override String get openPage => 'De releasepagina openen';
 	@override String get tryAgain => 'Opnieuw proberen';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'De update is gedownload en klaar om te installeren.';
+	@override String get install => 'Installeren';
 }
 
 // Path: dialogs.confirmation
@@ -696,6 +698,7 @@ class Translations$dialogs$crashReport$nl extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$nl steps = Translations$dialogs$crashReport$steps$nl._(_root);
 	@override late final Translations$dialogs$crashReport$trace$nl trace = Translations$dialogs$crashReport$trace$nl._(_root);
 	@override String get send => 'Rapport versturen';
+	@override String get encryptingLogs => 'Logs versleutelen';
 }
 
 // Path: dialogs.keepTop
@@ -1613,6 +1616,7 @@ class Translations$dialogs$crashReport$steps$nl extends Translations$dialogs$cra
 	@override String get attachHow => 'Sleep het bestand erin, of gebruik de paperclip';
 	@override String get dropInIssueHow => 'Sleep het bestand naar Additional Context, of tik op de balk onder dat vak';
 	@override String get ready => 'Rapport klaar';
+	@override String get saveUnencryptedCopy => 'Onversleutelde kopie opslaan';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3538,6 +3542,8 @@ extension on TranslationsNl {
 			'dialogs.newVersion.openPage' => 'De releasepagina openen',
 			'dialogs.newVersion.tryAgain' => 'Opnieuw proberen',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'De update is gedownload en klaar om te installeren.',
+			'dialogs.newVersion.install' => 'Installeren',
 			'dialogs.confirmation.settings.import.msg' => 'Hiermee worden alle configuratieopties overschreven met de geïmporteerde waarden. Doorgaan?',
 			'dialogs.confirmation.profile.delete.title' => 'Profiel verwijderen',
 			'dialogs.confirmation.profile.delete.msg' => 'Dit profiel verwijderen? Dit kan niet ongedaan worden gemaakt.',
@@ -3691,6 +3697,7 @@ extension on TranslationsNl {
 			'dialogs.crashReport.steps.attachHow' => 'Sleep het bestand erin, of gebruik de paperclip',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Sleep het bestand naar Additional Context, of tik op de balk onder dat vak',
 			'dialogs.crashReport.steps.ready' => 'Rapport klaar',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Onversleutelde kopie opslaan',
 			'dialogs.crashReport.trace.offerTitle' => 'Betrap het probleem op heterdaad',
 			'dialogs.crashReport.trace.offerMsg' => 'Zet uitgebreide logs aan, laat het probleem nog een keer gebeuren en stuur dan. Zo vinden we de oorzaak veel sneller.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Uitgebreide logs staan ${minutes} minuten aan',
@@ -3712,6 +3719,7 @@ extension on TranslationsNl {
 			'dialogs.crashReport.trace.stop' => 'Stoppen',
 			'dialogs.crashReport.trace.ended' => 'Uitgebreide logs gestopt. Stuur het rapport via ‘Probleem melden’.',
 			'dialogs.crashReport.send' => 'Rapport versturen',
+			'dialogs.crashReport.encryptingLogs' => 'Logs versleutelen',
 			'dialogs.keepTop.title' => 'Een groot abonnement',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxy’s · ze allemaal laten draaien kost batterij, data en geheugen',
 			'dialogs.keepTop.hint' => 'Altijd ongedaan te maken via het einde van de lijst.',
@@ -3884,12 +3892,12 @@ extension on TranslationsNl {
 			'errors.download.dns.title' => 'Serveradres niet gevonden',
 			'errors.download.dns.why' => 'De naam van de server kon niet worden gevonden.',
 			'errors.download.dns.tips.0' => 'Controleer de link op typfouten',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'Je netwerk blokkeert dit adres mogelijk: probeer een ander netwerk, bijvoorbeeld mobiele data in plaats van wifi',
 			'errors.download.dns.tips.2' => 'Vraag je VPN-aanbieder om een andere link',
 			'errors.download.certificate.title' => 'Het certificaat van de server wordt niet vertrouwd',
 			'errors.download.certificate.why' => 'Het beveiligingscertificaat van de server is ongeldig, of iets in je netwerk onderschept de verbinding.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'Controleer of de datum en tijd van je apparaat kloppen',
 			'errors.download.certificate.tips.1' => 'Probeer een ander netwerk',
 			'errors.download.certificate.tips.2' => 'Neem contact op met je VPN-aanbieder',

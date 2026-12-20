@@ -930,7 +930,9 @@
       "failed": "अपडेट इंस्टॉल नहीं हो सका।",
       "openPage": "रिलीज़ पेज खोलें",
       "tryAgain": "दोबारा कोशिश करें",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "अपडेट डाउनलोड हो गया है और इंस्टॉल के लिए तैयार है।",
+      "install": "इंस्टॉल करें"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "बॉट की चैट में रिपोर्ट जोड़ें और भेजें",
         "attachHow": "फ़ाइल को खींचकर डालें, या पेपरक्लिप का उपयोग करें",
         "dropInIssueHow": "फ़ाइल को Additional Context में खींचें, या उस बॉक्स के नीचे की बार दबाएँ",
-        "ready": "रिपोर्ट तैयार है"
+        "ready": "रिपोर्ट तैयार है",
+        "saveUnencryptedCopy": "बिना एन्क्रिप्शन वाली कॉपी सहेजें"
       },
       "trace": {
         "offerTitle": "समस्या को होते हुए पकड़ें",
@@ -1166,7 +1169,10 @@
         "stop": "रोकें",
         "ended": "विस्तृत लॉग खत्म हो गए। रिपोर्ट “समस्या की रिपोर्ट करें” से भेजें।"
       },
-      "send": "रिपोर्ट भेजें"
+      "send": "रिपोर्ट भेजें",
+      "encryptingLogs": "लॉग एन्क्रिप्ट हो रहे हैं",
+      "sendTipPro": "TipPro को भेजें",
+      "sendTipProMsg": "ऐप रिपोर्ट खुद अपलोड करता है"
     },
     "keepTop": {
       "title": "बड़ा सब्सक्रिप्शन",

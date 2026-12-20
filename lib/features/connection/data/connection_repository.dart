@@ -15,6 +15,7 @@ import 'package:hiddify/features/profile/data/legacy_wireguard_sanitizer.dart';
 import 'package:hiddify/features/profile/data/profile_data_providers.dart';
 import 'package:hiddify/features/profile/data/profile_path_resolver.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
+import 'package:hiddify/features/settings/data/app_proxy.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/hiddifycore/core_interface/admin_permission_refused.dart';
 import 'package:hiddify/hiddifycore/core_interface/core_interface_desktop_tun.dart';
@@ -118,7 +119,11 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
   );
 
   TaskEither<ConnectionFailure, Unit> _connectOnce(ProfileEntity activeProfile, bool disableMemoryLimit) =>
-      applyConfigOption(activeProfile).flatMap(
+      TaskEither<ConnectionFailure, Unit>.tryCatch(() async {
+        // Android: the app's own port must be free, or the core fails the whole start
+        await ensureAppProxyPortFree(ref);
+        return unit;
+      }, ConnectionFailure.unexpected).flatMap((_) => applyConfigOption(activeProfile)).flatMap(
         (_) =>
             TaskEither.tryCatch(() async {
                   await _prepareAdminBgService(activeProfile);
@@ -179,13 +184,14 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
         // proxy to fall back to, so the choice is not offered, only the prompt. VPN mode is offered
         // next to the system proxy where the desktop can set it, and next to router mode on Linux
         // where the kernel has nftables (ServiceMode.choices); with neither, only the prompt.
-        final systemProxy = ServiceMode.choices.contains(ServiceMode.systemProxy);
+        // the kill switch keeps VPN mode: the system proxy is not offered in its place
+        final systemProxy =
+            ServiceMode.choices.contains(ServiceMode.systemProxy) && !ref.read(ConfigOptions.killSwitch);
         final router = Platform.isLinux && ServiceMode.choices.contains(ServiceMode.router);
         if (options.enableTun && !options.routerMode && (systemProxy || router) && pref == UserAdminPreference.unset) {
           final choice = await dialogs.showVpnAdminBgService(systemProxy: systemProxy, router: router);
           _vpnChoiceShown = true;
-          // the kill switch keeps VPN mode: no system proxy instead
-          if (choice == VpnAdminBgDialogResult.switchToSystemProxy && !ref.read(ConfigOptions.killSwitch)) {
+          if (choice == VpnAdminBgDialogResult.switchToSystemProxy) {
             return _switchToSystemProxy(profile);
           }
           if (choice == VpnAdminBgDialogResult.switchToRouter) return _switchToRouter(profile);
@@ -233,14 +239,22 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
         : null;
 
     if (stripPrivileged) {
-      // the privileged features: the mixed SNI case and the SNI spoof (raw packets)
-      final stripped = options.copyWith(tlsTricks: options.tlsTricks.copyWith(mixedSniCase: false, spoofSni: ""));
+      // the privileged features: the mixed SNI case and the SNI spoof with raw packets (every method
+      // but fake-ttl, which needs no rights)
+      final tricks = options.tlsTricks;
+      final stripped = options.copyWith(
+        tlsTricks: tricks.copyWith(
+          mixedSniCase: false,
+          spoofSni: ConfigOptions.tlsSpoofNeedsAdmin(tricks.spoofMethod) ? "" : tricks.spoofSni,
+        ),
+      );
       _configOptionsSnapshot = stripped;
-      final optionsResult = await singbox.changeOptions(stripped).run();
+      final optionsResult = await singbox.changeOptions(await withChainProfileContent(stripped)).run();
       optionsResult.match((error) => throw ConnectionFailure.unexpected(error), (_) {});
     } else if (useAdminBg) {
-      // Re-apply so setOptions sees useAdminBgService.
-      final optionsResult = await singbox.changeOptions(options).run();
+      // Re-apply so setOptions sees useAdminBgService. The snapshot has no chain profile content (it
+      // is compared with the settings), and the service can not read the app's configs folder.
+      final optionsResult = await singbox.changeOptions(await withChainProfileContent(options)).run();
       optionsResult.match((error) => throw ConnectionFailure.unexpected(error), (_) {});
     }
   }
@@ -262,7 +276,8 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
     // Refusing the password prompt, or stopping the wait for it, goes back to the choice.
     while (true) {
       if (pref == UserAdminPreference.unset) {
-        final choice = await dialogs.showVpnAdminBgService();
+        // the kill switch keeps VPN mode: the system proxy is not offered in its place
+        final choice = await dialogs.showVpnAdminBgService(systemProxy: !ref.read(ConfigOptions.killSwitch));
         if (choice == VpnAdminBgDialogResult.switchToSystemProxy) return _switchToSystemProxy(profile);
         if (choice != VpnAdminBgDialogResult.connectWithAdmin) {
           throw const ConnectionFailure.missingPrivilege();
@@ -387,9 +402,30 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
               }
 
               _configOptionsSnapshot = overridedOptions;
-              final optionsResult = await singbox.changeOptions(overridedOptions).run();
+              final optionsResult = await singbox.changeOptions(await withChainProfileContent(overridedOptions)).run();
               optionsResult.match((error) => throw ConnectionFailure.unexpected(error), (_) {});
               return unit;
             }, (err, st) => err is ConnectionFailure ? err : ConnectionFailure.unexpected(err, st)),
           );
+
+  /// [options] with the config of the profile a "profile" chain hop takes its proxies from, read from
+  /// the app's configs folder: the engine that runs the hop may not reach that folder (the desktop
+  /// service, the macOS extension). A missing file is left to the core, which refuses the start.
+  @visibleForTesting
+  Future<SingboxConfigOption> withChainProfileContent(SingboxConfigOption options) async {
+    if (options.chainModeInUse != ChainMode.profile) return options;
+    Future<String?> read(String? id) async {
+      if (id == null || id.isEmpty) return null;
+      final file = profilePathResolver.file(id);
+      return await file.exists() ? file.readAsString() : null;
+    }
+
+    return switch (options.chainStatus) {
+      ChainStatus.extraSecurity => options.copyWith.extraSecurity.profile(
+        content: await read(options.extraSecurity.profile.id),
+      ),
+      ChainStatus.unblocker => options.copyWith.unblocker.profile(content: await read(options.unblocker.profile.id)),
+      ChainStatus.off => options,
+    };
+  }
 }

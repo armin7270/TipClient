@@ -2,6 +2,7 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/profile/data/ovpn_trust_store.dart';
 import 'package:hiddify/features/profile/data/profile_credentials.dart';
 import 'package:hiddify/features/profile/data/profile_data_providers.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
@@ -26,7 +27,7 @@ sealed class OvpnNeed {
     if (ProfileCredentials.ovpnUntrustedFingerprint(proxy.error) case final fingerprint?) {
       return OvpnTrustNeed(proxy, fingerprint, changed: proxy.error.contains('peer fingerprint mismatch'));
     }
-    if (proxy.type.toLowerCase().contains('openvpn') && ProfileCredentials.ovpnAuthFailed(proxy.error)) {
+    if ((proxy.type.toLowerCase().contains('openvpn') || proxy.type.toLowerCase().contains('sstp')) && ProfileCredentials.ovpnAuthFailed(proxy.error)) {
       return OvpnCredentialsNeed(proxy);
     }
     return null;
@@ -136,7 +137,7 @@ class OvpnPrompt extends _$OvpnPrompt with AppLogger {
         final username = ProfileCredentials.ovpnUsername(stored, proxy.tag);
         final credentials = await dialogs.show<Credentials>(
           CredentialsDialog(
-            title: c.openvpnTitle,
+            title: proxy.type.toLowerCase().contains('sstp') ? c.sstpTitle : c.openvpnTitle,
             message: c.openvpnMsg(name: name),
             username: username,
             error: username == null ? null : c.wrong,
@@ -167,6 +168,11 @@ class OvpnPrompt extends _$OvpnPrompt with AppLogger {
       loggy.warning("could not save the OpenVPN change in the profile", saved.getLeft().toNullable());
       notification.showErrorToast(c.saveFailed);
       return;
+    }
+    if (need is OvpnTrustNeed) {
+      // the certificate authority the trust puts aside: an update keeps the trust while the server
+      // still sends it, and uses the new one, asking only if that fails too, once it changes
+      await ref.read(ovpnTrustStoreProvider).add(current.id, ProfileCredentials.ovpnCasReplaced(now!, proxy.tag));
     }
     notification.showSuccessToast(c.saved);
     _saved.add(_key(proxy));

@@ -247,6 +247,8 @@ class Translations$connection$fa extends Translations$connection$en {
 	@override String get reconnect => 'اتصال مجدد';
 	@override String get reconnectMsg => 'در حال اتصال مجدد برای اعمال تغییرات…';
 	@override late final Translations$connection$health$fa health = Translations$connection$health$fa._(_root);
+	@override String get linkConnectAsk => 'یک لینک می‌خواهد TipPro وصل شود. الان وصل شود؟';
+	@override String get linkDisconnectAsk => 'یک لینک می‌خواهد TipPro قطع شود. الان قطع شود؟';
 }
 
 // Path: errors
@@ -313,6 +315,7 @@ class Translations$pages$home$fa extends Translations$pages$home$en {
 	@override String get quickSettingsCustomize => 'سفارشی‌سازی';
 	@override String get quickSettingsEditDone => 'تمام';
 	@override late final Translations$pages$home$desktop$fa desktop = Translations$pages$home$desktop$fa._(_root);
+	@override String get tapProfileToSwitch => 'برای جابه‌جایی پروفایل، روی پروفایل بزنید';
 }
 
 // Path: pages.homeWidget
@@ -367,6 +370,8 @@ class Translations$pages$proxies$fa extends Translations$pages$proxies$en {
 	@override late final Translations$pages$proxies$single$fa single = Translations$pages$proxies$single$fa._(_root);
 	@override late final Translations$pages$proxies$insecure$fa insecure = Translations$pages$proxies$insecure$fa._(_root);
 	@override late final Translations$pages$proxies$serverUpgrade$fa serverUpgrade = Translations$pages$proxies$serverUpgrade$fa._(_root);
+	@override late final Translations$pages$proxies$filter$fa filter = Translations$pages$proxies$filter$fa._(_root);
+	@override String get invalidConfig => 'این کانفیگ خطا دارد و وصل نمی‌شود';
 }
 
 // Path: pages.profiles
@@ -428,6 +433,7 @@ class Translations$pages$profileDetails$fa extends Translations$pages$profileDet
 	@override String get title => 'پروفایل';
 	@override String get lastUpdate => 'آخرین به‌روزرسانی';
 	@override late final Translations$pages$profileDetails$form$fa form = Translations$pages$profileDetails$form$fa._(_root);
+	@override late final Translations$pages$profileDetails$filter$fa filter = Translations$pages$profileDetails$filter$fa._(_root);
 }
 
 // Path: pages.logs
@@ -501,6 +507,8 @@ class Translations$pages$about$fa extends Translations$pages$about$en {
 	@override String get privacyPolicy => 'سیاست حفظ حریم خصوصی';
 	@override String get reportProblem => 'گزارش مشکل';
 	@override String get reportProblemMsg => 'لاگ‌ها و وضعیت برنامه را برای توسعه‌دهندگان بفرستید';
+	@override String get appCommit => 'کامیت برنامه';
+	@override String get coreVersion => 'هسته';
 }
 
 // Path: pages.settings
@@ -622,6 +630,9 @@ class Translations$pages$connections$fa extends Translations$pages$connections$e
 	@override String get showPrograms => 'نمایش نام برنامه‌ها';
 	@override String get showProgramsMsg => 'از سیستم می‌پرسد کدام برنامه هر اتصال را باز کرده. کمی CPU بیشتر مصرف می‌کند و دوباره وصل می‌شود.';
 	@override late final Translations$pages$connections$routeTest$fa routeTest = Translations$pages$connections$routeTest$fa._(_root);
+	@override String noMatch({required Object query}) => 'الان اتصالی به ${query} نیست. ببینید یک اتصال به آن از کجا می‌رود:';
+	@override String get testRoute => 'آزمون مسیر';
+	@override String routeOf({required Object query}) => 'مسیر ${query}';
 }
 
 // Path: pages.killSwitch
@@ -818,6 +829,8 @@ class Translations$dialogs$newVersion$fa extends Translations$dialogs$newVersion
 	@override String get openPage => 'باز کردن صفحه‌ی انتشار';
 	@override String get tryAgain => 'دوباره امتحان کنید';
 	@override String get portableReady => 'نسخه‌ی تازه دانلود و بررسی شد و پوشه‌اش باز شد. برنامه را ببندید و فایل زیپ را روی همین نسخه باز کنید.';
+	@override String get ready => 'به‌روزرسانی دانلود شده و آماده‌ی نصب است.';
+	@override String get install => 'نصب';
 }
 
 // Path: dialogs.confirmation
@@ -1005,7 +1018,7 @@ class Translations$dialogs$crashReport$fa extends Translations$dialogs$crashRepo
 	@override String get title => 'TipPro دفعهٔ قبل کرش کرد';
 	@override String get msg => 'گزارش بفرستید تا درستش کنیم. لاگ‌ها همراهش می‌آیند.';
 	@override String get sendTipPro => 'ارسال به TipPro';
-	@override String get sendTipProMsg => 'برنامه خودش گزارش را بارگذاری می‌کند؛ رمزنگاری‌شده، تا فقط پشتیبانی TipPro بتواند بازش کند.';
+	@override String get sendTipProMsg => 'برنامه خودش گزارش را بارگذاری می‌کند';
 	@override String get sent => 'گزارش ارسال شد. سپاس!';
 	@override String get sendFailed => 'ارسال گزارش ممکن نشد. ایمیل یا تلگرام را امتحان کنید.';
 	@override String get subject => 'گزارش کرش TipPro';
@@ -1019,6 +1032,7 @@ class Translations$dialogs$crashReport$fa extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$fa steps = Translations$dialogs$crashReport$steps$fa._(_root);
 	@override late final Translations$dialogs$crashReport$trace$fa trace = Translations$dialogs$crashReport$trace$fa._(_root);
 	@override String get encrypted => 'گزارش برای پشتیبانی TipPro رمزنگاری شده است';
+	@override String get encryptingLogs => 'رمزنگاری لاگ‌ها';
 }
 
 // Path: dialogs.keepTop
@@ -1676,6 +1690,25 @@ class Translations$pages$proxies$serverUpgrade$fa extends Translations$pages$pro
 	@override String get profile => 'یکی از سرورهای این پروفایل باید به‌روزرسانی شود';
 }
 
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$fa extends Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'فیلتر پروکسی‌ها';
+	@override String get subtitle => 'فقط پروکسی‌های جور با فیلتر روشن می‌مانند و کندترها استراحت می‌کنند.';
+	@override String get maxPing => 'بیشترین پینگ (میلی‌ثانیه)';
+	@override String get protocol => 'پروتکل';
+	@override String get any => 'همه';
+	@override String get clear => 'پاک کردن';
+	@override String get noMatch => 'هیچ پروکسی با فیلتر نمی‌خواند';
+	@override String get hide => 'پنهان کردن';
+	@override String get insecure => 'ناامن';
+	@override String get invalid => 'نامعتبر';
+}
+
 // Path: pages.profiles.fromPhone
 class Translations$pages$profiles$fromPhone$fa extends Translations$pages$profiles$fromPhone$en {
 	Translations$pages$profiles$fromPhone$fa._(TranslationsFa root) : this._root = root, super.internal(root);
@@ -1911,6 +1944,28 @@ class Translations$pages$profileDetails$form$fa extends Translations$pages$profi
 	@override String get adminPreferenceReset => 'هر بار درباره مجوز ادمین بپرس';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$fa extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'فیلتر';
+	@override String get subtitle => 'بعد از هر به‌روزرسانی اشتراک اعمال می‌شود';
+	@override String get keepNames => 'فقط نام‌های منطبق';
+	@override String get dropNames => 'حذف نام‌های منطبق';
+	@override String get namesHint => 'هر خط یکی: متن یا عبارت باقاعده (regex)';
+	@override String get protocols => 'پروتکل‌ها';
+	@override String get countries => 'کشورها (بر اساس پرچم در نام)';
+	@override String get onlyThese => 'فقط این‌ها';
+	@override String get removeThese => 'حذف این‌ها';
+	@override String get dropInsecure => 'حذف پروکسی‌های ناامن';
+	@override String get dropDuplicates => 'حذف تکراری‌ها';
+	@override String get dropDuplicatesHint => 'همان پروکسی با نامی دیگر';
+	@override String get noneLeft => 'اگر فیلتر هیچ پروکسی‌ای باقی نگذارد، همه استفاده می‌شوند.';
+}
+
 // Path: pages.settings.hotkeys
 class Translations$pages$settings$hotkeys$fa extends Translations$pages$settings$hotkeys$en {
 	Translations$pages$settings$hotkeys$fa._(TranslationsFa root) : this._root = root, super.internal(root);
@@ -2036,6 +2091,8 @@ class Translations$pages$settings$autoSelect$fa extends Translations$pages$setti
 	@override String get manualNote => 'سروری که در صفحهٔ پروکسی‌ها دستی انتخاب کنید نگه داشته می‌شود تا دوباره اینجا هدفی انتخاب کنید.';
 	@override String get balanceGroup => 'خودکار';
 	@override String get spreadNow => 'چند سرور';
+	@override String get speed => 'بیشترین سرعت';
+	@override String get speedDescription => 'سروری که سریع‌تر از همه دانلود می‌کند، نه سرور با کمترین پینگ: پس از هر بررسی، سریع‌ترین سرورها یکی‌یکی دست‌کم ۵۱۲ کیلوبایت دانلود می‌کنند. اینترنت بیشتری مصرف می‌کند';
 }
 
 // Path: pages.settings.routing
@@ -2064,6 +2121,9 @@ class Translations$pages$settings$routing$fa extends Translations$pages$settings
 	@override String get blockQuic => 'مسدودسازی QUIC';
 	@override String get blockQuicHelp => 'QUIC (HTTP/3) روی UDP کار می‌کند. وقتی اتصال به سرور شما روی TCP است (مثلاً XHTTP، WebSocket یا gRPC)، QUIC درون آن کند است و برنامه‌ها پیش از برگشتن به TCP منتظر می‌مانند.\n\nبا مسدودسازی، QUIC فوراً رد می‌شود و برنامه‌ها بی‌درنگ از TCP استفاده می‌کنند. ترافیک مستقیم QUIC خود را نگه می‌دارد.\n\nبه‌طور پیش‌فرض روشن است. اشتراکی که به QUIC نیاز دارد می‌تواند با سربرگ "block-quic: false" آن را برای سرورهای خود خاموش کند.';
 	@override String get blockQuicHint => 'برنامه‌ها بی‌درنگ از TCP استفاده می‌کنند؛ اشتراک می‌تواند آن را برای سرورهای خود خاموش کند';
+	@override String get unownedTun => 'اتصال‌های بدون برنامه';
+	@override String get unownedTunHelp => 'برنامه‌ای که از VPN کنار گذاشته شده باز هم می‌تواند عمداً اتصال خود را به شبکهٔ VPN ببندد. اندروید برای این اتصال برنامه‌ای گزارش نمی‌کند و اتصال از سرور شما بیرون می‌رود و نشانی سرور را به آن برنامه نشان می‌دهد.\n\nمسدود، این اتصال‌ها را رد می‌کند. عبور، آن‌ها را مستقیم و بیرون از پروکسی می‌فرستد. فقط اندروید ۱۰ یا جدیدتر؛ اگر بخشی از ترافیک کار نکرد، آن را خاموش کنید.';
+	@override late final Translations$pages$settings$routing$unownedTunModes$fa unownedTunModes = Translations$pages$settings$routing$unownedTunModes$fa._(_root);
 }
 
 // Path: pages.settings.dns
@@ -2616,6 +2676,7 @@ class Translations$pages$killSwitch$releaseFailed$fa extends Translations$pages$
 	@override String get title => 'فایروال هنوز فعال است';
 	@override String get msg => 'سرویس VPN TipPro پاسخ نداد، پس ممکن است قانون فایروال آن همچنان اینترنت شما را مسدود کند. TipPro با راه‌اندازی دوباره سرویس دوباره تلاش می‌کند. برای حذف فوری، TipPro را با دسترسی مدیر دوباره اجرا کنید.';
 	@override String get ok => 'باشه';
+	@override String get retry => 'تلاش دوباره';
 }
 
 // Path: components.subscriptionInfo.updatedShort
@@ -2957,6 +3018,7 @@ class Translations$dialogs$crashReport$steps$fa extends Translations$dialogs$cra
 	@override String get attachHow => 'فایل را به داخل بکشید یا از گیرهٔ پیوست استفاده کنید';
 	@override String get dropInIssueHow => 'فایل را به کادر Additional Context بکشید یا نوار زیر آن را بزنید';
 	@override String get ready => 'گزارش آماده است';
+	@override String get saveUnencryptedCopy => 'ذخیره نسخه رمزنشده';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3662,6 +3724,21 @@ class Translations$pages$settings$routing$ipv6Modes$fa extends Translations$page
 	@override String get preferIpv6Description => 'اول IPv6، فقط از پراکسی‌ای که بررسی نشان داده آن را رد می‌کند.';
 }
 
+// Path: pages.settings.routing.unownedTunModes
+class Translations$pages$settings$routing$unownedTunModes$fa extends Translations$pages$settings$routing$unownedTunModes$en {
+	Translations$pages$settings$routing$unownedTunModes$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get off => 'خاموش';
+	@override String get block => 'مسدود';
+	@override String get bypass => 'عبور';
+	@override String get offDescription => 'از قاعده‌های معمول پیروی می‌کند.';
+	@override String get blockDescription => 'اتصال‌هایی را که اندروید نمی‌تواند به برنامه‌ای نسبت دهد رد می‌کند.';
+	@override String get bypassDescription => 'اتصال‌هایی را که اندروید نمی‌تواند به برنامه‌ای نسبت دهد مستقیم می‌فرستد، نه از پروکسی.';
+}
+
 // Path: pages.settings.dns.domainStrategy
 class Translations$pages$settings$dns$domainStrategy$fa extends Translations$pages$settings$dns$domainStrategy$en {
 	Translations$pages$settings$dns$domainStrategy$fa._(TranslationsFa root) : this._root = root, super.internal(root);
@@ -3765,6 +3842,10 @@ class Translations$pages$settings$tlsTricks$spoof$fa extends Translations$pages$
 	@override String get needsAdmin => 'به دسترسی مدیر (root) نیاز دارد. TipPro هنگام اتصال آن را می‌خواهد، مگر اینکه اتصال بدون آن را انتخاب کرده باشید؛ بدون آن جعل SNI خاموش می‌ماند.';
 	@override String get needsRoot => 'به دسترسی root نیاز دارد که TipPro روی این دستگاه ندارد: جعل SNI خاموش می‌ماند.';
 	@override String get needsVpnMode => 'به دسترسی root نیاز دارد که TipPro فقط در حالت VPN دارد: در حالت پراکسی جعل SNI خاموش می‌ماند.';
+	@override String get ttl => 'TTL جعل SNI';
+	@override String get ttlDefault => 'پیش‌فرض (۸)';
+	@override String get fakeTtlInfo => 'روش fake-ttl به دسترسی root نیاز ندارد. بستهٔ جعلی با TTL کم فرستاده می‌شود تا به سرور نرسد: TTL را کمتر از تعداد گام‌ها تا سرور بگذارید. اگر اتصال برقرار نشد، آن را کمتر کنید.';
+	@override String get useFakeTtl => 'روش fake-ttl را انتخاب کنید: اینجا بدون دسترسی root کار می‌کند. روش‌های دیگر root می‌خواهند و با آن‌ها جعل SNI خاموش می‌ماند.';
 }
 
 // Path: pages.settings.chain.quick
@@ -3830,6 +3911,8 @@ class Translations$pages$settings$chain$psiphon$fa extends Translations$pages$se
 	@override String get beastMode => 'حالت Beast';
 	@override String get beastModeMsg => 'از همان اول با تمام قدرت جست‌وجو می‌کند: همهٔ پروتکل‌ها و سرورهای بیشتر با هم. باتری و اینترنت بیشتری مصرف می‌کند.';
 	@override late final Translations$pages$settings$chain$psiphon$regions$fa regions = Translations$pages$settings$chain$psiphon$regions$fa._(_root);
+	@override String get keepServer => 'ثابت ماندن آی‌پی خروجی سایفون';
+	@override String get keepServerMsg => 'بعد از قطع و وصل، بیشتر برای سرور قبلی سایفون صبر می‌کند تا آی‌پی خروجی عوض نشود. برای سایفونِ داخل اشتراک هم. اگر آن سرور دیگر کار نکند، وصل شدن کندتر می‌شود.';
 }
 
 // Path: pages.settings.chain.profile
@@ -4934,6 +5017,7 @@ extension on TranslationsFa {
 			'pages.home.desktop.location' => 'لوکیشن',
 			'pages.home.desktop.serverName' => 'نام سرور',
 			'pages.home.desktop.connectionsSubtitle' => 'چی از VPN رد میشه',
+			'pages.home.tapProfileToSwitch' => 'برای جابه‌جایی پروفایل، روی پروفایل بزنید',
 			'pages.homeWidget.openApp' => 'باز کردن TipPro',
 			'pages.homeWidget.tapAgainToStop' => 'برای قطع، دوباره بزنید',
 			'pages.homeWidget.actions.connect' => 'اتصال',
@@ -5104,6 +5188,17 @@ extension on TranslationsFa {
 			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'این سرور به یک حالت سازگاری (${id}) وابسته است که در ${date} حذف می‌شود.',
 			'pages.proxies.serverUpgrade.advice' => 'اگر مدیر این سرور هستید، هستهٔ Xray آن را (در 3x-ui، Marzban یا پنل خود) به آخرین نسخه به‌روز کنید. وگرنه این پیام را برای ارائه‌دهندهٔ خود بفرستید.',
 			'pages.proxies.serverUpgrade.profile' => 'یکی از سرورهای این پروفایل باید به‌روزرسانی شود',
+			'pages.proxies.filter.title' => 'فیلتر پروکسی‌ها',
+			'pages.proxies.filter.subtitle' => 'فقط پروکسی‌های جور با فیلتر روشن می‌مانند و کندترها استراحت می‌کنند.',
+			'pages.proxies.filter.maxPing' => 'بیشترین پینگ (میلی‌ثانیه)',
+			'pages.proxies.filter.protocol' => 'پروتکل',
+			'pages.proxies.filter.any' => 'همه',
+			'pages.proxies.filter.clear' => 'پاک کردن',
+			'pages.proxies.filter.noMatch' => 'هیچ پروکسی با فیلتر نمی‌خواند',
+			'pages.proxies.filter.hide' => 'پنهان کردن',
+			'pages.proxies.filter.insecure' => 'ناامن',
+			'pages.proxies.filter.invalid' => 'نامعتبر',
+			'pages.proxies.invalidConfig' => 'این کانفیگ خطا دارد و وصل نمی‌شود',
 			'pages.profiles.title' => 'پروفایل‌ها',
 			'pages.profiles.add' => 'افزودن پروفایل',
 			'pages.profiles.fromPhone.title' => 'افزودن از گوشی',
@@ -5327,6 +5422,8 @@ extension on TranslationsFa {
 			'pages.profiles.updateAll.preparing' => 'در حال آماده‌سازی…',
 			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} از ${total}',
 			'pages.profiles.updateAll.background' => 'ادامه در پس‌زمینه',
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'به‌روزرسانی ${done}/${total}',
 			'pages.profiles.updateAll.pillDone' => 'به‌روزرسانی تمام شد',
 			'pages.profiles.updateAll.waiting' => 'در صف',
@@ -5339,8 +5436,6 @@ extension on TranslationsFa {
 			'pages.profiles.updateAll.allGood' => 'همهٔ اشتراک‌ها به‌روز هستند',
 			'pages.profiles.updateAll.none' => 'اشتراکی برای به‌روزرسانی نیست',
 			'pages.profiles.updateAll.stale.title' => 'بیش از ۳ روز با خطا',
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.updateAll.stale.hint' => 'این اشتراک‌ها بیش از ۳ روز است که به‌روز نشده‌اند. حذفشان کنیم؟',
 			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'خطا از ${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: 'حذف ${count}', other: 'حذف ${count}', ), 
@@ -5367,6 +5462,19 @@ extension on TranslationsFa {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'همیشه از ادمین استفاده کن',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'همیشه بدون ادمین ادامه بده',
 			'pages.profileDetails.form.adminPreferenceReset' => 'هر بار درباره مجوز ادمین بپرس',
+			'pages.profileDetails.filter.title' => 'فیلتر',
+			'pages.profileDetails.filter.subtitle' => 'بعد از هر به‌روزرسانی اشتراک اعمال می‌شود',
+			'pages.profileDetails.filter.keepNames' => 'فقط نام‌های منطبق',
+			'pages.profileDetails.filter.dropNames' => 'حذف نام‌های منطبق',
+			'pages.profileDetails.filter.namesHint' => 'هر خط یکی: متن یا عبارت باقاعده (regex)',
+			'pages.profileDetails.filter.protocols' => 'پروتکل‌ها',
+			'pages.profileDetails.filter.countries' => 'کشورها (بر اساس پرچم در نام)',
+			'pages.profileDetails.filter.onlyThese' => 'فقط این‌ها',
+			'pages.profileDetails.filter.removeThese' => 'حذف این‌ها',
+			'pages.profileDetails.filter.dropInsecure' => 'حذف پروکسی‌های ناامن',
+			'pages.profileDetails.filter.dropDuplicates' => 'حذف تکراری‌ها',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'همان پروکسی با نامی دیگر',
+			'pages.profileDetails.filter.noneLeft' => 'اگر فیلتر هیچ پروکسی‌ای باقی نگذارد، همه استفاده می‌شوند.',
 			'pages.logs.title' => 'گزارش‌ها',
 			'pages.logs.category' => 'دسته',
 			'pages.logs.level' => 'سطح',
@@ -5422,6 +5530,8 @@ extension on TranslationsFa {
 			'pages.about.privacyPolicy' => 'سیاست حفظ حریم خصوصی',
 			'pages.about.reportProblem' => 'گزارش مشکل',
 			'pages.about.reportProblemMsg' => 'لاگ‌ها و وضعیت برنامه را برای توسعه‌دهندگان بفرستید',
+			'pages.about.appCommit' => 'کامیت برنامه',
+			'pages.about.coreVersion' => 'هسته',
 			'pages.settings.title' => 'تنظیمات',
 			'pages.settings.resetTunnel' => 'بازنشانی پروفایل VPN',
 			'pages.settings.hotkeys.title' => 'میان‌برهای صفحه‌کلید',
@@ -5516,6 +5626,8 @@ extension on TranslationsFa {
 			'pages.settings.autoSelect.manualNote' => 'سروری که در صفحهٔ پروکسی‌ها دستی انتخاب کنید نگه داشته می‌شود تا دوباره اینجا هدفی انتخاب کنید.',
 			'pages.settings.autoSelect.balanceGroup' => 'خودکار',
 			'pages.settings.autoSelect.spreadNow' => 'چند سرور',
+			'pages.settings.autoSelect.speed' => 'بیشترین سرعت',
+			'pages.settings.autoSelect.speedDescription' => 'سروری که سریع‌تر از همه دانلود می‌کند، نه سرور با کمترین پینگ: پس از هر بررسی، سریع‌ترین سرورها یکی‌یکی دست‌کم ۵۱۲ کیلوبایت دانلود می‌کنند. اینترنت بیشتری مصرف می‌کند',
 			'pages.settings.routing.title' => 'مسیریابی',
 			'pages.settings.routing.routeRule.add' => 'افزودن قانون',
 			'pages.settings.routing.routeRule.delete' => 'حذف قانون',
@@ -5687,6 +5799,14 @@ extension on TranslationsFa {
 			'pages.settings.routing.blockQuic' => 'مسدودسازی QUIC',
 			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) روی UDP کار می‌کند. وقتی اتصال به سرور شما روی TCP است (مثلاً XHTTP، WebSocket یا gRPC)، QUIC درون آن کند است و برنامه‌ها پیش از برگشتن به TCP منتظر می‌مانند.\n\nبا مسدودسازی، QUIC فوراً رد می‌شود و برنامه‌ها بی‌درنگ از TCP استفاده می‌کنند. ترافیک مستقیم QUIC خود را نگه می‌دارد.\n\nبه‌طور پیش‌فرض روشن است. اشتراکی که به QUIC نیاز دارد می‌تواند با سربرگ "block-quic: false" آن را برای سرورهای خود خاموش کند.',
 			'pages.settings.routing.blockQuicHint' => 'برنامه‌ها بی‌درنگ از TCP استفاده می‌کنند؛ اشتراک می‌تواند آن را برای سرورهای خود خاموش کند',
+			'pages.settings.routing.unownedTun' => 'اتصال‌های بدون برنامه',
+			'pages.settings.routing.unownedTunHelp' => 'برنامه‌ای که از VPN کنار گذاشته شده باز هم می‌تواند عمداً اتصال خود را به شبکهٔ VPN ببندد. اندروید برای این اتصال برنامه‌ای گزارش نمی‌کند و اتصال از سرور شما بیرون می‌رود و نشانی سرور را به آن برنامه نشان می‌دهد.\n\nمسدود، این اتصال‌ها را رد می‌کند. عبور، آن‌ها را مستقیم و بیرون از پروکسی می‌فرستد. فقط اندروید ۱۰ یا جدیدتر؛ اگر بخشی از ترافیک کار نکرد، آن را خاموش کنید.',
+			'pages.settings.routing.unownedTunModes.off' => 'خاموش',
+			'pages.settings.routing.unownedTunModes.block' => 'مسدود',
+			'pages.settings.routing.unownedTunModes.bypass' => 'عبور',
+			'pages.settings.routing.unownedTunModes.offDescription' => 'از قاعده‌های معمول پیروی می‌کند.',
+			'pages.settings.routing.unownedTunModes.blockDescription' => 'اتصال‌هایی را که اندروید نمی‌تواند به برنامه‌ای نسبت دهد رد می‌کند.',
+			'pages.settings.routing.unownedTunModes.bypassDescription' => 'اتصال‌هایی را که اندروید نمی‌تواند به برنامه‌ای نسبت دهد مستقیم می‌فرستد، نه از پروکسی.',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'DNS اصلی (ریموت)',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'استراتژی دامنه DNS',
@@ -5773,6 +5893,10 @@ extension on TranslationsFa {
 			'pages.settings.tlsTricks.spoof.needsAdmin' => 'به دسترسی مدیر (root) نیاز دارد. TipPro هنگام اتصال آن را می‌خواهد، مگر اینکه اتصال بدون آن را انتخاب کرده باشید؛ بدون آن جعل SNI خاموش می‌ماند.',
 			'pages.settings.tlsTricks.spoof.needsRoot' => 'به دسترسی root نیاز دارد که TipPro روی این دستگاه ندارد: جعل SNI خاموش می‌ماند.',
 			'pages.settings.tlsTricks.spoof.needsVpnMode' => 'به دسترسی root نیاز دارد که TipPro فقط در حالت VPN دارد: در حالت پراکسی جعل SNI خاموش می‌ماند.',
+			'pages.settings.tlsTricks.spoof.ttl' => 'TTL جعل SNI',
+			'pages.settings.tlsTricks.spoof.ttlDefault' => 'پیش‌فرض (۸)',
+			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'روش fake-ttl به دسترسی root نیاز ندارد. بستهٔ جعلی با TTL کم فرستاده می‌شود تا به سرور نرسد: TTL را کمتر از تعداد گام‌ها تا سرور بگذارید. اگر اتصال برقرار نشد، آن را کمتر کنید.',
+			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'روش fake-ttl را انتخاب کنید: اینجا بدون دسترسی root کار می‌کند. روش‌های دیگر root می‌خواهند و با آن‌ها جعل SNI خاموش می‌ماند.',
 			'pages.settings.chain.quick.off' => 'خاموش',
 			'pages.settings.chain.quick.extraSecurity.title' => 'امنیت بیشتر',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'وقتی به پروکسی اعتماد نداری',
@@ -5816,6 +5940,8 @@ extension on TranslationsFa {
 			'pages.settings.chain.warp.noise.modes.random' => 'تصادفی',
 			'pages.settings.chain.warp.noise.modes.quic' => 'QUIC (HTTPS)',
 			'pages.settings.chain.warp.noise.modes.quicMimic' => 'دست‌دهی QUIC',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.warp.noise.modes.dns' => 'DNS (google.com)',
 			'pages.settings.chain.warp.noise.modes.dnsCloudflare' => 'DNS (cloudflare.com)',
 			'pages.settings.chain.warp.noise.modes.sip' => 'SIP (تماس اینترنتی)',
@@ -5857,8 +5983,6 @@ extension on TranslationsFa {
 			'pages.settings.chain.warp.awg.jmax' => 'بیشینه‌ی اندازه‌ی بیهوده',
 			'pages.settings.chain.psiphon.selectServerRegion' => 'انتخاب منطقه سرور',
 			'pages.settings.chain.psiphon.protocolMode' => 'پروتکل',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.psiphon.protocolModes.auto' => _root.common.auto,
 			'pages.settings.chain.psiphon.protocolModes.direct' => 'اتصال مستقیم به سرورهای سایفون',
 			'pages.settings.chain.psiphon.protocolModes.cdn' => 'از پشت CDN',
@@ -5898,6 +6022,8 @@ extension on TranslationsFa {
 			'pages.settings.chain.psiphon.regions.sg' => 'سنگاپور (sg)',
 			'pages.settings.chain.psiphon.regions.sk' => 'اسلواکی (sk)',
 			'pages.settings.chain.psiphon.regions.us' => 'ایالات متحده (us)',
+			'pages.settings.chain.psiphon.keepServer' => 'ثابت ماندن آی‌پی خروجی سایفون',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'بعد از قطع و وصل، بیشتر برای سرور قبلی سایفون صبر می‌کند تا آی‌پی خروجی عوض نشود. برای سایفونِ داخل اشتراک هم. اگر آن سرور دیگر کار نکند، وصل شدن کندتر می‌شود.',
 			'pages.settings.chain.profile.selectProfile' => 'انتخاب پروفایل',
 			'pages.settings.chain.profile.conduitPairingId' => 'شناسه جفت‌سازی Conduit',
 			'pages.filternet.title' => 'تحلیل فیلترنت',
@@ -6142,6 +6268,9 @@ extension on TranslationsFa {
 			'pages.connections.routeTest.dnsHijack' => 'DNS خود اپ جواب می‌دهد',
 			'pages.connections.routeTest.error' => ({required Object message}) => 'آزمایش نشد: ${message}',
 			'pages.connections.routeTest.note' => 'فرض می‌کند نام سایت در درخواست دیده می‌شود. اتصال واقعی ممکن است فرق کند، مثلاً اتصالی که اپ نمی‌تواند بخواند.',
+			'pages.connections.noMatch' => ({required Object query}) => 'الان اتصالی به ${query} نیست. ببینید یک اتصال به آن از کجا می‌رود:',
+			'pages.connections.testRoute' => 'آزمون مسیر',
+			'pages.connections.routeOf' => ({required Object query}) => 'مسیر ${query}',
 			'pages.killSwitch.title' => 'کیل سوییچ',
 			'pages.killSwitch.subtitle' => 'بدون نشت، حتی اگر VPN قطع شود',
 			'pages.killSwitch.on' => 'روشن',
@@ -6198,6 +6327,7 @@ extension on TranslationsFa {
 			'pages.killSwitch.releaseFailed.title' => 'فایروال هنوز فعال است',
 			'pages.killSwitch.releaseFailed.msg' => 'سرویس VPN TipPro پاسخ نداد، پس ممکن است قانون فایروال آن همچنان اینترنت شما را مسدود کند. TipPro با راه‌اندازی دوباره سرویس دوباره تلاش می‌کند. برای حذف فوری، TipPro را با دسترسی مدیر دوباره اجرا کنید.',
 			'pages.killSwitch.releaseFailed.ok' => 'باشه',
+			'pages.killSwitch.releaseFailed.retry' => 'تلاش دوباره',
 			'components.stats.connection' => 'اتصال',
 			'components.stats.traffic' => 'ترافیک',
 			'components.stats.trafficLive' => 'ترافیک لحظه‌ای',
@@ -6265,6 +6395,8 @@ extension on TranslationsFa {
 			'dialogs.newVersion.openPage' => 'باز کردن صفحه‌ی انتشار',
 			'dialogs.newVersion.tryAgain' => 'دوباره امتحان کنید',
 			'dialogs.newVersion.portableReady' => 'نسخه‌ی تازه دانلود و بررسی شد و پوشه‌اش باز شد. برنامه را ببندید و فایل زیپ را روی همین نسخه باز کنید.',
+			'dialogs.newVersion.ready' => 'به‌روزرسانی دانلود شده و آماده‌ی نصب است.',
+			'dialogs.newVersion.install' => 'نصب',
 			'dialogs.confirmation.settings.import.msg' => 'این کار تمام گزینه‌های پیکربندی را با مقادیر وارد شده بازنویسی می‌کند. ادامه می‌دهید؟',
 			'dialogs.confirmation.profile.delete.title' => 'حذف پروفایل',
 			'dialogs.confirmation.profile.delete.msg' => 'این پروفایل حذف شود؟ این کار قابل بازگشت نیست.',
@@ -6322,6 +6454,8 @@ extension on TranslationsFa {
 			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.0' => 'مانند حالت VPN به اجازهٔ مدیر نیاز دارد.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.1' => 'دستگاه‌های دیگر باید این رایانه را درگاه خود قرار دهند.',
 			'dialogs.adminBgService.proxyNeedsAdmin.title' => 'مجوز ادمین توصیه می‌شود',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.adminBgService.proxyNeedsAdmin.msg' => 'بعضی تنظیمات این پروفایل با مجوز ادمین بهتر کار می‌کنند. می‌توانید با مجوز ادمین اجرا کنید، یا بدون آن ادامه دهید و این تنظیمات را برای این اتصال خاموش کنید.',
 			'dialogs.adminBgService.proxyNeedsAdmin.seeConfigs' => 'نمایش پیکربندی‌ها',
 			'dialogs.adminBgService.proxyNeedsAdmin.hideConfigs' => 'پنهان کردن پیکربندی‌ها',
@@ -6371,8 +6505,6 @@ extension on TranslationsFa {
 			'dialogs.proxyInfo.tapToTest' => 'برای سنجش ضربه بزنید',
 			'dialogs.proxyInfo.error' => 'چرا ناموفق شد',
 			'dialogs.proxyInfo.realityRejected' => 'سرور این برنامه را نپذیرفت: احتمالاً لینک قدیمی است (کلید، short id یا نام سرور آن عوض شده). لینک را دوباره از ارائه‌دهنده بگیرید و درست بودن تاریخ و ساعت دستگاه را بررسی کنید.',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.proxyInfo.keepLoaded' => 'سنجاق کردن پروکسی',
 			'dialogs.proxyInfo.keepLoadedBody' => 'کنار سریع‌ترین‌ها، با هر پینگی، بارگذاری‌شده می‌ماند و سنجیده می‌شود.',
 			'dialogs.proxyInfo.changeCountry' => 'تغییر کشور',
@@ -6480,7 +6612,7 @@ extension on TranslationsFa {
 			'dialogs.crashReport.title' => 'TipPro دفعهٔ قبل کرش کرد',
 			'dialogs.crashReport.msg' => 'گزارش بفرستید تا درستش کنیم. لاگ‌ها همراهش می‌آیند.',
 			'dialogs.crashReport.sendTipPro' => 'ارسال به TipPro',
-			'dialogs.crashReport.sendTipProMsg' => 'برنامه خودش گزارش را بارگذاری می‌کند؛ رمزنگاری‌شده، تا فقط پشتیبانی TipPro بتواند بازش کند.',
+			'dialogs.crashReport.sendTipProMsg' => 'برنامه خودش گزارش را بارگذاری می‌کند',
 			'dialogs.crashReport.sent' => 'گزارش ارسال شد. سپاس!',
 			'dialogs.crashReport.sendFailed' => 'ارسال گزارش ممکن نشد. ایمیل یا تلگرام را امتحان کنید.',
 			'dialogs.crashReport.subject' => 'گزارش کرش TipPro',
@@ -6513,6 +6645,7 @@ extension on TranslationsFa {
 			'dialogs.crashReport.steps.attachHow' => 'فایل را به داخل بکشید یا از گیرهٔ پیوست استفاده کنید',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'فایل را به کادر Additional Context بکشید یا نوار زیر آن را بزنید',
 			'dialogs.crashReport.steps.ready' => 'گزارش آماده است',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'ذخیره نسخه رمزنشده',
 			'dialogs.crashReport.trace.offerTitle' => 'مشکل را همان لحظه بگیرید',
 			'dialogs.crashReport.trace.offerMsg' => 'لاگ کامل را روشن کنید، مشکل را یک بار دیگر پیش بیاورید، بعد بفرستید. این‌طوری علت را خیلی سریع‌تر پیدا می‌کنیم.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'لاگ کامل برای ${minutes} دقیقه روشن می‌شود',
@@ -6534,6 +6667,7 @@ extension on TranslationsFa {
 			'dialogs.crashReport.trace.stop' => 'توقف',
 			'dialogs.crashReport.trace.ended' => 'لاگ کامل تمام شد. گزارش را از «گزارش مشکل» بفرستید.',
 			'dialogs.crashReport.encrypted' => 'گزارش برای پشتیبانی TipPro رمزنگاری شده است',
+			'dialogs.crashReport.encryptingLogs' => 'رمزنگاری لاگ‌ها',
 			'dialogs.keepTop.title' => 'اشتراکی بزرگ',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} پروکسی · روشن ماندن همه باتری، اینترنت و حافظه مصرف می‌کند',
 			'dialogs.keepTop.hint' => 'هر وقت خواستید از پایین فهرست برگردانید.',
@@ -6674,6 +6808,8 @@ extension on TranslationsFa {
 			'connection.health.retry' => 'آزمایش دوباره',
 			'connection.health.change' => 'تغییر',
 			'connection.health.turnOff' => 'خاموش کردن',
+			'connection.linkConnectAsk' => 'یک لینک می‌خواهد TipPro وصل شود. الان وصل شود؟',
+			'connection.linkDisconnectAsk' => 'یک لینک می‌خواهد TipPro قطع شود. الان قطع شود؟',
 			'errors.githubUnreachable' => 'دریافت از گیت‌هاب ممکن نشد؛ شاید در این شبکه بسته باشد. به یک پراکسی وصل شوید و دوباره امتحان کنید، یا در تنظیمات › مسیریابی یک پراکسی گیت‌هاب بگذارید.',
 			'errors.tryAgain' => 'دوباره امتحان کنید',
 			'errors.unexpected' => 'خطای غیرمنتظره',

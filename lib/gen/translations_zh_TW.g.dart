@@ -345,6 +345,7 @@ class Translations$pages$profileDetails$zh_TW extends Translations$pages$profile
 	@override String get title => '設定檔';
 	@override String get lastUpdate => '最後更新';
 	@override late final Translations$pages$profileDetails$form$zh_TW form = Translations$pages$profileDetails$form$zh_TW.internal(_root);
+	@override late final Translations$pages$profileDetails$filter$zh_TW filter = Translations$pages$profileDetails$filter$zh_TW.internal(_root);
 }
 
 // Path: pages.logs
@@ -526,6 +527,8 @@ class Translations$dialogs$newVersion$zh_TW extends Translations$dialogs$newVers
 	@override String get openPage => '開啟發布頁面';
 	@override String get tryAgain => '重試';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => '更新已下載，可以安裝。';
+	@override String get install => '安裝';
 }
 
 // Path: dialogs.confirmation
@@ -702,6 +705,7 @@ class Translations$dialogs$crashReport$zh_TW extends Translations$dialogs$crashR
 	@override late final Translations$dialogs$crashReport$steps$zh_TW steps = Translations$dialogs$crashReport$steps$zh_TW.internal(_root);
 	@override late final Translations$dialogs$crashReport$trace$zh_TW trace = Translations$dialogs$crashReport$trace$zh_TW.internal(_root);
 	@override String get send => '傳送報告';
+	@override String get encryptingLogs => '正在加密日誌';
 }
 
 // Path: dialogs.keepTop
@@ -1345,6 +1349,28 @@ class Translations$pages$profileDetails$form$zh_TW extends Translations$pages$pr
 	@override String get adminPreferenceReset => '每次詢問是否使用管理員權限';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$zh_TW extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$zh_TW.internal(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '篩選';
+	@override String get subtitle => '每次訂閱更新後套用';
+	@override String get keepNames => '僅保留相符的名稱';
+	@override String get dropNames => '移除相符的名稱';
+	@override String get namesHint => '每行一個：文字或正規表示式';
+	@override String get protocols => '協定';
+	@override String get countries => '國家（依名稱中的旗幟）';
+	@override String get onlyThese => '僅這些';
+	@override String get removeThese => '移除這些';
+	@override String get dropInsecure => '移除不安全的代理';
+	@override String get dropDuplicates => '移除重複項';
+	@override String get dropDuplicatesHint => '同一代理的不同名稱';
+	@override String get noneLeft => '如果篩選後沒有剩下任何代理，則全部使用。';
+}
+
 // Path: pages.logs.toPhone
 class Translations$pages$logs$toPhone$zh_TW extends Translations$pages$logs$toPhone$en {
 	Translations$pages$logs$toPhone$zh_TW.internal(TranslationsZhTw root) : this._root = root, super.internal(root);
@@ -1700,6 +1726,7 @@ class Translations$dialogs$crashReport$steps$zh_TW extends Translations$dialogs$
 	@override String get attachHow => '把檔案拖進來，或使用迴紋針';
 	@override String get dropInIssueHow => '把檔案拖到 Additional Context，或點一下該欄位下方的列';
 	@override String get ready => '報告已就緒';
+	@override String get saveUnencryptedCopy => '儲存未加密副本';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3249,6 +3276,19 @@ extension on TranslationsZhTw {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => '一律使用管理員權限',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => '一律不使用管理員權限繼續',
 			'pages.profileDetails.form.adminPreferenceReset' => '每次詢問是否使用管理員權限',
+			'pages.profileDetails.filter.title' => '篩選',
+			'pages.profileDetails.filter.subtitle' => '每次訂閱更新後套用',
+			'pages.profileDetails.filter.keepNames' => '僅保留相符的名稱',
+			'pages.profileDetails.filter.dropNames' => '移除相符的名稱',
+			'pages.profileDetails.filter.namesHint' => '每行一個：文字或正規表示式',
+			'pages.profileDetails.filter.protocols' => '協定',
+			'pages.profileDetails.filter.countries' => '國家（依名稱中的旗幟）',
+			'pages.profileDetails.filter.onlyThese' => '僅這些',
+			'pages.profileDetails.filter.removeThese' => '移除這些',
+			'pages.profileDetails.filter.dropInsecure' => '移除不安全的代理',
+			'pages.profileDetails.filter.dropDuplicates' => '移除重複項',
+			'pages.profileDetails.filter.dropDuplicatesHint' => '同一代理的不同名稱',
+			'pages.profileDetails.filter.noneLeft' => '如果篩選後沒有剩下任何代理，則全部使用。',
 			'pages.logs.title' => '日誌',
 			'pages.logs.category' => '類別',
 			'pages.logs.level' => '級別',
@@ -3460,6 +3500,8 @@ extension on TranslationsZhTw {
 			'pages.settings.dns.domainStrategy.ipv4Only' => '僅 IPv4',
 			'pages.settings.dns.domainStrategy.ipv6Only' => '僅 IPv6',
 			'pages.settings.inbound.title' => '入站',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.inbound.serviceMode' => '服務模式',
 			'pages.settings.inbound.serviceModes.proxy' => '僅代理服務',
 			'pages.settings.inbound.serviceModes.systemProxy' => '設定系統代理',
@@ -3473,8 +3515,6 @@ extension on TranslationsZhTw {
 			'pages.settings.inbound.tunImplementation' => 'TUN 實現',
 			'pages.settings.inbound.tunImplementations.sing15' => 'Sing 15',
 			'pages.settings.inbound.tunImplementations.mixed' => '混合',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.tunImplementations.system' => '系統',
 			'pages.settings.inbound.tunImplementations.gvisor' => 'gVisor',
 			'pages.settings.inbound.mixedPort' => '代理連接埠(SOCKS5/4、HTTP)',
@@ -3671,6 +3711,8 @@ extension on TranslationsZhTw {
 			'dialogs.newVersion.openPage' => '開啟發布頁面',
 			'dialogs.newVersion.tryAgain' => '重試',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => '更新已下載，可以安裝。',
+			'dialogs.newVersion.install' => '安裝',
 			'dialogs.confirmation.settings.import.msg' => '這會使用匯入的值覆蓋所有設定選項。要繼續嗎？',
 			'dialogs.confirmation.profile.delete.title' => '刪除設定檔',
 			'dialogs.confirmation.profile.delete.msg' => '刪除此設定檔嗎？此操作無法復原。',
@@ -3825,6 +3867,7 @@ extension on TranslationsZhTw {
 			'dialogs.crashReport.steps.attachHow' => '把檔案拖進來，或使用迴紋針',
 			'dialogs.crashReport.steps.dropInIssueHow' => '把檔案拖到 Additional Context，或點一下該欄位下方的列',
 			'dialogs.crashReport.steps.ready' => '報告已就緒',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => '儲存未加密副本',
 			'dialogs.crashReport.trace.offerTitle' => '當場抓住問題',
 			'dialogs.crashReport.trace.offerMsg' => '開啟詳細日誌，再讓問題發生一次，然後傳送。這樣我們能更快找到原因。',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => '詳細日誌將開啟 ${minutes} 分鐘',
@@ -3846,6 +3889,7 @@ extension on TranslationsZhTw {
 			'dialogs.crashReport.trace.stop' => '停止',
 			'dialogs.crashReport.trace.ended' => '詳細日誌已結束。請從「回報問題」傳送報告。',
 			'dialogs.crashReport.send' => '傳送報告',
+			'dialogs.crashReport.encryptingLogs' => '正在加密日誌',
 			'dialogs.keepTop.title' => '大型訂閱',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} 個代理 · 全部執行會消耗電量、流量和記憶體',
 			'dialogs.keepTop.hint' => '您隨時可以在代理清單末尾重新執行全部代理。',
@@ -3970,6 +4014,8 @@ extension on TranslationsZhTw {
 			'errors.connection.badResponse' => '伺服器回應無效',
 			'errors.connection.connectionError' => '連線錯誤',
 			'errors.connection.badCertificate' => '憑證無效',
+			_ => null,
+		} ?? switch (path) {
 			'errors.profiles.unexpected' => '意外錯誤',
 			'errors.profiles.notFound' => '未找到設定檔',
 			'errors.profiles.invalidConfig' => '設定無效',
@@ -3987,8 +4033,6 @@ extension on TranslationsZhTw {
 			'errors.download.path.title' => '在哪裡中斷',
 			'errors.download.path.device' => '您的裝置',
 			'errors.download.path.internet' => '網際網路',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.path.provider' => 'VPN 供應商',
 			'errors.download.serverError.title' => 'VPN 供應商的伺服器發生問題',
 			'errors.download.serverError.why' => ({required Object code}) => '您的 VPN 供應商的伺服器回傳了錯誤（代碼 ${code}）。您的裝置和應用程式沒有問題。',

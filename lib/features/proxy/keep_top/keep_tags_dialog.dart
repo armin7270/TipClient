@@ -48,6 +48,10 @@ const _countryGroup = '+';
 /// The country filter's entry for the proxies of no known country.
 const _otherCountries = '*';
 
+/// The locale for a name that is Latin in every language, a protocol's: in Persian the app font turns
+/// Latin digits Persian, and Hysteria2 must not read Hysteria۲.
+const latinName = Locale('en');
+
 /// The protocol a sing-box [type] is, as the core names it on the proxy page.
 String protocolName(String type) => switch (type) {
   'shadowsocks' => 'Shadowsocks',
@@ -76,6 +80,7 @@ String protocolName(String type) => switch (type) {
   'awg' => 'Awg',
   'dnstt' => 'DNSTT',
   'ikev2-client' => 'IKEv2',
+  'sstp-client' => 'SSTP',
   'xray' => 'xray',
   '' => '?',
   _ => type[0].toUpperCase() + type.substring(1),
@@ -651,7 +656,7 @@ class KeepTagsDialog extends HookConsumerWidget {
                               heroTag: 'keep-tags-speed-test',
                               onPressed: shownLive.isEmpty && chosenLive.isEmpty ? null : speedTest,
                               tooltip: t.pages.proxies.speedTest.title,
-                              child: const Icon(Icons.speed_rounded, size: 26),
+                              child: const Icon(Icons.speed_rounded),
                             ),
                             const Gap(12),
                             FloatingActionButton(

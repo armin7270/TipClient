@@ -522,6 +522,8 @@ class Translations$dialogs$newVersion$bn extends Translations$dialogs$newVersion
 	@override String get openPage => 'রিলিজ পেজ খুলুন';
 	@override String get tryAgain => 'আবার চেষ্টা করুন';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'আপডেট ডাউনলোড হয়েছে এবং ইনস্টলের জন্য প্রস্তুত।';
+	@override String get install => 'ইনস্টল করুন';
 }
 
 // Path: dialogs.confirmation
@@ -697,6 +699,7 @@ class Translations$dialogs$crashReport$bn extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$bn steps = Translations$dialogs$crashReport$steps$bn._(_root);
 	@override late final Translations$dialogs$crashReport$trace$bn trace = Translations$dialogs$crashReport$trace$bn._(_root);
 	@override String get send => 'রিপোর্ট পাঠান';
+	@override String get encryptingLogs => 'লগ এনক্রিপ্ট করা হচ্ছে';
 }
 
 // Path: dialogs.keepTop
@@ -1614,6 +1617,7 @@ class Translations$dialogs$crashReport$steps$bn extends Translations$dialogs$cra
 	@override String get attachHow => 'ফাইলটি টেনে আনুন, অথবা পেপারক্লিপ ব্যবহার করুন';
 	@override String get dropInIssueHow => 'ফাইলটি Additional Context-এ টেনে আনুন, অথবা সেই বক্সের নিচের বারে চাপুন';
 	@override String get ready => 'রিপোর্ট প্রস্তুত';
+	@override String get saveUnencryptedCopy => 'এনক্রিপ্ট না করা কপি সংরক্ষণ করুন';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3539,6 +3543,8 @@ extension on TranslationsBn {
 			'dialogs.newVersion.openPage' => 'রিলিজ পেজ খুলুন',
 			'dialogs.newVersion.tryAgain' => 'আবার চেষ্টা করুন',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'আপডেট ডাউনলোড হয়েছে এবং ইনস্টলের জন্য প্রস্তুত।',
+			'dialogs.newVersion.install' => 'ইনস্টল করুন',
 			'dialogs.confirmation.settings.import.msg' => 'এতে সব কনফিগারেশন অপশন ইমপোর্ট করা মান দিয়ে বদলে যাবে। চালিয়ে যাবেন?',
 			'dialogs.confirmation.profile.delete.title' => 'প্রোফাইল মুছুন',
 			'dialogs.confirmation.profile.delete.msg' => 'এই প্রোফাইল মুছে ফেলবেন? এটি আর ফেরানো যাবে না।',
@@ -3692,6 +3698,7 @@ extension on TranslationsBn {
 			'dialogs.crashReport.steps.attachHow' => 'ফাইলটি টেনে আনুন, অথবা পেপারক্লিপ ব্যবহার করুন',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'ফাইলটি Additional Context-এ টেনে আনুন, অথবা সেই বক্সের নিচের বারে চাপুন',
 			'dialogs.crashReport.steps.ready' => 'রিপোর্ট প্রস্তুত',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'এনক্রিপ্ট না করা কপি সংরক্ষণ করুন',
 			'dialogs.crashReport.trace.offerTitle' => 'সমস্যাটা হাতেনাতে ধরুন',
 			'dialogs.crashReport.trace.offerMsg' => 'বিস্তারিত লগ চালু করুন, সমস্যাটা আরেকবার ঘটান, তারপর পাঠান। এভাবে আমরা কারণ অনেক দ্রুত খুঁজে পাই।',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'বিস্তারিত লগ ${minutes} মিনিটের জন্য চালু হবে',
@@ -3713,6 +3720,7 @@ extension on TranslationsBn {
 			'dialogs.crashReport.trace.stop' => 'থামান',
 			'dialogs.crashReport.trace.ended' => 'বিস্তারিত লগ শেষ হয়েছে। রিপোর্ট “সমস্যা জানান” থেকে পাঠান।',
 			'dialogs.crashReport.send' => 'রিপোর্ট পাঠান',
+			'dialogs.crashReport.encryptingLogs' => 'লগ এনক্রিপ্ট করা হচ্ছে',
 			'dialogs.keepTop.title' => 'একটি বড় সাবস্ক্রিপশন',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} টি প্রক্সি · সবগুলো চালালে ব্যাটারি, ডেটা ও মেমরি খরচ হয়',
 			'dialogs.keepTop.hint' => 'তালিকার শেষ থেকে যেকোনো সময় আগের অবস্থায় ফিরতে পারবেন।',
@@ -3885,12 +3893,12 @@ extension on TranslationsBn {
 			'errors.download.dns.title' => 'সার্ভারের ঠিকানা পাওয়া যায়নি',
 			'errors.download.dns.why' => 'সার্ভারের নাম খুঁজে পাওয়া যায়নি।',
 			'errors.download.dns.tips.0' => 'লিংকে বানান ভুল আছে কি না দেখুন',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.dns.tips.1' => 'আপনার নেটওয়ার্ক হয়তো এই ঠিকানা ব্লক করছে: অন্য নেটওয়ার্ক চেষ্টা করুন, যেমন Wi-Fi-এর বদলে মোবাইল ডেটা',
 			'errors.download.dns.tips.2' => 'আপনার VPN প্রদানকারীর কাছে অন্য একটি লিংক চান',
 			'errors.download.certificate.title' => 'সার্ভারের সার্টিফিকেট বিশ্বাসযোগ্য নয়',
 			'errors.download.certificate.why' => 'সার্ভারের নিরাপত্তা সার্টিফিকেট বৈধ নয়, অথবা আপনার নেটওয়ার্কের কিছু একটি সংযোগে বাধা দিচ্ছে।',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.certificate.tips.0' => 'আপনার ডিভাইসের তারিখ ও সময় ঠিক আছে কি না দেখুন',
 			'errors.download.certificate.tips.1' => 'অন্য নেটওয়ার্ক চেষ্টা করুন',
 			'errors.download.certificate.tips.2' => 'আপনার VPN প্রদানকারীর সঙ্গে যোগাযোগ করুন',

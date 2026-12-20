@@ -376,6 +376,21 @@
         "adminPreferencePreferAdmin": "Her zaman yönetici izni kullan",
         "adminPreferencePreferNoAdmin": "Her zaman yönetici izni olmadan devam et",
         "adminPreferenceReset": "Yönetici izni için her seferinde sor"
+      },
+      "filter": {
+        "title": "Filtre",
+        "subtitle": "Her abonelik güncellemesinden sonra uygulanır",
+        "keepNames": "Yalnızca eşleşen adlar",
+        "dropNames": "Eşleşen adları kaldır",
+        "namesHint": "Her satıra bir tane: metin veya düzenli ifade",
+        "protocols": "Protokoller",
+        "countries": "Ülkeler (addaki bayrağa göre)",
+        "onlyThese": "Yalnızca bunlar",
+        "removeThese": "Bunları kaldır",
+        "dropInsecure": "Güvensiz proxy'leri kaldır",
+        "dropDuplicates": "Yinelenenleri kaldır",
+        "dropDuplicatesHint": "Başka adla aynı proxy",
+        "noneLeft": "Filtre hiç proxy bırakmazsa hepsi kullanılır."
       }
     },
     "logs": {
@@ -956,7 +971,9 @@
       "failed": "Güncelleme yüklenemedi.",
       "openPage": "Sürüm sayfasını aç",
       "tryAgain": "Tekrar dene",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Güncelleme indirildi ve yüklenmeye hazır.",
+      "install": "Yükle"
     },
     "confirmation": {
       "settings": {
@@ -1168,7 +1185,8 @@
         "attachInChat": "Raporu bot sohbetine ekleyip gönderin",
         "attachHow": "Dosyayı içeri sürükleyin ya da ataş simgesini kullanın",
         "dropInIssueHow": "Dosyayı Additional Context alanına sürükleyin ya da o kutunun altındaki çubuğa dokunun",
-        "ready": "Rapor hazır"
+        "ready": "Rapor hazır",
+        "saveUnencryptedCopy": "Şifrelenmemiş kopyayı kaydet"
       },
       "trace": {
         "offerTitle": "Sorunu iş üstünde yakalayın",
@@ -1192,7 +1210,10 @@
         "stop": "Durdur",
         "ended": "Ayrıntılı günlükler bitti. Raporu “Sorun bildir” üzerinden gönderin."
       },
-      "send": "Raporu gönder"
+      "send": "Raporu gönder",
+      "encryptingLogs": "Günlükler şifreleniyor",
+      "sendTipPro": "TipPro'a gönder",
+      "sendTipProMsg": "Uygulama raporu kendisi yükler"
     },
     "keepTop": {
       "title": "Büyük bir abonelik",

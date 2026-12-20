@@ -343,6 +343,7 @@ class Translations$pages$profileDetails$es extends Translations$pages$profileDet
 	@override String get title => 'Perfil';
 	@override String get lastUpdate => 'Última actualización';
 	@override late final Translations$pages$profileDetails$form$es form = Translations$pages$profileDetails$form$es._(_root);
+	@override late final Translations$pages$profileDetails$filter$es filter = Translations$pages$profileDetails$filter$es._(_root);
 }
 
 // Path: pages.logs
@@ -523,6 +524,8 @@ class Translations$dialogs$newVersion$es extends Translations$dialogs$newVersion
 	@override String get openPage => 'Abrir la página de la versión';
 	@override String get tryAgain => 'Reintentar';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => 'La actualización se descargó y está lista para instalarse.';
+	@override String get install => 'Instalar';
 }
 
 // Path: dialogs.confirmation
@@ -698,6 +701,7 @@ class Translations$dialogs$crashReport$es extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$es steps = Translations$dialogs$crashReport$steps$es._(_root);
 	@override late final Translations$dialogs$crashReport$trace$es trace = Translations$dialogs$crashReport$trace$es._(_root);
 	@override String get send => 'Enviar informe';
+	@override String get encryptingLogs => 'Cifrando los registros';
 }
 
 // Path: dialogs.keepTop
@@ -1310,6 +1314,28 @@ class Translations$pages$profileDetails$form$es extends Translations$pages$profi
 	@override String get adminPreferenceReset => 'Preguntar cada vez por el permiso de administrador';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$es extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Filtro';
+	@override String get subtitle => 'Se aplica tras cada actualización de la suscripción';
+	@override String get keepNames => 'Solo nombres que coincidan';
+	@override String get dropNames => 'Quitar nombres que coincidan';
+	@override String get namesHint => 'Uno por línea: texto o expresión regular';
+	@override String get protocols => 'Protocolos';
+	@override String get countries => 'Países (por la bandera del nombre)';
+	@override String get onlyThese => 'Solo estos';
+	@override String get removeThese => 'Quitar estos';
+	@override String get dropInsecure => 'Quitar proxies inseguros';
+	@override String get dropDuplicates => 'Quitar duplicados';
+	@override String get dropDuplicatesHint => 'El mismo proxy con otro nombre';
+	@override String get noneLeft => 'Si el filtro no deja ningún proxy, se usan todos.';
+}
+
 // Path: pages.settings.options
 class Translations$pages$settings$options$es extends Translations$pages$settings$options$en {
 	Translations$pages$settings$options$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -1651,6 +1677,7 @@ class Translations$dialogs$crashReport$steps$es extends Translations$dialogs$cra
 	@override String get attachHow => 'Arrastra el archivo o usa el clip';
 	@override String get dropInIssueHow => 'Arrastra el archivo a Additional Context o toca la barra bajo ese cuadro';
 	@override String get ready => 'Informe listo';
+	@override String get saveUnencryptedCopy => 'Guardar una copia sin cifrar';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3185,6 +3212,19 @@ extension on TranslationsEs {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Usar siempre el permiso de administrador',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Continuar siempre sin permiso de administrador',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Preguntar cada vez por el permiso de administrador',
+			'pages.profileDetails.filter.title' => 'Filtro',
+			'pages.profileDetails.filter.subtitle' => 'Se aplica tras cada actualización de la suscripción',
+			'pages.profileDetails.filter.keepNames' => 'Solo nombres que coincidan',
+			'pages.profileDetails.filter.dropNames' => 'Quitar nombres que coincidan',
+			'pages.profileDetails.filter.namesHint' => 'Uno por línea: texto o expresión regular',
+			'pages.profileDetails.filter.protocols' => 'Protocolos',
+			'pages.profileDetails.filter.countries' => 'Países (por la bandera del nombre)',
+			'pages.profileDetails.filter.onlyThese' => 'Solo estos',
+			'pages.profileDetails.filter.removeThese' => 'Quitar estos',
+			'pages.profileDetails.filter.dropInsecure' => 'Quitar proxies inseguros',
+			'pages.profileDetails.filter.dropDuplicates' => 'Quitar duplicados',
+			'pages.profileDetails.filter.dropDuplicatesHint' => 'El mismo proxy con otro nombre',
+			'pages.profileDetails.filter.noneLeft' => 'Si el filtro no deja ningún proxy, se usan todos.',
 			'pages.logs.title' => 'Registros',
 			'pages.logs.category' => 'Categoría',
 			'pages.logs.level' => 'Nivel',
@@ -3411,6 +3451,8 @@ extension on TranslationsEs {
 			'pages.settings.inbound.directPort' => 'Puerto directo',
 			'pages.settings.inbound.redirectPort' => 'Puerto de redirección',
 			'pages.settings.inbound.lanSharing' => 'Compartir VPN de forma segura',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.inbound.connectionSharing' => 'Compartir conexión',
 			'pages.settings.inbound.qrCode' => 'Código QR',
 			'pages.settings.inbound.closedInVpn' => 'cerrado en modo VPN, salvo si se comparte',
@@ -3424,8 +3466,6 @@ extension on TranslationsEs {
 			'pages.settings.inbound.localProxyInVpnHint' => 'Las apps ya usan la VPN; solo para apps configuradas con el proxy',
 			'pages.settings.inbound.localProxyAuth' => 'Pedir contraseña',
 			'pages.settings.inbound.localProxyAuthHint' => 'Algunas apps, como los navegadores, no pueden enviar una contraseña SOCKS',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.notAsSystemProxy' => 'No se pide como proxy del sistema, que no puede enviarla',
 			'pages.settings.inbound.lanGroup' => 'Compartir en la red local',
 			'pages.settings.inbound.lanSharingPort' => 'Puerto para compartir',
@@ -3602,6 +3642,8 @@ extension on TranslationsEs {
 			'dialogs.newVersion.openPage' => 'Abrir la página de la versión',
 			'dialogs.newVersion.tryAgain' => 'Reintentar',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => 'La actualización se descargó y está lista para instalarse.',
+			'dialogs.newVersion.install' => 'Instalar',
 			'dialogs.confirmation.settings.import.msg' => 'Esto sobrescribe todas las opciones de configuración con los valores importados. ¿Continuar?',
 			'dialogs.confirmation.profile.delete.title' => 'Eliminar perfil',
 			'dialogs.confirmation.profile.delete.msg' => '¿Eliminar este perfil? No se puede deshacer.',
@@ -3755,6 +3797,7 @@ extension on TranslationsEs {
 			'dialogs.crashReport.steps.attachHow' => 'Arrastra el archivo o usa el clip',
 			'dialogs.crashReport.steps.dropInIssueHow' => 'Arrastra el archivo a Additional Context o toca la barra bajo ese cuadro',
 			'dialogs.crashReport.steps.ready' => 'Informe listo',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => 'Guardar una copia sin cifrar',
 			'dialogs.crashReport.trace.offerTitle' => 'Pilla el problema en el acto',
 			'dialogs.crashReport.trace.offerMsg' => 'Activa los registros detallados, haz que el problema vuelva a ocurrir y luego envía. Así encontramos la causa mucho antes.',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => 'Los registros detallados se activan durante ${minutes} minutos',
@@ -3776,6 +3819,7 @@ extension on TranslationsEs {
 			'dialogs.crashReport.trace.stop' => 'Detener',
 			'dialogs.crashReport.trace.ended' => 'Los registros detallados terminaron. Envía el informe desde «Informar de un problema».',
 			'dialogs.crashReport.send' => 'Enviar informe',
+			'dialogs.crashReport.encryptingLogs' => 'Cifrando los registros',
 			'dialogs.keepTop.title' => 'Una suscripción grande',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxies · mantenerlos todos activos gasta batería, datos y memoria',
 			'dialogs.keepTop.hint' => 'Puedes volver a activarlos todos cuando quieras, al final de la lista de proxies.',
@@ -3921,6 +3965,8 @@ extension on TranslationsEs {
 			'errors.download.serverError.title' => 'El servidor del proveedor de VPN tiene un problema',
 			'errors.download.serverError.why' => ({required Object code}) => 'El servidor de tu proveedor de VPN respondió con un error (código ${code}). Tu dispositivo y la app están bien.',
 			'errors.download.serverError.tips.0' => 'Inténtalo de nuevo en unos minutos',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.serverError.tips.1' => 'Si sigue pasando, contacta con tu proveedor de VPN',
 			'errors.download.notFound.title' => 'Suscripción no encontrada',
 			'errors.download.notFound.why' => 'No hay ninguna suscripción en este enlace.',
@@ -3938,8 +3984,6 @@ extension on TranslationsEs {
 			'errors.download.badStatus.tips.0' => 'Comprueba el enlace',
 			'errors.download.badStatus.tips.1' => 'Contacta con tu proveedor de VPN',
 			'errors.download.tooLarge.title' => 'La suscripción es demasiado grande',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.tooLarge.why' => 'El servidor envió más datos de los que la app puede leer.',
 			'errors.download.tooLarge.tips.0' => 'Comprueba que sea un enlace de suscripción',
 			'errors.download.tooLarge.tips.1' => 'Contacta con tu proveedor de VPN',

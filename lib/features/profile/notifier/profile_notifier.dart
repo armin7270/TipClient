@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hiddify/core/haptic/haptic_service.dart';
-import 'package:hiddify/core/http_client/github_download.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/failures.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
@@ -393,11 +392,13 @@ class AddProfileNotifier extends _$AddProfileNotifier with AppLogger {
 
 @riverpod
 class UpdateProfileNotifier extends _$UpdateProfileNotifier with AppLogger {
+  static const _idleDelay = Duration(minutes: 1);
+
   Timer? _resetTimer;
 
   @override
   AsyncValue<Unit?> build(String id) {
-    ref.disposeDelay(const Duration(minutes: 1));
+    ref.disposeDelay(_idleDelay);
     ref.onDispose(() => _resetTimer?.cancel());
     return const AsyncData(null);
   }
@@ -421,8 +422,24 @@ class UpdateProfileNotifier extends _$UpdateProfileNotifier with AppLogger {
     }
   });
 
-  Future<void> updateProfile(RemoteProfileEntity profile, {bool isBulk = false}) async {
-    if (state.isLoading) return;
+  /// The update under way, if any.
+  Future<void>? _running;
+
+  /// Updates [profile]. While an update of it is already under way, waits for that one instead of
+  /// starting another: once this returns, [state] holds the outcome, which "update all" reads.
+  Future<void> updateProfile(RemoteProfileEntity profile, {bool isBulk = false}) {
+    if (_running case final running?) return running;
+    return _running = _updateProfile(profile, isBulk: isBulk).whenComplete(() => _running = null);
+  }
+
+  Future<void> _updateProfile(RemoteProfileEntity profile, {required bool isBulk}) async {
+    // The bulk update reads this provider with no listener, so its disposeDelay runs from the start,
+    // and a download that takes longer (slow or filtered networks, retries and fallbacks) would
+    // find the provider disposed and fail on its next `ref` use.
+    await ref.keepAliveWhile(() => _updateAndReport(profile, isBulk: isBulk), linger: _idleDelay);
+  }
+
+  Future<void> _updateAndReport(RemoteProfileEntity profile, {required bool isBulk}) async {
     _resetTimer?.cancel();
     state = const AsyncLoading();
     if (!isBulk) await ref.read(hapticServiceProvider.notifier).lightImpact();

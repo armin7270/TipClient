@@ -392,6 +392,21 @@
         "adminPreferencePreferAdmin": "استخدم صلاحية المسؤول دائمًا",
         "adminPreferencePreferNoAdmin": "تابع دائمًا دون صلاحية المسؤول",
         "adminPreferenceReset": "اسأل في كل مرة عن صلاحية المسؤول"
+      },
+      "filter": {
+        "title": "التصفية",
+        "subtitle": "تُطبَّق بعد كل تحديث للاشتراك",
+        "keepNames": "الأسماء المطابقة فقط",
+        "dropNames": "إزالة الأسماء المطابقة",
+        "namesHint": "واحد في كل سطر: نص أو تعبير نمطي",
+        "protocols": "البروتوكولات",
+        "countries": "الدول (حسب العلم في الاسم)",
+        "onlyThese": "هذه فقط",
+        "removeThese": "إزالة هذه",
+        "dropInsecure": "إزالة الوكلاء غير الآمنين",
+        "dropDuplicates": "إزالة المكررات",
+        "dropDuplicatesHint": "الوكيل نفسه باسم آخر",
+        "noneLeft": "إذا لم تُبقِ التصفية أي وكيل، فسيُستخدم الجميع."
       }
     },
     "logs": {
@@ -997,7 +1012,9 @@
       "failed": "تعذّر تثبيت التحديث.",
       "openPage": "فتح صفحة الإصدار",
       "tryAgain": "إعادة المحاولة",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "تم تنزيل التحديث وهو جاهز للتثبيت.",
+      "install": "تثبيت"
     },
     "confirmation": {
       "settings": {
@@ -1209,7 +1226,8 @@
         "attachInChat": "أرفق التقرير في محادثة البوت وأرسله",
         "attachHow": "اسحب الملف إلى هنا أو استخدم أيقونة المشبك",
         "dropInIssueHow": "اسحب الملف إلى Additional Context أو اضغط على الشريط أسفل ذلك المربع",
-        "ready": "التقرير جاهز"
+        "ready": "التقرير جاهز",
+        "saveUnencryptedCopy": "حفظ نسخة غير مشفرة"
       },
       "trace": {
         "offerTitle": "امسك المشكلة لحظة حدوثها",
@@ -1233,7 +1251,10 @@
         "stop": "إيقاف",
         "ended": "انتهت السجلات المفصّلة. أرسل التقرير من «الإبلاغ عن مشكلة»."
       },
-      "send": "إرسال التقرير"
+      "send": "إرسال التقرير",
+      "encryptingLogs": "تشفير السجلات",
+      "sendTipPro": "إرسال إلى TipPro",
+      "sendTipProMsg": "يرفع التطبيق التقرير بنفسه"
     },
     "keepTop": {
       "title": "اشتراك كبير",

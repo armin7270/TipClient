@@ -930,7 +930,9 @@
       "failed": "Жаңыртууну орнотуу мүмкүн болгон жок.",
       "openPage": "Чыгарылыш бетин ачуу",
       "tryAgain": "Кайра аракет кылуу",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Жаңыртуу жүктөлдү жана орнотууга даяр.",
+      "install": "Орнотуу"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Отчетту бот менен баарлашууга тиркеп, жөнөтүңүз",
         "attachHow": "Файлды ичине сүйрөңүз же кыстыргычты колдонуңуз",
         "dropInIssueHow": "Файлды Additional Context талаасына сүйрөңүз же ошол талаанын астындагы тилкени басыңыз",
-        "ready": "Отчет даяр"
+        "ready": "Отчет даяр",
+        "saveUnencryptedCopy": "Шифрленбеген көчүрмөнү сактоо"
       },
       "trace": {
         "offerTitle": "Көйгөйдү так ошол учурда кармаңыз",
@@ -1166,7 +1169,10 @@
         "stop": "Токтотуу",
         "ended": "Толук логдор бүттү. Отчетту «Көйгөй тууралуу билдирүү» аркылуу жөнөтүңүз."
       },
-      "send": "Отчет жөнөтүү"
+      "send": "Отчет жөнөтүү",
+      "encryptingLogs": "Логдор шифрленүүдө",
+      "sendTipPro": "TipPro'га жөнөтүү",
+      "sendTipProMsg": "Колдонмо отчетту өзү жүктөйт"
     },
     "keepTop": {
       "title": "Чоң жазылуу",

@@ -347,6 +347,7 @@ class Translations$pages$profileDetails$zh_CN extends Translations$pages$profile
 	@override String get title => '配置文件';
 	@override String get lastUpdate => '最后更新';
 	@override late final Translations$pages$profileDetails$form$zh_CN form = Translations$pages$profileDetails$form$zh_CN.internal(_root);
+	@override late final Translations$pages$profileDetails$filter$zh_CN filter = Translations$pages$profileDetails$filter$zh_CN.internal(_root);
 }
 
 // Path: pages.logs
@@ -540,6 +541,8 @@ class Translations$dialogs$newVersion$zh_CN extends Translations$dialogs$newVers
 	@override String get openPage => '打开发布页面';
 	@override String get tryAgain => '重试';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
+	@override String get ready => '更新已下载，可以安装。';
+	@override String get install => '安装';
 }
 
 // Path: dialogs.confirmation
@@ -716,6 +719,7 @@ class Translations$dialogs$crashReport$zh_CN extends Translations$dialogs$crashR
 	@override late final Translations$dialogs$crashReport$steps$zh_CN steps = Translations$dialogs$crashReport$steps$zh_CN.internal(_root);
 	@override late final Translations$dialogs$crashReport$trace$zh_CN trace = Translations$dialogs$crashReport$trace$zh_CN.internal(_root);
 	@override String get send => '发送报告';
+	@override String get encryptingLogs => '正在加密日志';
 }
 
 // Path: dialogs.keepTop
@@ -1359,6 +1363,28 @@ class Translations$pages$profileDetails$form$zh_CN extends Translations$pages$pr
 	@override String get adminPreferenceReset => '每次询问是否使用管理员权限';
 }
 
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$zh_CN extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$zh_CN.internal(TranslationsZhCn root) : this._root = root, super.internal(root);
+
+	final TranslationsZhCn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '筛选';
+	@override String get subtitle => '每次订阅更新后生效';
+	@override String get keepNames => '仅保留匹配的名称';
+	@override String get dropNames => '移除匹配的名称';
+	@override String get namesHint => '每行一个：文本或正则表达式';
+	@override String get protocols => '协议';
+	@override String get countries => '国家（按名称中的旗帜）';
+	@override String get onlyThese => '仅这些';
+	@override String get removeThese => '移除这些';
+	@override String get dropInsecure => '移除不安全的代理';
+	@override String get dropDuplicates => '移除重复项';
+	@override String get dropDuplicatesHint => '同一代理的不同名称';
+	@override String get noneLeft => '如果筛选后没有剩下任何代理，则全部使用。';
+}
+
 // Path: pages.logs.toPhone
 class Translations$pages$logs$toPhone$zh_CN extends Translations$pages$logs$toPhone$en {
 	Translations$pages$logs$toPhone$zh_CN.internal(TranslationsZhCn root) : this._root = root, super.internal(root);
@@ -1717,6 +1743,7 @@ class Translations$dialogs$crashReport$steps$zh_CN extends Translations$dialogs$
 	@override String get attachHow => '把文件拖进来，或使用回形针';
 	@override String get dropInIssueHow => '把文件拖到 Additional Context，或点按该框下方的栏';
 	@override String get ready => '报告已就绪';
+	@override String get saveUnencryptedCopy => '保存未加密副本';
 }
 
 // Path: dialogs.crashReport.trace
@@ -3266,6 +3293,19 @@ extension on TranslationsZhCn {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => '始终使用管理员权限',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => '始终不使用管理员权限继续',
 			'pages.profileDetails.form.adminPreferenceReset' => '每次询问是否使用管理员权限',
+			'pages.profileDetails.filter.title' => '筛选',
+			'pages.profileDetails.filter.subtitle' => '每次订阅更新后生效',
+			'pages.profileDetails.filter.keepNames' => '仅保留匹配的名称',
+			'pages.profileDetails.filter.dropNames' => '移除匹配的名称',
+			'pages.profileDetails.filter.namesHint' => '每行一个：文本或正则表达式',
+			'pages.profileDetails.filter.protocols' => '协议',
+			'pages.profileDetails.filter.countries' => '国家（按名称中的旗帜）',
+			'pages.profileDetails.filter.onlyThese' => '仅这些',
+			'pages.profileDetails.filter.removeThese' => '移除这些',
+			'pages.profileDetails.filter.dropInsecure' => '移除不安全的代理',
+			'pages.profileDetails.filter.dropDuplicates' => '移除重复项',
+			'pages.profileDetails.filter.dropDuplicatesHint' => '同一代理的不同名称',
+			'pages.profileDetails.filter.noneLeft' => '如果筛选后没有剩下任何代理，则全部使用。',
 			'pages.logs.title' => '日志',
 			'pages.logs.category' => '类别',
 			'pages.logs.level' => '级别',
@@ -3477,6 +3517,8 @@ extension on TranslationsZhCn {
 			'pages.settings.dns.directDnsDomainStrategy' => '出站域名策略',
 			'pages.settings.dns.enableFakeDns' => '开启伪造 DNS',
 			'pages.settings.dns.domainStrategy.auto' => '自动',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.dns.domainStrategy.preferIpv6' => '偏好 IPv6',
 			'pages.settings.dns.domainStrategy.preferIpv4' => '偏好 IPv4',
 			'pages.settings.dns.domainStrategy.ipv4Only' => '仅 IPv4',
@@ -3490,8 +3532,6 @@ extension on TranslationsZhCn {
 			'pages.settings.inbound.shortServiceModes.proxy' => '代理',
 			'pages.settings.inbound.shortServiceModes.systemProxy' => '系统代理',
 			'pages.settings.inbound.shortServiceModes.tun' => 'VPN',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.inbound.shortServiceModes.router' => '路由器',
 			'pages.settings.inbound.strictRoute' => '严格路由',
 			'pages.settings.inbound.tunImplementation' => 'TUN 实现',
@@ -3697,6 +3737,8 @@ extension on TranslationsZhCn {
 			'dialogs.newVersion.openPage' => '打开发布页面',
 			'dialogs.newVersion.tryAgain' => '重试',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
+			'dialogs.newVersion.ready' => '更新已下载，可以安装。',
+			'dialogs.newVersion.install' => '安装',
 			'dialogs.confirmation.settings.import.msg' => '这会用导入的值覆盖所有配置选项。要继续吗？',
 			'dialogs.confirmation.profile.delete.title' => '删除配置文件',
 			'dialogs.confirmation.profile.delete.msg' => '删除此配置文件吗？此操作无法撤销。',
@@ -3851,6 +3893,7 @@ extension on TranslationsZhCn {
 			'dialogs.crashReport.steps.attachHow' => '把文件拖进来，或使用回形针',
 			'dialogs.crashReport.steps.dropInIssueHow' => '把文件拖到 Additional Context，或点按该框下方的栏',
 			'dialogs.crashReport.steps.ready' => '报告已就绪',
+			'dialogs.crashReport.steps.saveUnencryptedCopy' => '保存未加密副本',
 			'dialogs.crashReport.trace.offerTitle' => '当场抓住问题',
 			'dialogs.crashReport.trace.offerMsg' => '打开详细日志，再让问题出现一次，然后发送。这样我们能更快找到原因。',
 			'dialogs.crashReport.trace.step1' => ({required Object minutes}) => '详细日志将开启 ${minutes} 分钟',
@@ -3872,6 +3915,7 @@ extension on TranslationsZhCn {
 			'dialogs.crashReport.trace.stop' => '停止',
 			'dialogs.crashReport.trace.ended' => '详细日志已结束。请从“报告问题”发送报告。',
 			'dialogs.crashReport.send' => '发送报告',
+			'dialogs.crashReport.encryptingLogs' => '正在加密日志',
 			'dialogs.keepTop.title' => '大型订阅',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} 个代理 · 全部运行会消耗电量、流量和内存',
 			'dialogs.keepTop.hint' => '您随时可以在代理列表末尾重新运行全部代理。',
@@ -3987,6 +4031,8 @@ extension on TranslationsZhCn {
 			'connection.health.hopBroken' => '无法连接',
 			'connection.health.hopNoReply' => '已连接，但无响应',
 			'connection.health.hopBlocked' => '等待所选代理响应',
+			_ => null,
+		} ?? switch (path) {
 			'connection.health.retry' => '重新测试',
 			'connection.health.change' => '更改',
 			'connection.health.turnOff' => '关闭',
@@ -4004,8 +4050,6 @@ extension on TranslationsZhCn {
 			'errors.profiles.invalidUrl' => 'URL 无效',
 			'errors.profiles.canceledByUser' => '用户已取消',
 			'errors.download.details' => '详情',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.errorCode' => '错误代码',
 			'errors.download.technicalDetails' => '技术详情',
 			'errors.download.whatToTry' => '您可以尝试',

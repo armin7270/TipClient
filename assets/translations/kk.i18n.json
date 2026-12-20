@@ -930,7 +930,9 @@
       "failed": "Жаңартуды орнату мүмкін болмады.",
       "openPage": "Шығарылым бетін ашу",
       "tryAgain": "Қайталау",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Жаңарту жүктеліп алынды және орнатуға дайын.",
+      "install": "Орнату"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Есепті бот чатына тіркеп, жіберіңіз",
         "attachHow": "Файлды ішке сүйреңіз немесе қыстырғышты пайдаланыңыз",
         "dropInIssueHow": "Файлды Additional Context өрісіне сүйреңіз немесе сол өрістің астындағы жолақты басыңыз",
-        "ready": "Есеп дайын"
+        "ready": "Есеп дайын",
+        "saveUnencryptedCopy": "Шифрланбаған көшірмені сақтау"
       },
       "trace": {
         "offerTitle": "Мәселені сол сәтте ұстаңыз",
@@ -1166,7 +1169,10 @@
         "stop": "Тоқтату",
         "ended": "Толық логтар аяқталды. Есепті «Мәселе туралы хабарлау» арқылы жіберіңіз."
       },
-      "send": "Есепті жіберу"
+      "send": "Есепті жіберу",
+      "encryptingLogs": "Логтар шифрлануда",
+      "sendTipPro": "TipPro-ға жіберу",
+      "sendTipProMsg": "Қолданба есепті өзі жүктейді"
     },
     "keepTop": {
       "title": "Үлкен жазылым",

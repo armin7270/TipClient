@@ -930,7 +930,9 @@
       "failed": "Не ўдалося ўсталяваць абнаўленне.",
       "openPage": "Адкрыць старонку выпуску",
       "tryAgain": "Паспрабаваць яшчэ раз",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Абнаўленне спампавана і гатова да ўсталявання.",
+      "install": "Усталяваць"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Далучыце справаздачу ў чаце з ботам і адпраўце",
         "attachHow": "Перацягніце файл або скарыстайцеся сашчэпкай",
         "dropInIssueHow": "Перацягніце файл у поле Additional Context або націсніце на панэль пад гэтым полем",
-        "ready": "Справаздача гатовая"
+        "ready": "Справаздача гатовая",
+        "saveUnencryptedCopy": "Захаваць незашыфраваную копію"
       },
       "trace": {
         "offerTitle": "Злавіць праблему на гарачым",
@@ -1166,7 +1169,10 @@
         "stop": "Спыніць",
         "ended": "Падрабязныя логі выключаны. Адпраўце справаздачу праз «Паведаміць пра праблему»."
       },
-      "send": "Адправіць справаздачу"
+      "send": "Адправіць справаздачу",
+      "encryptingLogs": "Шыфраванне логаў",
+      "sendTipPro": "Адправіць у TipPro",
+      "sendTipProMsg": "Праграма сама загрузіць справаздачу"
     },
     "keepTop": {
       "title": "Вялікая падпіска",

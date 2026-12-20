@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hiddify/features/profile/data/http_proxy_link.dart';
+import 'package:hiddify/features/profile/data/profile_parser.dart';
 import 'package:hiddify/features/profile/model/download_problem.dart';
 import 'package:hiddify/features/profile/model/profile_failure.dart';
 import 'package:hiddify/features/profile/model/received_subscription.dart';
@@ -21,6 +22,13 @@ void main() {
       expect(HttpProxyLink.mayBeProxy('http://example.com'), isFalse);
       expect(HttpProxyLink.mayBeProxy('socks://1.2.3.4:1080'), isFalse);
       expect(HttpProxyLink.mayBeProxy('vless://id@1.2.3.4:443'), isFalse);
+    });
+
+    test('a link whose query is not only proxy options is a subscription', () {
+      // a panel's subscription that is down must show its own failure, not become a proxy
+      expect(HttpProxyLink.mayBeProxy('https://panel.example.com:2096?token=abc'), isFalse);
+      expect(HttpProxyLink.mayBeProxy('https://panel.example.com:2096/?sni=a.example.com&token=abc'), isFalse);
+      expect(HttpProxyLink.mayBeProxy('https://proxy.example.com:443?allow_insecure=1&SNI=a.example.com'), isTrue);
     });
   });
 
@@ -121,6 +129,18 @@ void main() {
       await HttpProxyLink.orAsProxy(proxy, failing(const ProfileFailure.invalidConfig('x')), addProxy).run();
       await HttpProxyLink.orAsProxy(proxy, failing(const ProfileFailure.cancelByUser()), addProxy).run();
       expect(added, 0);
+    });
+  });
+
+  group('couldNotDownload', () {
+    test('a core that could not be asked says nothing about the link', () {
+      expect(
+        HttpProxyLink.couldNotDownload(
+          const ProfileFailure.download(DownloadProblem.unknown, detail: ProfileParser.coreUnavailable),
+        ),
+        isFalse,
+      );
+      expect(HttpProxyLink.couldNotDownload(const ProfileFailure.download(DownloadProblem.unknown)), isTrue);
     });
   });
 }

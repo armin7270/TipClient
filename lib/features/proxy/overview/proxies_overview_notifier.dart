@@ -66,6 +66,46 @@ class ProxiesSortNotifier extends _$ProxiesSortNotifier with AppLogger {
   }
 }
 
+/// What the proxies page leaves out of its list: when asked, the configs the core could not read.
+/// The rest of the filter (the ping limit, the protocols, REALITY only, the insecure ones) is the
+/// profile's, in keep top: the core runs only the proxies that fit it (KeepTopNotifier.setFilter).
+class ProxiesFilter {
+  const ProxiesFilter({this.hideInvalid = false});
+
+  /// Leaves out the configs the core could not read ([OutboundInfoCard.isInvalid]).
+  final bool hideInvalid;
+
+  bool get active => hideInvalid;
+
+  /// Whether [proxy] stays in the list. A group never goes, and neither does [selectedTag], the
+  /// proxy in use: it would be gone from the list that says which one runs.
+  bool allows(OutboundInfo proxy, {String? selectedTag}) {
+    if (proxy.isGroup || proxy.tag == selectedTag) return true;
+    return !(hideInvalid && proxy.isInvalid);
+  }
+
+  /// [items] without what the filter leaves out.
+  List<OutboundInfo> apply(List<OutboundInfo> items, {String? selectedTag}) =>
+      active ? items.where((e) => allows(e, selectedTag: selectedTag)).toList() : items;
+}
+
+@Riverpod(keepAlive: true)
+class ProxiesFilterNotifier extends _$ProxiesFilterNotifier {
+  late final _hideInvalid = PreferencesEntry(
+    preferences: ref.watch(sharedPreferencesProvider).requireValue,
+    key: "proxies_filter_hide_invalid",
+    defaultValue: false,
+  );
+
+  @override
+  ProxiesFilter build() => ProxiesFilter(hideInvalid: _hideInvalid.read());
+
+  Future<void> update(ProxiesFilter value) async {
+    state = value;
+    await _hideInvalid.write(value.hideInvalid);
+  }
+}
+
 /// How a proxy row shows its ping: the bare number, or the signal (the logo, lit by the ping).
 enum ProxyPingStyle { number, signal }
 
@@ -187,7 +227,10 @@ class ProxiesOverviewNotifier extends _$ProxiesOverviewNotifier with AppLogger {
   OutboundGroup? _shown(OutboundGroupList list) {
     _last = list;
     final main = list.items.firstOrNull;
-    groups = [if (main != null) main, ...list.items.skip(1).where((g) => g.selectable && isRuleGroupTag(g.tag))];
+    groups = [
+      if (main != null) main,
+      ...list.items.skip(1).where((g) => g.selectable && (isRuleGroupTag(g.tag) || isChainProfileGroupTag(g.tag))),
+    ];
     final shown = groups.where((g) => g.tag == _shownTag).firstOrNull;
     if (shown == null) _shownTag = null; // the rule, or its group, is gone: back to the main one
     return shown ?? main;
@@ -342,11 +385,18 @@ class ProxiesOverviewNotifier extends _$ProxiesOverviewNotifier with AppLogger {
   //   }
   // }
 
+  /// Selects [outboundTag] in [groupTag]. The row shows as selected at the tap: the page used to
+  /// wait for the haptic and for the core's reply, which comes after the core has also saved the
+  /// pick, closed the old connections and queued the tests of the new pick, and that showed as a
+  /// lag of up to a second or more (#2958). A refused selection puts the previous one back.
   Future<void> changeProxy(String groupTag, String outboundTag) async {
     loggy.debug("changing proxy, group: [$groupTag] - outbound: [$outboundTag]");
     if (!state.hasValue) return;
     final outbounds = state.value!;
-    await ref.read(hapticServiceProvider.notifier).lightImpact();
+    final previous = outbounds.selected;
+    final previousPin = _pinned;
+    _showSelected(outbounds, outboundTag);
+    unawaited(ref.read(hapticServiceProvider.notifier).lightImpact());
     final selected = await ref
         .read(proxyRepositoryProvider)
         .selectProxy(groupTag, outboundTag)
@@ -359,15 +409,26 @@ class ProxiesOverviewNotifier extends _$ProxiesOverviewNotifier with AppLogger {
           return false;
         })
         .run();
-    if (!selected) return;
-    final row = outbounds.items.indexWhere((e) => e.tag == outboundTag);
-    if (row != -1) _pinned = (tag: outboundTag, index: row);
-    final newselected = outbounds.items.where((e) => e.tag == outboundTag).firstOrNull;
-    if (newselected != null) {
-      newselected.isSelected = true;
-      outbounds.selected = newselected.tag;
-      state = AsyncValue.data(outbounds);
+    if (selected) return;
+    // only while the page still shows this pick: a list the core sent since says what it runs
+    final now = state.value;
+    if (now == null || now.tag != outbounds.tag || now.selected != outboundTag) return;
+    _showSelected(now, previous);
+    _pinned = previousPin;
+  }
+
+  /// Shows [tag] as the selection of [shown], the group on the page, pinned to its row.
+  void _showSelected(OutboundGroup shown, String tag) {
+    final row = shown.items.indexWhere((e) => e.tag == tag);
+    if (row == -1) return;
+    _pinned = (tag: tag, index: row);
+    // a new value, so the page hears of it
+    final outbounds = shown.deepCopy();
+    for (final item in outbounds.items) {
+      item.isSelected = item.tag == tag;
     }
+    outbounds.selected = tag;
+    state = AsyncValue.data(outbounds);
   }
 
   /// Tests the upload speed of [tag], a proxy, or each proxy of a group, sending the megabytes the

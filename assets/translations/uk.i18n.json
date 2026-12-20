@@ -956,7 +956,9 @@
       "failed": "Не вдалося встановити оновлення.",
       "openPage": "Відкрити сторінку випуску",
       "tryAgain": "Спробувати ще раз",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "Оновлення завантажено й готове до встановлення.",
+      "install": "Встановити"
     },
     "confirmation": {
       "settings": {
@@ -1168,7 +1170,8 @@
         "attachInChat": "Додайте звіт у чаті з ботом і надішліть",
         "attachHow": "Перетягніть файл або скористайтеся скріпкою",
         "dropInIssueHow": "Перетягніть файл у поле Additional Context або торкніться смуги під цим полем",
-        "ready": "Звіт готовий"
+        "ready": "Звіт готовий",
+        "saveUnencryptedCopy": "Зберегти незашифровану копію"
       },
       "trace": {
         "offerTitle": "Спіймати проблему на гарячому",
@@ -1192,7 +1195,10 @@
         "stop": "Зупинити",
         "ended": "Детальні логи вимкнено. Надішліть звіт через «Повідомити про проблему»."
       },
-      "send": "Надіслати звіт"
+      "send": "Надіслати звіт",
+      "encryptingLogs": "Шифруємо логи",
+      "sendTipPro": "Надіслати до TipPro",
+      "sendTipProMsg": "Застосунок сам завантажить звіт"
     },
     "keepTop": {
       "title": "Велика підписка",

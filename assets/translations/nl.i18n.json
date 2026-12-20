@@ -930,7 +930,9 @@
       "failed": "De update kon niet worden geïnstalleerd.",
       "openPage": "De releasepagina openen",
       "tryAgain": "Opnieuw proberen",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "De update is gedownload en klaar om te installeren.",
+      "install": "Installeren"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "Voeg het rapport toe in de botchat en verstuur het",
         "attachHow": "Sleep het bestand erin, of gebruik de paperclip",
         "dropInIssueHow": "Sleep het bestand naar Additional Context, of tik op de balk onder dat vak",
-        "ready": "Rapport klaar"
+        "ready": "Rapport klaar",
+        "saveUnencryptedCopy": "Onversleutelde kopie opslaan"
       },
       "trace": {
         "offerTitle": "Betrap het probleem op heterdaad",
@@ -1166,7 +1169,10 @@
         "stop": "Stoppen",
         "ended": "Uitgebreide logs gestopt. Stuur het rapport via ‘Probleem melden’."
       },
-      "send": "Rapport versturen"
+      "send": "Rapport versturen",
+      "encryptingLogs": "Logs versleutelen",
+      "sendTipPro": "Naar TipPro sturen",
+      "sendTipProMsg": "De app uploadt het rapport zelf"
     },
     "keepTop": {
       "title": "Een groot abonnement",

@@ -1,4 +1,5 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:hiddify/features/profile/data/profile_parser.dart';
 import 'package:hiddify/features/profile/model/download_problem.dart';
 import 'package:hiddify/features/profile/model/profile_failure.dart';
 import 'package:hiddify/features/profile/model/received_subscription.dart';
@@ -8,15 +9,24 @@ import 'package:hiddify/features/profile/model/received_subscription.dart';
 /// can not be downloaded from, and a link that could not be, or that gave nothing, is then given to the
 /// core as a proxy: an http:// link as an HTTP proxy, an https:// one as an HTTP proxy over TLS.
 abstract final class HttpProxyLink {
-  /// Whether [link] can be an HTTP(S) proxy: http or https with a port and no path. The core reads a
-  /// proxy's options from the query and refuses one without a port; a link with a path is a subscription.
+  /// Whether [link] can be an HTTP(S) proxy: http or https with a port, no path, and a query made only
+  /// of the options the core reads for a proxy. The core refuses a proxy without a port; a link with a
+  /// path, or with any other query (a panel's `?token=…`), is a subscription, whose failure the user
+  /// must see.
   static bool mayBeProxy(String link) {
     final trimmed = link.trim();
     if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) return false;
     final uri = Uri.tryParse(trimmed);
     if (uri == null || uri.host.isEmpty || !(uri.hasPort || _hasPort(trimmed))) return false;
-    return uri.path.isEmpty || uri.path == '/';
+    if (uri.path.isNotEmpty && uri.path != '/') return false;
+    return uri.queryParametersAll.keys.every((key) => _proxyOptions.contains(_normalize(key)));
   }
+
+  /// The query options the core reads from an http(s) proxy link (ray2sing's http.go), normalized as
+  /// it does: lower case, without `_` and `-`.
+  static const _proxyOptions = {'tls', 'sni', 'insecure', 'allowinsecure', 'path'};
+
+  static String _normalize(String key) => key.trim().toLowerCase().replaceAll(RegExp('[_-]'), '');
 
   /// Whether [link] names a port: [Uri] drops a scheme's default one (`:80`, `:443`), which the core needs.
   static bool _hasPort(String link) {
@@ -31,6 +41,8 @@ abstract final class HttpProxyLink {
   /// provider's own answer (a web login, 403, 404, 5xx, 429, too large) is a subscription's failure, and so
   /// is a device that is offline or can not resolve the name: the user must see those, not a broken proxy.
   static bool couldNotDownload(ProfileFailure failure) => switch (failure) {
+    // the core could not be asked: the link was not tried, so it is no proof of a proxy
+    ProfileDownloadFailure(:final detail) when detail == ProfileParser.coreUnavailable => false,
     ProfileDownloadFailure(:final problem) => switch (problem) {
       DownloadProblem.badStatus ||
       DownloadProblem.refused ||

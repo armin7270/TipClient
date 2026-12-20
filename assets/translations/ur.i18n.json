@@ -930,7 +930,9 @@
       "failed": "اپ ڈیٹ انسٹال نہیں ہو سکی۔",
       "openPage": "ریلیز کا صفحہ کھولیں",
       "tryAgain": "دوبارہ کوشش کریں",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے اور انسٹال کے لیے تیار ہے۔",
+      "install": "انسٹال کریں"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "بوٹ کی چیٹ میں رپورٹ منسلک کریں اور بھیج دیں",
         "attachHow": "فائل کو گھسیٹ کر ڈالیں، یا پیپر کلپ استعمال کریں",
         "dropInIssueHow": "فائل کو Additional Context میں گھسیٹیں، یا اس باکس کے نیچے والی بار دبائیں",
-        "ready": "رپورٹ تیار ہے"
+        "ready": "رپورٹ تیار ہے",
+        "saveUnencryptedCopy": "غیر خفیہ کردہ کاپی محفوظ کریں"
       },
       "trace": {
         "offerTitle": "مسئلے کو عین موقع پر پکڑیں",
@@ -1166,7 +1169,10 @@
         "stop": "روکیں",
         "ended": "تفصیلی لاگز ختم ہو گئے۔ رپورٹ “مسئلہ رپورٹ کریں” سے بھیجیں۔"
       },
-      "send": "رپورٹ بھیجیں"
+      "send": "رپورٹ بھیجیں",
+      "encryptingLogs": "لاگز انکرپٹ ہو رہے ہیں",
+      "sendTipPro": "TipPro کو بھیجیں",
+      "sendTipProMsg": "ایپ خود رپورٹ اپ لوڈ کرتی ہے"
     },
     "keepTop": {
       "title": "ایک بڑی سبسکرپشن",

@@ -930,7 +930,9 @@
       "failed": "ዝመናውን መጫን አልተቻለም።",
       "openPage": "የልቀት ገጹን ክፈት",
       "tryAgain": "እንደገና ሞክር",
-      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy."
+      "portableReady": "The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.",
+      "ready": "ዝማኔው ወርዷል እና ለመጫን ዝግጁ ነው።",
+      "install": "ጫን"
     },
     "confirmation": {
       "settings": {
@@ -1142,7 +1144,8 @@
         "attachInChat": "ሪፖርቱን በቦቱ ውይይት ውስጥ አያይዘው ይላኩ",
         "attachHow": "ፋይሉን ወደ ውስጥ ይጎትቱ ወይም የወረቀት ማያያዣውን ይጠቀሙ",
         "dropInIssueHow": "ፋይሉን ወደ Additional Context ይጎትቱ ወይም ከሳጥኑ በታች ያለውን አሞሌ ይንኩ",
-        "ready": "ሪፖርቱ ዝግጁ ነው"
+        "ready": "ሪፖርቱ ዝግጁ ነው",
+        "saveUnencryptedCopy": "ያልተመሰጠረ ቅጂ አስቀምጥ"
       },
       "trace": {
         "offerTitle": "ችግሩን በሚከሰትበት ቅጽበት ይያዙት",
@@ -1166,7 +1169,10 @@
         "stop": "አቁም",
         "ended": "ዝርዝር መዝገብ አብቅቷል። ሪፖርቱን ከ«ችግር ሪፖርት ያድርጉ» ይላኩ።"
       },
-      "send": "ሪፖርት ላክ"
+      "send": "ሪፖርት ላክ",
+      "encryptingLogs": "መዝገቦችን በማመስጠር ላይ",
+      "sendTipPro": "ወደ TipPro ላክ",
+      "sendTipProMsg": "መተግበሪያው ሪፖርቱን ራሱ ይሰቅላል"
     },
     "keepTop": {
       "title": "ትልቅ ምዝገባ",
