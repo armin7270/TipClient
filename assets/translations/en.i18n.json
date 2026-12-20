@@ -1514,6 +1514,12 @@
         "profile": {
           "selectProfile": "Select profile",
           "conduitPairingId": "Conduit pairing ID"
+        },
+        "quickLocation": {
+          "japanTitle": "Japan location",
+          "japanSubtitle": "One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.",
+          "japanActive": "Active",
+          "hongKongNote": "Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way."
         }
       }
     },

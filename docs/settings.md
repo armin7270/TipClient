@@ -103,6 +103,14 @@ only when the new options differ from the previous ones and from what was last s
   are not selectable; a child process with a different exe is not covered. The premium desktop
   dashboard also carries Chain, leak test, live connections and direct-apps tiles, and Settings
   lists the Chain section on Windows.
+- Windows Chain page opens with a **Japan location** quick card
+  (`lib/features/chain/overview/japan_quick_location.dart`, gated by `premiumWindowsEnabled`):
+  one tap sets extra-security chain + Psiphon mode + Japan egress region through the real
+  preferences (`applyJapanQuickLocation`), and the switch state is derived from those same
+  preferences (`isJapanQuickLocationActive`), never stored separately. The Japanese exit is
+  real only when Psiphon itself connects on the device. Hong Kong is deliberately not offered:
+  the Psiphon network has no Hong Kong egress and this core has no Tor hop, so the card says
+  so and points at a Hong Kong subscription server instead of faking a location.
 - A list setting kept as JSON (`lan-sharing-allowed-ips`, `lan-sharing-trusted-wifi`, with
   `mapFrom: decodeStringList, mapTo: jsonEncode`) does not import from an exported options file,
   whose value is a JSON list, not the stored string: the import skips it. A plain
