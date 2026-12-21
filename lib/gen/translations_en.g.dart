@@ -1798,6 +1798,129 @@ class Translations$pages$manualConfigs$en {
 
 	/// en: 'All groups'
 	String get groupAll => 'All groups';
+
+	/// en: 'Subscription / Auto'
+	String get autoTab => 'Subscription / Auto';
+
+	/// en: 'Configs / Manual'
+	String get manualTab => 'Configs / Manual';
+
+	/// en: 'Sort by ping'
+	String get sortByPing => 'Sort by ping';
+
+	/// en: 'Add'
+	String get add => 'Add';
+
+	/// en: 'All'
+	String get all => 'All';
+
+	/// en: 'Subscription'
+	String get subscription => 'Subscription';
+
+	/// en: 'Imported subscription'
+	String get importedSub => 'Imported subscription';
+
+	/// en: 'My manual'
+	String get myManual => 'My manual';
+
+	/// en: 'Default'
+	String get defaultGroup => 'Default';
+
+	/// en: 'Manual entry per protocol'
+	String get manualProtocol => 'Manual entry per protocol';
+
+	/// en: 'From clipboard'
+	String get clipboard => 'From clipboard';
+
+	/// en: 'From file'
+	String get file => 'From file';
+
+	/// en: 'Policy group'
+	String get policyGroup => 'Policy group';
+
+	/// en: 'Timeout'
+	String get timeout => 'Timeout';
+
+	/// en: '— ms'
+	String get noPing => '— ms';
+
+	/// en: 'Pick a config and connect manually'
+	String get selectedHint => 'Pick a config and connect manually';
+
+	/// en: 'Manual mode: no auto-connect, only your pick'
+	String get lockedManual => 'Manual mode: no auto-connect, only your pick';
+
+	/// en: 'Edit'
+	String get edit => 'Edit';
+
+	/// en: 'Duplicate'
+	String get duplicate => 'Duplicate';
+
+	/// en: 'QR / share'
+	String get qrShare => 'QR / share';
+
+	/// en: 'Export'
+	String get export => 'Export';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'TCPing'
+	String get tcpPing => 'TCPing';
+
+	/// en: 'Real ping'
+	String get realPing => 'Real ping';
+
+	/// en: 'Export all'
+	String get exportAll => 'Export all';
+
+	/// en: 'Remove invalid'
+	String get removeInvalid => 'Remove invalid';
+
+	/// en: 'Custom subscription User-Agent'
+	String get customUa => 'Custom subscription User-Agent';
+
+	/// en: 'Auto-update subscription (hours)'
+	String get autoUpdate => 'Auto-update subscription (hours)';
+
+	/// en: 'Hours'
+	String get hours => 'Hours';
+
+	/// en: 'Group name'
+	String get groupName => 'Group name';
+
+	/// en: 'Group type'
+	String get groupType => 'Group type';
+
+	/// en: 'Selector (manual)'
+	String get selector => 'Selector (manual)';
+
+	/// en: 'URLTest (fastest)'
+	String get urltest => 'URLTest (fastest)';
+
+	/// en: 'Members'
+	String get members => 'Members';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: 'Removed ${count} config(s)'
+	String removed({required Object count}) => 'Removed ${count} config(s)';
+
+	/// en: 'Connect'
+	String get connect => 'Connect';
+
+	/// en: 'Usage'
+	String get usage => 'Usage';
+
+	/// en: 'Subscription info'
+	String get info => 'Subscription info';
+
+	/// en: 'Grid view'
+	String get grid => 'Grid view';
+
+	/// en: 'List view'
+	String get list => 'List view';
 }
 
 // Path: components.stats
@@ -11267,6 +11390,47 @@ extension on Translations {
 			'pages.manualConfigs.coreNote' => 'Core: TipCore (sing-box). Xray/mihomo switching is not bundled.',
 			'pages.manualConfigs.remarkFilter' => 'Remark filter',
 			'pages.manualConfigs.groupAll' => 'All groups',
+			'pages.manualConfigs.autoTab' => 'Subscription / Auto',
+			'pages.manualConfigs.manualTab' => 'Configs / Manual',
+			'pages.manualConfigs.sortByPing' => 'Sort by ping',
+			'pages.manualConfigs.add' => 'Add',
+			'pages.manualConfigs.all' => 'All',
+			'pages.manualConfigs.subscription' => 'Subscription',
+			'pages.manualConfigs.importedSub' => 'Imported subscription',
+			'pages.manualConfigs.myManual' => 'My manual',
+			'pages.manualConfigs.defaultGroup' => 'Default',
+			'pages.manualConfigs.manualProtocol' => 'Manual entry per protocol',
+			'pages.manualConfigs.clipboard' => 'From clipboard',
+			'pages.manualConfigs.file' => 'From file',
+			'pages.manualConfigs.policyGroup' => 'Policy group',
+			'pages.manualConfigs.timeout' => 'Timeout',
+			'pages.manualConfigs.noPing' => '— ms',
+			'pages.manualConfigs.selectedHint' => 'Pick a config and connect manually',
+			'pages.manualConfigs.lockedManual' => 'Manual mode: no auto-connect, only your pick',
+			'pages.manualConfigs.edit' => 'Edit',
+			'pages.manualConfigs.duplicate' => 'Duplicate',
+			'pages.manualConfigs.qrShare' => 'QR / share',
+			'pages.manualConfigs.export' => 'Export',
+			'pages.manualConfigs.delete' => 'Delete',
+			'pages.manualConfigs.tcpPing' => 'TCPing',
+			'pages.manualConfigs.realPing' => 'Real ping',
+			'pages.manualConfigs.exportAll' => 'Export all',
+			'pages.manualConfigs.removeInvalid' => 'Remove invalid',
+			'pages.manualConfigs.customUa' => 'Custom subscription User-Agent',
+			'pages.manualConfigs.autoUpdate' => 'Auto-update subscription (hours)',
+			'pages.manualConfigs.hours' => 'Hours',
+			'pages.manualConfigs.groupName' => 'Group name',
+			'pages.manualConfigs.groupType' => 'Group type',
+			'pages.manualConfigs.selector' => 'Selector (manual)',
+			'pages.manualConfigs.urltest' => 'URLTest (fastest)',
+			'pages.manualConfigs.members' => 'Members',
+			'pages.manualConfigs.done' => 'Done',
+			'pages.manualConfigs.removed' => ({required Object count}) => 'Removed ${count} config(s)',
+			'pages.manualConfigs.connect' => 'Connect',
+			'pages.manualConfigs.usage' => 'Usage',
+			'pages.manualConfigs.info' => 'Subscription info',
+			'pages.manualConfigs.grid' => 'Grid view',
+			'pages.manualConfigs.list' => 'List view',
 			'components.stats.connection' => 'Connection',
 			'components.stats.traffic' => 'Traffic',
 			'components.stats.trafficLive' => 'Live traffic',
@@ -11633,6 +11797,8 @@ extension on Translations {
 			'dialogs.keepTop.firstFound' => 'Stop at the first working',
 			'dialogs.keepTop.firstFoundHint' => ({required Object found, required Object keep}) => 'Stops once ${found} proxies work, keeps the ${keep} fastest',
 			'dialogs.keepTop.firstFoundStop' => ({required Object found, required Object keep}) => 'Testing stops as soon as ${found} proxies answer; the ${keep} fastest of them stay, the rest are not tested',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.keepTop.firstFoundSaves' => 'Saves data, battery and memory on a big subscription where few proxies work',
 			'dialogs.keepTop.firstFoundLater' => 'Every hour the others are tested again, and a faster one takes a place',
 			'dialogs.keepTags.title' => 'Choose proxies',
@@ -11674,8 +11840,6 @@ extension on Translations {
 			'dialogs.localProxy.setPassword' => 'Set password',
 			'dialogs.localProxy.removePassword' => 'Remove password',
 			'dialogs.localProxy.manual' => 'Manual',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.localProxy.dontShowAgain' => 'Don\'t show again',
 			'dialogs.localProxy.thisDevice' => 'This device',
 			'dialogs.localProxy.otherDevices' => 'Other devices',
