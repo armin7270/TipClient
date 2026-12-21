@@ -60,6 +60,13 @@ enum InstallKind {
       // Releases before the TipPro rename named their files TipClient-*.
       _assetIn(release, abis: abis, arm64: arm64, prefix: 'TipClient');
 
+  /// Where tapping update may send the user for [release]: this install's own
+  /// file when it updates itself (on Android the APK, never the Windows
+  /// release page), else the release page. Null when this install has no file
+  /// in the release: nothing may be opened then.
+  String? updateUrlFor(RemoteVersionEntity release, {List<String> abis = const [], bool arm64 = false}) =>
+      installsItself ? assetIn(release, abis: abis, arm64: arm64)?.url : release.url;
+
   ReleaseAsset? _assetIn(RemoteVersionEntity release,
           {List<String> abis = const [], bool arm64 = false, String prefix = 'TipPro'}) =>
       switch (this) {
@@ -70,7 +77,10 @@ enum InstallKind {
                 'x86_64' => '$prefix-Android-x86_64.apk',
                 _ => '$prefix-Android-universal.apk',
               }) ??
-              release.asset('$prefix-Android-universal.apk'),
+              release.asset('$prefix-Android-universal.apk') ??
+              // ABIs unknown (the platform channel could not answer): the arm64
+              // APK every TipPro Android release carries, never a Windows file.
+              (abis.isEmpty ? release.asset('$prefix-Android-arm64.apk') : null),
         windowsSetup => release.asset('$prefix-Windows-Setup-x64.exe'),
         windowsPortable => release.asset('$prefix-Windows-Portable-x64.zip'),
         linuxAppImage => release.asset('$prefix-Linux-${arm64 ? 'arm64' : 'x64'}.AppImage'),

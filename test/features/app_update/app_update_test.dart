@@ -206,6 +206,24 @@ void main() {
 
     test('unknown Android ABIs do not hide an Android release', () {
       expect(latestReleaseForInstall([androidOnly105], kind: InstallKind.androidApk)?.version, '1.0.5');
+      // and the arm64 APK is still the file update opens/downloads
+      expect(InstallKind.androidApk.assetIn(androidOnly105)?.name, 'TipPro-Android-arm64.apk');
+    });
+
+    test('Android is never offered or sent to a Windows-only release', () {
+      final windowsOnly = GithubReleaseParser.parse(
+        _release('v1.0.6', assets: ['TipPro-Windows-Setup-x64.exe', 'TipPro-Windows-Portable-x64.zip']),
+      )!;
+      // no update offered, with or without known ABIs
+      expect(latestReleaseForInstall([windowsOnly], kind: InstallKind.androidApk, abis: ['arm64-v8a']), isNull);
+      expect(latestReleaseForInstall([windowsOnly], kind: InstallKind.androidApk), isNull);
+      // and tapping update opens nothing, never the Windows page/asset
+      expect(InstallKind.androidApk.updateUrlFor(windowsOnly, abis: ['arm64-v8a']), isNull);
+      expect(InstallKind.androidApk.updateUrlFor(windowsOnly), isNull);
+      // a release with the Android APK opens that APK's URL
+      final url = InstallKind.androidApk.updateUrlFor(androidOnly105, abis: ['arm64-v8a']);
+      expect(url, contains('TipPro-Android-arm64.apk'));
+      expect(url, isNot(contains('Windows')));
     });
 
     test('Linux architecture must match', () {

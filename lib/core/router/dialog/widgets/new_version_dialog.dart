@@ -6,6 +6,7 @@ import 'package:hiddify/core/http_client/github_download.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/model/failures.dart';
+import 'package:hiddify/features/app_update/model/install_kind.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_updater.dart';
@@ -36,7 +37,16 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
       return null;
     }, [newVersion]);
 
-    Future<void> openPage() => UriUtils.tryLaunch(Uri.parse(newVersion.url));
+    // Android opens its own APK, never a Windows release page/asset; a
+    // release with no Android file opens nothing.
+    Future<void> openPage() async {
+      final kind = ref.read(installKindProvider);
+      final abis = kind == InstallKind.androidApk
+          ? await ref.read(supportedAbisProvider.future).catchError((_) => const <String>[])
+          : const <String>[];
+      final url = kind.updateUrlFor(newVersion, abis: abis);
+      if (url != null) await UriUtils.tryLaunch(Uri.parse(url));
+    }
     Future<void> update() async {
       final updating = await ref.read(appUpdaterProvider.notifier).update(newVersion);
       if (!updating) await openPage();
