@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/features/crash_report/data/ana_journal.dart';
+import 'package:hiddify/features/crash_report/data/ana_report.dart';
 import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 
 void main() {
@@ -13,5 +14,40 @@ void main() {
   });
   test('scrub keeps line-start timestamps', () {
     expect(scrubReportText('2026-12-21 11:30:05 error timeout'), contains('11:30:05'));
+  });
+  test('exit IP falls back when the first checker host times out', () async {
+    final tried = <String>[];
+    final result = await exitIpWithFallback(
+      fetch: (url) async {
+        tried.add(url);
+        if (url.contains('api.ipify.org')) throw Exception('HTTP connection timed out');
+        return '203.0.113.7\n';
+      },
+    );
+    expect(result.ip, '203.0.113.7');
+    expect(result.error, isNull);
+    expect(tried.length, 2);
+  });
+  test('exit IP error names every failed checker host', () async {
+    final result = await exitIpWithFallback(fetch: (_) async => throw Exception('timed out'));
+    expect(result.ip, isNull);
+    for (final url in exitIpCheckers) {
+      expect(result.error, contains(Uri.parse(url).host));
+    }
+  });
+  test('classifyLogLines counts startup DNS detour and AWG lines', () {
+    final notes = classifyLogLines([
+      'dns: exchange failed: no DNS server of dns-remote-group has a ready detour',
+      'dns: lookup failed: no DNS server of dns-remote-group has a ready detour',
+      'endpoint/awg: failed to send handshake initiation: unsupported operation',
+    ]);
+    expect(notes, contains('2 خط'));
+    expect(notes, contains('AmneziaWG'));
+    expect(classifyLogLines(['all good']), contains('نیست'));
+  });
+  test('parseExitIpBody accepts JSON and bare addresses, rejects junk', () {
+    expect(parseExitIpBody('{"ip":"198.51.100.3"}'), '198.51.100.3');
+    expect(parseExitIpBody(' 2001:db8::1 '), '2001:db8::1');
+    expect(parseExitIpBody('<html>blocked</html>'), isNull);
   });
 }

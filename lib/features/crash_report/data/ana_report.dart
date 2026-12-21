@@ -16,27 +16,70 @@ String _stamp(DateTime t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:${t.second.toString().padLeft(2, '0')} '
     '(${t.timeZoneName} UTC${t.timeZoneOffset.isNegative ? '-' : '+'}${t.timeZoneOffset.inHours.abs()})';
 
-Future<({String? ip, int? ms, String? error})> _exitIp() async {
-  final sw = Stopwatch()..start();
+/// Exit-IP checker hosts, tried in order. One host timing out through the
+/// selected exit (Armin's 1.0.27 report: ipify timed out while DNS/HTTPS
+/// self-tests and real traffic passed) must not read as "no exit IP": the
+/// next host distinguishes a checker-host failure from a dead tunnel.
+const exitIpCheckers = [
+  'https://api.ipify.org?format=json',
+  'https://api.ip.sb/ip',
+  'https://ifconfig.me/ip',
+  'https://api64.ipify.org?format=json',
+];
+
+/// Parses an exit-IP checker body: JSON `{"ip": ...}` or a bare address.
+String? parseExitIpBody(String body) {
+  final text = body.trim();
   try {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
-    try {
-      final req = await client
-          .getUrl(Uri.parse('https://api.ipify.org?format=json'))
-          .timeout(const Duration(seconds: 8));
-      final res = await req.close().timeout(const Duration(seconds: 8));
-      final body = await res.transform(utf8.decoder).join();
-      sw.stop();
-      final ip = (jsonDecode(body) as Map)['ip'] as String?;
-      return (ip: ip, ms: sw.elapsedMilliseconds, error: res.statusCode == 200 ? null : 'HTTP ${res.statusCode}');
-    } finally {
-      client.close(force: true);
+    final decoded = jsonDecode(text);
+    if (decoded is Map && decoded['ip'] is String) {
+      final ip = (decoded['ip'] as String).trim();
+      if (InternetAddress.tryParse(ip) != null) return ip;
     }
-  } catch (e) {
-    sw.stop();
-    return (ip: null, ms: null, error: scrubReportText('$e'));
+  } on FormatException {
+    // bare-address body below
+  }
+  return InternetAddress.tryParse(text)?.address;
+}
+
+Future<String> _fetchExitIpBody(String url) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
+  try {
+    final req = await client.getUrl(Uri.parse(url)).timeout(const Duration(seconds: 6));
+    final res = await req.close().timeout(const Duration(seconds: 6));
+    final body = await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 6));
+    if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}', uri: Uri.parse(url));
+    return body;
+  } finally {
+    client.close(force: true);
   }
 }
+
+/// Tries each checker until one answers with a parseable IP. [fetch] is
+/// injectable for tests. The error names every host that failed, so a
+/// single-host timeout is distinguishable from all-hosts failure.
+Future<({String? ip, int? ms, String? error})> exitIpWithFallback({
+  List<String> checkers = exitIpCheckers,
+  Future<String> Function(String url) fetch = _fetchExitIpBody,
+}) async {
+  final failures = <String>[];
+  for (final url in checkers) {
+    final host = Uri.parse(url).host;
+    final sw = Stopwatch()..start();
+    try {
+      final ip = parseExitIpBody(await fetch(url));
+      sw.stop();
+      if (ip != null) return (ip: ip, ms: sw.elapsedMilliseconds, error: null);
+      failures.add('$host: unparseable reply');
+    } catch (e) {
+      sw.stop();
+      failures.add('$host: ${scrubReportText('$e')}');
+    }
+  }
+  return (ip: null, ms: null, error: failures.join(' | '));
+}
+
+Future<({String? ip, int? ms, String? error})> _exitIp() => exitIpWithFallback();
 
 Future<String> _selfTest() async {
   final lines = <String>[];
@@ -66,6 +109,36 @@ Future<String> _selfTest() async {
   return lines.join('\n');
 }
 
+/// Plain-language classification of known core log lines, with counts, so a
+/// startup transient is not read as a dead tunnel (Armin's 1.0.27 report:
+/// connected with real traffic and passing DNS/HTTPS self-tests, while the
+/// log tail held startup-window DNS detour errors and one AWG handshake
+/// attempt before its bind had dialed).
+String classifyLogLines(List<String> lines) {
+  final notes = <String>[];
+  final dnsDetour = lines.where((l) => l.contains('has a ready detour')).length;
+  if (dnsDetour > 0) {
+    notes.add(
+      'DNS detour آماده نبود: $dnsDetour خط — پرس‌وجوها وقتی رسیدند که پروکسی انتخابی '
+      'هنوز آماده نبود (معمولاً پنجره شروع اتصال)؛ اگر خودآزمایی DNS/HTTPS بالا موفق است، '
+      'این خط‌ها به‌تنهایی یعنی تونل مرده نیست.',
+    );
+  }
+  final awg = lines.where((l) => l.contains('failed to send handshake initiation')).length;
+  if (awg > 0) {
+    notes.add(
+      'AmneziaWG handshake: $awg خط — سوکت UDP هنوز dial نشده بود (unsupported operation '
+      'یعنی bind هنوز اتصال ندارد، نه پشتیبانی‌نشدن AWG در اندروید)؛ یک بار هنگام شروع '
+      'گذراست، تکرار پی‌درپی یعنی peer/detour در دسترس نیست.',
+    );
+  }
+  final resets = lines.where((l) => l.contains('connection reset by peer')).length;
+  if (resets > 0) {
+    notes.add('Connection reset: $resets خط — یک اتصال از سمت مقابل بسته شد؛ به‌تنهایی خرابی تونل نیست.');
+  }
+  return notes.isEmpty ? '(نکته شناخته‌شده‌ای در انتهای لاگ نیست)' : notes.join('\n');
+}
+
 /// Tail of the app log: last actions and the error/stuck point, scrubbed.
 /// Timestamps at line starts are kept (export sanitizer preserves them).
 Future<String> _logTail(Ref ref) async {
@@ -81,7 +154,9 @@ Future<String> _logTail(Ref ref) async {
         .toList();
     final last = lines.length > 25 ? lines.sublist(lines.length - 25) : lines;
     final errs = interesting.length > 15 ? interesting.sublist(interesting.length - 15) : interesting;
-    return 'آخرین خطاها:\n${errs.isEmpty ? '(خطایی در انتهای لاگ نیست)' : errs.join('\n')}\n\nآخرین خط‌های لاگ:\n${last.join('\n')}';
+    return 'تفسیر خط‌های شناخته‌شده:\n${classifyLogLines(lines)}\n\n'
+        'آخرین خطاها:\n${errs.isEmpty ? '(خطایی در انتهای لاگ نیست)' : errs.join('\n')}\n\n'
+        'آخرین خط‌های لاگ:\n${last.join('\n')}';
   } catch (e) {
     return '(خواندن لاگ نشد: ${scrubReportText('$e')})';
   }
