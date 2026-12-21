@@ -50,4 +50,27 @@ void main() {
     expect(parseExitIpBody(' 2001:db8::1 '), '2001:db8::1');
     expect(parseExitIpBody('<html>blocked</html>'), isNull);
   });
+
+  test('report requests go through the app tunnel port, never DIRECT', () {
+    expect(anaProxyDirective((port: 28782, secret: 's3cret')), 'PROXY hiddify:s3cret@localhost:28782');
+    expect(anaProxyDirective(null), isNull);
+  });
+  test('selectedRouteSummary names the selected member of each group', () {
+    expect(
+      selectedRouteSummary([
+        {'tag': 'lowest', 'selected': 'vless-de'},
+        {'tag': 'select', 'selected': ''},
+      ]),
+      'lowest: vless-de',
+    );
+    expect(selectedRouteSummary(null), 'نامشخص');
+  });
+  test('classifyLogLines counts AWG data-packet and canceled lines', () {
+    final notes = classifyLogLines([
+      'endpoint/awg[x]: peer(y) - failed to send data packets: unsupported operation',
+      'outbound/balancer[lowest]: context canceled',
+    ]);
+    expect(notes, contains('AmneziaWG: 1 خط'));
+    expect(notes, contains('Context canceled'));
+  });
 }

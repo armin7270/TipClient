@@ -145,7 +145,10 @@ in Explorer) take the same way, after a confirmation that lists their names
   WireGuard can block core start on endpoint DNS resolution and poison the remote DNS detour.
   `LegacyWireGuardSanitizer` removes raw `wireguard`/`wireguard_legacy` endpoints and outbounds
   (and references/dependents) from the stored config at profile init, after a parse, and before
-  connect/reload. AmneziaWG (`awg`) and WARP are preserved; other platforms are untouched.
+  connect/reload. AmneziaWG (`awg`) and WARP are preserved; other platforms are untouched. The same pass gives
+  every group a concrete proxy `default` when it has none, so the remote DNS detour through the
+  group is ready before its first probe round instead of failing every query in that window
+  (`no DNS server of dns-remote-group has a ready detour`).
 - **In the list:** each remote profile in the profiles list (`ProfileTile`, not the home card) shows
   how long ago it last updated, short beside its name (`ProfileUpdatedAgo`: an icon and `2m`, `3h`,
   `5d`; the whole sentence of `profileUpdatedAgo` on hover), so one that keeps failing stands out.

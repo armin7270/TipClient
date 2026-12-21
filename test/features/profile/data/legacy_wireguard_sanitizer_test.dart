@@ -109,4 +109,27 @@ void main() {
     expect(cleaned, isNot(contains('"wireguard"')));
     expect(cleaned, contains('"vless"'));
   });
+
+  test('group without a default gets a concrete proxy default for the DNS detour', () {
+    const config =
+        '{"dns":{"servers":[{"type":"https","tag":"dns-remote","server":"1.1.1.1","detour":"lowest"}],"final":"dns-remote"},'
+        '"endpoints":[{"type":"awg","tag":"awg-1"}],'
+        '"outbounds":[{"type":"balancer","tag":"lowest","outbounds":["awg-1","vless-1","direct"]},'
+        '{"type":"vless","tag":"vless-1"},{"type":"direct","tag":"direct"}],'
+        '"route":{"final":"lowest"}}';
+    final cleaned = LegacyWireGuardSanitizer.sanitize(config, enabled: true);
+    final decoded = jsonDecode(cleaned) as Map<String, dynamic>;
+    final lowest = (decoded['outbounds'] as List).cast<Map<String, dynamic>>().first;
+    // never direct (leak), never the AWG endpoint (its peer may need DNS first)
+    expect(lowest['default'], 'vless-1');
+    // idempotent: a second pass changes nothing
+    expect(LegacyWireGuardSanitizer.sanitize(cleaned, enabled: true), cleaned);
+  });
+
+  test('group with a concrete default is untouched', () {
+    const config =
+        '{"outbounds":[{"type":"urltest","tag":"auto","outbounds":["v"],"default":"v"},'
+        '{"type":"vless","tag":"v"}]}';
+    expect(LegacyWireGuardSanitizer.sanitize(config, enabled: true), config);
+  });
 }

@@ -13,12 +13,21 @@ import 'dart:io';
 /// AmneziaWG (`awg`) and WARP stay. References to a removed tag are
 /// removed or repointed to a surviving group/direct outbound; a dependent
 /// outbound or DNS server is removed rather than silently becoming direct.
+///
+/// It also gives every group a concrete `default` member when it has none
+/// (Armin's 1.0.28 report: 191 `no DNS server of dns-remote-group has a
+/// ready detour` lines). The remote DNS detours through the selected group;
+/// a urltest/balancer group with no default has no ready outbound until its
+/// first probe round finishes, so every DNS query in that window fails
+/// instantly and apps retry into a flood. A concrete default (never direct,
+/// never an endpoint that itself needs resolving first) makes the detour
+/// ready from the first query; the group's own probing still takes over.
 abstract final class LegacyWireGuardSanitizer {
   static const _rawTypes = {'wireguard', 'wireguard_legacy'};
-  static const _groupTypes = {'selector', 'urltest', 'balancer'};
+  static const _groupTypes = {'selector', 'urltest', 'balancer', 'fallback'};
 
   /// Returns [content] unchanged when disabled, unreadable/encrypted, or when
-  /// it contains no raw WireGuard.
+  /// it needs no change.
   static String sanitize(String content, {required bool enabled}) {
     if (!enabled) return content;
     final Object? decoded;
@@ -28,8 +37,9 @@ abstract final class LegacyWireGuardSanitizer {
       return content;
     }
     if (decoded is! Map<String, dynamic>) return content;
-    if (!_containsRawWireGuard(decoded)) return content;
-    if (_isWireGuardOnly(decoded)) return content;
+    if (!_containsRawWireGuard(decoded) || _isWireGuardOnly(decoded)) {
+      return _withGroupDefaults(decoded) ? const JsonEncoder.withIndent('  ').convert(decoded) : content;
+    }
 
     final removedOutbounds = <String>{};
     final removedDnsServers = <String>{};
@@ -89,7 +99,55 @@ abstract final class LegacyWireGuardSanitizer {
     }
 
     _cleanReferences(decoded, removedOutbounds, removedDnsServers, isFinal: true);
+    _withGroupDefaults(decoded);
     return const JsonEncoder.withIndent('  ').convert(decoded);
+  }
+
+  /// Sets a concrete `default` on each group that lacks a usable one, so a
+  /// DNS detour through the group is ready before its first probe round.
+  /// The default is the first member that is a plain proxy outbound: never
+  /// direct/block/dns (that would leak), never a group, and never an
+  /// endpoint (awg/wireguard/warp), whose own peer may need DNS first.
+  /// Returns true when anything changed.
+  static bool _withGroupDefaults(Map<String, dynamic> config) {
+    final types = <String, String>{};
+    for (final section in const ['endpoints', 'outbounds']) {
+      for (final item in _maps(config[section])) {
+        final tag = item['tag'];
+        final type = item['type'];
+        if (tag is String && type is String) types[tag] = type;
+      }
+    }
+    const unready = {
+      'direct',
+      'block',
+      'dns',
+      'selector',
+      'urltest',
+      'balancer',
+      'fallback',
+      'awg',
+      'wireguard',
+      'wireguard_legacy',
+      'warp',
+    };
+    var changed = false;
+    for (final item in _maps(config['outbounds'])) {
+      if (!_groupTypes.contains(item['type'])) continue;
+      final members = item['outbounds'];
+      if (members is! List) continue;
+      final tags = members.whereType<String>().toList();
+      if (tags.isEmpty) continue;
+      final current = item['default'];
+      if (current is String && tags.contains(current) && !unready.contains(types[current])) continue;
+      final pick = tags.where((tag) => !unready.contains(types[tag])).firstOrNull;
+      if (pick == null) continue;
+      if (current != pick) {
+        item['default'] = pick;
+        changed = true;
+      }
+    }
+    return changed;
   }
 
   /// Sanitizes [file] in place. Returns true only when it was rewritten.

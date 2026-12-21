@@ -6,9 +6,11 @@ import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/features/about/widget/build_versions.dart';
 import 'package:hiddify/features/crash_report/data/ana_journal.dart';
 import 'package:hiddify/features/crash_report/data/app_diagnostics.dart';
+import 'package:hiddify/features/crash_report/data/crash_excerpt.dart';
 import 'package:hiddify/features/crash_report/data/report_scrub.dart';
 import 'package:hiddify/features/log/data/log_path_resolver.dart';
 import 'package:hiddify/features/manual_configs/manual_configs_notifier.dart';
+import 'package:hiddify/features/settings/data/app_proxy.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 String _stamp(DateTime t) =>
@@ -42,8 +44,25 @@ String? parseExitIpBody(String body) {
   return InternetAddress.tryParse(text)?.address;
 }
 
-Future<String> _fetchExitIpBody(String url) async {
+/// The proxy directive for the report's own requests. Android leaves the
+/// app outside its own VPN, so a plain HttpClient here measures the user's
+/// own network, not the tunnel (Armin's 1.0.28 report: an Iranian exit IP
+/// while the panel server is in Germany). Every checker/self-test request
+/// therefore goes through the app's own port into the core, with its
+/// secret, and never falls back to DIRECT: a closed port is reported as
+/// such instead of a direct address dressed as the exit.
+String? anaProxyDirective(AppProxy? appProxy) =>
+    appProxy == null ? null : 'PROXY hiddify:${appProxy.secret}@localhost:${appProxy.port}';
+
+HttpClient _tunneledClient(AppProxy? appProxy) {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
+  final directive = anaProxyDirective(appProxy);
+  if (directive != null) client.findProxy = (_) => directive;
+  return client;
+}
+
+Future<String> _fetchExitIpBody(String url, {AppProxy? appProxy}) async {
+  final client = _tunneledClient(appProxy);
   try {
     final req = await client.getUrl(Uri.parse(url)).timeout(const Duration(seconds: 6));
     final res = await req.close().timeout(const Duration(seconds: 6));
@@ -79,19 +98,67 @@ Future<({String? ip, int? ms, String? error})> exitIpWithFallback({
   return (ip: null, ms: null, error: failures.join(' | '));
 }
 
-Future<({String? ip, int? ms, String? error})> _exitIp() => exitIpWithFallback();
+Future<({String? ip, int? ms, String? error})> _exitIp(AppProxy? appProxy) =>
+    exitIpWithFallback(fetch: (url) => _fetchExitIpBody(url, appProxy: appProxy));
 
-Future<String> _selfTest() async {
+/// Country/ASN of the exit as the checker sees it, through the same tunnel
+/// port, so the report proves where traffic really leaves.
+Future<String> _exitGeo(AppProxy? appProxy) async {
+  try {
+    final body = await _fetchExitIpBody('https://api.ip.sb/geoip', appProxy: appProxy);
+    final decoded = jsonDecode(body);
+    if (decoded is Map) {
+      final country = decoded['country_code'] ?? decoded['country'];
+      final asn = decoded['asn_organization'] ?? decoded['asn'];
+      if (country != null) return '$country${asn != null ? ' · $asn' : ''}';
+    }
+  } catch (_) {
+    // the exit IP above is the evidence; geo is a bonus
+  }
+  return 'نامشخص';
+}
+
+/// The route the core selected, from the diagnostics' proxy groups.
+String selectedRouteSummary(Object? proxies) {
+  if (proxies is! List) return 'نامشخص';
+  final parts = <String>[];
+  for (final group in proxies.whereType<Map>()) {
+    final selected = group['selected'];
+    if (selected is String && selected.isNotEmpty) {
+      parts.add('${group['tag']}: $selected');
+    }
+  }
+  return parts.isEmpty ? 'نامشخص' : parts.join(' · ');
+}
+
+Future<String> _selfTest(AppProxy? appProxy) async {
   final lines = <String>[];
   try {
+    // DNS over HTTPS through the tunnel port: a plain lookup from the app
+    // process would measure the user's own resolver on Android, where the
+    // app sits outside its VPN.
     final sw = Stopwatch()..start();
-    final addrs = await InternetAddress.lookup('one.one.one.one').timeout(const Duration(seconds: 6));
-    lines.add('DNS: OK (${addrs.length} address, ${sw.elapsedMilliseconds} ms)');
+    final client = _tunneledClient(appProxy);
+    try {
+      final req = await client
+          .getUrl(Uri.parse('https://cloudflare-dns.com/dns-query?name=one.one.one.one&type=A'))
+          .timeout(const Duration(seconds: 8));
+      req.headers.set(HttpHeaders.acceptHeader, 'application/dns-json');
+      final res = await req.close().timeout(const Duration(seconds: 8));
+      final body = await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 8));
+      final answers = (jsonDecode(body) as Map)['Answer'];
+      final count = answers is List ? answers.length : 0;
+      lines.add(
+        'DNS (DoH از تونل): ${count > 0 ? 'OK ($count address, ${sw.elapsedMilliseconds} ms)' : 'FAIL HTTP ${res.statusCode}'}',
+      );
+    } finally {
+      client.close(force: true);
+    }
   } catch (e) {
-    lines.add('DNS: FAIL ${scrubReportText('$e')}');
+    lines.add('DNS (DoH از تونل): FAIL ${scrubReportText('$e')}');
   }
   try {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    final client = _tunneledClient(appProxy)..connectionTimeout = const Duration(seconds: 6);
     try {
       final sw = Stopwatch()..start();
       final req = await client
@@ -124,12 +191,21 @@ String classifyLogLines(List<String> lines) {
       'این خط‌ها به‌تنهایی یعنی تونل مرده نیست.',
     );
   }
-  final awg = lines.where((l) => l.contains('failed to send handshake initiation')).length;
+  final awg = lines
+      .where((l) => l.contains('failed to send handshake initiation') || l.contains('failed to send data packets'))
+      .length;
   if (awg > 0) {
     notes.add(
-      'AmneziaWG handshake: $awg خط — سوکت UDP هنوز dial نشده بود (unsupported operation '
-      'یعنی bind هنوز اتصال ندارد، نه پشتیبانی‌نشدن AWG در اندروید)؛ یک بار هنگام شروع '
-      'گذراست، تکرار پی‌درپی یعنی peer/detour در دسترس نیست.',
+      'AmneziaWG: $awg خط — اندپوینت AWG هنگام ارسال بسته سوکت آماده نداشت (unsupported operation '
+      'یعنی bind هنوز dial نشده/از حافظه خالی شده، نه پشتیبانی‌نشدن AWG در اندروید)؛ اگر AWG انتخاب '
+      'نشده و ترافیک بقیه سالم است خرابی تونل نیست، ولی اگر AWG انتخاب شده و این خط تکرار می‌شود یعنی '
+      'peer در دسترس نیست.',
+    );
+  }
+  final canceled = lines.where((l) => l.contains('context canceled') || l.contains('context deadline exceeded')).length;
+  if (canceled > 0) {
+    notes.add(
+      'Context canceled/deadline: $canceled خط — معمولاً قطع دستی کاربر هنگام اتصال یا پایان مهلت پروب است، به‌تنهایی خرابی نیست.',
     );
   }
   final resets = lines.where((l) => l.contains('connection reset by peer')).length;
@@ -162,6 +238,37 @@ Future<String> _logTail(Ref ref) async {
   }
 }
 
+/// The newest recorded crash/end, with its headline, so a crash like the
+/// one recorded on 1.0.28 (2026-12-21 10:34 UTC) is diagnosable from this
+/// report alone instead of a bare timestamp in the settings dump.
+Future<String> _crashSection(Ref ref, Object? settings) async {
+  try {
+    final dirs = await ref.read(appDirectoriesProvider.future);
+    final version = settings is Map ? settings['crash_reports_version'] : null;
+    final seenAt = settings is Map ? settings['last_seen_crash_at'] : null;
+    final lines = <String>['نسخه ثبت کرش: ${version ?? 'نامشخص'}', 'آخرین کرش دیده‌شده: ${seenAt ?? 'ثبت نشده'}'];
+    final reports = appCrashReports(dirs.workingDir);
+    if (reports.isNotEmpty) {
+      final newest = reports.last;
+      final excerpt = readCrashExcerpt(dirs.workingDir, newest);
+      lines.add('آخرین کرش برنامه: ${newest.crashedAt} (${newest.source})');
+      if (excerpt != null) lines.add('علت: ${excerpt.headline}');
+    }
+    for (final dirName in const ['crash_reports', 'unclean_exits', 'oom_reports']) {
+      final dir = Directory('${dirs.workingDir.path}/$dirName');
+      if (!await dir.exists()) continue;
+      final entries = await dir.list().toList();
+      if (entries.isEmpty) continue;
+      final names = entries.map((e) => e.path.split(Platform.pathSeparator).last).toList()..sort();
+      lines.add('$dirName: ${names.length} مورد، تازه‌ترین ${names.last}');
+    }
+    if (lines.length == 2) lines.add('فایل کرشی روی دستگاه نیست.');
+    return lines.join('\n');
+  } catch (e) {
+    return '(خواندن کرش نشد: ${scrubReportText('$e')})';
+  }
+}
+
 /// Builds the plain-text one-tap diagnostic report for Ana. Secrets, links,
 /// hosts and credentials are masked; the exit IP is included on purpose
 /// (Armin asked for it) and inserted after scrubbing.
@@ -170,8 +277,10 @@ Future<String> buildAnaReport(Ref ref) async {
   final now = DateTime.now();
   final diag = await collectAppDiagnostics(ref);
   final coreVersion = await ref.read(coreVersionProvider.future).catchError((_) => null);
-  final exit = await _exitIp();
-  final selfTest = await _selfTest();
+  final appProxy = ref.read(appProxyProvider);
+  final exit = await _exitIp(appProxy);
+  final exitGeo = exit.ip == null ? 'نامشخص' : await _exitGeo(appProxy);
+  final selfTest = await _selfTest(appProxy);
   final manual = ref.read(manualConfigsProvider);
   final protocols = <String, int>{};
   for (final c in manual) {
@@ -205,6 +314,9 @@ ${const JsonEncoder.withIndent('  ').convert({'app': diag['app'], 'system': diag
 == وضعیت اتصال و شبکه ==
 ${const JsonEncoder.withIndent('  ').convert({'connection': diag['connection'], 'network': diag['network'], 'core': diag['core']})}
 IP خروجی: __EXIT_IP__
+کشور/ASN خروجی: $exitGeo
+مسیر چک IP: ${appProxy != null ? 'پورت داخلی برنامه ← هسته (تونل)، هرگز مستقیم' : 'مستقیم از برنامه (پورت داخلی نیست)'}
+مسیر انتخابی هسته: ${selectedRouteSummary(diag['proxies'])}
 پینگ (درخواست IP خروجی): ${exit.ms != null ? '${exit.ms} ms' : 'ناموفق ${exit.error ?? ''}'}
 
 == خودآزمایی ==
@@ -218,6 +330,9 @@ $selfTest
 == آخرین اقدام‌ها و نقطه گیر ==
 آخرین اقدام: $stuck
 $journal
+
+== کرش ==
+${await _crashSection(ref, diag['settings'])}
 
 == خطا و لاگ ==
 ${await _logTail(ref)}
