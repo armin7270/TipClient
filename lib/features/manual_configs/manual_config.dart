@@ -427,7 +427,7 @@ List<ManualConfig> filterManualConfigs(List<ManualConfig> items, String query) {
   final terms = query.trim().toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
   if (terms.isEmpty) return items;
   return items.where((item) {
-    final haystack = '${item.name} ${item.protocol} ${item.host} ${item.group}'.toLowerCase();
+    final haystack = '${item.name} ${item.protocol} ${item.host} ${item.group} ${item.link}'.toLowerCase();
     return terms.every(
       (term) => term.startsWith('!') ? !haystack.contains(term.substring(1)) : haystack.contains(term),
     );

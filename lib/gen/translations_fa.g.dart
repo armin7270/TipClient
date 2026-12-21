@@ -789,6 +789,47 @@ class Translations$pages$manualConfigs$fa extends Translations$pages$manualConfi
 	@override String get coreNote => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.';
 	@override String get remarkFilter => 'فیلتر ریمارک';
 	@override String get groupAll => 'همه گروه‌ها';
+	@override String get autoTab => 'اشتراکی / خودکار';
+	@override String get manualTab => 'کانفیگ‌ها / دستی';
+	@override String get sortByPing => 'مرتب با پینگ';
+	@override String get add => 'افزودن';
+	@override String get all => 'همه';
+	@override String get subscription => 'اشتراک';
+	@override String get importedSub => 'اشتراک واردشده';
+	@override String get myManual => 'دستی‌های من';
+	@override String get defaultGroup => 'پیش‌فرض';
+	@override String get manualProtocol => 'ورود دستی هر پروتکل';
+	@override String get clipboard => 'از کلیپ‌بورد';
+	@override String get file => 'از فایل';
+	@override String get policyGroup => 'گروه سیاستی';
+	@override String get timeout => 'تایم‌اوت';
+	@override String get noPing => '— ms';
+	@override String get selectedHint => 'یک کانفیگ را انتخاب کن و دستی وصل شو';
+	@override String get lockedManual => 'حالت دستی: اتصال خودکار نیست، فقط انتخاب خودت';
+	@override String get edit => 'ویرایش';
+	@override String get duplicate => 'تکثیر';
+	@override String get qrShare => 'QR / اشتراک‌گذاری';
+	@override String get export => 'خروجی';
+	@override String get delete => 'حذف';
+	@override String get tcpPing => 'TCPing';
+	@override String get realPing => 'پینگ واقعی';
+	@override String get exportAll => 'خروجی همه';
+	@override String get removeInvalid => 'حذف نامعتبرها';
+	@override String get customUa => 'User-Agent سفارشی اشتراک';
+	@override String get autoUpdate => 'به‌روزرسانی خودکار اشتراک (ساعت)';
+	@override String get hours => 'ساعت';
+	@override String get groupName => 'نام گروه';
+	@override String get groupType => 'نوع گروه';
+	@override String get selector => 'انتخاب دستی (Selector)';
+	@override String get urltest => 'سریع‌ترین (URLTest)';
+	@override String get members => 'اعضا';
+	@override String get done => 'تمام';
+	@override String removed({required Object count}) => '${count} کانفیگ حذف شد';
+	@override String get connect => 'اتصال';
+	@override String get usage => 'مصرف';
+	@override String get info => 'اطلاعات اشتراک';
+	@override String get grid => 'نمایش مربعی';
+	@override String get list => 'نمایش ستونی';
 }
 
 // Path: components.stats
@@ -6534,6 +6575,49 @@ extension on TranslationsFa {
 			'pages.manualConfigs.coreNote' => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.',
 			'pages.manualConfigs.remarkFilter' => 'فیلتر ریمارک',
 			'pages.manualConfigs.groupAll' => 'همه گروه‌ها',
+			'pages.manualConfigs.autoTab' => 'اشتراکی / خودکار',
+			'pages.manualConfigs.manualTab' => 'کانفیگ‌ها / دستی',
+			'pages.manualConfigs.sortByPing' => 'مرتب با پینگ',
+			'pages.manualConfigs.add' => 'افزودن',
+			'pages.manualConfigs.all' => 'همه',
+			'pages.manualConfigs.subscription' => 'اشتراک',
+			'pages.manualConfigs.importedSub' => 'اشتراک واردشده',
+			'pages.manualConfigs.myManual' => 'دستی‌های من',
+			'pages.manualConfigs.defaultGroup' => 'پیش‌فرض',
+			'pages.manualConfigs.manualProtocol' => 'ورود دستی هر پروتکل',
+			'pages.manualConfigs.clipboard' => 'از کلیپ‌بورد',
+			'pages.manualConfigs.file' => 'از فایل',
+			'pages.manualConfigs.policyGroup' => 'گروه سیاستی',
+			'pages.manualConfigs.timeout' => 'تایم‌اوت',
+			'pages.manualConfigs.noPing' => '— ms',
+			'pages.manualConfigs.selectedHint' => 'یک کانفیگ را انتخاب کن و دستی وصل شو',
+			'pages.manualConfigs.lockedManual' => 'حالت دستی: اتصال خودکار نیست، فقط انتخاب خودت',
+			'pages.manualConfigs.edit' => 'ویرایش',
+			'pages.manualConfigs.duplicate' => 'تکثیر',
+			'pages.manualConfigs.qrShare' => 'QR / اشتراک‌گذاری',
+			'pages.manualConfigs.export' => 'خروجی',
+			'pages.manualConfigs.delete' => 'حذف',
+			'pages.manualConfigs.tcpPing' => 'TCPing',
+			'pages.manualConfigs.realPing' => 'پینگ واقعی',
+			_ => null,
+		} ?? switch (path) {
+			'pages.manualConfigs.exportAll' => 'خروجی همه',
+			'pages.manualConfigs.removeInvalid' => 'حذف نامعتبرها',
+			'pages.manualConfigs.customUa' => 'User-Agent سفارشی اشتراک',
+			'pages.manualConfigs.autoUpdate' => 'به‌روزرسانی خودکار اشتراک (ساعت)',
+			'pages.manualConfigs.hours' => 'ساعت',
+			'pages.manualConfigs.groupName' => 'نام گروه',
+			'pages.manualConfigs.groupType' => 'نوع گروه',
+			'pages.manualConfigs.selector' => 'انتخاب دستی (Selector)',
+			'pages.manualConfigs.urltest' => 'سریع‌ترین (URLTest)',
+			'pages.manualConfigs.members' => 'اعضا',
+			'pages.manualConfigs.done' => 'تمام',
+			'pages.manualConfigs.removed' => ({required Object count}) => '${count} کانفیگ حذف شد',
+			'pages.manualConfigs.connect' => 'اتصال',
+			'pages.manualConfigs.usage' => 'مصرف',
+			'pages.manualConfigs.info' => 'اطلاعات اشتراک',
+			'pages.manualConfigs.grid' => 'نمایش مربعی',
+			'pages.manualConfigs.list' => 'نمایش ستونی',
 			'components.stats.connection' => 'اتصال',
 			'components.stats.traffic' => 'ترافیک',
 			'components.stats.trafficLive' => 'ترافیک لحظه‌ای',
@@ -6558,8 +6642,6 @@ extension on TranslationsFa {
 			'components.subscriptionInfo.noExpiry' => 'بدون تاریخ انقضا',
 			'components.subscriptionInfo.unknown' => 'جزئیات اشتراک نامشخص است',
 			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'مصرف‌شده ${used}',
-			_ => null,
-		} ?? switch (path) {
 			'components.subscriptionInfo.remainingTrafficAmount' => ({required Object remaining}) => 'باقی‌مانده ${remaining}',
 			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'کل ${total}',
 			'components.subscriptionInfo.unlimitedTrafficAmount' => 'کل نامحدود',
@@ -7031,6 +7113,8 @@ extension on TranslationsFa {
 			'errors.profiles.canceledByUser' => 'توسط کاربر لغو شد',
 			'errors.profiles.content.empty.title' => 'اشتراک خالی است',
 			'errors.profiles.content.empty.why' => 'سرور ارائه‌دهندهٔ VPN در این لینک چیزی نفرستاد.',
+			_ => null,
+		} ?? switch (path) {
 			'errors.profiles.content.html.title' => 'لینک یک صفحهٔ وب را باز کرد',
 			'errors.profiles.content.html.why' => 'سرور ارائه‌دهندهٔ VPN به‌جای اشتراک یک صفحهٔ وب فرستاد. شاید لینک اشتباه باشد یا صفحه از شما بخواهد وارد حساب شوید.',
 			'errors.profiles.content.unreadable.title' => 'هیچ سروری در اشتراک پیدا نشد',
@@ -7072,8 +7156,6 @@ extension on TranslationsFa {
 			'errors.download.denied.title' => 'سرویس‌دهنده VPN این لینک را رد کرد',
 			'errors.download.denied.why' => 'سرور سرویس‌دهنده VPN این اشتراک را نپذیرفت.',
 			'errors.download.denied.tips.0' => 'ممکن است اشتراک شما تمام شده، غیرفعال شده یا حجم آن به پایان رسیده باشد',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.denied.tips.1' => 'برای بررسی یا تمدید با سرویس‌دهنده VPN تماس بگیرید',
 			'errors.download.tooManyRequests.title' => 'تلاش‌های زیاد',
 			'errors.download.tooManyRequests.why' => 'سرور سرویس‌دهنده VPN درخواست‌های زیادی از شما دریافت کرده است.',

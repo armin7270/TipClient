@@ -16,6 +16,7 @@ import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_delay_indicator.dart';
+import 'package:hiddify/features/proxy/manual/manual_configs_page.dart';
 import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -106,8 +107,40 @@ class HomePage extends HookConsumerWidget {
       // The sky and the map are drawn once into their own layer: a ripple or a label changing on
       // the page no longer redraws the whole map image under it.
       body: premium
-          ? PremiumBackground(child: _homeBody(context, ref, theme, t, activeProfile, premium))
+          ? PremiumBackground(child: _segmentedBody(context, ref, theme, t, activeProfile, premium))
           : _homeBody(context, ref, theme, t, activeProfile, premium),
+    );
+  }
+
+  /// Android: «اشتراکی / خودکار» (the existing home) beside «کانفیگ‌ها / دستی»
+  /// (the v2rayNG-style manual list). Windows keeps the existing home untouched.
+  Widget _segmentedBody(
+    BuildContext context,
+    WidgetRef ref,
+    ThemeData theme,
+    Translations t,
+    AsyncValue<ProfileEntity?> activeProfile,
+    bool premium,
+  ) {
+    if (!premiumAndroidEnabled()) return _homeBody(context, ref, theme, t, activeProfile, premium);
+    final manual = ref.watch(manualModeProvider);
+    final m = t.pages.manualConfigs;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: false, label: Text(m.autoTab)),
+              ButtonSegment(value: true, label: Text(m.manualTab)),
+            ],
+            selected: {manual},
+            onSelectionChanged: (s) => ref.read(manualModeProvider.notifier).update(s.first),
+          ),
+        ),
+        Expanded(child: manual ? const ManualConfigsPage() : _homeBody(context, ref, theme, t, activeProfile, premium)),
+      ],
     );
   }
 

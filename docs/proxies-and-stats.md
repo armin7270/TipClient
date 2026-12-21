@@ -80,3 +80,30 @@ cards and the side bar show it.
 - A list that stops updating after sleep or resume is a stream that ended without being followed
   again: check the watched providers and the back-off, not the core first.
 - Tags with `§hide§` are hidden by the core; display names are cut at `§`.
+
+## Manual configs (Android, 1.0.26)
+
+The home segment «اشتراکی / خودکار» beside «کانفیگ‌ها / دستی» switches to a
+v2rayNG-style manual section (`lib/features/proxy/manual/`): every config of
+every stored profile in one flat list (parsed from the stored profile JSON, so
+it works while disconnected), group tabs (all / imported subscription / my
+manual) with counts, subscription usage card with refresh, live search,
+persisted list/grid display, per-config TCPing, ping-all (core real delay for
+the active profile while connected, TCPing otherwise) with auto-sort by ping,
+and a premium three-state connect disc. Manual mode is locked to the user's
+pick: the pick is persisted and applied to the main group as soon as the core
+is up; nothing auto-connects. The add sheet (with a ✕ close, backdrop and back
+to cancel) offers QR scan, manual per-protocol entry, clipboard, file, policy
+group (selector/urltest outbound written into the active profile) and
+subscription update. Per-config menu: edit, duplicate, QR/share, export,
+delete; overflow: export all, remove invalid, remove duplicates, custom
+subscription User-Agent and scheduled auto-update interval. Windows is
+untouched.
+
+Play Protect note: the sideloaded APK declares QUERY_ALL_PACKAGES (app-based
+routing / direct-apps list), REQUEST_INSTALL_PACKAGES (in-app updater),
+CAMERA (QR), boot, battery-optimization exemption and the VPN foreground
+service. No overlay, accessibility, microphone, location, SMS, contacts or
+broad storage permission is declared. Listing uninstalled packages was removed
+in 1.0.26. The remaining install warning is inherent to sideloading an
+unknown-developer signed VPN app outside Google Play.
