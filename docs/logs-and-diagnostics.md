@@ -21,6 +21,9 @@ offered as a report on the next start; a report is a TipPro diagnostics zip rebu
 | `lib/features/crash_report/notifier/crash_report_notifier.dart` | `CrashReportNotifier.checkOnStart`: offers a report after a crash |
 | `lib/features/crash_report/notifier/trace_session_notifier.dart` | a 10-minute trace session from "Report a problem" |
 | `lib/features/crash_report/data/` | the diagnostics zip (`diagnostics_exporter.dart`), sending it (`diagnostics_sender.dart`, Sentry; `telegram_report_link.dart`) |
+| `lib/features/log/data/diagnostic_report.dart` | the plain-text «diagnostic report for Ana» builder and collector (Windows) |
+| `lib/features/log/data/diagnostic_breadcrumbs.dart` | last user actions of this run, with exact times |
+| `lib/features/log/overview/diagnostic_report_actions.dart` | one-tap copy/save buttons (Settings and live log, Windows) |
 
 ## The app's log
 
@@ -79,3 +82,23 @@ pipeline, not a quiet app.
   link) comes from `currentOsVersion` in `lib/utils/os_version.dart`, never from
   `Platform.operatingSystemVersion` directly: Windows 11 still calls itself "Windows 10" there, and
   only its build (22000 and up) tells.
+
+## Diagnostic report for Ana (Windows)
+
+Settings (right under the live log) and the Windows live-log header carry a
+«گزارش تشخیصی برای آنا» copy/save pair. One tap builds a plain-text report:
+app and core version, device/OS, connection status and stuck point (last
+user action plus status), last error code and text, network interfaces,
+exit IP as seen by the app and an internet TCP ping, self-tests (core
+reachable, log ring, config present, DNS, TCP ping, exit-IP fetch — each
+fail-soft with a short timeout), profile/manual config counts and protocol
+counts without tags or hosts, settings with secrets masked (link-, server-
+and app-list-shaped values masked whole, including the manual config list),
+the last user actions of this run (`DiagnosticBreadcrumbs`, recorded at
+connect/disconnect, reconnect, manual connect and live-log open) and the
+last 200 log records. Every line carries its exact timestamp. The whole
+text passes `sanitizeExportText`; the exit IP is the one deliberate
+exception, inserted after sanitizing through a token, because it was asked
+for — server addresses stay masked everywhere. Copy puts it on the
+clipboard, save writes `tippro-diagnostic.txt` through the save dialog;
+neither claims anything was sent.

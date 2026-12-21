@@ -489,6 +489,11 @@ class Translations$pages$logs$fa extends Translations$pages$logs$en {
 	@override String get anaReportMsg => 'یک لمس: نسخه، دستگاه، آخرین اقدام‌ها، خطا، شبکه و خودآزمایی؛ رازها پوشیده';
 	@override String get anaReportCopied => 'گزارش تشخیصی کپی شد، برای آنا بفرستش';
 	@override String get anaCopy => 'کپی گزارش';
+	@override String get diagnosticForAna => 'گزارش تشخیصی برای آنا';
+	@override String get diagnosticSubtitle => 'نسخه برنامه و هسته، آخرین اقدام‌ها، خطا، شبکه و خودآزمایی؛ رازها پوشانده‌اند، با یک لمس کپی یا ذخیره کن';
+	@override String get diagnosticSave => 'ذخیره گزارش';
+	@override String get diagnosticCopied => 'گزارش تشخیصی کپی شد؛ برای آنا بفرستش';
+	@override String get diagnosticFailed => 'ساخت گزارش تشخیصی نشد؛ لاگ زنده رو کپی کن';
 }
 
 // Path: pages.about
@@ -793,47 +798,6 @@ class Translations$pages$manualConfigs$fa extends Translations$pages$manualConfi
 	@override String get coreNote => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.';
 	@override String get remarkFilter => 'فیلتر ریمارک';
 	@override String get groupAll => 'همه گروه‌ها';
-	@override String get autoTab => 'اشتراکی / خودکار';
-	@override String get manualTab => 'کانفیگ‌ها / دستی';
-	@override String get sortByPing => 'مرتب با پینگ';
-	@override String get add => 'افزودن';
-	@override String get all => 'همه';
-	@override String get subscription => 'اشتراک';
-	@override String get importedSub => 'اشتراک واردشده';
-	@override String get myManual => 'دستی‌های من';
-	@override String get defaultGroup => 'پیش‌فرض';
-	@override String get manualProtocol => 'ورود دستی هر پروتکل';
-	@override String get clipboard => 'از کلیپ‌بورد';
-	@override String get file => 'از فایل';
-	@override String get policyGroup => 'گروه سیاستی';
-	@override String get timeout => 'تایم‌اوت';
-	@override String get noPing => '— ms';
-	@override String get selectedHint => 'یک کانفیگ را انتخاب کن و دستی وصل شو';
-	@override String get lockedManual => 'حالت دستی: اتصال خودکار نیست، فقط انتخاب خودت';
-	@override String get edit => 'ویرایش';
-	@override String get duplicate => 'تکثیر';
-	@override String get qrShare => 'QR / اشتراک‌گذاری';
-	@override String get export => 'خروجی';
-	@override String get delete => 'حذف';
-	@override String get tcpPing => 'TCPing';
-	@override String get realPing => 'پینگ واقعی';
-	@override String get exportAll => 'خروجی همه';
-	@override String get removeInvalid => 'حذف نامعتبرها';
-	@override String get customUa => 'User-Agent سفارشی اشتراک';
-	@override String get autoUpdate => 'به‌روزرسانی خودکار اشتراک (ساعت)';
-	@override String get hours => 'ساعت';
-	@override String get groupName => 'نام گروه';
-	@override String get groupType => 'نوع گروه';
-	@override String get selector => 'انتخاب دستی (Selector)';
-	@override String get urltest => 'سریع‌ترین (URLTest)';
-	@override String get members => 'اعضا';
-	@override String get done => 'تمام';
-	@override String removed({required Object count}) => '${count} کانفیگ حذف شد';
-	@override String get connect => 'اتصال';
-	@override String get usage => 'مصرف';
-	@override String get info => 'اطلاعات اشتراک';
-	@override String get grid => 'نمایش مربعی';
-	@override String get list => 'نمایش ستونی';
 }
 
 // Path: components.stats
@@ -5673,6 +5637,11 @@ extension on TranslationsFa {
 			'pages.logs.anaReportMsg' => 'یک لمس: نسخه، دستگاه، آخرین اقدام‌ها، خطا، شبکه و خودآزمایی؛ رازها پوشیده',
 			'pages.logs.anaReportCopied' => 'گزارش تشخیصی کپی شد، برای آنا بفرستش',
 			'pages.logs.anaCopy' => 'کپی گزارش',
+			'pages.logs.diagnosticForAna' => 'گزارش تشخیصی برای آنا',
+			'pages.logs.diagnosticSubtitle' => 'نسخه برنامه و هسته، آخرین اقدام‌ها، خطا، شبکه و خودآزمایی؛ رازها پوشانده‌اند، با یک لمس کپی یا ذخیره کن',
+			'pages.logs.diagnosticSave' => 'ذخیره گزارش',
+			'pages.logs.diagnosticCopied' => 'گزارش تشخیصی کپی شد؛ برای آنا بفرستش',
+			'pages.logs.diagnosticFailed' => 'ساخت گزارش تشخیصی نشد؛ لاگ زنده رو کپی کن',
 			'pages.about.title' => 'درباره',
 			'pages.about.notAvailableMsg' => 'شما در حال استفاده از آخرین نسخه هستید',
 			'pages.about.checkForUpdate' => 'بررسی برای به‌روزرسانی',
@@ -6084,13 +6053,13 @@ extension on TranslationsFa {
 			'pages.settings.chain.warp.licenseKey' => 'کلید لایسنس',
 			'pages.settings.chain.warp.tunnel' => 'تونل',
 			'pages.settings.chain.warp.cleanIp' => 'IP تمیز',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.warp.port' => 'پورت',
 			'pages.settings.chain.warp.noise.count' => 'تعداد نویز',
 			'pages.settings.chain.warp.noise.mode' => 'حالت نویز',
 			'pages.settings.chain.warp.noise.size' => 'اندازه نویز',
 			'pages.settings.chain.warp.noise.delay' => 'تأخیر نویز',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.warp.noise.modes.standard' => 'استاندارد',
 			'pages.settings.chain.warp.noise.modes.random' => 'تصادفی',
 			'pages.settings.chain.warp.noise.modes.quic' => 'QUIC (HTTPS)',
@@ -6583,49 +6552,6 @@ extension on TranslationsFa {
 			'pages.manualConfigs.coreNote' => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.',
 			'pages.manualConfigs.remarkFilter' => 'فیلتر ریمارک',
 			'pages.manualConfigs.groupAll' => 'همه گروه‌ها',
-			'pages.manualConfigs.autoTab' => 'اشتراکی / خودکار',
-			'pages.manualConfigs.manualTab' => 'کانفیگ‌ها / دستی',
-			'pages.manualConfigs.sortByPing' => 'مرتب با پینگ',
-			'pages.manualConfigs.add' => 'افزودن',
-			'pages.manualConfigs.all' => 'همه',
-			'pages.manualConfigs.subscription' => 'اشتراک',
-			'pages.manualConfigs.importedSub' => 'اشتراک واردشده',
-			'pages.manualConfigs.myManual' => 'دستی‌های من',
-			'pages.manualConfigs.defaultGroup' => 'پیش‌فرض',
-			'pages.manualConfigs.manualProtocol' => 'ورود دستی هر پروتکل',
-			'pages.manualConfigs.clipboard' => 'از کلیپ‌بورد',
-			'pages.manualConfigs.file' => 'از فایل',
-			'pages.manualConfigs.policyGroup' => 'گروه سیاستی',
-			'pages.manualConfigs.timeout' => 'تایم‌اوت',
-			'pages.manualConfigs.noPing' => '— ms',
-			'pages.manualConfigs.selectedHint' => 'یک کانفیگ را انتخاب کن و دستی وصل شو',
-			'pages.manualConfigs.lockedManual' => 'حالت دستی: اتصال خودکار نیست، فقط انتخاب خودت',
-			'pages.manualConfigs.edit' => 'ویرایش',
-			'pages.manualConfigs.duplicate' => 'تکثیر',
-			'pages.manualConfigs.qrShare' => 'QR / اشتراک‌گذاری',
-			_ => null,
-		} ?? switch (path) {
-			'pages.manualConfigs.export' => 'خروجی',
-			'pages.manualConfigs.delete' => 'حذف',
-			'pages.manualConfigs.tcpPing' => 'TCPing',
-			'pages.manualConfigs.realPing' => 'پینگ واقعی',
-			'pages.manualConfigs.exportAll' => 'خروجی همه',
-			'pages.manualConfigs.removeInvalid' => 'حذف نامعتبرها',
-			'pages.manualConfigs.customUa' => 'User-Agent سفارشی اشتراک',
-			'pages.manualConfigs.autoUpdate' => 'به‌روزرسانی خودکار اشتراک (ساعت)',
-			'pages.manualConfigs.hours' => 'ساعت',
-			'pages.manualConfigs.groupName' => 'نام گروه',
-			'pages.manualConfigs.groupType' => 'نوع گروه',
-			'pages.manualConfigs.selector' => 'انتخاب دستی (Selector)',
-			'pages.manualConfigs.urltest' => 'سریع‌ترین (URLTest)',
-			'pages.manualConfigs.members' => 'اعضا',
-			'pages.manualConfigs.done' => 'تمام',
-			'pages.manualConfigs.removed' => ({required Object count}) => '${count} کانفیگ حذف شد',
-			'pages.manualConfigs.connect' => 'اتصال',
-			'pages.manualConfigs.usage' => 'مصرف',
-			'pages.manualConfigs.info' => 'اطلاعات اشتراک',
-			'pages.manualConfigs.grid' => 'نمایش مربعی',
-			'pages.manualConfigs.list' => 'نمایش ستونی',
 			'components.stats.connection' => 'اتصال',
 			'components.stats.traffic' => 'ترافیک',
 			'components.stats.trafficLive' => 'ترافیک لحظه‌ای',
@@ -6641,6 +6567,8 @@ extension on TranslationsFa {
 			'components.subscriptionInfo.expired' => 'منقضی شده',
 			'components.subscriptionInfo.noTraffic' => 'حجم تمام شده',
 			'components.subscriptionInfo.remainingDuration' => ({required num days}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(days, one: '${days} روز باقی‌مانده', other: '${days} روز باقی‌مانده', ), 
+			_ => null,
+		} ?? switch (path) {
 			'components.subscriptionInfo.remainingDaysHours' => ({required num days, required Object hours}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(days, one: '${days} روز و ${hours} ساعت باقی‌مانده', other: '${days} روز و ${hours} ساعت باقی‌مانده', ), 
 			'components.subscriptionInfo.remainingHours' => ({required num hours}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(hours, one: '${hours} ساعت باقی‌مانده', other: '${hours} ساعت باقی‌مانده', ), 
 			'components.subscriptionInfo.remainingHoursMinutes' => ({required num hours, required Object minutes}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(hours, one: '${hours} ساعت و ${minutes} دقیقه باقی‌مانده', other: '${hours} ساعت و ${minutes} دقیقه باقی‌مانده', ), 
@@ -7117,8 +7045,6 @@ extension on TranslationsFa {
 			'errors.profiles.unexpected' => 'خطای غیرمنتظره',
 			'errors.profiles.notFound' => 'پروفایل یافت نشد',
 			'errors.profiles.invalidConfig' => 'پیکربندی نامعتبر',
-			_ => null,
-		} ?? switch (path) {
 			'errors.profiles.invalidUrl' => 'URL نامعتبر',
 			'errors.profiles.canceledByUser' => 'توسط کاربر لغو شد',
 			'errors.profiles.content.empty.title' => 'اشتراک خالی است',
@@ -7155,6 +7081,8 @@ extension on TranslationsFa {
 			'errors.download.serverError.tips.1' => 'اگر تکرار شد، با سرویس‌دهنده VPN تماس بگیرید',
 			'errors.download.notFound.title' => 'اشتراک پیدا نشد',
 			'errors.download.notFound.why' => 'در این لینک اشتراکی وجود ندارد.',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.notFound.tips.0' => 'مطمئن شوید کل لینک را کپی کرده‌اید',
 			'errors.download.notFound.tips.1' => 'ممکن است این لینک کهنه شده باشد: این پروفایل را حذف کنید و لینک اشتراک تازه را دوباره اضافه کنید',
 			'errors.download.authRequired.title' => 'این لینک نام کاربری و رمز می‌خواهد',

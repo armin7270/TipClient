@@ -59,7 +59,13 @@ String sanitizeExportText(String input) {
   text = text.replaceAll(RegExp(r'\b[a-z][a-z0-9+.-]*://[^\s<>"\)\]]+', caseSensitive: false), '<url>');
   text = text.replaceAll(RegExp(r'\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b'), '<email>');
   text = text.replaceAll(RegExp(r'\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?\b'), '<ip>');
-  text = text.replaceAll(RegExp(r'\b(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}\b', caseSensitive: false), '<ip>');
+  // IPv6 only in a shape a clock cannot take: the full eight groups, or a
+  // compressed form carrying '::'. The looser pattern masked every
+  // HH:MM:SS timestamp in a log as an address.
+  text = text.replaceAll(
+    RegExp(r'\b(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}\b|\b(?=[0-9a-f:]*::)[0-9a-f:]{2,}\b', caseSensitive: false),
+    '<ip>',
+  );
   text = text.replaceAll(
     RegExp(r'\b(?:password|passwd|secret|token|authorization|api[_-]?key)\b\s*[:=]\s*[^\s,;]+', caseSensitive: false),
     '<secret>',

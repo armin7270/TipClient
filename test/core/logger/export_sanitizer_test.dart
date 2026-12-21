@@ -66,6 +66,15 @@ void main() {
     expect(text.toLowerCase(), isNot(contains('tipclient')));
   });
 
+  test('clock times survive sanitizing while IPv6 addresses are masked', () {
+    final text = sanitizeExportText(
+      '2026-12-21T11:30:05.123 connected via 2001:db8:85a3:0:0:8a2e:370:7334 and fe80::1',
+    );
+    expect(text, contains('2026-12-21T11:30:05.123'));
+    expect(text, isNot(contains('2001:db8')));
+    expect(text, isNot(contains('fe80')));
+  });
+
   test('diagnostics zip is rebuilt as an unencrypted TipPro report', () {
     final nested = zipOf({
       'README.txt': 'Hiddify diagnostics report\nOnly the Hiddify team can open it\nhiddify-diagnostics.key',

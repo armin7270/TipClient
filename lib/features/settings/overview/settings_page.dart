@@ -16,6 +16,7 @@ import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
 import 'package:hiddify/features/crash_report/widget/ana_report_tile.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
+import 'package:hiddify/features/log/overview/diagnostic_report_actions.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/features/settings/notifier/config_option/config_option_notifier.dart';
@@ -192,6 +193,9 @@ class SettingsPage extends HookConsumerWidget {
                   subtitle: Text(t.pages.logs.liveSubtitle),
                   namedLocation: context.namedLocation('logs'),
                 ),
+              // Diagnostic report for Ana (Armin, 2026-12-21): one tap copy
+              // or save, right under the live log. Windows only in this pass.
+              if (premiumWindowsEnabled()) const DiagnosticReportSection(),
               // One-tap diagnostic report for Ana (Armin, 2026-12-21), Android only.
               if (PlatformUtils.isAndroid) const Material(child: AnaReportTile()),
               // TipCard(message: t.settings.experimentalMsg),
@@ -443,6 +447,58 @@ class SettingsSection extends HookConsumerWidget {
       padding: EdgeInsets.zero,
       radius: 22,
       child: tile,
+    );
+  }
+}
+
+/// Settings entry for the «diagnostic report for Ana»: what it holds, and
+/// the one-tap copy/save pair. Windows premium surface only.
+class DiagnosticReportSection extends ConsumerWidget {
+  const DiagnosticReportSection({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    return PremiumGlassCard(
+      margin: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      radius: 22,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(13),
+                  gradient: const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent]),
+                  boxShadow: premiumShadows(context),
+                ),
+                child: const SizedBox.square(
+                  dimension: 38,
+                  child: Icon(Icons.medical_information_rounded, color: Colors.white, size: 20),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(t.pages.logs.diagnosticForAna, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(
+                      t.pages.logs.diagnosticSubtitle,
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const DiagnosticReportButtons(),
+        ],
+      ),
     );
   }
 }

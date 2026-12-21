@@ -10,9 +10,11 @@ import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/log/data/diagnostic_breadcrumbs.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
-import 'package:hiddify/features/log/overview/live_log_selection.dart';
 import 'package:hiddify/features/log/model/log_level.dart' as engine;
+import 'package:hiddify/features/log/overview/diagnostic_report_actions.dart';
+import 'package:hiddify/features/log/overview/live_log_selection.dart';
 import 'package:hiddify/features/log/overview/logs_modals.dart';
 import 'package:hiddify/features/log/overview/logs_overview_notifier.dart';
 import 'package:hiddify/features/log/overview/logs_overview_state.dart';
@@ -63,6 +65,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     // does anything else — an empty page then means a broken pipeline,
     // not a quiet app.
     if (premiumWindowsEnabled() || premiumAndroidEnabled()) {
+      DiagnosticBreadcrumbs.record('live log opened');
       loggy.info('live log opened (${logRing.length} buffered records)');
     }
   }
@@ -429,6 +432,9 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
                 textDirection: TextDirection.ltr,
                 style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 12, fontWeight: FontWeight.w700),
               ),
+              const SizedBox(width: 14),
+              // One tap from the live log: the full sanitized report for Ana.
+              const DiagnosticReportButtons(compact: true),
             ],
           ),
           const SizedBox(height: 14),
@@ -884,9 +890,7 @@ class _LevelChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         gradient: selected ? const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent]) : null,
         color: selected ? null : theme.colorScheme.surface,
-        border: Border.all(
-          color: selected ? Colors.white.withValues(alpha: .35) : theme.colorScheme.outlineVariant,
-        ),
+        border: Border.all(color: selected ? Colors.white.withValues(alpha: .35) : theme.colorScheme.outlineVariant),
         boxShadow: premiumShadows(context),
       ),
       child: Material(
@@ -942,10 +946,9 @@ class _LogList extends ConsumerWidget {
               Text(
                 t.pages.logs.emptyLive,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  height: 1.6,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.6),
               ),
             ],
           ),
@@ -1018,30 +1021,30 @@ class _LogRow extends ConsumerWidget {
           ),
         ),
         child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  record.level.shortName,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: _colorFor(record.level),
-                    fontWeight: FontWeight.w600,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    record.level.shortName,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: _colorFor(record.level),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(record.loggerName, style: theme.textTheme.labelSmall, overflow: TextOverflow.ellipsis),
-                ),
-                Text(time, style: theme.textTheme.labelSmall),
-              ],
-            ),
-            const SizedBox(height: 2),
-            Text(messageOf(record), style: theme.textTheme.bodySmall),
-          ],
-        ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(record.loggerName, style: theme.textTheme.labelSmall, overflow: TextOverflow.ellipsis),
+                  ),
+                  Text(time, style: theme.textTheme.labelSmall),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text(messageOf(record), style: theme.textTheme.bodySmall),
+            ],
+          ),
         ),
       ),
     );

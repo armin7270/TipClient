@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/utils/preferences_utils.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/log/data/diagnostic_breadcrumbs.dart';
 import 'package:hiddify/features/manual_configs/manual_config.dart';
 import 'package:hiddify/features/profile/data/profile_data_providers.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
@@ -200,6 +201,7 @@ class ManualConfigsNotifier extends StateNotifier<List<ManualConfig>> {
   /// connect-on-start stays off so nothing auto-connects later.
   /// Returns null on success, or the failure text.
   Future<String?> connectManual(ManualConfig config) async {
+    DiagnosticBreadcrumbs.record('manual config connect (${config.link.split('://').first})');
     try {
       final repo = await _ref.read(profileRepositoryProvider.future);
       var profileId = _ref.read(ManualConfigsPreferences.profileId);
