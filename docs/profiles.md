@@ -30,6 +30,11 @@ Every way in ends in `AddProfileNotifier.addClipboard(raw)`: the paste button, a
 a deep link (`tipstop://import/…`, or `hiddify://import/…` for panel compatibility, after a confirmation dialog that names the host), and the import
 from another device on the local network (below). The manual form calls `addManual`.
 
+The add sheet (`AddProfileModal`, with the QR, manual, clipboard and file buttons of
+`FixBtns`) opens from the home header "+", the profiles page button, and — on Android — the
+"Add profile" entry at the bottom of the profiles sheet (`ProfilesModal`), above its sort and
+update-subscriptions buttons, so a new subscription can be added from the sheet itself.
+
 ### From another device on the local network
 
 A TV or a computer can receive a link from another device on the same network.
