@@ -338,8 +338,8 @@
       "serverUpgrade": {
         "badge": "Server needs an update",
         "title": "This server needs an update",
-        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.",
-        "unknown": "This server relies on a compatibility mode ($id) that will be removed on $${date}.",
+        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.",
+        "unknown": "This server relies on a compatibility mode ($id) that will be removed on ${date}.",
         "advice": "If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don't, send this message to your provider.",
         "profile": "A server of this profile needs an update"
       },
@@ -636,7 +636,7 @@
             "one": "$count profile deleted",
             "other": "$count profiles deleted"
           },
-          "bulkPartial": "${deleted} of $${total} profiles deleted"
+          "bulkPartial": "${deleted} of ${total} profiles deleted"
         }
       },
       "removeInactive": {
@@ -650,19 +650,19 @@
         },
         "reason": {
           "expired": "Expired",
-          "expiredOn": "Expired on $${date}",
+          "expiredOn": "Expired on ${date}",
           "noTraffic": "No traffic left",
           "updateFailing": "Updates keep failing",
-          "updateFailingSince": "Updates failing since $${date}"
+          "updateFailingSince": "Updates failing since ${date}"
         }
       },
       "updateAll": {
         "title": "Updating subscriptions",
         "doneTitle": "Update finished",
         "preparing": "Getting ready…",
-        "progress": "${done} of $${total}",
+        "progress": "${done} of ${total}",
         "background": "Continue in background",
-        "pill": "Updating ${done}/$${total}",
+        "pill": "Updating ${done}/${total}",
         "pillDone": "Update finished",
         "waiting": "Waiting",
         "updating": "Updating…",
@@ -681,7 +681,7 @@
         "stale": {
           "title": "Failing for over 3 days",
           "hint": "These subscriptions have not updated for more than 3 days. Delete them?",
-          "since": "Failing since $${date}",
+          "since": "Failing since ${date}",
           "delete(plural, param=count)": {
             "one": "Delete $count",
             "other": "Delete $count"
@@ -1614,7 +1614,7 @@
       "done": "The report is ready.",
       "open": "Open the report",
       "save": "Save",
-      "failed": "The analysis did not finish: $${error}",
+      "failed": "The analysis did not finish: ${error}",
       "noReport": "the core ended without a report"
     },
     "networkCheck": {
@@ -1624,8 +1624,8 @@
       "disconnectFirst": "Disconnect first: while the VPN is on, the checks go through it and say nothing about your network.",
       "start": "Check",
       "again": "Check again",
-      "failed": "The check did not run: $${error}",
-      "answered": "${ok} of $${total} answered",
+      "failed": "The check did not run: ${error}",
+      "answered": "${ok} of ${total} answered",
       "time": "${ms} ms",
       "checks": {
         "http": {
@@ -1696,7 +1696,7 @@
       "again": "Test again",
       "hero": {
         "running": "Checking your connection…",
-        "progress": "${done} of $${total} checks done",
+        "progress": "${done} of ${total} checks done",
         "safe": "No leaks found",
         "safeMsg": "Sites see your proxy, not you.",
         "unsure": "Check one thing",
@@ -1858,8 +1858,8 @@
       "services": {
         "title": "Services",
         "about": "Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.",
-        "running": "${done} of $${total} answered",
-        "summary": "${available} of $${total} work"
+        "running": "${done} of ${total} answered",
+        "summary": "${available} of ${total} work"
       },
       "more": {
         "title": "What else sites see",
@@ -2121,11 +2121,11 @@
       "remainingUnlimited": "Unlimited",
       "noExpiry": "No expiry date",
       "unknown": "Subscription details unknown",
-      "usedTraffic": "Used $${used}",
+      "usedTraffic": "Used ${used}",
       "remainingTrafficAmount": "Remaining ${remaining}",
-      "totalTrafficAmount": "Total $${total}",
+      "totalTrafficAmount": "Total ${total}",
       "unlimitedTrafficAmount": "Total unlimited",
-      "expiresOn": "Expires $${date}",
+      "expiresOn": "Expires ${date}",
       "updatedJustNow": "Updated just now",
       "updatedMinutesAgo(plural, param=n)": {
         "one": "Updated $n minute ago",
@@ -2145,8 +2145,8 @@
         "hours": "${n}h",
         "days": "${n}d"
       },
-      "remainingTrafficSemanticLabel": "${consumed} of $${total} traffic consumed",
-      "detailedTrafficSemanticLabel": "${consumed} of $${total} traffic consumed, ${remaining} remaining",
+      "remainingTrafficSemanticLabel": "${consumed} of ${total} traffic consumed",
+      "detailedTrafficSemanticLabel": "${consumed} of ${total} traffic consumed, ${remaining} remaining",
       "unlimitedTrafficSemanticLabel": "${consumed} traffic consumed, unlimited total",
       "remainingTraffic": "Remaining traffic",
       "openWebPage": "Open web page",
@@ -2366,7 +2366,7 @@
       "subtitle": "Whether these services work through this proxy, and where they place it",
       "checkAgain": "Check again",
       "request": "Request another service",
-      "failed": "The check could not run: $${error}",
+      "failed": "The check could not run: ${error}",
       "seenAs": "Seen as ${ip}",
       "categories": {
         "ai": "AI",
@@ -2405,7 +2405,7 @@
         "noRequests": "The check made no request",
         "noAnswer": "No answer",
         "time": "${ms} ms",
-        "error": "No answer: $${error}",
+        "error": "No answer: ${error}",
         "redirects": "Redirected through",
         "location": "Redirects to",
         "found": "What the verdict rests on",

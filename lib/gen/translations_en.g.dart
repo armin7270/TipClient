@@ -1205,8 +1205,8 @@ class Translations$pages$filternet$en {
 	/// en: 'Save'
 	String get save => 'Save';
 
-	/// en: 'The analysis did not finish: $${error}'
-	String failed({required Object error}) => 'The analysis did not finish: $${error}';
+	/// en: 'The analysis did not finish: ${error}'
+	String failed({required Object error}) => 'The analysis did not finish: ${error}';
 
 	/// en: 'the core ended without a report'
 	String get noReport => 'the core ended without a report';
@@ -1238,11 +1238,11 @@ class Translations$pages$networkCheck$en {
 	/// en: 'Check again'
 	String get again => 'Check again';
 
-	/// en: 'The check did not run: $${error}'
-	String failed({required Object error}) => 'The check did not run: $${error}';
+	/// en: 'The check did not run: ${error}'
+	String failed({required Object error}) => 'The check did not run: ${error}';
 
-	/// en: '${ok} of $${total} answered'
-	String answered({required Object ok, required Object total}) => '${ok} of $${total} answered';
+	/// en: '${ok} of ${total} answered'
+	String answered({required Object ok, required Object total}) => '${ok} of ${total} answered';
 
 	/// en: '${ms} ms'
 	String time({required Object ms}) => '${ms} ms';
@@ -1874,20 +1874,20 @@ class Translations$components$subscriptionInfo$en {
 	/// en: 'Subscription details unknown'
 	String get unknown => 'Subscription details unknown';
 
-	/// en: 'Used $${used}'
-	String usedTraffic({required Object used}) => 'Used $${used}';
+	/// en: 'Used ${used}'
+	String usedTraffic({required Object used}) => 'Used ${used}';
 
 	/// en: 'Remaining ${remaining}'
 	String remainingTrafficAmount({required Object remaining}) => 'Remaining ${remaining}';
 
-	/// en: 'Total $${total}'
-	String totalTrafficAmount({required Object total}) => 'Total $${total}';
+	/// en: 'Total ${total}'
+	String totalTrafficAmount({required Object total}) => 'Total ${total}';
 
 	/// en: 'Total unlimited'
 	String get unlimitedTrafficAmount => 'Total unlimited';
 
-	/// en: 'Expires $${date}'
-	String expiresOn({required Object date}) => 'Expires $${date}';
+	/// en: 'Expires ${date}'
+	String expiresOn({required Object date}) => 'Expires ${date}';
 
 	/// en: 'Updated just now'
 	String get updatedJustNow => 'Updated just now';
@@ -1912,11 +1912,11 @@ class Translations$components$subscriptionInfo$en {
 
 	late final Translations$components$subscriptionInfo$updatedShort$en updatedShort = Translations$components$subscriptionInfo$updatedShort$en.internal(_root);
 
-	/// en: '${consumed} of $${total} traffic consumed'
-	String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} of $${total} traffic consumed';
+	/// en: '${consumed} of ${total} traffic consumed'
+	String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} of ${total} traffic consumed';
 
-	/// en: '${consumed} of $${total} traffic consumed, ${remaining} remaining'
-	String detailedTrafficSemanticLabel({required Object consumed, required Object total, required Object remaining}) => '${consumed} of $${total} traffic consumed, ${remaining} remaining';
+	/// en: '${consumed} of ${total} traffic consumed, ${remaining} remaining'
+	String detailedTrafficSemanticLabel({required Object consumed, required Object total, required Object remaining}) => '${consumed} of ${total} traffic consumed, ${remaining} remaining';
 
 	/// en: '${consumed} traffic consumed, unlimited total'
 	String unlimitedTrafficSemanticLabel({required Object consumed}) => '${consumed} traffic consumed, unlimited total';
@@ -2259,8 +2259,8 @@ class Translations$dialogs$serviceCheck$en {
 	/// en: 'Request another service'
 	String get request => 'Request another service';
 
-	/// en: 'The check could not run: $${error}'
-	String failed({required Object error}) => 'The check could not run: $${error}';
+	/// en: 'The check could not run: ${error}'
+	String failed({required Object error}) => 'The check could not run: ${error}';
 
 	/// en: 'Seen as ${ip}'
 	String seenAs({required Object ip}) => 'Seen as ${ip}';
@@ -3714,11 +3714,11 @@ class Translations$pages$proxies$serverUpgrade$en {
 	/// en: 'This server needs an update'
 	String get title => 'This server needs an update';
 
-	/// en: 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.'
-	String realityClassicalKeyShare({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.';
+	/// en: 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.'
+	String realityClassicalKeyShare({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.';
 
-	/// en: 'This server relies on a compatibility mode ($id) that will be removed on $${date}.'
-	String unknown({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on $${date}.';
+	/// en: 'This server relies on a compatibility mode ($id) that will be removed on ${date}.'
+	String unknown({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on ${date}.';
 
 	/// en: 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don't, send this message to your provider.'
 	String get advice => 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don\'t, send this message to your provider.';
@@ -4129,14 +4129,14 @@ class Translations$pages$profiles$updateAll$en {
 	/// en: 'Getting ready…'
 	String get preparing => 'Getting ready…';
 
-	/// en: '${done} of $${total}'
-	String progress({required Object done, required Object total}) => '${done} of $${total}';
+	/// en: '${done} of ${total}'
+	String progress({required Object done, required Object total}) => '${done} of ${total}';
 
 	/// en: 'Continue in background'
 	String get background => 'Continue in background';
 
-	/// en: 'Updating ${done}/$${total}'
-	String pill({required Object done, required Object total}) => 'Updating ${done}/$${total}';
+	/// en: 'Updating ${done}/${total}'
+	String pill({required Object done, required Object total}) => 'Updating ${done}/${total}';
 
 	/// en: 'Update finished'
 	String get pillDone => 'Update finished';
@@ -5172,8 +5172,8 @@ class Translations$pages$leakTest$hero$en {
 	/// en: 'Checking your connection…'
 	String get running => 'Checking your connection…';
 
-	/// en: '${done} of $${total} checks done'
-	String progress({required Object done, required Object total}) => '${done} of $${total} checks done';
+	/// en: '${done} of ${total} checks done'
+	String progress({required Object done, required Object total}) => '${done} of ${total} checks done';
 
 	/// en: 'No leaks found'
 	String get safe => 'No leaks found';
@@ -5697,11 +5697,11 @@ class Translations$pages$leakTest$services$en {
 	/// en: 'Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.'
 	String get about => 'Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.';
 
-	/// en: '${done} of $${total} answered'
-	String running({required Object done, required Object total}) => '${done} of $${total} answered';
+	/// en: '${done} of ${total} answered'
+	String running({required Object done, required Object total}) => '${done} of ${total} answered';
 
-	/// en: '${available} of $${total} work'
-	String summary({required Object available, required Object total}) => '${available} of $${total} work';
+	/// en: '${available} of ${total} work'
+	String summary({required Object available, required Object total}) => '${available} of ${total} work';
 }
 
 // Path: pages.leakTest.more
@@ -6318,8 +6318,8 @@ class Translations$dialogs$serviceCheck$sheet$en {
 	/// en: '${ms} ms'
 	String time({required Object ms}) => '${ms} ms';
 
-	/// en: 'No answer: $${error}'
-	String error({required Object error}) => 'No answer: $${error}';
+	/// en: 'No answer: ${error}'
+	String error({required Object error}) => 'No answer: ${error}';
 
 	/// en: 'Redirected through'
 	String get redirects => 'Redirected through';
@@ -7393,8 +7393,8 @@ class Translations$pages$profiles$msg$delete$en {
 		other: '${count} profiles deleted',
 	);
 
-	/// en: '${deleted} of $${total} profiles deleted'
-	String bulkPartial({required Object deleted, required Object total}) => '${deleted} of $${total} profiles deleted';
+	/// en: '${deleted} of ${total} profiles deleted'
+	String bulkPartial({required Object deleted, required Object total}) => '${deleted} of ${total} profiles deleted';
 }
 
 // Path: pages.profiles.removeInactive.reason
@@ -7408,8 +7408,8 @@ class Translations$pages$profiles$removeInactive$reason$en {
 	/// en: 'Expired'
 	String get expired => 'Expired';
 
-	/// en: 'Expired on $${date}'
-	String expiredOn({required Object date}) => 'Expired on $${date}';
+	/// en: 'Expired on ${date}'
+	String expiredOn({required Object date}) => 'Expired on ${date}';
 
 	/// en: 'No traffic left'
 	String get noTraffic => 'No traffic left';
@@ -7417,8 +7417,8 @@ class Translations$pages$profiles$removeInactive$reason$en {
 	/// en: 'Updates keep failing'
 	String get updateFailing => 'Updates keep failing';
 
-	/// en: 'Updates failing since $${date}'
-	String updateFailingSince({required Object date}) => 'Updates failing since $${date}';
+	/// en: 'Updates failing since ${date}'
+	String updateFailingSince({required Object date}) => 'Updates failing since ${date}';
 }
 
 // Path: pages.profiles.updateAll.stat
@@ -7453,8 +7453,8 @@ class Translations$pages$profiles$updateAll$stale$en {
 	/// en: 'These subscriptions have not updated for more than 3 days. Delete them?'
 	String get hint => 'These subscriptions have not updated for more than 3 days. Delete them?';
 
-	/// en: 'Failing since $${date}'
-	String since({required Object date}) => 'Failing since $${date}';
+	/// en: 'Failing since ${date}'
+	String since({required Object date}) => 'Failing since ${date}';
 
 	/// en: '(one) {Delete $count} (other) {Delete $count}'
 	String delete({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
@@ -9867,8 +9867,8 @@ extension on Translations {
 			'pages.proxies.insecure.advice' => 'Sites with HTTPS stay protected, but everything else, including DNS and the sites you visit, can be seen. Prefer a proxy with TLS, REALITY or its own encryption, or ask your provider for a secure config.',
 			'pages.proxies.serverUpgrade.badge' => 'Server needs an update',
 			'pages.proxies.serverUpgrade.title' => 'This server needs an update',
-			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.',
-			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on $${date}.',
+			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.',
+			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on ${date}.',
 			'pages.proxies.serverUpgrade.advice' => 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don\'t, send this message to your provider.',
 			'pages.proxies.serverUpgrade.profile' => 'A server of this profile needs an update',
 			'pages.proxies.filter.title' => 'Filter proxies',
@@ -10090,25 +10090,25 @@ extension on Translations {
 			'pages.profiles.msg.update.bulkPartial' => ({required Object success, required Object failed, required Object names}) => '${success} updated\n${failed} failed: ${names}',
 			'pages.profiles.msg.delete.success' => 'Profile deleted',
 			'pages.profiles.msg.delete.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} profile deleted', other: '${count} profiles deleted', ), 
-			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} of $${total} profiles deleted',
+			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} of ${total} profiles deleted',
 			'pages.profiles.removeInactive.action' => 'Remove inactive subscriptions',
 			'pages.profiles.removeInactive.title' => 'Remove inactive subscriptions',
 			'pages.profiles.removeInactive.hint' => 'These subscriptions no longer work. The checked ones will be deleted; uncheck any you want to keep.',
 			'pages.profiles.removeInactive.none' => 'No inactive subscriptions',
 			'pages.profiles.removeInactive.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Delete ${count}', other: 'Delete ${count}', ), 
 			'pages.profiles.removeInactive.reason.expired' => 'Expired',
-			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'Expired on $${date}',
+			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'Expired on ${date}',
 			'pages.profiles.removeInactive.reason.noTraffic' => 'No traffic left',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'Updates keep failing',
-			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Updates failing since $${date}',
+			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Updates failing since ${date}',
 			'pages.profiles.updateAll.title' => 'Updating subscriptions',
 			'pages.profiles.updateAll.doneTitle' => 'Update finished',
 			'pages.profiles.updateAll.preparing' => 'Getting ready…',
-			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} of $${total}',
+			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} of ${total}',
 			_ => null,
 		} ?? switch (path) {
 			'pages.profiles.updateAll.background' => 'Continue in background',
-			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Updating ${done}/$${total}',
+			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Updating ${done}/${total}',
 			'pages.profiles.updateAll.pillDone' => 'Update finished',
 			'pages.profiles.updateAll.waiting' => 'Waiting',
 			'pages.profiles.updateAll.updating' => 'Updating…',
@@ -10121,7 +10121,7 @@ extension on Translations {
 			'pages.profiles.updateAll.none' => 'There are no subscriptions to update',
 			'pages.profiles.updateAll.stale.title' => 'Failing for over 3 days',
 			'pages.profiles.updateAll.stale.hint' => 'These subscriptions have not updated for more than 3 days. Delete them?',
-			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since $${date}',
+			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since ${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Delete ${count}', other: 'Delete ${count}', ), 
 			'pages.subscription.title' => 'Subscription',
 			'pages.subscription.active' => 'Active subscription',
@@ -10848,7 +10848,7 @@ extension on Translations {
 			'pages.filternet.done' => 'The report is ready.',
 			'pages.filternet.open' => 'Open the report',
 			'pages.filternet.save' => 'Save',
-			'pages.filternet.failed' => ({required Object error}) => 'The analysis did not finish: $${error}',
+			'pages.filternet.failed' => ({required Object error}) => 'The analysis did not finish: ${error}',
 			'pages.filternet.noReport' => 'the core ended without a report',
 			'pages.networkCheck.title' => 'Network check',
 			'pages.networkCheck.entry' => 'Check the network',
@@ -10856,8 +10856,8 @@ extension on Translations {
 			'pages.networkCheck.disconnectFirst' => 'Disconnect first: while the VPN is on, the checks go through it and say nothing about your network.',
 			'pages.networkCheck.start' => 'Check',
 			'pages.networkCheck.again' => 'Check again',
-			'pages.networkCheck.failed' => ({required Object error}) => 'The check did not run: $${error}',
-			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} of $${total} answered',
+			'pages.networkCheck.failed' => ({required Object error}) => 'The check did not run: ${error}',
+			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} of ${total} answered',
 			'pages.networkCheck.time' => ({required Object ms}) => '${ms} ms',
 			'pages.networkCheck.checks.http.title' => 'Plain HTTP',
 			'pages.networkCheck.checks.http.about' => 'A request to a connectivity check server. A login page or a filter may answer instead.',
@@ -10893,7 +10893,7 @@ extension on Translations {
 			'pages.leakTest.entry' => 'Check for leaks',
 			'pages.leakTest.again' => 'Test again',
 			'pages.leakTest.hero.running' => 'Checking your connection…',
-			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} of $${total} checks done',
+			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} of ${total} checks done',
 			'pages.leakTest.hero.safe' => 'No leaks found',
 			'pages.leakTest.hero.safeMsg' => 'Sites see your proxy, not you.',
 			'pages.leakTest.hero.unsure' => 'Check one thing',
@@ -11029,8 +11029,8 @@ extension on Translations {
 			'pages.leakTest.torrent.noAnswer' => 'ipleak.net didn’t answer. Trying again…',
 			'pages.leakTest.services.title' => 'Services',
 			'pages.leakTest.services.about' => 'Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.',
-			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} of $${total} answered',
-			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} of $${total} work',
+			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} of ${total} answered',
+			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} of ${total} work',
 			'pages.leakTest.more.title' => 'What else sites see',
 			'pages.leakTest.more.verdict' => 'Up to your browser and device',
 			'pages.leakTest.more.about' => 'Besides your address, a browser tells sites your time zone and languages, and can ask for your location. A proxy changes none of these.',
@@ -11254,11 +11254,11 @@ extension on Translations {
 			'components.subscriptionInfo.remainingUnlimited' => 'Unlimited',
 			'components.subscriptionInfo.noExpiry' => 'No expiry date',
 			'components.subscriptionInfo.unknown' => 'Subscription details unknown',
-			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'Used $${used}',
+			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'Used ${used}',
 			'components.subscriptionInfo.remainingTrafficAmount' => ({required Object remaining}) => 'Remaining ${remaining}',
-			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'Total $${total}',
+			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'Total ${total}',
 			'components.subscriptionInfo.unlimitedTrafficAmount' => 'Total unlimited',
-			'components.subscriptionInfo.expiresOn' => ({required Object date}) => 'Expires $${date}',
+			'components.subscriptionInfo.expiresOn' => ({required Object date}) => 'Expires ${date}',
 			'components.subscriptionInfo.updatedJustNow' => 'Updated just now',
 			'components.subscriptionInfo.updatedMinutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Updated ${n} minute ago', other: 'Updated ${n} minutes ago', ), 
 			'components.subscriptionInfo.updatedHoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Updated ${n} hour ago', other: 'Updated ${n} hours ago', ), 
@@ -11267,8 +11267,8 @@ extension on Translations {
 			'components.subscriptionInfo.updatedShort.minutes' => ({required Object n}) => '${n}m',
 			'components.subscriptionInfo.updatedShort.hours' => ({required Object n}) => '${n}h',
 			'components.subscriptionInfo.updatedShort.days' => ({required Object n}) => '${n}d',
-			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} of $${total} traffic consumed',
-			'components.subscriptionInfo.detailedTrafficSemanticLabel' => ({required Object consumed, required Object total, required Object remaining}) => '${consumed} of $${total} traffic consumed, ${remaining} remaining',
+			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} of ${total} traffic consumed',
+			'components.subscriptionInfo.detailedTrafficSemanticLabel' => ({required Object consumed, required Object total, required Object remaining}) => '${consumed} of ${total} traffic consumed, ${remaining} remaining',
 			'components.subscriptionInfo.unlimitedTrafficSemanticLabel' => ({required Object consumed}) => '${consumed} traffic consumed, unlimited total',
 			'components.subscriptionInfo.remainingTraffic' => 'Remaining traffic',
 			'components.subscriptionInfo.openWebPage' => 'Open web page',
@@ -11414,7 +11414,7 @@ extension on Translations {
 			'dialogs.serviceCheck.subtitle' => 'Whether these services work through this proxy, and where they place it',
 			'dialogs.serviceCheck.checkAgain' => 'Check again',
 			'dialogs.serviceCheck.request' => 'Request another service',
-			'dialogs.serviceCheck.failed' => ({required Object error}) => 'The check could not run: $${error}',
+			'dialogs.serviceCheck.failed' => ({required Object error}) => 'The check could not run: ${error}',
 			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => 'Seen as ${ip}',
 			'dialogs.serviceCheck.categories.ai' => 'AI',
 			'dialogs.serviceCheck.categories.streaming' => 'Streaming',
@@ -11444,7 +11444,7 @@ extension on Translations {
 			'dialogs.serviceCheck.sheet.noRequests' => 'The check made no request',
 			'dialogs.serviceCheck.sheet.noAnswer' => 'No answer',
 			'dialogs.serviceCheck.sheet.time' => ({required Object ms}) => '${ms} ms',
-			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'No answer: $${error}',
+			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'No answer: ${error}',
 			'dialogs.serviceCheck.sheet.redirects' => 'Redirected through',
 			'dialogs.serviceCheck.sheet.location' => 'Redirects to',
 			'dialogs.serviceCheck.sheet.found' => 'What the verdict rests on',
