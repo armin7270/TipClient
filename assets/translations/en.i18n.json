@@ -914,7 +914,11 @@
       "lastCopied": "Last 100 lines copied",
       "supportCopied": "Sanitized log copied — paste it to TipPro support to send it",
       "shareFallbackCopied": "Sharing is unavailable here; sanitized log copied instead",
-      "sanitizedNote": "Exported log is sanitized: sensitive values such as tokens, passwords, IDs and addresses are masked automatically, so you can send it to support with confidence."
+      "sanitizedNote": "Exported log is sanitized: sensitive values such as tokens, passwords, IDs and addresses are masked automatically, so you can send it to support with confidence.",
+      "anaReport": "Diagnostic report for Ana",
+      "anaReportMsg": "One tap: versions, device, last actions, error, network and self-test; secrets masked",
+      "anaReportCopied": "Diagnostic report copied — send it to Ana",
+      "anaCopy": "Copy report"
     },
     "about": {
       "title": "About",

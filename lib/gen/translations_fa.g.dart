@@ -485,6 +485,10 @@ class Translations$pages$logs$fa extends Translations$pages$logs$en {
 	@override String get supportCopied => 'لاگ تمیزشده کپی شد؛ برای ارسال، آن را برای پشتیبانی TipPro بفرست';
 	@override String get shareFallbackCopied => 'اشتراک‌گذاری اینجا در دسترس نیست؛ لاگ تمیزشده کپی شد';
 	@override String get sanitizedNote => 'خروجی لاگ تمیزشده است: اطلاعات حساس مثل توکن، رمز، شناسه و آدرس خودکار پوشانده می‌شوند تا با خیال راحت برای پشتیبانی بفرستی.';
+	@override String get anaReport => 'گزارش تشخیصی برای آنا';
+	@override String get anaReportMsg => 'یک لمس: نسخه، دستگاه، آخرین اقدام‌ها، خطا، شبکه و خودآزمایی؛ رازها پوشیده';
+	@override String get anaReportCopied => 'گزارش تشخیصی کپی شد، برای آنا بفرستش';
+	@override String get anaCopy => 'کپی گزارش';
 }
 
 // Path: pages.about
@@ -5665,6 +5669,10 @@ extension on TranslationsFa {
 			'pages.logs.supportCopied' => 'لاگ تمیزشده کپی شد؛ برای ارسال، آن را برای پشتیبانی TipPro بفرست',
 			'pages.logs.shareFallbackCopied' => 'اشتراک‌گذاری اینجا در دسترس نیست؛ لاگ تمیزشده کپی شد',
 			'pages.logs.sanitizedNote' => 'خروجی لاگ تمیزشده است: اطلاعات حساس مثل توکن، رمز، شناسه و آدرس خودکار پوشانده می‌شوند تا با خیال راحت برای پشتیبانی بفرستی.',
+			'pages.logs.anaReport' => 'گزارش تشخیصی برای آنا',
+			'pages.logs.anaReportMsg' => 'یک لمس: نسخه، دستگاه، آخرین اقدام‌ها، خطا، شبکه و خودآزمایی؛ رازها پوشیده',
+			'pages.logs.anaReportCopied' => 'گزارش تشخیصی کپی شد، برای آنا بفرستش',
+			'pages.logs.anaCopy' => 'کپی گزارش',
 			'pages.about.title' => 'درباره',
 			'pages.about.notAvailableMsg' => 'شما در حال استفاده از آخرین نسخه هستید',
 			'pages.about.checkForUpdate' => 'بررسی برای به‌روزرسانی',
@@ -6081,12 +6089,12 @@ extension on TranslationsFa {
 			'pages.settings.chain.warp.noise.mode' => 'حالت نویز',
 			'pages.settings.chain.warp.noise.size' => 'اندازه نویز',
 			'pages.settings.chain.warp.noise.delay' => 'تأخیر نویز',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.warp.noise.modes.standard' => 'استاندارد',
 			'pages.settings.chain.warp.noise.modes.random' => 'تصادفی',
 			'pages.settings.chain.warp.noise.modes.quic' => 'QUIC (HTTPS)',
 			'pages.settings.chain.warp.noise.modes.quicMimic' => 'دست‌دهی QUIC',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.warp.noise.modes.dns' => 'DNS (google.com)',
 			'pages.settings.chain.warp.noise.modes.dnsCloudflare' => 'DNS (cloudflare.com)',
 			'pages.settings.chain.warp.noise.modes.sip' => 'SIP (تماس اینترنتی)',
@@ -6595,12 +6603,12 @@ extension on TranslationsFa {
 			'pages.manualConfigs.edit' => 'ویرایش',
 			'pages.manualConfigs.duplicate' => 'تکثیر',
 			'pages.manualConfigs.qrShare' => 'QR / اشتراک‌گذاری',
+			_ => null,
+		} ?? switch (path) {
 			'pages.manualConfigs.export' => 'خروجی',
 			'pages.manualConfigs.delete' => 'حذف',
 			'pages.manualConfigs.tcpPing' => 'TCPing',
 			'pages.manualConfigs.realPing' => 'پینگ واقعی',
-			_ => null,
-		} ?? switch (path) {
 			'pages.manualConfigs.exportAll' => 'خروجی همه',
 			'pages.manualConfigs.removeInvalid' => 'حذف نامعتبرها',
 			'pages.manualConfigs.customUa' => 'User-Agent سفارشی اشتراک',
@@ -7109,12 +7117,12 @@ extension on TranslationsFa {
 			'errors.profiles.unexpected' => 'خطای غیرمنتظره',
 			'errors.profiles.notFound' => 'پروفایل یافت نشد',
 			'errors.profiles.invalidConfig' => 'پیکربندی نامعتبر',
+			_ => null,
+		} ?? switch (path) {
 			'errors.profiles.invalidUrl' => 'URL نامعتبر',
 			'errors.profiles.canceledByUser' => 'توسط کاربر لغو شد',
 			'errors.profiles.content.empty.title' => 'اشتراک خالی است',
 			'errors.profiles.content.empty.why' => 'سرور ارائه‌دهندهٔ VPN در این لینک چیزی نفرستاد.',
-			_ => null,
-		} ?? switch (path) {
 			'errors.profiles.content.html.title' => 'لینک یک صفحهٔ وب را باز کرد',
 			'errors.profiles.content.html.why' => 'سرور ارائه‌دهندهٔ VPN به‌جای اشتراک یک صفحهٔ وب فرستاد. شاید لینک اشتباه باشد یا صفحه از شما بخواهد وارد حساب شوید.',
 			'errors.profiles.content.unreadable.title' => 'هیچ سروری در اشتراک پیدا نشد',

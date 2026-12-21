@@ -1064,6 +1064,18 @@ class Translations$pages$logs$en {
 
 	/// en: 'Exported log is sanitized: sensitive values such as tokens, passwords, IDs and addresses are masked automatically, so you can send it to support with confidence.'
 	String get sanitizedNote => 'Exported log is sanitized: sensitive values such as tokens, passwords, IDs and addresses are masked automatically, so you can send it to support with confidence.';
+
+	/// en: 'Diagnostic report for Ana'
+	String get anaReport => 'Diagnostic report for Ana';
+
+	/// en: 'One tap: versions, device, last actions, error, network and self-test; secrets masked'
+	String get anaReportMsg => 'One tap: versions, device, last actions, error, network and self-test; secrets masked';
+
+	/// en: 'Diagnostic report copied — send it to Ana'
+	String get anaReportCopied => 'Diagnostic report copied — send it to Ana';
+
+	/// en: 'Copy report'
+	String get anaCopy => 'Copy report';
 }
 
 // Path: pages.about
@@ -10442,6 +10454,10 @@ extension on Translations {
 			'pages.logs.supportCopied' => 'Sanitized log copied — paste it to TipPro support to send it',
 			'pages.logs.shareFallbackCopied' => 'Sharing is unavailable here; sanitized log copied instead',
 			'pages.logs.sanitizedNote' => 'Exported log is sanitized: sensitive values such as tokens, passwords, IDs and addresses are masked automatically, so you can send it to support with confidence.',
+			'pages.logs.anaReport' => 'Diagnostic report for Ana',
+			'pages.logs.anaReportMsg' => 'One tap: versions, device, last actions, error, network and self-test; secrets masked',
+			'pages.logs.anaReportCopied' => 'Diagnostic report copied — send it to Ana',
+			'pages.logs.anaCopy' => 'Copy report',
 			'pages.about.title' => 'About',
 			'pages.about.notAvailableMsg' => 'You’re using the latest version',
 			'pages.about.checkForUpdate' => 'Check for update',
@@ -10738,12 +10754,12 @@ extension on Translations {
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Remote DNS domain strategy',
 			'pages.settings.dns.directDns' => 'Outbound server resolver (direct)',
 			'pages.settings.dns.directDnsDomainStrategy' => 'Outbound domain strategy',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.dns.enableFakeDns' => 'Turn on fake DNS',
 			'pages.settings.dns.domainStrategy.auto' => 'Auto',
 			'pages.settings.dns.domainStrategy.preferIpv6' => 'Prefer IPv6',
 			'pages.settings.dns.domainStrategy.preferIpv4' => 'Prefer IPv4',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.dns.domainStrategy.ipv4Only' => 'IPv4 only',
 			'pages.settings.dns.domainStrategy.ipv6Only' => 'IPv6 only',
 			'pages.settings.inbound.title' => 'Inbound',
@@ -11252,12 +11268,12 @@ extension on Translations {
 			'pages.killSwitch.bySystemSubtitle' => 'Apple\'s VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.',
 			'pages.killSwitch.releaseFailed.title' => 'The firewall is still on',
 			'pages.killSwitch.releaseFailed.msg' => 'TipPro\'s VPN service didn\'t answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.',
+			_ => null,
+		} ?? switch (path) {
 			'pages.killSwitch.releaseFailed.ok' => 'OK',
 			'pages.killSwitch.releaseFailed.retry' => 'Try again',
 			'pages.manualConfigs.title' => 'Configs',
 			'pages.manualConfigs.subtitle' => 'Manual configs beside your subscription — ping, pick and connect by hand, no auto-connect.',
-			_ => null,
-		} ?? switch (path) {
 			'pages.manualConfigs.tabAll' => 'All',
 			'pages.manualConfigs.tabSubscription' => 'My subscription',
 			'pages.manualConfigs.tabManual' => 'Manual',
@@ -11766,12 +11782,12 @@ extension on Translations {
 			'dialogs.keepTags.title' => 'Choose proxies',
 			'dialogs.keepTags.hint' => 'Only these run, every time you connect.',
 			'dialogs.keepTags.search' => 'Search',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.keepTags.all' => 'Select all',
 			'dialogs.keepTags.none' => 'Clear',
 			'dialogs.keepTags.run' => ({required Object n}) => 'Use these ${n}',
 			'dialogs.keepTags.sort' => 'Sort',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.keepTags.sortProfile' => 'Profile order',
 			'dialogs.keepTags.sortPing' => 'Ping',
 			'dialogs.keepTags.sortDownload' => 'Download',

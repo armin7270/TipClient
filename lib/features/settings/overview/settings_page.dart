@@ -14,6 +14,7 @@ import 'package:hiddify/features/app_based_routing/model/per_app_proxy_mode.dart
 import 'package:hiddify/features/app_based_routing/overview/app_based_routing_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
+import 'package:hiddify/features/crash_report/widget/ana_report_tile.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -191,6 +192,8 @@ class SettingsPage extends HookConsumerWidget {
                   subtitle: Text(t.pages.logs.liveSubtitle),
                   namedLocation: context.namedLocation('logs'),
                 ),
+              // One-tap diagnostic report for Ana (Armin, 2026-12-21), Android only.
+              if (PlatformUtils.isAndroid) const Material(child: AnaReportTile()),
               // TipCard(message: t.settings.experimentalMsg),
               SettingsSection(
                 title: t.pages.settings.general.title,
