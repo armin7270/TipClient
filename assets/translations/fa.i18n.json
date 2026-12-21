@@ -338,8 +338,8 @@
       "serverUpgrade": {
         "badge": "سرور باید به‌روز شود",
         "title": "این سرور باید به‌روزرسانی شود",
-        "realityClassicalKeyShare": "این سرور REALITY به دست‌دهی نسخه‌های فعلی TipPro جواب نداد، پس TipPro با یک دست‌دهی قدیمی‌تر و کوچک‌تر به آن وصل می‌شود. این راه موقت است و در ${date} حذف می‌شود: پس از آن، اگر سرور به‌روز نشود، دیگر با TipPro کار نمی‌کند.",
-        "unknown": "این سرور به یک حالت سازگاری ($id) وابسته است که در ${date} حذف می‌شود.",
+        "realityClassicalKeyShare": "این سرور REALITY به دست‌دهی نسخه‌های فعلی TipPro جواب نداد، پس TipPro با یک دست‌دهی قدیمی‌تر و کوچک‌تر به آن وصل می‌شود. این راه موقت است و در $${date} حذف می‌شود: پس از آن، اگر سرور به‌روز نشود، دیگر با TipPro کار نمی‌کند.",
+        "unknown": "این سرور به یک حالت سازگاری ($id) وابسته است که در $${date} حذف می‌شود.",
         "advice": "اگر مدیر این سرور هستید، هستهٔ Xray آن را (در 3x-ui، Marzban یا پنل خود) به آخرین نسخه به‌روز کنید. وگرنه این پیام را برای ارائه‌دهندهٔ خود بفرستید.",
         "profile": "یکی از سرورهای این پروفایل باید به‌روزرسانی شود"
       },
@@ -635,7 +635,7 @@
             "one": "$count پروفایل حذف شد",
             "other": "$count پروفایل حذف شد"
           },
-          "bulkPartial": "${deleted} از ${total} پروفایل حذف شد"
+          "bulkPartial": "${deleted} از $${total} پروفایل حذف شد"
         }
       },
       "removeInactive": {
@@ -649,19 +649,19 @@
         },
         "reason": {
           "expired": "منقضی شده",
-          "expiredOn": "منقضی شده در ${date}",
+          "expiredOn": "منقضی شده در $${date}",
           "noTraffic": "حجم تمام شده",
           "updateFailing": "به‌روزرسانی مدام ناموفق است",
-          "updateFailingSince": "به‌روزرسانی از ${date} ناموفق است"
+          "updateFailingSince": "به‌روزرسانی از $${date} ناموفق است"
         }
       },
       "updateAll": {
         "title": "در حال به‌روزرسانی اشتراک‌ها",
         "doneTitle": "به‌روزرسانی تمام شد",
         "preparing": "در حال آماده‌سازی…",
-        "progress": "${done} از ${total}",
+        "progress": "${done} از $${total}",
         "background": "ادامه در پس‌زمینه",
-        "pill": "به‌روزرسانی ${done}/${total}",
+        "pill": "به‌روزرسانی ${done}/$${total}",
         "pillDone": "به‌روزرسانی تمام شد",
         "waiting": "در صف",
         "updating": "در حال به‌روزرسانی…",
@@ -680,7 +680,7 @@
         "stale": {
           "title": "بیش از ۳ روز با خطا",
           "hint": "این اشتراک‌ها بیش از ۳ روز است که به‌روز نشده‌اند. حذفشان کنیم؟",
-          "since": "خطا از ${date}",
+          "since": "خطا از $${date}",
           "delete(plural, param=count)": {
             "one": "حذف $count",
             "other": "حذف $count"
@@ -1473,7 +1473,7 @@
       "done": "گزارش آماده است.",
       "open": "باز کردن گزارش",
       "save": "ذخیره",
-      "failed": "تحلیل تمام نشد: ${error}",
+      "failed": "تحلیل تمام نشد: $${error}",
       "noReport": "هسته بدون گزارش تمام شد"
     },
     "networkCheck": {
@@ -1483,8 +1483,8 @@
       "disconnectFirst": "اول اتصال را قطع کنید: وقتی VPN روشن است، آزمون‌ها از آن می‌گذرند و چیزی دربارهٔ شبکهٔ شما نمی‌گویند.",
       "start": "بررسی",
       "again": "بررسی دوباره",
-      "failed": "بررسی اجرا نشد: ${error}",
-      "answered": "${ok} از ${total} جواب داد",
+      "failed": "بررسی اجرا نشد: $${error}",
+      "answered": "${ok} از $${total} جواب داد",
       "time": "${ms} میلی‌ثانیه",
       "checks": {
         "http": {
@@ -1555,7 +1555,7 @@
       "again": "آزمون دوباره",
       "hero": {
         "running": "در حال بررسی اتصال شما…",
-        "progress": "${done} از ${total} بررسی انجام شد",
+        "progress": "${done} از $${total} بررسی انجام شد",
         "safe": "نشتی پیدا نشد",
         "safeMsg": "سایت‌ها پروکسی شما را می‌بینند، نه خود شما را.",
         "unsure": "یک مورد را بررسی کنید",
@@ -1717,8 +1717,8 @@
       "services": {
         "title": "سرویس‌ها",
         "about": "از طریق پروکسی در حال استفاده، مثل یک مرورگر، از هر سرویس می‌پرسد که آیا آن‌جا کار می‌کند و شما را در کدام کشور می‌بیند. برای دیدن نحوهٔ بررسی، روی هر سرویس بزنید.",
-        "running": "${done} از ${total} پاسخ دادند",
-        "summary": "${available} از ${total} کار می‌کنند"
+        "running": "${done} از $${total} پاسخ دادند",
+        "summary": "${available} از $${total} کار می‌کنند"
       },
       "more": {
         "title": "چیزهای دیگری که سایت‌ها می‌بینند",
@@ -1836,6 +1836,106 @@
         "ok": "باشه",
         "retry": "تلاش دوباره"
       }
+    },
+    "manualConfigs": {
+      "title": "کانفیگ‌ها",
+      "subtitle": "کانفیگ‌های دستی کنار اشتراکت؛ پینگ بگیر، خودت انتخاب کن و دستی وصل شو، بدون اتصال خودکار.",
+      "tabAll": "همه",
+      "tabSubscription": "اشتراک من",
+      "tabManual": "دستی",
+      "search": "جستجوی نام، پروتکل، هاست… (!کلمه یعنی حذف)",
+      "pingAll": "پینگ همه",
+      "tcpPingAll": "TCPing همه",
+      "addConfig": "افزودن کانفیگ",
+      "importClipboard": "وارد کردن از کلیپ‌بورد",
+      "importFile": "وارد کردن از فایل",
+      "scanQr": "اسکن QR از روی صفحه",
+      "removeDuplicates": "حذف تکراری‌ها",
+      "exportBackup": "خروجی بکاپ",
+      "importBackup": "وارد کردن بکاپ",
+      "manualOnly": "فقط دستی",
+      "manualOnlyHint": "بدون انتخاب خودکار و بدون اتصال هنگام شروع",
+      "connectManual": "اتصال دستی به انتخابی",
+      "noAutoConnect": "بدون اتصال خودکار",
+      "disconnect": "قطع اتصال",
+      "tableMode": "جدول",
+      "gridMode": "کارت‌ها",
+      "sortManual": "ترتیب دستی",
+      "sortPing": "مرتب‌سازی با پینگ",
+      "sortTcpPing": "مرتب‌سازی با TCPing",
+      "sortName": "مرتب‌سازی با نام",
+      "sortSpeed": "مرتب‌سازی با سرعت",
+      "sortProtocol": "مرتب‌سازی با پروتکل",
+      "colName": "نام",
+      "colProtocol": "پروتکل",
+      "colAddress": "آدرس",
+      "colPort": "پورت",
+      "colTransport": "ترنسپورت",
+      "colPing": "پینگ",
+      "colSpeed": "سرعت",
+      "colUsage": "مصرف",
+      "colGroup": "گروه",
+      "empty": "هنوز کانفیگ دستی نداری. از کلیپ‌بورد، فایل، QR یا فرم اضافه کن.",
+      "emptySubscription": "برای دیدن سرورهای اشتراک، اول به اشتراکت وصل شو.",
+      "added": "${count} کانفیگ اضافه شد",
+      "noneAdded": "کانفیگ تازه‌ای پیدا نشد",
+      "duplicatesRemoved": "${count} تکراری حذف شد",
+      "deleted": "حذف شد",
+      "selectedCount": "${count} انتخاب‌شده",
+      "deleteSelected": "حذف انتخابی‌ها",
+      "clearSelection": "لغو انتخاب",
+      "menuConnect": "اتصال دستی",
+      "menuPing": "پینگ این کانفیگ",
+      "menuTcpPing": "TCPing این کانفیگ",
+      "menuSpeed": "اندازه‌گیری سرعت",
+      "menuEdit": "ویرایش",
+      "menuQr": "QR و اشتراک‌گذاری",
+      "menuCopyLink": "کپی لینک",
+      "menuDelete": "حذف",
+      "menuMoveUp": "بردن بالا",
+      "menuMoveDown": "بردن پایین",
+      "copied": "لینک کپی شد",
+      "addTitle": "افزودن کانفیگ",
+      "editTitle": "ویرایش کانفیگ",
+      "close": "بستن",
+      "save": "ذخیره",
+      "cancel": "انصراف",
+      "formProtocol": "پروتکل",
+      "formName": "نام",
+      "formAddress": "آدرس",
+      "formPort": "پورت",
+      "formCredential": "UUID / رمز / کلید",
+      "formTransport": "ترنسپورت (tcp, ws, grpc…)",
+      "formSecurity": "امنیت (tls, reality…)",
+      "formExtra": "کوئری اضافه (path=/…&host=…)",
+      "formGroup": "گروه",
+      "formLink": "لینک کانفیگ",
+      "formLinkHint": "لینک vless:// یا vmess:// یا trojan:// یا ss:// بچسبون، یا فرم پایین رو پر کن.",
+      "policy": "گروه سیاستی",
+      "policyFastest": "سریع‌ترین",
+      "policyRoundRobin": "نوبتی",
+      "policyRandom": "تصادفی",
+      "policyMostStable": "پایدارترین",
+      "policyConnect": "اتصال با سیاست",
+      "subscriptionCard": "اشتراک",
+      "usageOf": "${used} از ${total}",
+      "expires": "انقضا ${date}",
+      "unlimited": "نامحدود",
+      "updateSubscription": "به‌روزرسانی",
+      "connected": "متصل",
+      "connecting": "در حال اتصال…",
+      "disconnected": "قطع",
+      "speedNeedsConnect": "سرعت روی کانفیگ متصل اندازه گرفته می‌شه؛ اول وصلش کن.",
+      "connectFailed": "اتصال دستی نشد: ${error}",
+      "backupSaved": "بکاپ ذخیره شد",
+      "backupImported": "${count} کانفیگ وارد شد",
+      "rawJson": "کانفیگ JSON خام",
+      "rawJsonHint": "کانفیگ کامل sing-box رو بچسبون؛ به‌صورت پروفایل خودش وصل می‌شه.",
+      "pac": "حالت PAC",
+      "pacHint": "روی پورت پروکسی محلی فایل PAC می‌ده برای برنامه‌هایی که می‌خوانش.",
+      "coreNote": "هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.",
+      "remarkFilter": "فیلتر ریمارک",
+      "groupAll": "همه گروه‌ها"
     }
   },
   "components": {
@@ -1880,11 +1980,11 @@
       "remainingUnlimited": "نامحدود",
       "noExpiry": "بدون تاریخ انقضا",
       "unknown": "جزئیات اشتراک نامشخص است",
-      "usedTraffic": "مصرف‌شده ${used}",
+      "usedTraffic": "مصرف‌شده $${used}",
       "remainingTrafficAmount": "باقی‌مانده ${remaining}",
-      "totalTrafficAmount": "کل ${total}",
+      "totalTrafficAmount": "کل $${total}",
       "unlimitedTrafficAmount": "کل نامحدود",
-      "expiresOn": "انقضا: ${date}",
+      "expiresOn": "انقضا: $${date}",
       "updatedJustNow": "همین حالا به‌روز شد",
       "updatedMinutesAgo(plural, param=n)": {
         "other": "$n دقیقه پیش به‌روز شد"
@@ -1901,8 +2001,8 @@
         "hours": "${n} ساعت",
         "days": "${n} روز"
       },
-      "remainingTrafficSemanticLabel": "${consumed} از ${total} ترافیک مصرف شده",
-      "detailedTrafficSemanticLabel": "${consumed} از ${total} ترافیک مصرف شده، ${remaining} باقی مانده است",
+      "remainingTrafficSemanticLabel": "${consumed} از $${total} ترافیک مصرف شده",
+      "detailedTrafficSemanticLabel": "${consumed} از $${total} ترافیک مصرف شده، ${remaining} باقی مانده است",
       "unlimitedTrafficSemanticLabel": "${consumed} ترافیک مصرف شده، کل نامحدود است",
       "remainingTraffic": "ترافیک باقی‌مانده",
       "openWebPage": "باز کردن صفحه وب",
@@ -2122,7 +2222,7 @@
       "subtitle": "این سرویس‌ها از راه این پروکسی کار می‌کنند یا نه، و آن را در کدام کشور می‌دانند",
       "checkAgain": "بررسی دوباره",
       "request": "درخواست سرویس دیگر",
-      "failed": "بررسی انجام نشد: ${error}",
+      "failed": "بررسی انجام نشد: $${error}",
       "seenAs": "دیده‌شده با ${ip}",
       "categories": {
         "ai": "هوش مصنوعی",
@@ -2161,7 +2261,7 @@
         "noRequests": "این بررسی درخواستی نفرستاد",
         "noAnswer": "بی‌پاسخ",
         "time": "${ms} میلی‌ثانیه",
-        "error": "بی‌پاسخ: ${error}",
+        "error": "بی‌پاسخ: $${error}",
         "redirects": "هدایت شد از مسیر",
         "location": "هدایت می‌کند به",
         "found": "نتیجه بر این اساس است",
@@ -2245,7 +2345,7 @@
       "title": "TipPro دفعهٔ قبل کرش کرد",
       "msg": "گزارش بفرستید تا درستش کنیم. لاگ‌ها همراهش می‌آیند.",
       "sendTipPro": "ارسال به TipPro",
-      "sendTipProMsg": "برنامه خودش گزارش را بارگذاری می‌کند؛ رمزنگاری‌شده، تا فقط پشتیبانی TipPro بتواند بازش کند.",
+      "sendTipProMsg": "برنامه خودش گزارش را بارگذاری می‌کند",
       "sent": "گزارش ارسال شد. سپاس!",
       "sendFailed": "ارسال گزارش ممکن نشد. ایمیل یا تلگرام را امتحان کنید.",
       "subject": "گزارش کرش TipPro",
@@ -2304,9 +2404,7 @@
         "ended": "لاگ کامل تمام شد. گزارش را از «گزارش مشکل» بفرستید."
       },
       "encrypted": "گزارش برای پشتیبانی TipPro رمزنگاری شده است",
-      "encryptingLogs": "رمزنگاری لاگ‌ها",
-      "sendTipPro": "ارسال به TipPro",
-      "sendTipProMsg": "برنامه خودش گزارش را بارگذاری می‌کند"
+      "encryptingLogs": "رمزنگاری لاگ‌ها"
     },
     "keepTop": {
       "title": "اشتراکی بزرگ",

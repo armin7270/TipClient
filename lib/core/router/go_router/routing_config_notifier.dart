@@ -17,6 +17,7 @@ import 'package:hiddify/features/home_widget/home_widget_links.dart';
 import 'package:hiddify/features/intro/widget/intro_page.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
 import 'package:hiddify/features/leak_test/widget/leak_test_page.dart';
+import 'package:hiddify/features/manual_configs/widget/manual_configs_page.dart';
 import 'package:hiddify/features/log/overview/logs_page.dart';
 import 'package:hiddify/features/network_check/widget/network_check_page.dart';
 import 'package:hiddify/features/profile/details/profile_details_page.dart';
@@ -150,6 +151,13 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                         path: 'proxies',
                         pageBuilder: (_, state) =>
                             customTransition(TransitionType.fade, state.pageKey, const ProxiesOverviewPage()),
+                      ),
+                    if (!isMobileBreakpoint)
+                      GoRoute(
+                        name: 'manualConfigs',
+                        path: 'manual-configs',
+                        pageBuilder: (_, state) =>
+                            customTransition(TransitionType.fade, state.pageKey, const ManualConfigsPage()),
                       ),
                     GoRoute(
                       name: 'leakTest',
@@ -361,11 +369,8 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                     GoRoute(
                       name: 'windowsDirectApps',
                       path: 'direct-apps',
-                      pageBuilder: (_, state) => customTransition(
-                        TransitionType.slide,
-                        state.pageKey,
-                        const WindowsDirectAppsPage(),
-                      ),
+                      pageBuilder: (_, state) =>
+                          customTransition(TransitionType.slide, state.pageKey, const WindowsDirectAppsPage()),
                     ),
                     GoRoute(
                       name: 'chainOptions',

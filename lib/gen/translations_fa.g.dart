@@ -161,6 +161,7 @@ class Translations$pages$fa extends Translations$pages$en {
 	@override late final Translations$pages$leakTest$fa leakTest = Translations$pages$leakTest$fa._(_root);
 	@override late final Translations$pages$connections$fa connections = Translations$pages$connections$fa._(_root);
 	@override late final Translations$pages$killSwitch$fa killSwitch = Translations$pages$killSwitch$fa._(_root);
+	@override late final Translations$pages$manualConfigs$fa manualConfigs = Translations$pages$manualConfigs$fa._(_root);
 }
 
 // Path: components
@@ -556,7 +557,7 @@ class Translations$pages$filternet$fa extends Translations$pages$filternet$en {
 	@override String get done => 'گزارش آماده است.';
 	@override String get open => 'باز کردن گزارش';
 	@override String get save => 'ذخیره';
-	@override String failed({required Object error}) => 'تحلیل تمام نشد: ${error}';
+	@override String failed({required Object error}) => 'تحلیل تمام نشد: $${error}';
 	@override String get noReport => 'هسته بدون گزارش تمام شد';
 }
 
@@ -573,8 +574,8 @@ class Translations$pages$networkCheck$fa extends Translations$pages$networkCheck
 	@override String get disconnectFirst => 'اول اتصال را قطع کنید: وقتی VPN روشن است، آزمون‌ها از آن می‌گذرند و چیزی دربارهٔ شبکهٔ شما نمی‌گویند.';
 	@override String get start => 'بررسی';
 	@override String get again => 'بررسی دوباره';
-	@override String failed({required Object error}) => 'بررسی اجرا نشد: ${error}';
-	@override String answered({required Object ok, required Object total}) => '${ok} از ${total} جواب داد';
+	@override String failed({required Object error}) => 'بررسی اجرا نشد: $${error}';
+	@override String answered({required Object ok, required Object total}) => '${ok} از $${total} جواب داد';
 	@override String time({required Object ms}) => '${ms} میلی‌ثانیه';
 	@override late final Translations$pages$networkCheck$checks$fa checks = Translations$pages$networkCheck$checks$fa._(_root);
 	@override late final Translations$pages$networkCheck$status$fa status = Translations$pages$networkCheck$status$fa._(_root);
@@ -683,6 +684,113 @@ class Translations$pages$killSwitch$fa extends Translations$pages$killSwitch$en 
 	@override late final Translations$pages$killSwitch$releaseFailed$fa releaseFailed = Translations$pages$killSwitch$releaseFailed$fa._(_root);
 }
 
+// Path: pages.manualConfigs
+class Translations$pages$manualConfigs$fa extends Translations$pages$manualConfigs$en {
+	Translations$pages$manualConfigs$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'کانفیگ‌ها';
+	@override String get subtitle => 'کانفیگ‌های دستی کنار اشتراکت؛ پینگ بگیر، خودت انتخاب کن و دستی وصل شو، بدون اتصال خودکار.';
+	@override String get tabAll => 'همه';
+	@override String get tabSubscription => 'اشتراک من';
+	@override String get tabManual => 'دستی';
+	@override String get search => 'جستجوی نام، پروتکل، هاست… (!کلمه یعنی حذف)';
+	@override String get pingAll => 'پینگ همه';
+	@override String get tcpPingAll => 'TCPing همه';
+	@override String get addConfig => 'افزودن کانفیگ';
+	@override String get importClipboard => 'وارد کردن از کلیپ‌بورد';
+	@override String get importFile => 'وارد کردن از فایل';
+	@override String get scanQr => 'اسکن QR از روی صفحه';
+	@override String get removeDuplicates => 'حذف تکراری‌ها';
+	@override String get exportBackup => 'خروجی بکاپ';
+	@override String get importBackup => 'وارد کردن بکاپ';
+	@override String get manualOnly => 'فقط دستی';
+	@override String get manualOnlyHint => 'بدون انتخاب خودکار و بدون اتصال هنگام شروع';
+	@override String get connectManual => 'اتصال دستی به انتخابی';
+	@override String get noAutoConnect => 'بدون اتصال خودکار';
+	@override String get disconnect => 'قطع اتصال';
+	@override String get tableMode => 'جدول';
+	@override String get gridMode => 'کارت‌ها';
+	@override String get sortManual => 'ترتیب دستی';
+	@override String get sortPing => 'مرتب‌سازی با پینگ';
+	@override String get sortTcpPing => 'مرتب‌سازی با TCPing';
+	@override String get sortName => 'مرتب‌سازی با نام';
+	@override String get sortSpeed => 'مرتب‌سازی با سرعت';
+	@override String get sortProtocol => 'مرتب‌سازی با پروتکل';
+	@override String get colName => 'نام';
+	@override String get colProtocol => 'پروتکل';
+	@override String get colAddress => 'آدرس';
+	@override String get colPort => 'پورت';
+	@override String get colTransport => 'ترنسپورت';
+	@override String get colPing => 'پینگ';
+	@override String get colSpeed => 'سرعت';
+	@override String get colUsage => 'مصرف';
+	@override String get colGroup => 'گروه';
+	@override String get empty => 'هنوز کانفیگ دستی نداری. از کلیپ‌بورد، فایل، QR یا فرم اضافه کن.';
+	@override String get emptySubscription => 'برای دیدن سرورهای اشتراک، اول به اشتراکت وصل شو.';
+	@override String added({required Object count}) => '${count} کانفیگ اضافه شد';
+	@override String get noneAdded => 'کانفیگ تازه‌ای پیدا نشد';
+	@override String duplicatesRemoved({required Object count}) => '${count} تکراری حذف شد';
+	@override String get deleted => 'حذف شد';
+	@override String selectedCount({required Object count}) => '${count} انتخاب‌شده';
+	@override String get deleteSelected => 'حذف انتخابی‌ها';
+	@override String get clearSelection => 'لغو انتخاب';
+	@override String get menuConnect => 'اتصال دستی';
+	@override String get menuPing => 'پینگ این کانفیگ';
+	@override String get menuTcpPing => 'TCPing این کانفیگ';
+	@override String get menuSpeed => 'اندازه‌گیری سرعت';
+	@override String get menuEdit => 'ویرایش';
+	@override String get menuQr => 'QR و اشتراک‌گذاری';
+	@override String get menuCopyLink => 'کپی لینک';
+	@override String get menuDelete => 'حذف';
+	@override String get menuMoveUp => 'بردن بالا';
+	@override String get menuMoveDown => 'بردن پایین';
+	@override String get copied => 'لینک کپی شد';
+	@override String get addTitle => 'افزودن کانفیگ';
+	@override String get editTitle => 'ویرایش کانفیگ';
+	@override String get close => 'بستن';
+	@override String get save => 'ذخیره';
+	@override String get cancel => 'انصراف';
+	@override String get formProtocol => 'پروتکل';
+	@override String get formName => 'نام';
+	@override String get formAddress => 'آدرس';
+	@override String get formPort => 'پورت';
+	@override String get formCredential => 'UUID / رمز / کلید';
+	@override String get formTransport => 'ترنسپورت (tcp, ws, grpc…)';
+	@override String get formSecurity => 'امنیت (tls, reality…)';
+	@override String get formExtra => 'کوئری اضافه (path=/…&host=…)';
+	@override String get formGroup => 'گروه';
+	@override String get formLink => 'لینک کانفیگ';
+	@override String get formLinkHint => 'لینک vless:// یا vmess:// یا trojan:// یا ss:// بچسبون، یا فرم پایین رو پر کن.';
+	@override String get policy => 'گروه سیاستی';
+	@override String get policyFastest => 'سریع‌ترین';
+	@override String get policyRoundRobin => 'نوبتی';
+	@override String get policyRandom => 'تصادفی';
+	@override String get policyMostStable => 'پایدارترین';
+	@override String get policyConnect => 'اتصال با سیاست';
+	@override String get subscriptionCard => 'اشتراک';
+	@override String usageOf({required Object used, required Object total}) => '${used} از ${total}';
+	@override String expires({required Object date}) => 'انقضا ${date}';
+	@override String get unlimited => 'نامحدود';
+	@override String get updateSubscription => 'به‌روزرسانی';
+	@override String get connected => 'متصل';
+	@override String get connecting => 'در حال اتصال…';
+	@override String get disconnected => 'قطع';
+	@override String get speedNeedsConnect => 'سرعت روی کانفیگ متصل اندازه گرفته می‌شه؛ اول وصلش کن.';
+	@override String connectFailed({required Object error}) => 'اتصال دستی نشد: ${error}';
+	@override String get backupSaved => 'بکاپ ذخیره شد';
+	@override String backupImported({required Object count}) => '${count} کانفیگ وارد شد';
+	@override String get rawJson => 'کانفیگ JSON خام';
+	@override String get rawJsonHint => 'کانفیگ کامل sing-box رو بچسبون؛ به‌صورت پروفایل خودش وصل می‌شه.';
+	@override String get pac => 'حالت PAC';
+	@override String get pacHint => 'روی پورت پروکسی محلی فایل PAC می‌ده برای برنامه‌هایی که می‌خوانش.';
+	@override String get coreNote => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.';
+	@override String get remarkFilter => 'فیلتر ریمارک';
+	@override String get groupAll => 'همه گروه‌ها';
+}
+
 // Path: components.stats
 class Translations$components$stats$fa extends Translations$components$stats$en {
 	Translations$components$stats$fa._(TranslationsFa root) : this._root = root, super.internal(root);
@@ -737,11 +845,11 @@ class Translations$components$subscriptionInfo$fa extends Translations$component
 	@override String get remainingUnlimited => 'نامحدود';
 	@override String get noExpiry => 'بدون تاریخ انقضا';
 	@override String get unknown => 'جزئیات اشتراک نامشخص است';
-	@override String usedTraffic({required Object used}) => 'مصرف‌شده ${used}';
+	@override String usedTraffic({required Object used}) => 'مصرف‌شده $${used}';
 	@override String remainingTrafficAmount({required Object remaining}) => 'باقی‌مانده ${remaining}';
-	@override String totalTrafficAmount({required Object total}) => 'کل ${total}';
+	@override String totalTrafficAmount({required Object total}) => 'کل $${total}';
 	@override String get unlimitedTrafficAmount => 'کل نامحدود';
-	@override String expiresOn({required Object date}) => 'انقضا: ${date}';
+	@override String expiresOn({required Object date}) => 'انقضا: $${date}';
 	@override String get updatedJustNow => 'همین حالا به‌روز شد';
 	@override String updatedMinutesAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(n,
 		other: '${n} دقیقه پیش به‌روز شد',
@@ -753,8 +861,8 @@ class Translations$components$subscriptionInfo$fa extends Translations$component
 		other: '${n} روز پیش به‌روز شد',
 	);
 	@override late final Translations$components$subscriptionInfo$updatedShort$fa updatedShort = Translations$components$subscriptionInfo$updatedShort$fa._(_root);
-	@override String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} از ${total} ترافیک مصرف شده';
-	@override String detailedTrafficSemanticLabel({required Object consumed, required Object total, required Object remaining}) => '${consumed} از ${total} ترافیک مصرف شده، ${remaining} باقی مانده است';
+	@override String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} از $${total} ترافیک مصرف شده';
+	@override String detailedTrafficSemanticLabel({required Object consumed, required Object total, required Object remaining}) => '${consumed} از $${total} ترافیک مصرف شده، ${remaining} باقی مانده است';
 	@override String unlimitedTrafficSemanticLabel({required Object consumed}) => '${consumed} ترافیک مصرف شده، کل نامحدود است';
 	@override String get remainingTraffic => 'ترافیک باقی‌مانده';
 	@override String get openWebPage => 'باز کردن صفحه وب';
@@ -950,7 +1058,7 @@ class Translations$dialogs$serviceCheck$fa extends Translations$dialogs$serviceC
 	@override String get subtitle => 'این سرویس‌ها از راه این پروکسی کار می‌کنند یا نه، و آن را در کدام کشور می‌دانند';
 	@override String get checkAgain => 'بررسی دوباره';
 	@override String get request => 'درخواست سرویس دیگر';
-	@override String failed({required Object error}) => 'بررسی انجام نشد: ${error}';
+	@override String failed({required Object error}) => 'بررسی انجام نشد: $${error}';
 	@override String seenAs({required Object ip}) => 'دیده‌شده با ${ip}';
 	@override late final Translations$dialogs$serviceCheck$categories$fa categories = Translations$dialogs$serviceCheck$categories$fa._(_root);
 	@override late final Translations$dialogs$serviceCheck$status$fa status = Translations$dialogs$serviceCheck$status$fa._(_root);
@@ -1684,8 +1792,8 @@ class Translations$pages$proxies$serverUpgrade$fa extends Translations$pages$pro
 	// Translations
 	@override String get badge => 'سرور باید به‌روز شود';
 	@override String get title => 'این سرور باید به‌روزرسانی شود';
-	@override String realityClassicalKeyShare({required Object date}) => 'این سرور REALITY به دست‌دهی نسخه‌های فعلی TipPro جواب نداد، پس TipPro با یک دست‌دهی قدیمی‌تر و کوچک‌تر به آن وصل می‌شود. این راه موقت است و در ${date} حذف می‌شود: پس از آن، اگر سرور به‌روز نشود، دیگر با TipPro کار نمی‌کند.';
-	@override String unknown({required Object id, required Object date}) => 'این سرور به یک حالت سازگاری (${id}) وابسته است که در ${date} حذف می‌شود.';
+	@override String realityClassicalKeyShare({required Object date}) => 'این سرور REALITY به دست‌دهی نسخه‌های فعلی TipPro جواب نداد، پس TipPro با یک دست‌دهی قدیمی‌تر و کوچک‌تر به آن وصل می‌شود. این راه موقت است و در $${date} حذف می‌شود: پس از آن، اگر سرور به‌روز نشود، دیگر با TipPro کار نمی‌کند.';
+	@override String unknown({required Object id, required Object date}) => 'این سرور به یک حالت سازگاری (${id}) وابسته است که در $${date} حذف می‌شود.';
 	@override String get advice => 'اگر مدیر این سرور هستید، هستهٔ Xray آن را (در 3x-ui، Marzban یا پنل خود) به آخرین نسخه به‌روز کنید. وگرنه این پیام را برای ارائه‌دهندهٔ خود بفرستید.';
 	@override String get profile => 'یکی از سرورهای این پروفایل باید به‌روزرسانی شود';
 }
@@ -1904,9 +2012,9 @@ class Translations$pages$profiles$updateAll$fa extends Translations$pages$profil
 	@override String get title => 'در حال به‌روزرسانی اشتراک‌ها';
 	@override String get doneTitle => 'به‌روزرسانی تمام شد';
 	@override String get preparing => 'در حال آماده‌سازی…';
-	@override String progress({required Object done, required Object total}) => '${done} از ${total}';
+	@override String progress({required Object done, required Object total}) => '${done} از $${total}';
 	@override String get background => 'ادامه در پس‌زمینه';
-	@override String pill({required Object done, required Object total}) => 'به‌روزرسانی ${done}/${total}';
+	@override String pill({required Object done, required Object total}) => 'به‌روزرسانی ${done}/$${total}';
 	@override String get pillDone => 'به‌روزرسانی تمام شد';
 	@override String get waiting => 'در صف';
 	@override String get updating => 'در حال به‌روزرسانی…';
@@ -2242,19 +2350,6 @@ class Translations$pages$settings$chain$fa extends Translations$pages$settings$c
 	@override late final Translations$pages$settings$chain$quickLocation$fa quickLocation = Translations$pages$settings$chain$quickLocation$fa._(_root);
 }
 
-// Path: pages.settings.chain.quickLocation
-class Translations$pages$settings$chain$quickLocation$fa extends Translations$pages$settings$chain$quickLocation$en {
-	Translations$pages$settings$chain$quickLocation$fa._(TranslationsFa root) : this._root = root, super.internal(root);
-
-	final TranslationsFa _root; // ignore: unused_field
-
-	// Translations
-	@override String get japanTitle => 'لوکیشن ژاپن';
-	@override String get japanSubtitle => 'با یک لمس: زنجیره امنیت بیشتر با خروجی ژاپن (Psiphon). خروجی فقط وقتی ژاپنی است که خود Psiphon روی این دستگاه وصل شود.';
-	@override String get japanActive => 'فعال';
-	@override String get hongKongNote => 'هنگ‌کنگ اینجا نیست: شبکه Psiphon خروجی هنگ‌کنگ ندارد، پس دکمه هنگ‌کنگ لوکیشن واقعی هنگ‌کنگ نمی‌شد. راه واقعی، سرور هنگ‌کنگ در اشتراک توست.';
-}
-
 // Path: pages.filternet.stages
 class Translations$pages$filternet$stages$fa extends Translations$pages$filternet$stages$en {
 	Translations$pages$filternet$stages$fa._(TranslationsFa root) : this._root = root, super.internal(root);
@@ -2320,7 +2415,7 @@ class Translations$pages$leakTest$hero$fa extends Translations$pages$leakTest$he
 
 	// Translations
 	@override String get running => 'در حال بررسی اتصال شما…';
-	@override String progress({required Object done, required Object total}) => '${done} از ${total} بررسی انجام شد';
+	@override String progress({required Object done, required Object total}) => '${done} از $${total} بررسی انجام شد';
 	@override String get safe => 'نشتی پیدا نشد';
 	@override String get safeMsg => 'سایت‌ها پروکسی شما را می‌بینند، نه خود شما را.';
 	@override String get unsure => 'یک مورد را بررسی کنید';
@@ -2573,8 +2668,8 @@ class Translations$pages$leakTest$services$fa extends Translations$pages$leakTes
 	// Translations
 	@override String get title => 'سرویس‌ها';
 	@override String get about => 'از طریق پروکسی در حال استفاده، مثل یک مرورگر، از هر سرویس می‌پرسد که آیا آن‌جا کار می‌کند و شما را در کدام کشور می‌بیند. برای دیدن نحوهٔ بررسی، روی هر سرویس بزنید.';
-	@override String running({required Object done, required Object total}) => '${done} از ${total} پاسخ دادند';
-	@override String summary({required Object available, required Object total}) => '${available} از ${total} کار می‌کنند';
+	@override String running({required Object done, required Object total}) => '${done} از $${total} پاسخ دادند';
+	@override String summary({required Object available, required Object total}) => '${available} از $${total} کار می‌کنند';
 }
 
 // Path: pages.leakTest.more
@@ -2928,7 +3023,7 @@ class Translations$dialogs$serviceCheck$sheet$fa extends Translations$dialogs$se
 	@override String get noRequests => 'این بررسی درخواستی نفرستاد';
 	@override String get noAnswer => 'بی‌پاسخ';
 	@override String time({required Object ms}) => '${ms} میلی‌ثانیه';
-	@override String error({required Object error}) => 'بی‌پاسخ: ${error}';
+	@override String error({required Object error}) => 'بی‌پاسخ: $${error}';
 	@override String get redirects => 'هدایت شد از مسیر';
 	@override String get location => 'هدایت می‌کند به';
 	@override String get found => 'نتیجه بر این اساس است';
@@ -3532,7 +3627,7 @@ class Translations$pages$profiles$msg$delete$fa extends Translations$pages$profi
 		one: '${count} پروفایل حذف شد',
 		other: '${count} پروفایل حذف شد',
 	);
-	@override String bulkPartial({required Object deleted, required Object total}) => '${deleted} از ${total} پروفایل حذف شد';
+	@override String bulkPartial({required Object deleted, required Object total}) => '${deleted} از $${total} پروفایل حذف شد';
 }
 
 // Path: pages.profiles.removeInactive.reason
@@ -3543,10 +3638,10 @@ class Translations$pages$profiles$removeInactive$reason$fa extends Translations$
 
 	// Translations
 	@override String get expired => 'منقضی شده';
-	@override String expiredOn({required Object date}) => 'منقضی شده در ${date}';
+	@override String expiredOn({required Object date}) => 'منقضی شده در $${date}';
 	@override String get noTraffic => 'حجم تمام شده';
 	@override String get updateFailing => 'به‌روزرسانی مدام ناموفق است';
-	@override String updateFailingSince({required Object date}) => 'به‌روزرسانی از ${date} ناموفق است';
+	@override String updateFailingSince({required Object date}) => 'به‌روزرسانی از $${date} ناموفق است';
 }
 
 // Path: pages.profiles.updateAll.stat
@@ -3570,7 +3665,7 @@ class Translations$pages$profiles$updateAll$stale$fa extends Translations$pages$
 	// Translations
 	@override String get title => 'بیش از ۳ روز با خطا';
 	@override String get hint => 'این اشتراک‌ها بیش از ۳ روز است که به‌روز نشده‌اند. حذفشان کنیم؟';
-	@override String since({required Object date}) => 'خطا از ${date}';
+	@override String since({required Object date}) => 'خطا از $${date}';
 	@override String delete({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count,
 		one: 'حذف ${count}',
 		other: 'حذف ${count}',
@@ -3924,6 +4019,19 @@ class Translations$pages$settings$chain$profile$fa extends Translations$pages$se
 	// Translations
 	@override String get selectProfile => 'انتخاب پروفایل';
 	@override String get conduitPairingId => 'شناسه جفت‌سازی Conduit';
+}
+
+// Path: pages.settings.chain.quickLocation
+class Translations$pages$settings$chain$quickLocation$fa extends Translations$pages$settings$chain$quickLocation$en {
+	Translations$pages$settings$chain$quickLocation$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get japanTitle => 'لوکیشن ژاپن';
+	@override String get japanSubtitle => 'با یک لمس: زنجیره امنیت بیشتر با خروجی ژاپن (Psiphon). خروجی فقط وقتی ژاپنی است که خود Psiphon روی این دستگاه وصل شود.';
+	@override String get japanActive => 'فعال';
+	@override String get hongKongNote => 'هنگ‌کنگ اینجا نیست: شبکه Psiphon خروجی هنگ‌کنگ ندارد، پس دکمه هنگ‌کنگ لوکیشن واقعی هنگ‌کنگ نمی‌شد. راه واقعی، سرور هنگ‌کنگ در اشتراک توست.';
 }
 
 // Path: pages.networkCheck.checks.http
@@ -5184,8 +5292,8 @@ extension on TranslationsFa {
 			'pages.proxies.insecure.advice' => 'سایت‌های HTTPS محافظت‌شده می‌مانند، اما بقیه، از جمله DNS و سایت‌هایی که باز می‌کنید، دیده می‌شوند. پراکسی با TLS، REALITY یا رمزنگاری خودش را ترجیح دهید، یا از ارائه‌دهنده‌تان پیکربندی امن بخواهید.',
 			'pages.proxies.serverUpgrade.badge' => 'سرور باید به‌روز شود',
 			'pages.proxies.serverUpgrade.title' => 'این سرور باید به‌روزرسانی شود',
-			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'این سرور REALITY به دست‌دهی نسخه‌های فعلی TipPro جواب نداد، پس TipPro با یک دست‌دهی قدیمی‌تر و کوچک‌تر به آن وصل می‌شود. این راه موقت است و در ${date} حذف می‌شود: پس از آن، اگر سرور به‌روز نشود، دیگر با TipPro کار نمی‌کند.',
-			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'این سرور به یک حالت سازگاری (${id}) وابسته است که در ${date} حذف می‌شود.',
+			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'این سرور REALITY به دست‌دهی نسخه‌های فعلی TipPro جواب نداد، پس TipPro با یک دست‌دهی قدیمی‌تر و کوچک‌تر به آن وصل می‌شود. این راه موقت است و در $${date} حذف می‌شود: پس از آن، اگر سرور به‌روز نشود، دیگر با TipPro کار نمی‌کند.',
+			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'این سرور به یک حالت سازگاری (${id}) وابسته است که در $${date} حذف می‌شود.',
 			'pages.proxies.serverUpgrade.advice' => 'اگر مدیر این سرور هستید، هستهٔ Xray آن را (در 3x-ui، Marzban یا پنل خود) به آخرین نسخه به‌روز کنید. وگرنه این پیام را برای ارائه‌دهندهٔ خود بفرستید.',
 			'pages.proxies.serverUpgrade.profile' => 'یکی از سرورهای این پروفایل باید به‌روزرسانی شود',
 			'pages.proxies.filter.title' => 'فیلتر پروکسی‌ها',
@@ -5406,25 +5514,25 @@ extension on TranslationsFa {
 			'pages.profiles.msg.update.bulkPartial' => ({required Object success, required Object failed, required Object names}) => '${success} به‌روزرسانی شد\n${failed} ناموفق: ${names}',
 			'pages.profiles.msg.delete.success' => 'پروفایل حذف شد',
 			'pages.profiles.msg.delete.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: '${count} پروفایل حذف شد', other: '${count} پروفایل حذف شد', ), 
-			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} از ${total} پروفایل حذف شد',
+			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} از $${total} پروفایل حذف شد',
 			'pages.profiles.removeInactive.action' => 'حذف اشتراک‌های غیرفعال',
 			'pages.profiles.removeInactive.title' => 'حذف اشتراک‌های غیرفعال',
 			'pages.profiles.removeInactive.hint' => 'این اشتراک‌ها دیگر کار نمی‌کنند. موارد تیک‌خورده پاک می‌شوند؛ تیک هر کدام را که می‌خواهید نگه دارید بردارید.',
 			'pages.profiles.removeInactive.none' => 'اشتراک غیرفعالی وجود ندارد',
 			'pages.profiles.removeInactive.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: 'حذف ${count}', other: 'حذف ${count}', ), 
 			'pages.profiles.removeInactive.reason.expired' => 'منقضی شده',
-			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'منقضی شده در ${date}',
+			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'منقضی شده در $${date}',
 			'pages.profiles.removeInactive.reason.noTraffic' => 'حجم تمام شده',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'به‌روزرسانی مدام ناموفق است',
-			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'به‌روزرسانی از ${date} ناموفق است',
+			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'به‌روزرسانی از $${date} ناموفق است',
 			'pages.profiles.updateAll.title' => 'در حال به‌روزرسانی اشتراک‌ها',
 			'pages.profiles.updateAll.doneTitle' => 'به‌روزرسانی تمام شد',
 			'pages.profiles.updateAll.preparing' => 'در حال آماده‌سازی…',
-			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} از ${total}',
+			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} از $${total}',
 			'pages.profiles.updateAll.background' => 'ادامه در پس‌زمینه',
 			_ => null,
 		} ?? switch (path) {
-			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'به‌روزرسانی ${done}/${total}',
+			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'به‌روزرسانی ${done}/$${total}',
 			'pages.profiles.updateAll.pillDone' => 'به‌روزرسانی تمام شد',
 			'pages.profiles.updateAll.waiting' => 'در صف',
 			'pages.profiles.updateAll.updating' => 'در حال به‌روزرسانی…',
@@ -5437,7 +5545,7 @@ extension on TranslationsFa {
 			'pages.profiles.updateAll.none' => 'اشتراکی برای به‌روزرسانی نیست',
 			'pages.profiles.updateAll.stale.title' => 'بیش از ۳ روز با خطا',
 			'pages.profiles.updateAll.stale.hint' => 'این اشتراک‌ها بیش از ۳ روز است که به‌روز نشده‌اند. حذفشان کنیم؟',
-			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'خطا از ${date}',
+			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'خطا از $${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: 'حذف ${count}', other: 'حذف ${count}', ), 
 			'pages.subscription.title' => 'اشتراک',
 			'pages.subscription.active' => 'اشتراک فعال',
@@ -5911,10 +6019,6 @@ extension on TranslationsFa {
 			'pages.settings.chain.quick.unblocker.notForPublic' => 'مناسب پروکسی عمومی نیست',
 			'pages.settings.chain.quick.unblocker.slower' => 'سرعت پروکسی کمی کم می‌شود',
 			'pages.settings.chain.title' => 'زنجیره',
-			'pages.settings.chain.quickLocation.japanTitle' => 'لوکیشن ژاپن',
-			'pages.settings.chain.quickLocation.japanSubtitle' => 'با یک لمس: زنجیره امنیت بیشتر با خروجی ژاپن (Psiphon). خروجی فقط وقتی ژاپنی است که خود Psiphon روی این دستگاه وصل شود.',
-			'pages.settings.chain.quickLocation.japanActive' => 'فعال',
-			'pages.settings.chain.quickLocation.hongKongNote' => 'هنگ‌کنگ اینجا نیست: شبکه Psiphon خروجی هنگ‌کنگ ندارد، پس دکمه هنگ‌کنگ لوکیشن واقعی هنگ‌کنگ نمی‌شد. راه واقعی، سرور هنگ‌کنگ در اشتراک توست.',
 			'pages.settings.chain.subtitle' => 'امنیت بیشتر و رفع مسدودیت',
 			'pages.settings.chain.needProfile' => 'برای استفاده از زنجیره، ابتدا یک پروفایل اضافه کنید',
 			'pages.settings.chain.finalIp' => 'IP نهایی',
@@ -6026,6 +6130,10 @@ extension on TranslationsFa {
 			'pages.settings.chain.psiphon.keepServerMsg' => 'بعد از قطع و وصل، بیشتر برای سرور قبلی سایفون صبر می‌کند تا آی‌پی خروجی عوض نشود. برای سایفونِ داخل اشتراک هم. اگر آن سرور دیگر کار نکند، وصل شدن کندتر می‌شود.',
 			'pages.settings.chain.profile.selectProfile' => 'انتخاب پروفایل',
 			'pages.settings.chain.profile.conduitPairingId' => 'شناسه جفت‌سازی Conduit',
+			'pages.settings.chain.quickLocation.japanTitle' => 'لوکیشن ژاپن',
+			'pages.settings.chain.quickLocation.japanSubtitle' => 'با یک لمس: زنجیره امنیت بیشتر با خروجی ژاپن (Psiphon). خروجی فقط وقتی ژاپنی است که خود Psiphon روی این دستگاه وصل شود.',
+			'pages.settings.chain.quickLocation.japanActive' => 'فعال',
+			'pages.settings.chain.quickLocation.hongKongNote' => 'هنگ‌کنگ اینجا نیست: شبکه Psiphon خروجی هنگ‌کنگ ندارد، پس دکمه هنگ‌کنگ لوکیشن واقعی هنگ‌کنگ نمی‌شد. راه واقعی، سرور هنگ‌کنگ در اشتراک توست.',
 			'pages.filternet.title' => 'تحلیل فیلترنت',
 			'pages.filternet.entrySubtitle' => 'گزارش کامل از اینترنت شما و فیلترینگ آن، برای نگه‌داشتن یا ثبت شکایت',
 			'pages.filternet.intro' => 'اینترنت شما را از همین دستگاه و بدون VPN آزمایش می‌کند و گزارشی می‌نویسد که می‌توانید در مرورگر باز کنید، به‌صورت PDF نگه دارید یا همراه شکایت بفرستید. یکی دو دقیقه طول می‌کشد و برای تست سرعت چند فایل آزمایشی دانلود می‌کند.',
@@ -6045,7 +6153,7 @@ extension on TranslationsFa {
 			'pages.filternet.done' => 'گزارش آماده است.',
 			'pages.filternet.open' => 'باز کردن گزارش',
 			'pages.filternet.save' => 'ذخیره',
-			'pages.filternet.failed' => ({required Object error}) => 'تحلیل تمام نشد: ${error}',
+			'pages.filternet.failed' => ({required Object error}) => 'تحلیل تمام نشد: $${error}',
 			'pages.filternet.noReport' => 'هسته بدون گزارش تمام شد',
 			'pages.networkCheck.title' => 'بررسی شبکه',
 			'pages.networkCheck.entry' => 'بررسی شبکه',
@@ -6053,8 +6161,8 @@ extension on TranslationsFa {
 			'pages.networkCheck.disconnectFirst' => 'اول اتصال را قطع کنید: وقتی VPN روشن است، آزمون‌ها از آن می‌گذرند و چیزی دربارهٔ شبکهٔ شما نمی‌گویند.',
 			'pages.networkCheck.start' => 'بررسی',
 			'pages.networkCheck.again' => 'بررسی دوباره',
-			'pages.networkCheck.failed' => ({required Object error}) => 'بررسی اجرا نشد: ${error}',
-			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} از ${total} جواب داد',
+			'pages.networkCheck.failed' => ({required Object error}) => 'بررسی اجرا نشد: $${error}',
+			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} از $${total} جواب داد',
 			'pages.networkCheck.time' => ({required Object ms}) => '${ms} میلی‌ثانیه',
 			'pages.networkCheck.checks.http.title' => 'HTTP ساده',
 			'pages.networkCheck.checks.http.about' => 'درخواستی به سرور بررسی اتصال. ممکن است صفحهٔ ورود یا فیلتر به‌جای آن جواب بدهد.',
@@ -6090,7 +6198,7 @@ extension on TranslationsFa {
 			'pages.leakTest.entry' => 'بررسی نشت',
 			'pages.leakTest.again' => 'آزمون دوباره',
 			'pages.leakTest.hero.running' => 'در حال بررسی اتصال شما…',
-			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} از ${total} بررسی انجام شد',
+			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} از $${total} بررسی انجام شد',
 			'pages.leakTest.hero.safe' => 'نشتی پیدا نشد',
 			'pages.leakTest.hero.safeMsg' => 'سایت‌ها پروکسی شما را می‌بینند، نه خود شما را.',
 			'pages.leakTest.hero.unsure' => 'یک مورد را بررسی کنید',
@@ -6226,8 +6334,8 @@ extension on TranslationsFa {
 			'pages.leakTest.torrent.noAnswer' => 'ipleak.net پاسخ نداد. دوباره امتحان می‌شود…',
 			'pages.leakTest.services.title' => 'سرویس‌ها',
 			'pages.leakTest.services.about' => 'از طریق پروکسی در حال استفاده، مثل یک مرورگر، از هر سرویس می‌پرسد که آیا آن‌جا کار می‌کند و شما را در کدام کشور می‌بیند. برای دیدن نحوهٔ بررسی، روی هر سرویس بزنید.',
-			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} از ${total} پاسخ دادند',
-			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} از ${total} کار می‌کنند',
+			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} از $${total} پاسخ دادند',
+			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} از $${total} کار می‌کنند',
 			'pages.leakTest.more.title' => 'چیزهای دیگری که سایت‌ها می‌بینند',
 			'pages.leakTest.more.verdict' => 'به مرورگر و دستگاه شما بستگی دارد',
 			'pages.leakTest.more.about' => 'جز آدرس، مرورگر منطقهٔ زمانی و زبان‌های شما را به سایت‌ها می‌گوید و می‌تواند مکان شما را بخواهد. پروکسی هیچ‌کدام را تغییر نمی‌دهد.',
@@ -6328,6 +6436,104 @@ extension on TranslationsFa {
 			'pages.killSwitch.releaseFailed.msg' => 'سرویس VPN TipPro پاسخ نداد، پس ممکن است قانون فایروال آن همچنان اینترنت شما را مسدود کند. TipPro با راه‌اندازی دوباره سرویس دوباره تلاش می‌کند. برای حذف فوری، TipPro را با دسترسی مدیر دوباره اجرا کنید.',
 			'pages.killSwitch.releaseFailed.ok' => 'باشه',
 			'pages.killSwitch.releaseFailed.retry' => 'تلاش دوباره',
+			'pages.manualConfigs.title' => 'کانفیگ‌ها',
+			'pages.manualConfigs.subtitle' => 'کانفیگ‌های دستی کنار اشتراکت؛ پینگ بگیر، خودت انتخاب کن و دستی وصل شو، بدون اتصال خودکار.',
+			'pages.manualConfigs.tabAll' => 'همه',
+			'pages.manualConfigs.tabSubscription' => 'اشتراک من',
+			'pages.manualConfigs.tabManual' => 'دستی',
+			'pages.manualConfigs.search' => 'جستجوی نام، پروتکل، هاست… (!کلمه یعنی حذف)',
+			'pages.manualConfigs.pingAll' => 'پینگ همه',
+			'pages.manualConfigs.tcpPingAll' => 'TCPing همه',
+			'pages.manualConfigs.addConfig' => 'افزودن کانفیگ',
+			'pages.manualConfigs.importClipboard' => 'وارد کردن از کلیپ‌بورد',
+			'pages.manualConfigs.importFile' => 'وارد کردن از فایل',
+			'pages.manualConfigs.scanQr' => 'اسکن QR از روی صفحه',
+			'pages.manualConfigs.removeDuplicates' => 'حذف تکراری‌ها',
+			'pages.manualConfigs.exportBackup' => 'خروجی بکاپ',
+			'pages.manualConfigs.importBackup' => 'وارد کردن بکاپ',
+			'pages.manualConfigs.manualOnly' => 'فقط دستی',
+			'pages.manualConfigs.manualOnlyHint' => 'بدون انتخاب خودکار و بدون اتصال هنگام شروع',
+			'pages.manualConfigs.connectManual' => 'اتصال دستی به انتخابی',
+			'pages.manualConfigs.noAutoConnect' => 'بدون اتصال خودکار',
+			'pages.manualConfigs.disconnect' => 'قطع اتصال',
+			'pages.manualConfigs.tableMode' => 'جدول',
+			'pages.manualConfigs.gridMode' => 'کارت‌ها',
+			'pages.manualConfigs.sortManual' => 'ترتیب دستی',
+			'pages.manualConfigs.sortPing' => 'مرتب‌سازی با پینگ',
+			'pages.manualConfigs.sortTcpPing' => 'مرتب‌سازی با TCPing',
+			'pages.manualConfigs.sortName' => 'مرتب‌سازی با نام',
+			'pages.manualConfigs.sortSpeed' => 'مرتب‌سازی با سرعت',
+			'pages.manualConfigs.sortProtocol' => 'مرتب‌سازی با پروتکل',
+			'pages.manualConfigs.colName' => 'نام',
+			'pages.manualConfigs.colProtocol' => 'پروتکل',
+			'pages.manualConfigs.colAddress' => 'آدرس',
+			'pages.manualConfigs.colPort' => 'پورت',
+			'pages.manualConfigs.colTransport' => 'ترنسپورت',
+			'pages.manualConfigs.colPing' => 'پینگ',
+			'pages.manualConfigs.colSpeed' => 'سرعت',
+			'pages.manualConfigs.colUsage' => 'مصرف',
+			'pages.manualConfigs.colGroup' => 'گروه',
+			'pages.manualConfigs.empty' => 'هنوز کانفیگ دستی نداری. از کلیپ‌بورد، فایل، QR یا فرم اضافه کن.',
+			'pages.manualConfigs.emptySubscription' => 'برای دیدن سرورهای اشتراک، اول به اشتراکت وصل شو.',
+			'pages.manualConfigs.added' => ({required Object count}) => '${count} کانفیگ اضافه شد',
+			'pages.manualConfigs.noneAdded' => 'کانفیگ تازه‌ای پیدا نشد',
+			'pages.manualConfigs.duplicatesRemoved' => ({required Object count}) => '${count} تکراری حذف شد',
+			'pages.manualConfigs.deleted' => 'حذف شد',
+			'pages.manualConfigs.selectedCount' => ({required Object count}) => '${count} انتخاب‌شده',
+			'pages.manualConfigs.deleteSelected' => 'حذف انتخابی‌ها',
+			'pages.manualConfigs.clearSelection' => 'لغو انتخاب',
+			'pages.manualConfigs.menuConnect' => 'اتصال دستی',
+			'pages.manualConfigs.menuPing' => 'پینگ این کانفیگ',
+			'pages.manualConfigs.menuTcpPing' => 'TCPing این کانفیگ',
+			'pages.manualConfigs.menuSpeed' => 'اندازه‌گیری سرعت',
+			'pages.manualConfigs.menuEdit' => 'ویرایش',
+			'pages.manualConfigs.menuQr' => 'QR و اشتراک‌گذاری',
+			'pages.manualConfigs.menuCopyLink' => 'کپی لینک',
+			'pages.manualConfigs.menuDelete' => 'حذف',
+			'pages.manualConfigs.menuMoveUp' => 'بردن بالا',
+			'pages.manualConfigs.menuMoveDown' => 'بردن پایین',
+			'pages.manualConfigs.copied' => 'لینک کپی شد',
+			'pages.manualConfigs.addTitle' => 'افزودن کانفیگ',
+			'pages.manualConfigs.editTitle' => 'ویرایش کانفیگ',
+			'pages.manualConfigs.close' => 'بستن',
+			'pages.manualConfigs.save' => 'ذخیره',
+			'pages.manualConfigs.cancel' => 'انصراف',
+			'pages.manualConfigs.formProtocol' => 'پروتکل',
+			'pages.manualConfigs.formName' => 'نام',
+			'pages.manualConfigs.formAddress' => 'آدرس',
+			'pages.manualConfigs.formPort' => 'پورت',
+			'pages.manualConfigs.formCredential' => 'UUID / رمز / کلید',
+			'pages.manualConfigs.formTransport' => 'ترنسپورت (tcp, ws, grpc…)',
+			'pages.manualConfigs.formSecurity' => 'امنیت (tls, reality…)',
+			'pages.manualConfigs.formExtra' => 'کوئری اضافه (path=/…&host=…)',
+			'pages.manualConfigs.formGroup' => 'گروه',
+			'pages.manualConfigs.formLink' => 'لینک کانفیگ',
+			'pages.manualConfigs.formLinkHint' => 'لینک vless:// یا vmess:// یا trojan:// یا ss:// بچسبون، یا فرم پایین رو پر کن.',
+			'pages.manualConfigs.policy' => 'گروه سیاستی',
+			'pages.manualConfigs.policyFastest' => 'سریع‌ترین',
+			'pages.manualConfigs.policyRoundRobin' => 'نوبتی',
+			'pages.manualConfigs.policyRandom' => 'تصادفی',
+			'pages.manualConfigs.policyMostStable' => 'پایدارترین',
+			'pages.manualConfigs.policyConnect' => 'اتصال با سیاست',
+			'pages.manualConfigs.subscriptionCard' => 'اشتراک',
+			'pages.manualConfigs.usageOf' => ({required Object used, required Object total}) => '${used} از ${total}',
+			'pages.manualConfigs.expires' => ({required Object date}) => 'انقضا ${date}',
+			'pages.manualConfigs.unlimited' => 'نامحدود',
+			'pages.manualConfigs.updateSubscription' => 'به‌روزرسانی',
+			'pages.manualConfigs.connected' => 'متصل',
+			'pages.manualConfigs.connecting' => 'در حال اتصال…',
+			'pages.manualConfigs.disconnected' => 'قطع',
+			'pages.manualConfigs.speedNeedsConnect' => 'سرعت روی کانفیگ متصل اندازه گرفته می‌شه؛ اول وصلش کن.',
+			'pages.manualConfigs.connectFailed' => ({required Object error}) => 'اتصال دستی نشد: ${error}',
+			'pages.manualConfigs.backupSaved' => 'بکاپ ذخیره شد',
+			'pages.manualConfigs.backupImported' => ({required Object count}) => '${count} کانفیگ وارد شد',
+			'pages.manualConfigs.rawJson' => 'کانفیگ JSON خام',
+			'pages.manualConfigs.rawJsonHint' => 'کانفیگ کامل sing-box رو بچسبون؛ به‌صورت پروفایل خودش وصل می‌شه.',
+			'pages.manualConfigs.pac' => 'حالت PAC',
+			'pages.manualConfigs.pacHint' => 'روی پورت پروکسی محلی فایل PAC می‌ده برای برنامه‌هایی که می‌خوانش.',
+			'pages.manualConfigs.coreNote' => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.',
+			'pages.manualConfigs.remarkFilter' => 'فیلتر ریمارک',
+			'pages.manualConfigs.groupAll' => 'همه گروه‌ها',
 			'components.stats.connection' => 'اتصال',
 			'components.stats.traffic' => 'ترافیک',
 			'components.stats.trafficLive' => 'ترافیک لحظه‌ای',
@@ -6351,11 +6557,13 @@ extension on TranslationsFa {
 			'components.subscriptionInfo.remainingUnlimited' => 'نامحدود',
 			'components.subscriptionInfo.noExpiry' => 'بدون تاریخ انقضا',
 			'components.subscriptionInfo.unknown' => 'جزئیات اشتراک نامشخص است',
-			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'مصرف‌شده ${used}',
+			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'مصرف‌شده $${used}',
+			_ => null,
+		} ?? switch (path) {
 			'components.subscriptionInfo.remainingTrafficAmount' => ({required Object remaining}) => 'باقی‌مانده ${remaining}',
-			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'کل ${total}',
+			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'کل $${total}',
 			'components.subscriptionInfo.unlimitedTrafficAmount' => 'کل نامحدود',
-			'components.subscriptionInfo.expiresOn' => ({required Object date}) => 'انقضا: ${date}',
+			'components.subscriptionInfo.expiresOn' => ({required Object date}) => 'انقضا: $${date}',
 			'components.subscriptionInfo.updatedJustNow' => 'همین حالا به‌روز شد',
 			'components.subscriptionInfo.updatedMinutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(n, other: '${n} دقیقه پیش به‌روز شد', ), 
 			'components.subscriptionInfo.updatedHoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(n, other: '${n} ساعت پیش به‌روز شد', ), 
@@ -6364,8 +6572,8 @@ extension on TranslationsFa {
 			'components.subscriptionInfo.updatedShort.minutes' => ({required Object n}) => '${n} دقیقه',
 			'components.subscriptionInfo.updatedShort.hours' => ({required Object n}) => '${n} ساعت',
 			'components.subscriptionInfo.updatedShort.days' => ({required Object n}) => '${n} روز',
-			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} از ${total} ترافیک مصرف شده',
-			'components.subscriptionInfo.detailedTrafficSemanticLabel' => ({required Object consumed, required Object total, required Object remaining}) => '${consumed} از ${total} ترافیک مصرف شده، ${remaining} باقی مانده است',
+			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} از $${total} ترافیک مصرف شده',
+			'components.subscriptionInfo.detailedTrafficSemanticLabel' => ({required Object consumed, required Object total, required Object remaining}) => '${consumed} از $${total} ترافیک مصرف شده، ${remaining} باقی مانده است',
 			'components.subscriptionInfo.unlimitedTrafficSemanticLabel' => ({required Object consumed}) => '${consumed} ترافیک مصرف شده، کل نامحدود است',
 			'components.subscriptionInfo.remainingTraffic' => 'ترافیک باقی‌مانده',
 			'components.subscriptionInfo.openWebPage' => 'باز کردن صفحه وب',
@@ -6454,8 +6662,6 @@ extension on TranslationsFa {
 			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.0' => 'مانند حالت VPN به اجازهٔ مدیر نیاز دارد.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.1' => 'دستگاه‌های دیگر باید این رایانه را درگاه خود قرار دهند.',
 			'dialogs.adminBgService.proxyNeedsAdmin.title' => 'مجوز ادمین توصیه می‌شود',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.adminBgService.proxyNeedsAdmin.msg' => 'بعضی تنظیمات این پروفایل با مجوز ادمین بهتر کار می‌کنند. می‌توانید با مجوز ادمین اجرا کنید، یا بدون آن ادامه دهید و این تنظیمات را برای این اتصال خاموش کنید.',
 			'dialogs.adminBgService.proxyNeedsAdmin.seeConfigs' => 'نمایش پیکربندی‌ها',
 			'dialogs.adminBgService.proxyNeedsAdmin.hideConfigs' => 'پنهان کردن پیکربندی‌ها',
@@ -6513,7 +6719,7 @@ extension on TranslationsFa {
 			'dialogs.serviceCheck.subtitle' => 'این سرویس‌ها از راه این پروکسی کار می‌کنند یا نه، و آن را در کدام کشور می‌دانند',
 			'dialogs.serviceCheck.checkAgain' => 'بررسی دوباره',
 			'dialogs.serviceCheck.request' => 'درخواست سرویس دیگر',
-			'dialogs.serviceCheck.failed' => ({required Object error}) => 'بررسی انجام نشد: ${error}',
+			'dialogs.serviceCheck.failed' => ({required Object error}) => 'بررسی انجام نشد: $${error}',
 			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => 'دیده‌شده با ${ip}',
 			'dialogs.serviceCheck.categories.ai' => 'هوش مصنوعی',
 			'dialogs.serviceCheck.categories.streaming' => 'پخش آنلاین',
@@ -6543,7 +6749,7 @@ extension on TranslationsFa {
 			'dialogs.serviceCheck.sheet.noRequests' => 'این بررسی درخواستی نفرستاد',
 			'dialogs.serviceCheck.sheet.noAnswer' => 'بی‌پاسخ',
 			'dialogs.serviceCheck.sheet.time' => ({required Object ms}) => '${ms} میلی‌ثانیه',
-			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'بی‌پاسخ: ${error}',
+			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'بی‌پاسخ: $${error}',
 			'dialogs.serviceCheck.sheet.redirects' => 'هدایت شد از مسیر',
 			'dialogs.serviceCheck.sheet.location' => 'هدایت می‌کند به',
 			'dialogs.serviceCheck.sheet.found' => 'نتیجه بر این اساس است',
@@ -6866,6 +7072,8 @@ extension on TranslationsFa {
 			'errors.download.denied.title' => 'سرویس‌دهنده VPN این لینک را رد کرد',
 			'errors.download.denied.why' => 'سرور سرویس‌دهنده VPN این اشتراک را نپذیرفت.',
 			'errors.download.denied.tips.0' => 'ممکن است اشتراک شما تمام شده، غیرفعال شده یا حجم آن به پایان رسیده باشد',
+			_ => null,
+		} ?? switch (path) {
 			'errors.download.denied.tips.1' => 'برای بررسی یا تمدید با سرویس‌دهنده VPN تماس بگیرید',
 			'errors.download.tooManyRequests.title' => 'تلاش‌های زیاد',
 			'errors.download.tooManyRequests.why' => 'سرور سرویس‌دهنده VPN درخواست‌های زیادی از شما دریافت کرده است.',

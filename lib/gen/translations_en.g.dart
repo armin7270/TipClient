@@ -282,6 +282,7 @@ class Translations$pages$en {
 	late final Translations$pages$leakTest$en leakTest = Translations$pages$leakTest$en.internal(_root);
 	late final Translations$pages$connections$en connections = Translations$pages$connections$en.internal(_root);
 	late final Translations$pages$killSwitch$en killSwitch = Translations$pages$killSwitch$en.internal(_root);
+	late final Translations$pages$manualConfigs$en manualConfigs = Translations$pages$manualConfigs$en.internal(_root);
 }
 
 // Path: components
@@ -1204,8 +1205,8 @@ class Translations$pages$filternet$en {
 	/// en: 'Save'
 	String get save => 'Save';
 
-	/// en: 'The analysis did not finish: ${error}'
-	String failed({required Object error}) => 'The analysis did not finish: ${error}';
+	/// en: 'The analysis did not finish: $${error}'
+	String failed({required Object error}) => 'The analysis did not finish: $${error}';
 
 	/// en: 'the core ended without a report'
 	String get noReport => 'the core ended without a report';
@@ -1237,11 +1238,11 @@ class Translations$pages$networkCheck$en {
 	/// en: 'Check again'
 	String get again => 'Check again';
 
-	/// en: 'The check did not run: ${error}'
-	String failed({required Object error}) => 'The check did not run: ${error}';
+	/// en: 'The check did not run: $${error}'
+	String failed({required Object error}) => 'The check did not run: $${error}';
 
-	/// en: '${ok} of ${total} answered'
-	String answered({required Object ok, required Object total}) => '${ok} of ${total} answered';
+	/// en: '${ok} of $${total} answered'
+	String answered({required Object ok, required Object total}) => '${ok} of $${total} answered';
 
 	/// en: '${ms} ms'
 	String time({required Object ms}) => '${ms} ms';
@@ -1469,6 +1470,309 @@ class Translations$pages$killSwitch$en {
 	late final Translations$pages$killSwitch$releaseFailed$en releaseFailed = Translations$pages$killSwitch$releaseFailed$en.internal(_root);
 }
 
+// Path: pages.manualConfigs
+class Translations$pages$manualConfigs$en {
+	Translations$pages$manualConfigs$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Configs'
+	String get title => 'Configs';
+
+	/// en: 'Manual configs beside your subscription — ping, pick and connect by hand, no auto-connect.'
+	String get subtitle => 'Manual configs beside your subscription — ping, pick and connect by hand, no auto-connect.';
+
+	/// en: 'All'
+	String get tabAll => 'All';
+
+	/// en: 'My subscription'
+	String get tabSubscription => 'My subscription';
+
+	/// en: 'Manual'
+	String get tabManual => 'Manual';
+
+	/// en: 'Search name, protocol, host… (!term excludes)'
+	String get search => 'Search name, protocol, host… (!term excludes)';
+
+	/// en: 'Ping all'
+	String get pingAll => 'Ping all';
+
+	/// en: 'TCPing all'
+	String get tcpPingAll => 'TCPing all';
+
+	/// en: 'Add config'
+	String get addConfig => 'Add config';
+
+	/// en: 'Import from clipboard'
+	String get importClipboard => 'Import from clipboard';
+
+	/// en: 'Import from file'
+	String get importFile => 'Import from file';
+
+	/// en: 'Scan QR from screen'
+	String get scanQr => 'Scan QR from screen';
+
+	/// en: 'Remove duplicates'
+	String get removeDuplicates => 'Remove duplicates';
+
+	/// en: 'Export backup'
+	String get exportBackup => 'Export backup';
+
+	/// en: 'Import backup'
+	String get importBackup => 'Import backup';
+
+	/// en: 'Manual only'
+	String get manualOnly => 'Manual only';
+
+	/// en: 'No auto selection, no connect on start'
+	String get manualOnlyHint => 'No auto selection, no connect on start';
+
+	/// en: 'Connect selected manually'
+	String get connectManual => 'Connect selected manually';
+
+	/// en: 'No auto-connect'
+	String get noAutoConnect => 'No auto-connect';
+
+	/// en: 'Disconnect'
+	String get disconnect => 'Disconnect';
+
+	/// en: 'Table'
+	String get tableMode => 'Table';
+
+	/// en: 'Cards'
+	String get gridMode => 'Cards';
+
+	/// en: 'Manual order'
+	String get sortManual => 'Manual order';
+
+	/// en: 'Sort by ping'
+	String get sortPing => 'Sort by ping';
+
+	/// en: 'Sort by TCPing'
+	String get sortTcpPing => 'Sort by TCPing';
+
+	/// en: 'Sort by name'
+	String get sortName => 'Sort by name';
+
+	/// en: 'Sort by speed'
+	String get sortSpeed => 'Sort by speed';
+
+	/// en: 'Sort by protocol'
+	String get sortProtocol => 'Sort by protocol';
+
+	/// en: 'Name'
+	String get colName => 'Name';
+
+	/// en: 'Protocol'
+	String get colProtocol => 'Protocol';
+
+	/// en: 'Address'
+	String get colAddress => 'Address';
+
+	/// en: 'Port'
+	String get colPort => 'Port';
+
+	/// en: 'Transport'
+	String get colTransport => 'Transport';
+
+	/// en: 'Ping'
+	String get colPing => 'Ping';
+
+	/// en: 'Speed'
+	String get colSpeed => 'Speed';
+
+	/// en: 'Usage'
+	String get colUsage => 'Usage';
+
+	/// en: 'Group'
+	String get colGroup => 'Group';
+
+	/// en: 'No manual configs yet. Add one from the clipboard, a file, a QR code or the form.'
+	String get empty => 'No manual configs yet. Add one from the clipboard, a file, a QR code or the form.';
+
+	/// en: 'Connect to your subscription to see its servers here.'
+	String get emptySubscription => 'Connect to your subscription to see its servers here.';
+
+	/// en: '${count} config(s) added'
+	String added({required Object count}) => '${count} config(s) added';
+
+	/// en: 'No new config found'
+	String get noneAdded => 'No new config found';
+
+	/// en: '${count} duplicate(s) removed'
+	String duplicatesRemoved({required Object count}) => '${count} duplicate(s) removed';
+
+	/// en: 'Deleted'
+	String get deleted => 'Deleted';
+
+	/// en: '${count} selected'
+	String selectedCount({required Object count}) => '${count} selected';
+
+	/// en: 'Delete selected'
+	String get deleteSelected => 'Delete selected';
+
+	/// en: 'Clear selection'
+	String get clearSelection => 'Clear selection';
+
+	/// en: 'Connect manually'
+	String get menuConnect => 'Connect manually';
+
+	/// en: 'Ping this config'
+	String get menuPing => 'Ping this config';
+
+	/// en: 'TCPing this config'
+	String get menuTcpPing => 'TCPing this config';
+
+	/// en: 'Measure speed'
+	String get menuSpeed => 'Measure speed';
+
+	/// en: 'Edit'
+	String get menuEdit => 'Edit';
+
+	/// en: 'QR and share'
+	String get menuQr => 'QR and share';
+
+	/// en: 'Copy link'
+	String get menuCopyLink => 'Copy link';
+
+	/// en: 'Delete'
+	String get menuDelete => 'Delete';
+
+	/// en: 'Move up'
+	String get menuMoveUp => 'Move up';
+
+	/// en: 'Move down'
+	String get menuMoveDown => 'Move down';
+
+	/// en: 'Link copied'
+	String get copied => 'Link copied';
+
+	/// en: 'Add config'
+	String get addTitle => 'Add config';
+
+	/// en: 'Edit config'
+	String get editTitle => 'Edit config';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Protocol'
+	String get formProtocol => 'Protocol';
+
+	/// en: 'Name'
+	String get formName => 'Name';
+
+	/// en: 'Address'
+	String get formAddress => 'Address';
+
+	/// en: 'Port'
+	String get formPort => 'Port';
+
+	/// en: 'UUID / password / key'
+	String get formCredential => 'UUID / password / key';
+
+	/// en: 'Transport (tcp, ws, grpc…)'
+	String get formTransport => 'Transport (tcp, ws, grpc…)';
+
+	/// en: 'Security (tls, reality…)'
+	String get formSecurity => 'Security (tls, reality…)';
+
+	/// en: 'Extra query (path=/…&host=…)'
+	String get formExtra => 'Extra query (path=/…&host=…)';
+
+	/// en: 'Group'
+	String get formGroup => 'Group';
+
+	/// en: 'Config link'
+	String get formLink => 'Config link';
+
+	/// en: 'Paste a vless://, vmess://, trojan://, ss:// … link, or fill the form below.'
+	String get formLinkHint => 'Paste a vless://, vmess://, trojan://, ss:// … link, or fill the form below.';
+
+	/// en: 'Policy group'
+	String get policy => 'Policy group';
+
+	/// en: 'Fastest'
+	String get policyFastest => 'Fastest';
+
+	/// en: 'Round-robin'
+	String get policyRoundRobin => 'Round-robin';
+
+	/// en: 'Random'
+	String get policyRandom => 'Random';
+
+	/// en: 'Most stable'
+	String get policyMostStable => 'Most stable';
+
+	/// en: 'Connect by policy'
+	String get policyConnect => 'Connect by policy';
+
+	/// en: 'Subscription'
+	String get subscriptionCard => 'Subscription';
+
+	/// en: '${used} of ${total}'
+	String usageOf({required Object used, required Object total}) => '${used} of ${total}';
+
+	/// en: 'Expires ${date}'
+	String expires({required Object date}) => 'Expires ${date}';
+
+	/// en: 'Unlimited'
+	String get unlimited => 'Unlimited';
+
+	/// en: 'Update'
+	String get updateSubscription => 'Update';
+
+	/// en: 'Connected'
+	String get connected => 'Connected';
+
+	/// en: 'Connecting…'
+	String get connecting => 'Connecting…';
+
+	/// en: 'Disconnected'
+	String get disconnected => 'Disconnected';
+
+	/// en: 'Speed is measured on the connected config; connect it first.'
+	String get speedNeedsConnect => 'Speed is measured on the connected config; connect it first.';
+
+	/// en: 'Manual connect failed: ${error}'
+	String connectFailed({required Object error}) => 'Manual connect failed: ${error}';
+
+	/// en: 'Backup saved'
+	String get backupSaved => 'Backup saved';
+
+	/// en: '${count} config(s) imported'
+	String backupImported({required Object count}) => '${count} config(s) imported';
+
+	/// en: 'Raw JSON config'
+	String get rawJson => 'Raw JSON config';
+
+	/// en: 'Paste a full sing-box JSON config; it connects as its own profile.'
+	String get rawJsonHint => 'Paste a full sing-box JSON config; it connects as its own profile.';
+
+	/// en: 'PAC mode'
+	String get pac => 'PAC mode';
+
+	/// en: 'Serves a PAC file on the local proxy port for apps that ask for one.'
+	String get pacHint => 'Serves a PAC file on the local proxy port for apps that ask for one.';
+
+	/// en: 'Core: TipCore (sing-box). Xray/mihomo switching is not bundled.'
+	String get coreNote => 'Core: TipCore (sing-box). Xray/mihomo switching is not bundled.';
+
+	/// en: 'Remark filter'
+	String get remarkFilter => 'Remark filter';
+
+	/// en: 'All groups'
+	String get groupAll => 'All groups';
+}
+
 // Path: components.stats
 class Translations$components$stats$en {
 	Translations$components$stats$en.internal(this._root);
@@ -1570,20 +1874,20 @@ class Translations$components$subscriptionInfo$en {
 	/// en: 'Subscription details unknown'
 	String get unknown => 'Subscription details unknown';
 
-	/// en: 'Used ${used}'
-	String usedTraffic({required Object used}) => 'Used ${used}';
+	/// en: 'Used $${used}'
+	String usedTraffic({required Object used}) => 'Used $${used}';
 
 	/// en: 'Remaining ${remaining}'
 	String remainingTrafficAmount({required Object remaining}) => 'Remaining ${remaining}';
 
-	/// en: 'Total ${total}'
-	String totalTrafficAmount({required Object total}) => 'Total ${total}';
+	/// en: 'Total $${total}'
+	String totalTrafficAmount({required Object total}) => 'Total $${total}';
 
 	/// en: 'Total unlimited'
 	String get unlimitedTrafficAmount => 'Total unlimited';
 
-	/// en: 'Expires ${date}'
-	String expiresOn({required Object date}) => 'Expires ${date}';
+	/// en: 'Expires $${date}'
+	String expiresOn({required Object date}) => 'Expires $${date}';
 
 	/// en: 'Updated just now'
 	String get updatedJustNow => 'Updated just now';
@@ -1608,11 +1912,11 @@ class Translations$components$subscriptionInfo$en {
 
 	late final Translations$components$subscriptionInfo$updatedShort$en updatedShort = Translations$components$subscriptionInfo$updatedShort$en.internal(_root);
 
-	/// en: '${consumed} of ${total} traffic consumed'
-	String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} of ${total} traffic consumed';
+	/// en: '${consumed} of $${total} traffic consumed'
+	String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} of $${total} traffic consumed';
 
-	/// en: '${consumed} of ${total} traffic consumed, ${remaining} remaining'
-	String detailedTrafficSemanticLabel({required Object consumed, required Object total, required Object remaining}) => '${consumed} of ${total} traffic consumed, ${remaining} remaining';
+	/// en: '${consumed} of $${total} traffic consumed, ${remaining} remaining'
+	String detailedTrafficSemanticLabel({required Object consumed, required Object total, required Object remaining}) => '${consumed} of $${total} traffic consumed, ${remaining} remaining';
 
 	/// en: '${consumed} traffic consumed, unlimited total'
 	String unlimitedTrafficSemanticLabel({required Object consumed}) => '${consumed} traffic consumed, unlimited total';
@@ -1955,8 +2259,8 @@ class Translations$dialogs$serviceCheck$en {
 	/// en: 'Request another service'
 	String get request => 'Request another service';
 
-	/// en: 'The check could not run: ${error}'
-	String failed({required Object error}) => 'The check could not run: ${error}';
+	/// en: 'The check could not run: $${error}'
+	String failed({required Object error}) => 'The check could not run: $${error}';
 
 	/// en: 'Seen as ${ip}'
 	String seenAs({required Object ip}) => 'Seen as ${ip}';
@@ -3410,11 +3714,11 @@ class Translations$pages$proxies$serverUpgrade$en {
 	/// en: 'This server needs an update'
 	String get title => 'This server needs an update';
 
-	/// en: 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.'
-	String realityClassicalKeyShare({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.';
+	/// en: 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.'
+	String realityClassicalKeyShare({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.';
 
-	/// en: 'This server relies on a compatibility mode ($id) that will be removed on ${date}.'
-	String unknown({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on ${date}.';
+	/// en: 'This server relies on a compatibility mode ($id) that will be removed on $${date}.'
+	String unknown({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on $${date}.';
 
 	/// en: 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don't, send this message to your provider.'
 	String get advice => 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don\'t, send this message to your provider.';
@@ -3825,14 +4129,14 @@ class Translations$pages$profiles$updateAll$en {
 	/// en: 'Getting ready…'
 	String get preparing => 'Getting ready…';
 
-	/// en: '${done} of ${total}'
-	String progress({required Object done, required Object total}) => '${done} of ${total}';
+	/// en: '${done} of $${total}'
+	String progress({required Object done, required Object total}) => '${done} of $${total}';
 
 	/// en: 'Continue in background'
 	String get background => 'Continue in background';
 
-	/// en: 'Updating ${done}/${total}'
-	String pill({required Object done, required Object total}) => 'Updating ${done}/${total}';
+	/// en: 'Updating ${done}/$${total}'
+	String pill({required Object done, required Object total}) => 'Updating ${done}/$${total}';
 
 	/// en: 'Update finished'
 	String get pillDone => 'Update finished';
@@ -4784,27 +5088,6 @@ class Translations$pages$settings$chain$en {
 	late final Translations$pages$settings$chain$quickLocation$en quickLocation = Translations$pages$settings$chain$quickLocation$en.internal(_root);
 }
 
-// Path: pages.settings.chain.quickLocation
-class Translations$pages$settings$chain$quickLocation$en {
-	Translations$pages$settings$chain$quickLocation$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Japan location'
-	String get japanTitle => 'Japan location';
-
-	/// en: 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.'
-	String get japanSubtitle => 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.';
-
-	/// en: 'Active'
-	String get japanActive => 'Active';
-
-	/// en: 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.'
-	String get hongKongNote => 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.';
-}
-
 // Path: pages.filternet.stages
 class Translations$pages$filternet$stages$en {
 	Translations$pages$filternet$stages$en.internal(this._root);
@@ -4889,8 +5172,8 @@ class Translations$pages$leakTest$hero$en {
 	/// en: 'Checking your connection…'
 	String get running => 'Checking your connection…';
 
-	/// en: '${done} of ${total} checks done'
-	String progress({required Object done, required Object total}) => '${done} of ${total} checks done';
+	/// en: '${done} of $${total} checks done'
+	String progress({required Object done, required Object total}) => '${done} of $${total} checks done';
 
 	/// en: 'No leaks found'
 	String get safe => 'No leaks found';
@@ -5414,11 +5697,11 @@ class Translations$pages$leakTest$services$en {
 	/// en: 'Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.'
 	String get about => 'Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.';
 
-	/// en: '${done} of ${total} answered'
-	String running({required Object done, required Object total}) => '${done} of ${total} answered';
+	/// en: '${done} of $${total} answered'
+	String running({required Object done, required Object total}) => '${done} of $${total} answered';
 
-	/// en: '${available} of ${total} work'
-	String summary({required Object available, required Object total}) => '${available} of ${total} work';
+	/// en: '${available} of $${total} work'
+	String summary({required Object available, required Object total}) => '${available} of $${total} work';
 }
 
 // Path: pages.leakTest.more
@@ -6035,8 +6318,8 @@ class Translations$dialogs$serviceCheck$sheet$en {
 	/// en: '${ms} ms'
 	String time({required Object ms}) => '${ms} ms';
 
-	/// en: 'No answer: ${error}'
-	String error({required Object error}) => 'No answer: ${error}';
+	/// en: 'No answer: $${error}'
+	String error({required Object error}) => 'No answer: $${error}';
 
 	/// en: 'Redirected through'
 	String get redirects => 'Redirected through';
@@ -7110,8 +7393,8 @@ class Translations$pages$profiles$msg$delete$en {
 		other: '${count} profiles deleted',
 	);
 
-	/// en: '${deleted} of ${total} profiles deleted'
-	String bulkPartial({required Object deleted, required Object total}) => '${deleted} of ${total} profiles deleted';
+	/// en: '${deleted} of $${total} profiles deleted'
+	String bulkPartial({required Object deleted, required Object total}) => '${deleted} of $${total} profiles deleted';
 }
 
 // Path: pages.profiles.removeInactive.reason
@@ -7125,8 +7408,8 @@ class Translations$pages$profiles$removeInactive$reason$en {
 	/// en: 'Expired'
 	String get expired => 'Expired';
 
-	/// en: 'Expired on ${date}'
-	String expiredOn({required Object date}) => 'Expired on ${date}';
+	/// en: 'Expired on $${date}'
+	String expiredOn({required Object date}) => 'Expired on $${date}';
 
 	/// en: 'No traffic left'
 	String get noTraffic => 'No traffic left';
@@ -7134,8 +7417,8 @@ class Translations$pages$profiles$removeInactive$reason$en {
 	/// en: 'Updates keep failing'
 	String get updateFailing => 'Updates keep failing';
 
-	/// en: 'Updates failing since ${date}'
-	String updateFailingSince({required Object date}) => 'Updates failing since ${date}';
+	/// en: 'Updates failing since $${date}'
+	String updateFailingSince({required Object date}) => 'Updates failing since $${date}';
 }
 
 // Path: pages.profiles.updateAll.stat
@@ -7170,8 +7453,8 @@ class Translations$pages$profiles$updateAll$stale$en {
 	/// en: 'These subscriptions have not updated for more than 3 days. Delete them?'
 	String get hint => 'These subscriptions have not updated for more than 3 days. Delete them?';
 
-	/// en: 'Failing since ${date}'
-	String since({required Object date}) => 'Failing since ${date}';
+	/// en: 'Failing since $${date}'
+	String since({required Object date}) => 'Failing since $${date}';
 
 	/// en: '(one) {Delete $count} (other) {Delete $count}'
 	String delete({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
@@ -7762,6 +8045,27 @@ class Translations$pages$settings$chain$profile$en {
 
 	/// en: 'Conduit pairing ID'
 	String get conduitPairingId => 'Conduit pairing ID';
+}
+
+// Path: pages.settings.chain.quickLocation
+class Translations$pages$settings$chain$quickLocation$en {
+	Translations$pages$settings$chain$quickLocation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Japan location'
+	String get japanTitle => 'Japan location';
+
+	/// en: 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.'
+	String get japanSubtitle => 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.';
+
+	/// en: 'Active'
+	String get japanActive => 'Active';
+
+	/// en: 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.'
+	String get hongKongNote => 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.';
 }
 
 // Path: pages.networkCheck.checks.http
@@ -9563,8 +9867,8 @@ extension on Translations {
 			'pages.proxies.insecure.advice' => 'Sites with HTTPS stay protected, but everything else, including DNS and the sites you visit, can be seen. Prefer a proxy with TLS, REALITY or its own encryption, or ask your provider for a secure config.',
 			'pages.proxies.serverUpgrade.badge' => 'Server needs an update',
 			'pages.proxies.serverUpgrade.title' => 'This server needs an update',
-			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.',
-			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on ${date}.',
+			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.',
+			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on $${date}.',
 			'pages.proxies.serverUpgrade.advice' => 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don\'t, send this message to your provider.',
 			'pages.proxies.serverUpgrade.profile' => 'A server of this profile needs an update',
 			'pages.proxies.filter.title' => 'Filter proxies',
@@ -9786,25 +10090,25 @@ extension on Translations {
 			'pages.profiles.msg.update.bulkPartial' => ({required Object success, required Object failed, required Object names}) => '${success} updated\n${failed} failed: ${names}',
 			'pages.profiles.msg.delete.success' => 'Profile deleted',
 			'pages.profiles.msg.delete.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} profile deleted', other: '${count} profiles deleted', ), 
-			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} of ${total} profiles deleted',
+			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} of $${total} profiles deleted',
 			'pages.profiles.removeInactive.action' => 'Remove inactive subscriptions',
 			'pages.profiles.removeInactive.title' => 'Remove inactive subscriptions',
 			'pages.profiles.removeInactive.hint' => 'These subscriptions no longer work. The checked ones will be deleted; uncheck any you want to keep.',
 			'pages.profiles.removeInactive.none' => 'No inactive subscriptions',
 			'pages.profiles.removeInactive.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Delete ${count}', other: 'Delete ${count}', ), 
 			'pages.profiles.removeInactive.reason.expired' => 'Expired',
-			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'Expired on ${date}',
+			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'Expired on $${date}',
 			'pages.profiles.removeInactive.reason.noTraffic' => 'No traffic left',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'Updates keep failing',
-			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Updates failing since ${date}',
+			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Updates failing since $${date}',
 			'pages.profiles.updateAll.title' => 'Updating subscriptions',
 			'pages.profiles.updateAll.doneTitle' => 'Update finished',
 			'pages.profiles.updateAll.preparing' => 'Getting ready…',
-			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} of ${total}',
+			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} of $${total}',
 			_ => null,
 		} ?? switch (path) {
 			'pages.profiles.updateAll.background' => 'Continue in background',
-			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Updating ${done}/${total}',
+			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Updating ${done}/$${total}',
 			'pages.profiles.updateAll.pillDone' => 'Update finished',
 			'pages.profiles.updateAll.waiting' => 'Waiting',
 			'pages.profiles.updateAll.updating' => 'Updating…',
@@ -9817,7 +10121,7 @@ extension on Translations {
 			'pages.profiles.updateAll.none' => 'There are no subscriptions to update',
 			'pages.profiles.updateAll.stale.title' => 'Failing for over 3 days',
 			'pages.profiles.updateAll.stale.hint' => 'These subscriptions have not updated for more than 3 days. Delete them?',
-			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since ${date}',
+			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since $${date}',
 			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Delete ${count}', other: 'Delete ${count}', ), 
 			'pages.subscription.title' => 'Subscription',
 			'pages.subscription.active' => 'Active subscription',
@@ -10412,10 +10716,6 @@ extension on Translations {
 			'pages.settings.chain.quick.unblocker.notForPublic' => 'Not suited to public proxies',
 			'pages.settings.chain.quick.unblocker.slower' => 'The proxy gets a bit slower',
 			'pages.settings.chain.title' => 'Chain',
-			'pages.settings.chain.quickLocation.japanTitle' => 'Japan location',
-			'pages.settings.chain.quickLocation.japanSubtitle' => 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.',
-			'pages.settings.chain.quickLocation.japanActive' => 'Active',
-			'pages.settings.chain.quickLocation.hongKongNote' => 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.',
 			'pages.settings.chain.subtitle' => 'Extra security & unblocker',
 			'pages.settings.chain.needProfile' => 'Add a profile first to use Chain',
 			'pages.settings.chain.finalIp' => 'Final IP',
@@ -10525,6 +10825,10 @@ extension on Translations {
 			'pages.settings.chain.psiphon.keepServerMsg' => 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.',
 			'pages.settings.chain.profile.selectProfile' => 'Select profile',
 			'pages.settings.chain.profile.conduitPairingId' => 'Conduit pairing ID',
+			'pages.settings.chain.quickLocation.japanTitle' => 'Japan location',
+			'pages.settings.chain.quickLocation.japanSubtitle' => 'One tap: extra-security chain with a Japanese exit (Psiphon). The exit is Japanese only when Psiphon itself connects on this device.',
+			'pages.settings.chain.quickLocation.japanActive' => 'Active',
+			'pages.settings.chain.quickLocation.hongKongNote' => 'Hong Kong is not offered here: the Psiphon network has no Hong Kong exit, so a Hong Kong button would not be a real Hong Kong location. A Hong Kong server in your subscription is the real way.',
 			'pages.filternet.title' => 'Analyse filternet',
 			'pages.filternet.entrySubtitle' => 'A full report on your internet and its filtering, to keep or file a complaint',
 			'pages.filternet.intro' => 'Tests your internet from this device, without the VPN, and writes a report you can open in a browser, keep as a PDF or send with a complaint. It takes a minute or two and downloads some test files for the speed test.',
@@ -10544,7 +10848,7 @@ extension on Translations {
 			'pages.filternet.done' => 'The report is ready.',
 			'pages.filternet.open' => 'Open the report',
 			'pages.filternet.save' => 'Save',
-			'pages.filternet.failed' => ({required Object error}) => 'The analysis did not finish: ${error}',
+			'pages.filternet.failed' => ({required Object error}) => 'The analysis did not finish: $${error}',
 			'pages.filternet.noReport' => 'the core ended without a report',
 			'pages.networkCheck.title' => 'Network check',
 			'pages.networkCheck.entry' => 'Check the network',
@@ -10552,8 +10856,8 @@ extension on Translations {
 			'pages.networkCheck.disconnectFirst' => 'Disconnect first: while the VPN is on, the checks go through it and say nothing about your network.',
 			'pages.networkCheck.start' => 'Check',
 			'pages.networkCheck.again' => 'Check again',
-			'pages.networkCheck.failed' => ({required Object error}) => 'The check did not run: ${error}',
-			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} of ${total} answered',
+			'pages.networkCheck.failed' => ({required Object error}) => 'The check did not run: $${error}',
+			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} of $${total} answered',
 			'pages.networkCheck.time' => ({required Object ms}) => '${ms} ms',
 			'pages.networkCheck.checks.http.title' => 'Plain HTTP',
 			'pages.networkCheck.checks.http.about' => 'A request to a connectivity check server. A login page or a filter may answer instead.',
@@ -10589,7 +10893,7 @@ extension on Translations {
 			'pages.leakTest.entry' => 'Check for leaks',
 			'pages.leakTest.again' => 'Test again',
 			'pages.leakTest.hero.running' => 'Checking your connection…',
-			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} of ${total} checks done',
+			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} of $${total} checks done',
 			'pages.leakTest.hero.safe' => 'No leaks found',
 			'pages.leakTest.hero.safeMsg' => 'Sites see your proxy, not you.',
 			'pages.leakTest.hero.unsure' => 'Check one thing',
@@ -10725,8 +11029,8 @@ extension on Translations {
 			'pages.leakTest.torrent.noAnswer' => 'ipleak.net didn’t answer. Trying again…',
 			'pages.leakTest.services.title' => 'Services',
 			'pages.leakTest.services.about' => 'Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.',
-			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} of ${total} answered',
-			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} of ${total} work',
+			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} of $${total} answered',
+			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} of $${total} work',
 			'pages.leakTest.more.title' => 'What else sites see',
 			'pages.leakTest.more.verdict' => 'Up to your browser and device',
 			'pages.leakTest.more.about' => 'Besides your address, a browser tells sites your time zone and languages, and can ask for your location. A proxy changes none of these.',
@@ -10827,14 +11131,112 @@ extension on Translations {
 			'pages.killSwitch.releaseFailed.msg' => 'TipPro\'s VPN service didn\'t answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.',
 			'pages.killSwitch.releaseFailed.ok' => 'OK',
 			'pages.killSwitch.releaseFailed.retry' => 'Try again',
+			'pages.manualConfigs.title' => 'Configs',
+			'pages.manualConfigs.subtitle' => 'Manual configs beside your subscription — ping, pick and connect by hand, no auto-connect.',
+			_ => null,
+		} ?? switch (path) {
+			'pages.manualConfigs.tabAll' => 'All',
+			'pages.manualConfigs.tabSubscription' => 'My subscription',
+			'pages.manualConfigs.tabManual' => 'Manual',
+			'pages.manualConfigs.search' => 'Search name, protocol, host… (!term excludes)',
+			'pages.manualConfigs.pingAll' => 'Ping all',
+			'pages.manualConfigs.tcpPingAll' => 'TCPing all',
+			'pages.manualConfigs.addConfig' => 'Add config',
+			'pages.manualConfigs.importClipboard' => 'Import from clipboard',
+			'pages.manualConfigs.importFile' => 'Import from file',
+			'pages.manualConfigs.scanQr' => 'Scan QR from screen',
+			'pages.manualConfigs.removeDuplicates' => 'Remove duplicates',
+			'pages.manualConfigs.exportBackup' => 'Export backup',
+			'pages.manualConfigs.importBackup' => 'Import backup',
+			'pages.manualConfigs.manualOnly' => 'Manual only',
+			'pages.manualConfigs.manualOnlyHint' => 'No auto selection, no connect on start',
+			'pages.manualConfigs.connectManual' => 'Connect selected manually',
+			'pages.manualConfigs.noAutoConnect' => 'No auto-connect',
+			'pages.manualConfigs.disconnect' => 'Disconnect',
+			'pages.manualConfigs.tableMode' => 'Table',
+			'pages.manualConfigs.gridMode' => 'Cards',
+			'pages.manualConfigs.sortManual' => 'Manual order',
+			'pages.manualConfigs.sortPing' => 'Sort by ping',
+			'pages.manualConfigs.sortTcpPing' => 'Sort by TCPing',
+			'pages.manualConfigs.sortName' => 'Sort by name',
+			'pages.manualConfigs.sortSpeed' => 'Sort by speed',
+			'pages.manualConfigs.sortProtocol' => 'Sort by protocol',
+			'pages.manualConfigs.colName' => 'Name',
+			'pages.manualConfigs.colProtocol' => 'Protocol',
+			'pages.manualConfigs.colAddress' => 'Address',
+			'pages.manualConfigs.colPort' => 'Port',
+			'pages.manualConfigs.colTransport' => 'Transport',
+			'pages.manualConfigs.colPing' => 'Ping',
+			'pages.manualConfigs.colSpeed' => 'Speed',
+			'pages.manualConfigs.colUsage' => 'Usage',
+			'pages.manualConfigs.colGroup' => 'Group',
+			'pages.manualConfigs.empty' => 'No manual configs yet. Add one from the clipboard, a file, a QR code or the form.',
+			'pages.manualConfigs.emptySubscription' => 'Connect to your subscription to see its servers here.',
+			'pages.manualConfigs.added' => ({required Object count}) => '${count} config(s) added',
+			'pages.manualConfigs.noneAdded' => 'No new config found',
+			'pages.manualConfigs.duplicatesRemoved' => ({required Object count}) => '${count} duplicate(s) removed',
+			'pages.manualConfigs.deleted' => 'Deleted',
+			'pages.manualConfigs.selectedCount' => ({required Object count}) => '${count} selected',
+			'pages.manualConfigs.deleteSelected' => 'Delete selected',
+			'pages.manualConfigs.clearSelection' => 'Clear selection',
+			'pages.manualConfigs.menuConnect' => 'Connect manually',
+			'pages.manualConfigs.menuPing' => 'Ping this config',
+			'pages.manualConfigs.menuTcpPing' => 'TCPing this config',
+			'pages.manualConfigs.menuSpeed' => 'Measure speed',
+			'pages.manualConfigs.menuEdit' => 'Edit',
+			'pages.manualConfigs.menuQr' => 'QR and share',
+			'pages.manualConfigs.menuCopyLink' => 'Copy link',
+			'pages.manualConfigs.menuDelete' => 'Delete',
+			'pages.manualConfigs.menuMoveUp' => 'Move up',
+			'pages.manualConfigs.menuMoveDown' => 'Move down',
+			'pages.manualConfigs.copied' => 'Link copied',
+			'pages.manualConfigs.addTitle' => 'Add config',
+			'pages.manualConfigs.editTitle' => 'Edit config',
+			'pages.manualConfigs.close' => 'Close',
+			'pages.manualConfigs.save' => 'Save',
+			'pages.manualConfigs.cancel' => 'Cancel',
+			'pages.manualConfigs.formProtocol' => 'Protocol',
+			'pages.manualConfigs.formName' => 'Name',
+			'pages.manualConfigs.formAddress' => 'Address',
+			'pages.manualConfigs.formPort' => 'Port',
+			'pages.manualConfigs.formCredential' => 'UUID / password / key',
+			'pages.manualConfigs.formTransport' => 'Transport (tcp, ws, grpc…)',
+			'pages.manualConfigs.formSecurity' => 'Security (tls, reality…)',
+			'pages.manualConfigs.formExtra' => 'Extra query (path=/…&host=…)',
+			'pages.manualConfigs.formGroup' => 'Group',
+			'pages.manualConfigs.formLink' => 'Config link',
+			'pages.manualConfigs.formLinkHint' => 'Paste a vless://, vmess://, trojan://, ss:// … link, or fill the form below.',
+			'pages.manualConfigs.policy' => 'Policy group',
+			'pages.manualConfigs.policyFastest' => 'Fastest',
+			'pages.manualConfigs.policyRoundRobin' => 'Round-robin',
+			'pages.manualConfigs.policyRandom' => 'Random',
+			'pages.manualConfigs.policyMostStable' => 'Most stable',
+			'pages.manualConfigs.policyConnect' => 'Connect by policy',
+			'pages.manualConfigs.subscriptionCard' => 'Subscription',
+			'pages.manualConfigs.usageOf' => ({required Object used, required Object total}) => '${used} of ${total}',
+			'pages.manualConfigs.expires' => ({required Object date}) => 'Expires ${date}',
+			'pages.manualConfigs.unlimited' => 'Unlimited',
+			'pages.manualConfigs.updateSubscription' => 'Update',
+			'pages.manualConfigs.connected' => 'Connected',
+			'pages.manualConfigs.connecting' => 'Connecting…',
+			'pages.manualConfigs.disconnected' => 'Disconnected',
+			'pages.manualConfigs.speedNeedsConnect' => 'Speed is measured on the connected config; connect it first.',
+			'pages.manualConfigs.connectFailed' => ({required Object error}) => 'Manual connect failed: ${error}',
+			'pages.manualConfigs.backupSaved' => 'Backup saved',
+			'pages.manualConfigs.backupImported' => ({required Object count}) => '${count} config(s) imported',
+			'pages.manualConfigs.rawJson' => 'Raw JSON config',
+			'pages.manualConfigs.rawJsonHint' => 'Paste a full sing-box JSON config; it connects as its own profile.',
+			'pages.manualConfigs.pac' => 'PAC mode',
+			'pages.manualConfigs.pacHint' => 'Serves a PAC file on the local proxy port for apps that ask for one.',
+			'pages.manualConfigs.coreNote' => 'Core: TipCore (sing-box). Xray/mihomo switching is not bundled.',
+			'pages.manualConfigs.remarkFilter' => 'Remark filter',
+			'pages.manualConfigs.groupAll' => 'All groups',
 			'components.stats.connection' => 'Connection',
 			'components.stats.traffic' => 'Traffic',
 			'components.stats.trafficLive' => 'Live traffic',
 			'components.stats.trafficTotal' => 'Total traffic',
 			'components.stats.uplink' => 'Uplink',
 			'components.stats.downlink' => 'Downlink',
-			_ => null,
-		} ?? switch (path) {
 			'components.stats.speed' => 'Speed',
 			'components.stats.totalTransferred' => 'Total transferred',
 			'components.subscriptionInfo.upload' => 'Upload',
@@ -10852,11 +11254,11 @@ extension on Translations {
 			'components.subscriptionInfo.remainingUnlimited' => 'Unlimited',
 			'components.subscriptionInfo.noExpiry' => 'No expiry date',
 			'components.subscriptionInfo.unknown' => 'Subscription details unknown',
-			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'Used ${used}',
+			'components.subscriptionInfo.usedTraffic' => ({required Object used}) => 'Used $${used}',
 			'components.subscriptionInfo.remainingTrafficAmount' => ({required Object remaining}) => 'Remaining ${remaining}',
-			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'Total ${total}',
+			'components.subscriptionInfo.totalTrafficAmount' => ({required Object total}) => 'Total $${total}',
 			'components.subscriptionInfo.unlimitedTrafficAmount' => 'Total unlimited',
-			'components.subscriptionInfo.expiresOn' => ({required Object date}) => 'Expires ${date}',
+			'components.subscriptionInfo.expiresOn' => ({required Object date}) => 'Expires $${date}',
 			'components.subscriptionInfo.updatedJustNow' => 'Updated just now',
 			'components.subscriptionInfo.updatedMinutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Updated ${n} minute ago', other: 'Updated ${n} minutes ago', ), 
 			'components.subscriptionInfo.updatedHoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Updated ${n} hour ago', other: 'Updated ${n} hours ago', ), 
@@ -10865,8 +11267,8 @@ extension on Translations {
 			'components.subscriptionInfo.updatedShort.minutes' => ({required Object n}) => '${n}m',
 			'components.subscriptionInfo.updatedShort.hours' => ({required Object n}) => '${n}h',
 			'components.subscriptionInfo.updatedShort.days' => ({required Object n}) => '${n}d',
-			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} of ${total} traffic consumed',
-			'components.subscriptionInfo.detailedTrafficSemanticLabel' => ({required Object consumed, required Object total, required Object remaining}) => '${consumed} of ${total} traffic consumed, ${remaining} remaining',
+			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} of $${total} traffic consumed',
+			'components.subscriptionInfo.detailedTrafficSemanticLabel' => ({required Object consumed, required Object total, required Object remaining}) => '${consumed} of $${total} traffic consumed, ${remaining} remaining',
 			'components.subscriptionInfo.unlimitedTrafficSemanticLabel' => ({required Object consumed}) => '${consumed} traffic consumed, unlimited total',
 			'components.subscriptionInfo.remainingTraffic' => 'Remaining traffic',
 			'components.subscriptionInfo.openWebPage' => 'Open web page',
@@ -11012,7 +11414,7 @@ extension on Translations {
 			'dialogs.serviceCheck.subtitle' => 'Whether these services work through this proxy, and where they place it',
 			'dialogs.serviceCheck.checkAgain' => 'Check again',
 			'dialogs.serviceCheck.request' => 'Request another service',
-			'dialogs.serviceCheck.failed' => ({required Object error}) => 'The check could not run: ${error}',
+			'dialogs.serviceCheck.failed' => ({required Object error}) => 'The check could not run: $${error}',
 			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => 'Seen as ${ip}',
 			'dialogs.serviceCheck.categories.ai' => 'AI',
 			'dialogs.serviceCheck.categories.streaming' => 'Streaming',
@@ -11042,7 +11444,7 @@ extension on Translations {
 			'dialogs.serviceCheck.sheet.noRequests' => 'The check made no request',
 			'dialogs.serviceCheck.sheet.noAnswer' => 'No answer',
 			'dialogs.serviceCheck.sheet.time' => ({required Object ms}) => '${ms} ms',
-			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'No answer: ${error}',
+			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'No answer: $${error}',
 			'dialogs.serviceCheck.sheet.redirects' => 'Redirected through',
 			'dialogs.serviceCheck.sheet.location' => 'Redirects to',
 			'dialogs.serviceCheck.sheet.found' => 'What the verdict rests on',
@@ -11245,6 +11647,8 @@ extension on Translations {
 			'dialogs.localProxy.copyLink' => 'Copy link',
 			'dialogs.localProxy.telegramLink' => 'Telegram link',
 			'dialogs.localProxy.fullLink' => 'Full link',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.localProxy.portRange' => 'Use a port from 1024 to 65535',
 			'dialogs.localProxy.passwordTooShort' => 'At least 4 characters',
 			'dialogs.localProxy.edit' => 'Edit',
@@ -11347,8 +11751,6 @@ extension on Translations {
 			'errors.download.side.network' => 'Your connection',
 			'errors.download.side.unknown' => 'Unknown cause',
 			'errors.download.path.title' => 'Where it stopped',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.path.device' => 'Your device',
 			'errors.download.path.internet' => 'Internet',
 			'errors.download.path.provider' => 'VPN provider',

@@ -338,8 +338,8 @@
       "serverUpgrade": {
         "badge": "Server needs an update",
         "title": "This server needs an update",
-        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on ${date}: after that, the server stops working with TipPro unless it is updated.",
-        "unknown": "This server relies on a compatibility mode ($id) that will be removed on ${date}.",
+        "realityClassicalKeyShare": "This REALITY server did not answer the handshake of current TipPro versions, so TipPro connects to it with an older, smaller handshake. That fallback is temporary and will be removed on $${date}: after that, the server stops working with TipPro unless it is updated.",
+        "unknown": "This server relies on a compatibility mode ($id) that will be removed on $${date}.",
         "advice": "If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don't, send this message to your provider.",
         "profile": "A server of this profile needs an update"
       },
@@ -636,7 +636,7 @@
             "one": "$count profile deleted",
             "other": "$count profiles deleted"
           },
-          "bulkPartial": "${deleted} of ${total} profiles deleted"
+          "bulkPartial": "${deleted} of $${total} profiles deleted"
         }
       },
       "removeInactive": {
@@ -650,19 +650,19 @@
         },
         "reason": {
           "expired": "Expired",
-          "expiredOn": "Expired on ${date}",
+          "expiredOn": "Expired on $${date}",
           "noTraffic": "No traffic left",
           "updateFailing": "Updates keep failing",
-          "updateFailingSince": "Updates failing since ${date}"
+          "updateFailingSince": "Updates failing since $${date}"
         }
       },
       "updateAll": {
         "title": "Updating subscriptions",
         "doneTitle": "Update finished",
         "preparing": "Getting ready…",
-        "progress": "${done} of ${total}",
+        "progress": "${done} of $${total}",
         "background": "Continue in background",
-        "pill": "Updating ${done}/${total}",
+        "pill": "Updating ${done}/$${total}",
         "pillDone": "Update finished",
         "waiting": "Waiting",
         "updating": "Updating…",
@@ -681,7 +681,7 @@
         "stale": {
           "title": "Failing for over 3 days",
           "hint": "These subscriptions have not updated for more than 3 days. Delete them?",
-          "since": "Failing since ${date}",
+          "since": "Failing since $${date}",
           "delete(plural, param=count)": {
             "one": "Delete $count",
             "other": "Delete $count"
@@ -1614,7 +1614,7 @@
       "done": "The report is ready.",
       "open": "Open the report",
       "save": "Save",
-      "failed": "The analysis did not finish: ${error}",
+      "failed": "The analysis did not finish: $${error}",
       "noReport": "the core ended without a report"
     },
     "networkCheck": {
@@ -1624,8 +1624,8 @@
       "disconnectFirst": "Disconnect first: while the VPN is on, the checks go through it and say nothing about your network.",
       "start": "Check",
       "again": "Check again",
-      "failed": "The check did not run: ${error}",
-      "answered": "${ok} of ${total} answered",
+      "failed": "The check did not run: $${error}",
+      "answered": "${ok} of $${total} answered",
       "time": "${ms} ms",
       "checks": {
         "http": {
@@ -1696,7 +1696,7 @@
       "again": "Test again",
       "hero": {
         "running": "Checking your connection…",
-        "progress": "${done} of ${total} checks done",
+        "progress": "${done} of $${total} checks done",
         "safe": "No leaks found",
         "safeMsg": "Sites see your proxy, not you.",
         "unsure": "Check one thing",
@@ -1858,8 +1858,8 @@
       "services": {
         "title": "Services",
         "about": "Asks each service through the proxy in use, as a browser would, whether it works there and in which country it places you. Tap a service to see how it was checked.",
-        "running": "${done} of ${total} answered",
-        "summary": "${available} of ${total} work"
+        "running": "${done} of $${total} answered",
+        "summary": "${available} of $${total} work"
       },
       "more": {
         "title": "What else sites see",
@@ -1977,6 +1977,106 @@
         "ok": "OK",
         "retry": "Try again"
       }
+    },
+    "manualConfigs": {
+      "title": "Configs",
+      "subtitle": "Manual configs beside your subscription — ping, pick and connect by hand, no auto-connect.",
+      "tabAll": "All",
+      "tabSubscription": "My subscription",
+      "tabManual": "Manual",
+      "search": "Search name, protocol, host… (!term excludes)",
+      "pingAll": "Ping all",
+      "tcpPingAll": "TCPing all",
+      "addConfig": "Add config",
+      "importClipboard": "Import from clipboard",
+      "importFile": "Import from file",
+      "scanQr": "Scan QR from screen",
+      "removeDuplicates": "Remove duplicates",
+      "exportBackup": "Export backup",
+      "importBackup": "Import backup",
+      "manualOnly": "Manual only",
+      "manualOnlyHint": "No auto selection, no connect on start",
+      "connectManual": "Connect selected manually",
+      "noAutoConnect": "No auto-connect",
+      "disconnect": "Disconnect",
+      "tableMode": "Table",
+      "gridMode": "Cards",
+      "sortManual": "Manual order",
+      "sortPing": "Sort by ping",
+      "sortTcpPing": "Sort by TCPing",
+      "sortName": "Sort by name",
+      "sortSpeed": "Sort by speed",
+      "sortProtocol": "Sort by protocol",
+      "colName": "Name",
+      "colProtocol": "Protocol",
+      "colAddress": "Address",
+      "colPort": "Port",
+      "colTransport": "Transport",
+      "colPing": "Ping",
+      "colSpeed": "Speed",
+      "colUsage": "Usage",
+      "colGroup": "Group",
+      "empty": "No manual configs yet. Add one from the clipboard, a file, a QR code or the form.",
+      "emptySubscription": "Connect to your subscription to see its servers here.",
+      "added": "${count} config(s) added",
+      "noneAdded": "No new config found",
+      "duplicatesRemoved": "${count} duplicate(s) removed",
+      "deleted": "Deleted",
+      "selectedCount": "${count} selected",
+      "deleteSelected": "Delete selected",
+      "clearSelection": "Clear selection",
+      "menuConnect": "Connect manually",
+      "menuPing": "Ping this config",
+      "menuTcpPing": "TCPing this config",
+      "menuSpeed": "Measure speed",
+      "menuEdit": "Edit",
+      "menuQr": "QR and share",
+      "menuCopyLink": "Copy link",
+      "menuDelete": "Delete",
+      "menuMoveUp": "Move up",
+      "menuMoveDown": "Move down",
+      "copied": "Link copied",
+      "addTitle": "Add config",
+      "editTitle": "Edit config",
+      "close": "Close",
+      "save": "Save",
+      "cancel": "Cancel",
+      "formProtocol": "Protocol",
+      "formName": "Name",
+      "formAddress": "Address",
+      "formPort": "Port",
+      "formCredential": "UUID / password / key",
+      "formTransport": "Transport (tcp, ws, grpc…)",
+      "formSecurity": "Security (tls, reality…)",
+      "formExtra": "Extra query (path=/…&host=…)",
+      "formGroup": "Group",
+      "formLink": "Config link",
+      "formLinkHint": "Paste a vless://, vmess://, trojan://, ss:// … link, or fill the form below.",
+      "policy": "Policy group",
+      "policyFastest": "Fastest",
+      "policyRoundRobin": "Round-robin",
+      "policyRandom": "Random",
+      "policyMostStable": "Most stable",
+      "policyConnect": "Connect by policy",
+      "subscriptionCard": "Subscription",
+      "usageOf": "${used} of ${total}",
+      "expires": "Expires ${date}",
+      "unlimited": "Unlimited",
+      "updateSubscription": "Update",
+      "connected": "Connected",
+      "connecting": "Connecting…",
+      "disconnected": "Disconnected",
+      "speedNeedsConnect": "Speed is measured on the connected config; connect it first.",
+      "connectFailed": "Manual connect failed: ${error}",
+      "backupSaved": "Backup saved",
+      "backupImported": "${count} config(s) imported",
+      "rawJson": "Raw JSON config",
+      "rawJsonHint": "Paste a full sing-box JSON config; it connects as its own profile.",
+      "pac": "PAC mode",
+      "pacHint": "Serves a PAC file on the local proxy port for apps that ask for one.",
+      "coreNote": "Core: TipCore (sing-box). Xray/mihomo switching is not bundled.",
+      "remarkFilter": "Remark filter",
+      "groupAll": "All groups"
     }
   },
   "components": {
@@ -2021,11 +2121,11 @@
       "remainingUnlimited": "Unlimited",
       "noExpiry": "No expiry date",
       "unknown": "Subscription details unknown",
-      "usedTraffic": "Used ${used}",
+      "usedTraffic": "Used $${used}",
       "remainingTrafficAmount": "Remaining ${remaining}",
-      "totalTrafficAmount": "Total ${total}",
+      "totalTrafficAmount": "Total $${total}",
       "unlimitedTrafficAmount": "Total unlimited",
-      "expiresOn": "Expires ${date}",
+      "expiresOn": "Expires $${date}",
       "updatedJustNow": "Updated just now",
       "updatedMinutesAgo(plural, param=n)": {
         "one": "Updated $n minute ago",
@@ -2045,8 +2145,8 @@
         "hours": "${n}h",
         "days": "${n}d"
       },
-      "remainingTrafficSemanticLabel": "${consumed} of ${total} traffic consumed",
-      "detailedTrafficSemanticLabel": "${consumed} of ${total} traffic consumed, ${remaining} remaining",
+      "remainingTrafficSemanticLabel": "${consumed} of $${total} traffic consumed",
+      "detailedTrafficSemanticLabel": "${consumed} of $${total} traffic consumed, ${remaining} remaining",
       "unlimitedTrafficSemanticLabel": "${consumed} traffic consumed, unlimited total",
       "remainingTraffic": "Remaining traffic",
       "openWebPage": "Open web page",
@@ -2266,7 +2366,7 @@
       "subtitle": "Whether these services work through this proxy, and where they place it",
       "checkAgain": "Check again",
       "request": "Request another service",
-      "failed": "The check could not run: ${error}",
+      "failed": "The check could not run: $${error}",
       "seenAs": "Seen as ${ip}",
       "categories": {
         "ai": "AI",
@@ -2305,7 +2405,7 @@
         "noRequests": "The check made no request",
         "noAnswer": "No answer",
         "time": "${ms} ms",
-        "error": "No answer: ${error}",
+        "error": "No answer: $${error}",
         "redirects": "Redirected through",
         "location": "Redirects to",
         "found": "What the verdict rests on",
@@ -2389,7 +2489,7 @@
       "title": "TipPro crashed last time",
       "msg": "Send a report so we can fix it. The logs come along.",
       "sendTipPro": "Send to TipPro",
-      "sendTipProMsg": "The app uploads the report itself, encrypted so only TipPro support can open it.",
+      "sendTipProMsg": "The app uploads the report itself",
       "sent": "Report sent. Thank you!",
       "sendFailed": "Could not send the report. Try email or Telegram instead.",
       "subject": "TipPro crash report",
@@ -2448,9 +2548,7 @@
         "ended": "Detailed logging ended. Send it from Report a problem."
       },
       "encrypted": "Report encrypted for TipPro support",
-      "encryptingLogs": "Encrypting logs",
-      "sendTipPro": "Send to TipPro",
-      "sendTipProMsg": "The app uploads the report itself"
+      "encryptingLogs": "Encrypting logs"
     },
     "keepTop": {
       "title": "A big subscription",

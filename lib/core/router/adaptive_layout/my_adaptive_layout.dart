@@ -165,7 +165,9 @@ class MyAdaptiveLayout extends HookConsumerWidget {
   Widget _premiumSidebar(BuildContext context, Translations t) {
     final path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
     final branch = getNameOfBranch(isMobileBreakpoint, showProfilesAction, navigationShell.currentIndex);
-    final selectedId = path.startsWith('/home/proxies')
+    final selectedId = path.startsWith('/home/manual-configs')
+        ? 'configs'
+        : path.startsWith('/home/proxies')
         ? 'servers'
         : branch == 'logs'
         ? 'settings'
@@ -175,6 +177,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
       destinations: [
         PremiumSidebarDestination(id: 'home', icon: Icons.home_rounded, label: t.pages.home.title),
         PremiumSidebarDestination(id: 'servers', icon: Icons.dns_rounded, label: t.pages.home.desktop.servers),
+        PremiumSidebarDestination(id: 'configs', icon: Icons.tune_rounded, label: t.pages.manualConfigs.title),
         if (showProfilesAction)
           PremiumSidebarDestination(
             id: 'profiles',
@@ -187,6 +190,10 @@ class MyAdaptiveLayout extends HookConsumerWidget {
       onSelected: (id) {
         if (id == 'servers') {
           context.goNamed('proxies');
+          return;
+        }
+        if (id == 'configs') {
+          context.goNamed('manualConfigs');
           return;
         }
         if (id == 'home') {

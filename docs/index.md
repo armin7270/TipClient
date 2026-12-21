@@ -13,6 +13,8 @@ and name; when a page and the code disagree, the code is right and the page need
   running core; how to add a setting.
 - [Proxies and stats](proxies-and-stats.md): the server list, selection, ping and speed tests,
   traffic stats.
+- [Manual configs](manual-configs.md): the Windows v2rayN-style manual config list beside the
+  subscription, ping, policy groups and manual connect.
 - [Connections and route test](connections.md): the live connection list, closing a connection,
   program names, and where a site would go without opening it.
 - [Logs and diagnostics](logs-and-diagnostics.md): app and core logs, crash reports, the
