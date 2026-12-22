@@ -387,13 +387,13 @@ class AppTheme {
     final scheme = base.colorScheme;
     final dark = base.brightness == Brightness.dark;
     final cardShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(26),
+      borderRadius: BorderRadius.circular(premiumWindowsEnabled() ? 16 : 26),
       side: BorderSide(
         color: dark ? Colors.white.withValues(alpha: .11) : const Color(0xFF0E1A2B).withValues(alpha: .09),
       ),
     );
     return base.copyWith(
-      scaffoldBackgroundColor: dark ? base.scaffoldBackgroundColor : const Color(0xFFF4F7FB),
+      scaffoldBackgroundColor: dark ? base.scaffoldBackgroundColor : const Color(0xFFF6F8FB),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: scheme.onSurface,

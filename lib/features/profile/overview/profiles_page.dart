@@ -51,7 +51,7 @@ class ProfilesPage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.pages.profiles.title),
+        title: Text(premiumWindowsEnabled() ? t.pages.home.desktop.navSubscriptions : t.pages.profiles.title),
         actions: [
           IconButton(
             onPressed: () => startProfilesUpdate(ref),
@@ -89,25 +89,29 @@ class ProfilesPage extends HookConsumerWidget {
     );
   }
 
-  Widget _profilesList(BuildContext context, WidgetRef ref, Translations t, AsyncValue<List<ProfileEntity>> asyncProfiles) {
+  Widget _profilesList(
+    BuildContext context,
+    WidgetRef ref,
+    Translations t,
+    AsyncValue<List<ProfileEntity>> asyncProfiles,
+  ) {
     return asyncProfiles.when(
-        data: (data) => ReorderableListView.builder(
-          padding: const EdgeInsets.all(12).copyWith(bottom: 84),
-          buildDefaultDragHandles: false,
-          // onReorderItem reports newIndex already adjusted for the dragged item's removal
-          onReorderItem: (oldIndex, newIndex) =>
-              ref.read(profilesNotifierProvider.notifier).reorder(oldIndex, newIndex),
-          itemBuilder: (context, index) => Padding(
-            // the gap a separated list would put between items, kept on the item itself
-            key: ValueKey(data[index].id),
-            padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
-            child: ProfileTile(profile: data[index], dragIndex: index),
-          ),
-          itemCount: data.length,
+      data: (data) => ReorderableListView.builder(
+        padding: const EdgeInsets.all(12).copyWith(bottom: 84),
+        buildDefaultDragHandles: false,
+        // onReorderItem reports newIndex already adjusted for the dragged item's removal
+        onReorderItem: (oldIndex, newIndex) => ref.read(profilesNotifierProvider.notifier).reorder(oldIndex, newIndex),
+        itemBuilder: (context, index) => Padding(
+          // the gap a separated list would put between items, kept on the item itself
+          key: ValueKey(data[index].id),
+          padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
+          child: ProfileTile(profile: data[index], dragIndex: index),
         ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stackTrace) => Text(t.presentShortError(error)),
-      );
+        itemCount: data.length,
+      ),
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stackTrace) => Text(t.presentShortError(error)),
+    );
   }
 }
 
@@ -165,7 +169,10 @@ class _DesktopProfileHeader extends HookConsumerWidget {
                       else
                         const PremiumBrandMark(size: 96),
                       const Gap(16),
-                      Text(t.pages.home.desktop.qrTitle, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                      Text(
+                        t.pages.home.desktop.qrTitle,
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                      ),
                       const Gap(4),
                       Text(
                         t.pages.home.desktop.qrHint,
@@ -231,9 +238,7 @@ class _DesktopProfileHeader extends HookConsumerWidget {
                               if (!subInfo.hasNoExpiry)
                                 Text(
                                   '${subInfo.remaining.inDays} ${t.pages.home.desktop.daysLeft}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
+                                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                                 ),
                             ],
                           ),
@@ -261,8 +266,7 @@ class _DesktopProfileHeader extends HookConsumerWidget {
                           const Gap(12),
                           Expanded(
                             child: OutlinedButton.icon(
-                              onPressed: () =>
-                                  context.goNamed('profileDetails', pathParameters: {'id': profile.id}),
+                              onPressed: () => context.goNamed('profileDetails', pathParameters: {'id': profile.id}),
                               icon: const Icon(Icons.tune_rounded),
                               label: Text(t.pages.subscription.details),
                             ),

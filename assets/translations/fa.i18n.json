@@ -115,7 +115,7 @@
       "quickSettingsEditDone": "تمام",
       "desktop": {
         "dashboard": "داشبورد اتصال",
-        "dashboardSubtitle": "وضعیت اتصال، سرور و ترافیک در یک نگاه",
+        "dashboardSubtitle": "مدیریت تونل امن و وضعیت لحظه‌ای شبکه",
         "selectedServer": "سرور انتخاب‌شده",
         "changeServer": "تغییر سرور",
         "fastestServers": "سریع‌ترین سرورها",
@@ -141,6 +141,19 @@
         "protocol": "پروتکل",
         "location": "لوکیشن",
         "serverName": "نام سرور",
+        "tunnelMode": "حالت تونل",
+        "exitLocation": "موقعیت خروجی فعال",
+        "exitIp": "آی‌پی خروجی",
+        "latency": "تأخیر (پینگ)",
+        "liveThroughput": "سرعت لحظه‌ای",
+        "session": "مدت اتصال:",
+        "secureConnected": "متصل به شبکه امن",
+        "optimal": "عالی",
+        "stateOff": "قطع",
+        "stateConnecting": "در حال اتصال",
+        "stateConnected": "متصل",
+        "navDashboard": "داشبورد",
+        "navSubscriptions": "اشتراک‌ها",
         "connectionsSubtitle": "چی از VPN رد میشه"
       },
       "tapProfileToSwitch": "برای جابه‌جایی پروفایل، روی پروفایل بزنید"

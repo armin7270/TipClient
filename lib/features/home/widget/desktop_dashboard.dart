@@ -5,7 +5,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
+import 'package:hiddify/core/localization/locale_preferences.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/theme/app_theme_mode.dart';
+import 'package:hiddify/core/theme/theme_preferences.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/premium_desktop.dart';
@@ -15,7 +18,6 @@ import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
-import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_notifier.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
 import 'package:hiddify/features/proxy/overview/proxies_overview_notifier.dart';
@@ -37,12 +39,10 @@ class DesktopDashboard extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final theme = Theme.of(context);
     final profile = ref.watch(activeProfileProvider).value;
-    final remote = profile is RemoteProfileEntity ? profile : null;
-    final updating = remote == null ? false : ref.watch(updateProfileNotifierProvider(remote.id)).isLoading;
 
     return PremiumBackground(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(28, 24, 28, 32),
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,22 +63,9 @@ class DesktopDashboard extends HookConsumerWidget {
                   ],
                 ),
               ),
-              OutlinedButton.icon(
-                onPressed: () async =>
-                    await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest('select'),
-                icon: const Icon(Icons.bolt_rounded, size: 18),
-                label: Text(t.pages.proxies.testDelay),
-              ),
-              const Gap(12),
-              FilledButton.icon(
-                onPressed: remote == null || updating
-                    ? null
-                    : () => ref.read(updateProfileNotifierProvider(remote.id).notifier).updateProfile(remote),
-                icon: updating
-                    ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.download_rounded, size: 18),
-                label: Text(t.pages.subscription.refresh),
-              ),
+              const _StatePills(),
+              const Gap(10),
+              const _HeaderActions(),
             ],
           ),
           const Gap(22),
@@ -109,17 +96,14 @@ class DesktopDashboard extends HookConsumerWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const Expanded(flex: 7, child: Column(children: [_SelectedServerCard(), Gap(16), _PingSpeedRow()])),
+                const Gap(16),
                 const Expanded(flex: 5, child: _ConnectPanel()),
-                const Gap(20),
-                const Expanded(
-                  flex: 7,
-                  child: Column(
-                    children: [_SelectedServerCard(), Gap(20), _TrafficCard(), Gap(20), DesktopQuickTiles()],
-                  ),
-                ),
               ],
             ),
-            const Gap(20),
+            const Gap(16),
+            const DesktopQuickTiles(),
+            const Gap(16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -163,49 +147,326 @@ class _ConnectPanel extends HookConsumerWidget {
     final _ = tick.value;
 
     return PremiumGlassCard(
-      padding: const EdgeInsets.fromLTRB(20, 30, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
       child: Column(
         children: [
-          const ConnectionButton(),
-          const Gap(6),
-          const PremiumDottedWave(),
-          const Gap(10),
-          Text(
-            connected
-                ? t.connection.connected
-                : connecting
-                ? t.connection.connecting
-                : t.pages.home.desktop.disconnected,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w900,
-              color: connected
-                  ? PremiumBrand.green
-                  : connecting
-                  ? PremiumBrand.amber
-                  : PremiumBrand.accent,
-            ),
-          ),
-          const Gap(4),
-          Text(
-            t.pages.home.desktop.tapDisc,
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-          ),
-          const Gap(14),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 7),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(999),
-              color: theme.colorScheme.onSurface.withValues(alpha: .06),
-              border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: .6)),
+              color: PremiumBrand.accent.withValues(alpha: .10),
+              border: Border.all(color: PremiumBrand.accent.withValues(alpha: .25)),
             ),
-            child: Text(
-              timerText,
-              textDirection: TextDirection.ltr,
-              style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: connected
+                        ? PremiumBrand.green
+                        : connecting
+                        ? PremiumBrand.amber
+                        : PremiumBrand.red,
+                  ),
+                ),
+                const Gap(8),
+                Text(
+                  connected
+                      ? t.pages.home.desktop.secureConnected
+                      : connecting
+                      ? t.connection.connecting
+                      : t.pages.home.desktop.disconnected,
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                ),
+              ],
             ),
+          ),
+          const Gap(18),
+          const ConnectionButton(),
+          const Gap(14),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                t.pages.home.desktop.session,
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+              const Gap(8),
+              Text(
+                timerText,
+                textDirection: TextDirection.ltr,
+                style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2),
+              ),
+            ],
           ),
         ],
       ),
+    );
+  }
+}
+
+class _StatePills extends HookConsumerWidget {
+  const _StatePills();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final theme = Theme.of(context);
+    final status = ref.watch(connectionNotifierProvider).value;
+    final index = status is Connected
+        ? 2
+        : (status is Connecting || status is Waiting || status is HotReloading)
+        ? 1
+        : 0;
+    final labels = [
+      t.pages.home.desktop.stateOff,
+      t.pages.home.desktop.stateConnecting,
+      t.pages.home.desktop.stateConnected,
+    ];
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        color: PremiumBrand.accent.withValues(alpha: .08),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(999),
+                color: i == index ? theme.colorScheme.surface : Colors.transparent,
+                boxShadow: i == index ? premiumShadows(context) : null,
+              ),
+              child: Text(
+                labels[i],
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: i == index ? FontWeight.w800 : FontWeight.w600,
+                  color: i == index ? theme.colorScheme.onSurface : theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeaderActions extends HookConsumerWidget {
+  const _HeaderActions();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final locale = ref.watch(localePreferencesProvider);
+    Widget pill({required Widget child, required VoidCallback onTap}) => Material(
+      color: theme.colorScheme.surface,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: theme.colorScheme.outlineVariant),
+          ),
+          child: child,
+        ),
+      ),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        pill(
+          onTap: () => ref
+              .read(localePreferencesProvider.notifier)
+              .changeLocale(locale == AppLocale.fa ? AppLocale.en : AppLocale.fa),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                locale == AppLocale.fa ? 'EN' : 'FA',
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+              ),
+              const Gap(6),
+              const Icon(Icons.language_rounded, size: 16, color: PremiumBrand.accent),
+            ],
+          ),
+        ),
+        const Gap(8),
+        pill(
+          onTap: () => ref
+              .read(themePreferencesProvider.notifier)
+              .changeThemeMode(dark ? AppThemeMode.light : AppThemeMode.dark),
+          child: Icon(dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, size: 18),
+        ),
+      ],
+    );
+  }
+}
+
+class _PingSpeedRow extends HookConsumerWidget {
+  const _PingSpeedRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final theme = Theme.of(context);
+    final card = ref.watch(activeProxyCardProvider);
+    final group = ref.watch(proxiesOverviewNotifierProvider).value;
+    final server = card?.server ?? group?.items.where((item) => item.tag == group.selected).firstOrNull;
+    final delay = server?.urlTestDelay ?? 0;
+    final (downSpeed, upSpeed) = ref.watch(
+      statsNotifierProvider.select((stats) {
+        final s = stats.value;
+        return s == null ? (0, 0) : (s.downlink.toInt(), s.uplink.toInt());
+      }),
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: PremiumGlassCard(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        t.pages.home.desktop.latency,
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                    ),
+                    if (delay > 0)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          color: PremiumBrand.green.withValues(alpha: .12),
+                          border: Border.all(color: PremiumBrand.green.withValues(alpha: .4)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: const BoxDecoration(shape: BoxShape.circle, color: PremiumBrand.green),
+                            ),
+                            const Gap(6),
+                            Text(
+                              t.pages.home.desktop.optimal,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: PremiumBrand.green,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+                const Gap(10),
+                Row(
+                  textDirection: TextDirection.ltr,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      delay > 0 ? '$delay' : '—',
+                      style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w900),
+                    ),
+                    const Gap(4),
+                    Text('ms', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  ],
+                ),
+                const Gap(12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: delay > 0 ? (1 - (delay / 500).clamp(0.0, 1.0)).clamp(.08, 1.0) : 0,
+                    minHeight: 8,
+                    backgroundColor: PremiumBrand.accent.withValues(alpha: .12),
+                    color: PremiumBrand.green,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const Gap(16),
+        Expanded(
+          child: PremiumGlassCard(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  t.pages.home.desktop.liveThroughput,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const Gap(14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(t.components.stats.downlink, style: theme.textTheme.bodySmall),
+                              const Gap(4),
+                              const Icon(Icons.arrow_downward_rounded, size: 14, color: PremiumBrand.accent),
+                            ],
+                          ),
+                          const Gap(4),
+                          Text(
+                            downSpeed.speed(),
+                            textDirection: TextDirection.ltr,
+                            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(t.components.stats.uplink, style: theme.textTheme.bodySmall),
+                              const Gap(4),
+                              const Icon(Icons.arrow_upward_rounded, size: 14, color: PremiumBrand.orange),
+                            ],
+                          ),
+                          const Gap(4),
+                          Text(
+                            upSpeed.speed(),
+                            textDirection: TextDirection.ltr,
+                            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -233,7 +494,7 @@ class _SelectedServerCard extends HookConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PremiumSectionTitle(
-            title: t.pages.home.desktop.selectedServer,
+            title: t.pages.home.desktop.exitLocation,
             trailing: TextButton(
               onPressed: () => context.goNamed('proxies'),
               child: Text(t.pages.home.desktop.changeServer),
@@ -266,7 +527,11 @@ class _SelectedServerCard extends HookConsumerWidget {
                         runSpacing: 6,
                         children: [
                           PremiumProtocolBadge(type: server.typeWithoutStatus),
-                          if (server.ipinfo.ip.isNotEmpty)
+                          if (server.ipinfo.ip.isNotEmpty) ...[
+                            Text(
+                              t.pages.home.desktop.exitIp,
+                              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            ),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                               decoration: BoxDecoration(
@@ -284,6 +549,7 @@ class _SelectedServerCard extends HookConsumerWidget {
                                 ),
                               ),
                             ),
+                          ],
                         ],
                       ),
                     ],
@@ -293,82 +559,6 @@ class _SelectedServerCard extends HookConsumerWidget {
                 PremiumPingPill(delay: server.urlTestDelay),
               ],
             ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TrafficCard extends HookConsumerWidget {
-  const _TrafficCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final t = ref.watch(translationsProvider).requireValue;
-    final theme = Theme.of(context);
-    final (downTotal, upTotal, downSpeed, upSpeed) = ref.watch(
-      statsNotifierProvider.select((stats) {
-        final s = stats.value;
-        return s == null
-            ? (0, 0, 0, 0)
-            : (s.downlinkTotal.toInt(), s.uplinkTotal.toInt(), s.downlink.toInt(), s.uplink.toInt());
-      }),
-    );
-
-    Widget stat(IconData icon, Color color, String label, int total, int speed) {
-      return Expanded(
-        child: Row(
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [color.withValues(alpha: .85), color],
-                ),
-                boxShadow: premiumShadows(context),
-              ),
-              child: SizedBox.square(dimension: 42, child: Icon(icon, color: Colors.white, size: 20)),
-            ),
-            const Gap(12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    total.size(),
-                    textDirection: TextDirection.ltr,
-                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
-                  ),
-                  Text(
-                    '$label · ${speed.speed()}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return PremiumGlassCard(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PremiumSectionTitle(title: t.pages.home.desktop.sessionTraffic),
-          const Gap(16),
-          Row(
-            children: [
-              stat(Icons.arrow_downward_rounded, PremiumBrand.accent, t.components.stats.downlink, downTotal, downSpeed),
-              const Gap(18),
-              stat(Icons.arrow_upward_rounded, const Color(0xFF8D7CFF), t.components.stats.uplink, upTotal, upSpeed),
-            ],
-          ),
         ],
       ),
     );
@@ -388,7 +578,40 @@ class DesktopQuickTiles extends HookConsumerWidget {
     final version = ref.watch(appInfoProvider).requireValue.presentVersion;
     final abr = t.pages.settings.routing.appBasedRouting;
 
+    final chainOn =
+        ref.watch(ConfigOptions.chainStatus).isExtraSecurity() || ref.watch(ConfigOptions.chainStatus).isUnblocker();
     final tiles = <(IconData, Color, String, String, VoidCallback)>[
+      (
+        Icons.link_rounded,
+        PremiumBrand.accent,
+        t.pages.settings.chain.title,
+        chainOn ? t.pages.settings.chain.subtitle : t.pages.killSwitch.off,
+        () => context.goNamed('chainOptions'),
+      ),
+      (
+        Icons.shield_outlined,
+        PremiumBrand.accent,
+        t.pages.leakTest.title,
+        t.pages.leakTest.entry,
+        () => context.goNamed('leakTest'),
+      ),
+      (
+        Icons.monitor_heart_outlined,
+        PremiumBrand.accent,
+        t.pages.connections.title,
+        t.pages.home.desktop.connectionsSubtitle,
+        () => context.goNamed('connections'),
+      ),
+      (
+        Icons.grid_view_rounded,
+        PremiumBrand.accent,
+        abr.directTitle,
+        directCount > 0 ? abr.directSubtitleOn(n: directCount) : abr.directSubtitleOff,
+        () => context.goNamed('windowsDirectApps'),
+      ),
+    ];
+
+    final toolTiles = <(IconData, Color, String, String, VoidCallback)>[
       (
         Icons.shield_rounded,
         const Color(0xFFFF6B35),
@@ -419,40 +642,6 @@ class DesktopQuickTiles extends HookConsumerWidget {
       ),
     ];
 
-    // Second row: the tools that used to be reachable only from the narrow
-    // home or not at all in the premium desktop — Chain (WARP / Psiphon),
-    // the leak test, live connections, and Windows direct apps.
-    final toolTiles = <(IconData, Color, String, String, VoidCallback)>[
-      (
-        Icons.webhook_rounded,
-        const Color(0xFF0EA5E9),
-        t.pages.settings.chain.title,
-        t.pages.settings.chain.subtitle,
-        () => context.goNamed('chainOptions'),
-      ),
-      (
-        Icons.water_drop_outlined,
-        const Color(0xFF06B6D4),
-        t.pages.leakTest.title,
-        t.pages.leakTest.entry,
-        () => context.goNamed('leakTest'),
-      ),
-      (
-        Icons.swap_vert_rounded,
-        const Color(0xFFF59E0B),
-        t.pages.connections.title,
-        t.pages.home.desktop.connectionsSubtitle,
-        () => context.goNamed('connections'),
-      ),
-      (
-        Icons.alt_route_rounded,
-        const Color(0xFF16A34A),
-        abr.directTitle,
-        directCount > 0 ? abr.directSubtitleOn(n: directCount) : abr.directSubtitleOff,
-        () => context.goNamed('windowsDirectApps'),
-      ),
-    ];
-
     Widget row(List<(IconData, Color, String, String, VoidCallback)> rowTiles) => Row(
       children: [
         for (var i = 0; i < rowTiles.length; i++) ...[
@@ -477,37 +666,28 @@ class _QuickTile extends StatelessWidget {
     final (icon, color, label, subtitle, onTap) = tile;
     return PremiumHoverLift(
       child: PremiumGlassCard(
-        radius: 22,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+        radius: 16,
+        padding: const EdgeInsets.all(18),
         onTap: onTap,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [color.withValues(alpha: .85), color],
-                ),
-                boxShadow: premiumShadows(context),
-              ),
-              child: SizedBox.square(dimension: 44, child: Icon(icon, color: Colors.white, size: 22)),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: .10)),
+              child: SizedBox.square(dimension: 44, child: Icon(icon, color: color, size: 22)),
             ),
-            const Gap(10),
+            const Gap(14),
             Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
+              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
             ),
-            const Gap(2),
+            const Gap(4),
             Text(
               subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ],
@@ -536,7 +716,10 @@ class _FastestServersCard extends HookConsumerWidget {
         children: [
           PremiumSectionTitle(
             title: t.pages.home.desktop.fastestServers,
-            trailing: TextButton(onPressed: () => context.goNamed('proxies'), child: Text(t.pages.home.desktop.allServers)),
+            trailing: TextButton(
+              onPressed: () => context.goNamed('proxies'),
+              child: Text(t.pages.home.desktop.allServers),
+            ),
           ),
           const Gap(14),
           if (fastest.isEmpty)
@@ -655,8 +838,7 @@ class _FastestRow extends HookConsumerWidget {
               ),
             ),
           ),
-          if (selected)
-            const PositionedDirectional(top: -9, start: 14, child: PremiumCheckMedallion()),
+          if (selected) const PositionedDirectional(top: -9, start: 14, child: PremiumCheckMedallion()),
         ],
       ),
     );
@@ -731,4 +913,3 @@ class _SubscriptionUsageCard extends HookConsumerWidget {
     );
   }
 }
-

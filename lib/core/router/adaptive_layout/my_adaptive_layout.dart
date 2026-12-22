@@ -175,39 +175,52 @@ class MyAdaptiveLayout extends HookConsumerWidget {
   Widget _premiumSidebar(BuildContext context, Translations t) {
     final path = GoRouter.of(context).routerDelegate.currentConfiguration.uri.path;
     final branch = getNameOfBranch(isMobileBreakpoint, showProfilesAction, navigationShell.currentIndex);
-    final selectedId = path.startsWith('/home/manual-configs')
+    final selectedId = path.startsWith('/home/manual-configs') || path.startsWith('/configs')
         ? 'configs'
-        : path.startsWith('/home/proxies')
-        ? 'servers'
+        : path.contains('chain-options')
+        ? 'chain'
+        : path.startsWith('/home/proxies') || path.startsWith('/proxies')
+        ? 'home'
         : branch == 'logs'
         ? 'settings'
+        : branch == 'profiles'
+        ? 'subscriptions'
         : branch;
     return PremiumDesktopSidebar(
       selectedId: selectedId,
       destinations: [
-        PremiumSidebarDestination(id: 'home', icon: Icons.home_rounded, label: t.pages.home.title),
-        PremiumSidebarDestination(id: 'servers', icon: Icons.dns_rounded, label: t.pages.home.desktop.servers),
-        PremiumSidebarDestination(id: 'configs', icon: Icons.tune_rounded, label: t.pages.manualConfigs.title),
-        if (showProfilesAction)
-          PremiumSidebarDestination(
-            id: 'profiles',
-            icon: Icons.person_rounded,
-            label: t.pages.home.desktop.profileSubscription,
-          ),
+        PremiumSidebarDestination(id: 'home', icon: Icons.grid_view_rounded, label: t.pages.home.desktop.navDashboard),
+        PremiumSidebarDestination(id: 'configs', icon: Icons.menu_rounded, label: t.pages.manualConfigs.title),
+        PremiumSidebarDestination(
+          id: 'subscriptions',
+          icon: Icons.credit_card_rounded,
+          label: t.pages.home.desktop.navSubscriptions,
+        ),
+        PremiumSidebarDestination(id: 'chain', icon: Icons.link_rounded, label: t.pages.settings.chain.title),
         PremiumSidebarDestination(id: 'settings', icon: Icons.settings_rounded, label: t.pages.settings.title),
-        PremiumSidebarDestination(id: 'about', icon: Icons.info_rounded, label: t.pages.about.title),
+        PremiumSidebarDestination(id: 'about', icon: Icons.info_outline_rounded, label: t.pages.about.title),
       ],
       onSelected: (id) {
-        if (id == 'servers') {
-          context.goNamed('proxies');
-          return;
-        }
         if (id == 'configs') {
           context.goNamed('manualConfigs');
           return;
         }
+        if (id == 'chain') {
+          context.goNamed('chainOptions');
+          return;
+        }
         if (id == 'home') {
           context.goNamed('home');
+          return;
+        }
+        if (id == 'subscriptions') {
+          final index = getIndexOfBranch(
+            isMobileBreakpoint,
+            showProfilesAction,
+            'profiles',
+            android: premiumAndroidEnabled(),
+          );
+          if (index >= 0) _onTap(context, index);
           return;
         }
         final index = getIndexOfBranch(isMobileBreakpoint, showProfilesAction, id, android: premiumAndroidEnabled());

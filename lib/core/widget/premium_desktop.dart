@@ -5,10 +5,6 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/theme/app_theme_mode.dart';
 import 'package:hiddify/core/theme/theme_preferences.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
-import 'package:hiddify/features/profile/model/profile_entity.dart';
-import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
-import 'package:hiddify/features/proxy/overview/proxies_overview_notifier.dart';
-import 'package:hiddify/utils/number_formatters.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,11 +25,11 @@ class PremiumBrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final base = onDark ? Colors.white : theme.colorScheme.onSurface;
-    final wordmarkSize = compact ? 15.0 : 17.0;
+    final wordmarkSize = compact ? 15.0 : (onDark ? 15.0 : 17.0);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PremiumBrandMark(size: compact ? 40 : 48),
+        PremiumBrandMark(size: compact ? 40 : (onDark ? 30 : 48)),
         const Gap(12),
         Expanded(
           child: Directionality(
@@ -86,49 +82,51 @@ class PremiumBrandHeader extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Gap(3),
-                Row(
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: 'Tip',
-                            style: TextStyle(color: base),
-                          ),
-                          const TextSpan(
-                            text: 'Pro',
-                            style: TextStyle(color: Color(0xFF38BDF8)),
-                          ),
-                        ],
-                      ),
-                      style: TextStyle(
-                        fontSize: compact ? 24 : 28,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: -.6,
-                        height: 1.05,
-                      ),
-                    ),
-                    const Gap(9),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: const Color(0xFF38BDF8).withValues(alpha: .55)),
-                        color: PremiumBrand.accent.withValues(alpha: .14),
-                      ),
-                      child: const Text(
-                        'WINDOWS',
+                if (!onDark) const Gap(3),
+                if (!onDark)
+                  Row(
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Tip',
+                              style: TextStyle(color: base),
+                            ),
+                            const TextSpan(
+                              text: 'Pro',
+                              style: TextStyle(color: Color(0xFF38BDF8)),
+                            ),
+                          ],
+                        ),
                         style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.6,
-                          color: Color(0xFF7DD3FC),
+                          fontSize: compact ? 24 : (onDark ? 15 : 28),
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -.6,
+                          height: 1.05,
                         ),
                       ),
-                    ),
-                  ],
-                ),
+                      if (!onDark) const Gap(9),
+                      if (!onDark)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(color: const Color(0xFF38BDF8).withValues(alpha: .55)),
+                            color: PremiumBrand.accent.withValues(alpha: .14),
+                          ),
+                          child: const Text(
+                            'WINDOWS',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.6,
+                              color: Color(0xFF7DD3FC),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -451,10 +449,7 @@ class PremiumCheckMedallion extends StatelessWidget {
         border: Border.all(color: Colors.white, width: 2),
         boxShadow: premiumShadows(context),
       ),
-      child: const SizedBox.square(
-        dimension: 24,
-        child: Icon(Icons.check_rounded, size: 15, color: Colors.white),
-      ),
+      child: const SizedBox.square(dimension: 24, child: Icon(Icons.check_rounded, size: 15, color: Colors.white)),
     );
   }
 }
@@ -489,10 +484,6 @@ class PremiumDesktopSidebar extends HookConsumerWidget {
     final locale = ref.watch(localePreferencesProvider);
     final dark = Theme.of(context).brightness == Brightness.dark;
     final version = ref.watch(appInfoProvider).requireValue.presentVersion;
-    final profile = ref.watch(activeProfileProvider).value;
-    final remote = profile is RemoteProfileEntity ? profile : null;
-    final subInfo = remote?.subInfo;
-    final serverCount = ref.watch(proxiesOverviewNotifierProvider).value?.items.length;
 
     return DecoratedBox(
       decoration: const BoxDecoration(
@@ -503,104 +494,81 @@ class PremiumDesktopSidebar extends HookConsumerWidget {
         ),
       ),
       child: SizedBox(
-        width: 264,
+        width: 240,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const PremiumBrandHeader(onDark: true),
-                const Gap(14),
-                Container(
-                  height: 2,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(999),
-                    gradient: LinearGradient(
-                      colors: [
-                        Colors.transparent,
-                        PremiumBrand.cyan.withValues(alpha: .9),
-                        Colors.white.withValues(alpha: .9),
-                        PremiumBrand.accent.withValues(alpha: .9),
-                        Colors.transparent,
-                      ],
+                const Gap(10),
+                Row(
+                  children: [
+                    if (version.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          color: const Color(0xFF1D4E89),
+                        ),
+                        child: Text(
+                          'v$version',
+                          textDirection: TextDirection.ltr,
+                          style: const TextStyle(color: Color(0xFF9BE7FB), fontSize: 11, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    const Spacer(),
+                    const Text(
+                      'TipPro',
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(color: Color(0xFF9BE7FB), fontSize: 15, fontWeight: FontWeight.w800),
                     ),
-                  ),
+                  ],
                 ),
+                const Gap(14),
+                Container(height: 1, color: Colors.white.withValues(alpha: .08)),
                 const Gap(18),
                 for (final destination in destinations) ...[
                   _SidebarItem(
-                    destination: destination.id == 'servers' && serverCount != null && serverCount > 0
-                        ? PremiumSidebarDestination(
-                            id: destination.id,
-                            icon: destination.icon,
-                            label: destination.label,
-                            badge: '$serverCount',
-                          )
-                        : destination,
+                    destination: destination,
                     selected: destination.id == selectedId,
                     onTap: () => onSelected(destination.id),
                   ),
                   const Gap(6),
                 ],
                 const Spacer(),
-                if (profile != null)
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Colors.white.withValues(alpha: .10), Colors.white.withValues(alpha: .04)],
-                      ),
-                      border: Border.all(color: Colors.white.withValues(alpha: .14)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                profile.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
-                              ),
-                            ),
-                            if (subInfo != null && !subInfo.hasNoExpiry)
-                              Text(
-                                '${subInfo.remaining.inDays} ${t.pages.home.desktop.daysLeft}',
-                                style: TextStyle(color: Colors.white.withValues(alpha: .75), fontSize: 11.5),
-                              ),
-                          ],
-                        ),
-                        if (subInfo != null && !subInfo.hasUnlimitedTraffic) ...[
-                          const Gap(10),
-                          PremiumUsageBar(fraction: subInfo.ratio, height: 7),
-                          const Gap(8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                '${(subInfo.ratio * 100).round()}%',
-                                textDirection: TextDirection.ltr,
-                                style: TextStyle(color: Colors.white.withValues(alpha: .75), fontSize: 11.5),
-                              ),
-                              Text(
-                                '${subInfo.consumption.size()} / ${subInfo.total.size()}',
-                                textDirection: TextDirection.ltr,
-                                style: TextStyle(color: Colors.white.withValues(alpha: .75), fontSize: 11.5),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
+                Container(height: 1, color: Colors.white.withValues(alpha: .08)),
+                const Gap(14),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    color: const Color(0xFF12315F).withValues(alpha: .8),
+                    border: Border.all(color: Colors.white.withValues(alpha: .10)),
                   ),
-                const Gap(16),
+                  child: Row(
+                    children: [
+                      Text(
+                        t.pages.home.desktop.tunnelMode,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: .85),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const Spacer(),
+                      const Text(
+                        'TUN + System',
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(color: Color(0xFF9BE7FB), fontSize: 12, fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ),
+                const Gap(12),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _RoundGlossyButton(
                       tooltip: t.pages.settings.general.themeMode,
@@ -610,7 +578,7 @@ class PremiumDesktopSidebar extends HookConsumerWidget {
                       child: Icon(
                         dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                         color: Colors.white,
-                        size: 20,
+                        size: 18,
                       ),
                     ),
                     const Gap(12),
@@ -621,16 +589,9 @@ class PremiumDesktopSidebar extends HookConsumerWidget {
                           .changeLocale(locale == AppLocale.fa ? AppLocale.en : AppLocale.fa),
                       child: Text(
                         locale == AppLocale.fa ? 'EN' : 'فا',
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14),
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13),
                       ),
                     ),
-                    const Spacer(),
-                    if (version.isNotEmpty)
-                      Text(
-                        'v$version',
-                        textDirection: TextDirection.ltr,
-                        style: TextStyle(color: Colors.white.withValues(alpha: .55), fontSize: 11.5),
-                      ),
                   ],
                 ),
                 // keep the mode referenced so the toggle icon follows it
@@ -661,17 +622,15 @@ class _SidebarItem extends StatelessWidget {
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(999),
           gradient: selected
               ? const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF1D4E89), Color(0xFF12315F)],
+                  colors: [Color(0xFF26508F), Color(0xFF1D4E89)],
                 )
               : null,
-          border: Border.all(
-            color: selected ? PremiumBrand.cyan.withValues(alpha: .35) : Colors.transparent,
-          ),
+          border: Border.all(color: selected ? PremiumBrand.cyan.withValues(alpha: .35) : Colors.transparent),
           boxShadow: selected
               ? [
                   BoxShadow(
@@ -685,12 +644,12 @@ class _SidebarItem extends StatelessWidget {
         ),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(999),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
               child: Row(
                 children: [
                   Icon(
@@ -722,11 +681,7 @@ class _SidebarItem extends StatelessWidget {
                       child: Text(
                         destination.badge!,
                         textDirection: TextDirection.ltr,
-                        style: const TextStyle(
-                          color: Color(0xFFFBBF24),
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                        ),
+                        style: const TextStyle(color: Color(0xFFFBBF24), fontSize: 11, fontWeight: FontWeight.w800),
                       ),
                     ),
                 ],
@@ -775,7 +730,7 @@ class _RoundGlossyButton extends StatelessWidget {
           child: InkWell(
             onTap: onPressed,
             customBorder: const CircleBorder(),
-            child: SizedBox.square(dimension: 46, child: Center(child: child)),
+            child: SizedBox.square(dimension: 40, child: Center(child: child)),
           ),
         ),
       ),

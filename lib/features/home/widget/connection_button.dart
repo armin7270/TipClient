@@ -529,7 +529,7 @@ class _ConnectionButton extends HookWidget {
                                     radius: _size / 2,
                                     traffic: still ? stillLightTraffic(target, background: !ambient) : light.traffic,
                                     dark: theme.brightness == Brightness.dark,
-                                    drawLogo: !useImage,
+                                    drawLogo: !useImage && !premiumWindowsEnabled(),
                                     logoOpacity: look == _Look.loading ? .38 : 1,
                                     pixelRatio: MediaQuery.devicePixelRatioOf(context),
                                     simple: still,
@@ -628,7 +628,7 @@ class _ConnectionButton extends HookWidget {
                             ),
                           ),
                         ),
-                      if (premiumAndroidEnabled() && !useImage)
+                      if (premiumUiEnabled() && !useImage)
                         Positioned.fill(
                           child: PremiumDiscFace(
                             state: switch (look) {

@@ -115,7 +115,7 @@
       "quickSettingsEditDone": "Done",
       "desktop": {
         "dashboard": "Connection dashboard",
-        "dashboardSubtitle": "Connection, server and traffic at a glance",
+        "dashboardSubtitle": "Manage secure tunnel and live network telemetry",
         "selectedServer": "Selected server",
         "changeServer": "Change server",
         "fastestServers": "Fastest servers",
@@ -141,6 +141,19 @@
         "protocol": "Protocol",
         "location": "Location",
         "serverName": "Server",
+        "tunnelMode": "Tunnel Mode",
+        "exitLocation": "Active Exit Location",
+        "exitIp": "Exit IP",
+        "latency": "Latency (Ping)",
+        "liveThroughput": "Live Throughput",
+        "session": "Session:",
+        "secureConnected": "Connected to Secure Network",
+        "optimal": "Optimal",
+        "stateOff": "Off",
+        "stateConnecting": "Connecting",
+        "stateConnected": "Connected",
+        "navDashboard": "Dashboard",
+        "navSubscriptions": "Subscriptions",
         "connectionsSubtitle": "What goes through the VPN"
       },
       "tapProfileToSwitch": "Tap the profile to switch profiles"

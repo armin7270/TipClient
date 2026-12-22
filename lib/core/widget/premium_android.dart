@@ -45,7 +45,8 @@ abstract final class StitchColors {
 
 /// The approved premium desktop design, gated to Windows so the Android
 /// layout and behaviour stay exactly as they were.
-bool premiumWindowsEnabled({bool? override}) => override ?? PlatformUtils.isWindows;
+bool? debugPremiumWindowsOverride;
+bool premiumWindowsEnabled({bool? override}) => override ?? debugPremiumWindowsOverride ?? PlatformUtils.isWindows;
 
 /// Either premium surface (Android phone or Windows desktop).
 bool premiumUiEnabled() => premiumAndroidEnabled() || premiumWindowsEnabled();
@@ -789,6 +790,8 @@ class PremiumDiscFace extends StatelessWidget {
 
   List<Color> get _colors => failed
       ? const [Color(0xFFFCA5A5), Color(0xFFEF4444), Color(0xFF991B1B)]
+      : premiumWindowsEnabled()
+      ? const [Color(0xFF7FC4FF), Color(0xFF2F7FE0), Color(0xFF174A9E)]
       : switch (state) {
           PremiumHaloState.disconnected => const [Color(0xFF7FC4FF), Color(0xFF2F7FE0), Color(0xFF174A9E)],
           PremiumHaloState.connecting => const [Color(0xFFFCD34D), PremiumBrand.amber, Color(0xFFB45309)],
