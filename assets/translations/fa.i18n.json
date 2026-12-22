@@ -104,6 +104,11 @@
   "pages": {
     "home": {
       "title": "خانه",
+      "secureConnected": "اتصال امن برقرار است",
+      "autoMode": "خودکار",
+      "manualMode": "دستی",
+      "locations": "لوکیشن‌ها",
+      "selectedLocation": "لوکیشن انتخاب‌شده",
       "quickSettings": "تنظیمات سریع",
       "quickSettingsEdit": "تنظیم‌هایی را که اینجا دیده می‌شوند انتخاب کنید",
       "quickSettingsCustomize": "سفارشی‌سازی",
@@ -695,7 +700,20 @@
       "addHint": "اشتراک TipPro رو اضافه کن تا مصرف و انقضاش اینجا دیده بشه.",
       "refresh": "به‌روزرسانی اشتراک",
       "details": "جزئیات پروفایل",
-      "brand": "TipPro از TipsTopNetwork"
+      "brand": "TipPro از TipsTopNetwork",
+      "allProfiles": "همه پروفایل‌ها",
+      "addProfile": "افزودن پروفایل"
+    },
+    "traffic": {
+      "title": "ترافیک",
+      "liveChart": "ترافیک زنده",
+      "totalDownload": "کل دانلود",
+      "totalUpload": "کل آپلود",
+      "activeConnections": "اتصال‌های فعال",
+      "currentOutbound": "خروجی فعلی",
+      "protocolBreakdown": "کانفیگ‌ها بر اساس پروتکل",
+      "noData": "برای دیدن ترافیک زنده وصل شو",
+      "live": "زنده"
     },
     "profileDetails": {
       "title": "پروفایل",

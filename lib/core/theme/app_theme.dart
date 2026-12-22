@@ -86,7 +86,276 @@ class AppTheme {
     inversePrimary: Color(0xFF7FC4FF),
   );
 
+  /// Stitch schemes (Armin, 2026-12-22), Android only.
+  static const stitchLightScheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: Color(0xFF004E9F),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFF0066CC),
+    onPrimaryContainer: Color(0xFFDFE8FF),
+    secondary: Color(0xFF006780),
+    onSecondary: Color(0xFFFFFFFF),
+    secondaryContainer: Color(0xFF76DCFF),
+    onSecondaryContainer: Color(0xFF006077),
+    tertiary: Color(0xFF873900),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFFAD4B00),
+    onTertiaryContainer: Color(0xFFFFE3D6),
+    error: Color(0xFFBA1A1A),
+    onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFFFFDAD6),
+    onErrorContainer: Color(0xFF93000A),
+    surface: Color(0xFFFFFFFF),
+    onSurface: Color(0xFF131B2E),
+    surfaceDim: Color(0xFFD2D9F4),
+    surfaceBright: Color(0xFFFAF8FF),
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainerLow: Color(0xFFF2F3FF),
+    surfaceContainer: Color(0xFFEAEDFF),
+    surfaceContainerHigh: Color(0xFFE2E7FF),
+    surfaceContainerHighest: Color(0xFFDAE2FD),
+    onSurfaceVariant: Color(0xFF414753),
+    outline: Color(0xFF727784),
+    outlineVariant: Color(0xFFC1C6D5),
+    shadow: Color(0xFF131B2E),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFF283044),
+    onInverseSurface: Color(0xFFEEF0FF),
+    inversePrimary: Color(0xFFAAC7FF),
+  );
+
+  static const stitchDarkScheme = ColorScheme(
+    brightness: Brightness.dark,
+    primary: Color(0xFFAAC7FF),
+    onPrimary: Color(0xFF002F65),
+    primaryContainer: Color(0xFF0066CC),
+    onPrimaryContainer: Color(0xFFDFE8FF),
+    secondary: Color(0xFF6CD3F7),
+    onSecondary: Color(0xFF003543),
+    secondaryContainer: Color(0xFF269DBE),
+    onSecondaryContainer: Color(0xFF001F29),
+    tertiary: Color(0xFFFFB690),
+    onTertiary: Color(0xFF552100),
+    tertiaryContainer: Color(0xFFAD4B00),
+    onTertiaryContainer: Color(0xFFFFE3D6),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+    errorContainer: Color(0xFF93000A),
+    onErrorContainer: Color(0xFFFFDAD6),
+    surface: Color(0xFF131B2E),
+    onSurface: Color(0xFFDAE2FD),
+    surfaceDim: Color(0xFF0B1326),
+    surfaceBright: Color(0xFF31394D),
+    surfaceContainerLowest: Color(0xFF060E20),
+    surfaceContainerLow: Color(0xFF131B2E),
+    surfaceContainer: Color(0xFF171F33),
+    surfaceContainerHigh: Color(0xFF222A3D),
+    surfaceContainerHighest: Color(0xFF2D3449),
+    onSurfaceVariant: Color(0xFFC1C6D5),
+    outline: Color(0xFF8B919E),
+    outlineVariant: Color(0xFF414753),
+    shadow: Color(0xFF000000),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFFDAE2FD),
+    onInverseSurface: Color(0xFF283044),
+    inversePrimary: Color(0xFF005CBA),
+  );
+
+  ThemeData stitchLightTheme() => _stitchTheme(
+    ThemeData(
+      useMaterial3: true,
+      colorScheme: stitchLightScheme,
+      scaffoldBackgroundColor: StitchColors.lightBackground,
+      fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
+      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
+    ),
+  );
+
+  ThemeData stitchDarkTheme() => _stitchTheme(
+    ThemeData(
+      useMaterial3: true,
+      colorScheme: stitchDarkScheme,
+      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : StitchColors.darkBackground,
+      fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
+      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.dark},
+    ),
+  );
+
+  /// Stitch component language: cards radius 20, chips/buttons pill,
+  /// page margin 16 (applied by pages), floating pill nav (custom widget).
+  ThemeData _stitchTheme(ThemeData base) {
+    final scheme = base.colorScheme;
+    final dark = base.brightness == Brightness.dark;
+    final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(999));
+    return base.copyWith(
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.transparent,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: scheme.onSurface),
+      ),
+      cardTheme: CardThemeData(
+        color: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .65)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        margin: EdgeInsets.zero,
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        minTileHeight: 56,
+        titleTextStyle: base.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurface),
+        subtitleTextStyle: base.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          shape: pill,
+          backgroundColor: StitchColors.primaryContainer,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFamilyFallback,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          shape: pill,
+          backgroundColor: StitchColors.primaryContainer,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFamilyFallback,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 52),
+          shape: pill,
+          foregroundColor: scheme.primary,
+          side: BorderSide(color: scheme.outlineVariant),
+          backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFamilyFallback,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(shape: pill, foregroundColor: scheme.primary),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) => Colors.white),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? StitchColors.primaryContainer
+              : scheme.onSurface.withValues(alpha: .16),
+        ),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        shape: pill,
+        side: BorderSide(color: scheme.outlineVariant),
+        backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        selectedColor: StitchColors.primaryContainer,
+        labelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontFamilyFallback: fontFamilyFallback,
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w600,
+        ),
+        secondaryLabelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontFamilyFallback: fontFamilyFallback,
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+        ),
+        checkmarkColor: Colors.white,
+        showCheckmark: false,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStateProperty.all(pill),
+          side: WidgetStateProperty.all(BorderSide(color: scheme.outlineVariant)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? StitchColors.primaryContainer
+                : (dark ? StitchColors.darkContainer : StitchColors.lightSurface),
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? Colors.white : scheme.onSurfaceVariant,
+          ),
+          textStyle: WidgetStateProperty.all(
+            TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        hintStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontFamilyFallback: fontFamilyFallback,
+          color: scheme.onSurfaceVariant,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: StitchColors.primaryContainer, width: 1.4),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        elevation: 0,
+        backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        elevation: 0,
+        backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        showDragHandle: true,
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        elevation: 4,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        backgroundColor: StitchColors.primaryContainer,
+        foregroundColor: Colors.white,
+      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: .6), thickness: 1),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: StitchColors.primaryContainer),
+      popupMenuTheme: PopupMenuThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        color: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+      ),
+    );
+  }
+
   ThemeData lightTheme(ColorScheme? lightColorScheme) {
+    if (premiumAndroidEnabled()) return stitchLightTheme();
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: _lightScheme,
@@ -95,10 +364,11 @@ class AppTheme {
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
     );
-    return premiumUiEnabled() ? _premiumAndroidTheme(base) : base;
+    return premiumWindowsEnabled() ? _premiumAndroidTheme(base) : base;
   }
 
   ThemeData darkTheme(ColorScheme? darkColorScheme) {
+    if (premiumAndroidEnabled()) return stitchDarkTheme();
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: _darkScheme,
@@ -107,7 +377,7 @@ class AppTheme {
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.dark},
     );
-    return premiumUiEnabled() ? _premiumAndroidTheme(base) : base;
+    return premiumWindowsEnabled() ? _premiumAndroidTheme(base) : base;
   }
 
   /// Raised, glossy component language from the approved Android preview.
@@ -151,7 +421,11 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
           elevation: 6,
           shadowColor: PremiumBrand.accent.withValues(alpha: .45),
-          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFamilyFallback,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -160,7 +434,11 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
           elevation: 7,
           shadowColor: PremiumBrand.accent.withValues(alpha: .40),
-          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFamilyFallback,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -168,7 +446,11 @@ class AppTheme {
           minimumSize: const Size(0, 52),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
           side: BorderSide(color: scheme.outlineVariant),
-          textStyle: const TextStyle(fontWeight: FontWeight.w800),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: fontFamilyFallback,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
       switchTheme: SwitchThemeData(

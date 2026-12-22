@@ -169,7 +169,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     final notifications = ref.watch(inAppNotificationControllerProvider);
     final paths = ref.watch(logPathResolverProvider);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 104),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -193,10 +193,10 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
                 height: 9,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: state.paused ? PremiumBrand.amber : PremiumHalo.green,
+                  color: state.paused ? PremiumBrand.amber : StitchColors.connected,
                   boxShadow: [
                     BoxShadow(
-                      color: (state.paused ? PremiumBrand.amber : PremiumHalo.green).withValues(alpha: .65),
+                      color: (state.paused ? PremiumBrand.amber : StitchColors.connected).withValues(alpha: .65),
                       blurRadius: 12,
                     ),
                   ],
@@ -284,17 +284,21 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
   Widget _logConsole(List<LogRecord> logs, {bool selectable = false, Widget? header}) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
+        borderRadius: BorderRadius.circular(premiumAndroidEnabled() ? 20 : 24),
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0B1F3F), Color(0xFF06142B)],
+          colors: premiumAndroidEnabled()
+              ? const [StitchColors.darkSurface, StitchColors.darkBackground]
+              : const [Color(0xFF0B1F3F), Color(0xFF06142B)],
         ),
-        border: Border.all(color: Colors.white.withValues(alpha: .14)),
+        border: Border.all(
+          color: premiumAndroidEnabled() ? StitchColors.darkOutlineVariant : Colors.white.withValues(alpha: .14),
+        ),
         boxShadow: premiumShadows(context, large: true),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(premiumAndroidEnabled() ? 20 : 24),
         child: Theme(
           data: Theme.of(context).copyWith(
             brightness: Brightness.dark,
@@ -565,17 +569,18 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     );
   }
 
-  Widget _liveDot({required bool paused}) => Container(
-    width: 9,
-    height: 9,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: paused ? PremiumBrand.amber : PremiumHalo.green,
-      boxShadow: [
-        BoxShadow(color: (paused ? PremiumBrand.amber : PremiumHalo.green).withValues(alpha: .65), blurRadius: 12),
-      ],
-    ),
-  );
+  Widget _liveDot({required bool paused}) {
+    final liveColor = premiumAndroidEnabled() ? StitchColors.connected : PremiumHalo.green;
+    return Container(
+      width: 9,
+      height: 9,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: paused ? PremiumBrand.amber : liveColor,
+        boxShadow: [BoxShadow(color: (paused ? PremiumBrand.amber : liveColor).withValues(alpha: .65), blurRadius: 12)],
+      ),
+    );
+  }
 
   Widget _logsBody(Translations t, LogsOverviewState state, LogsOverviewNotifier notifier) {
     return Column(
@@ -888,8 +893,10 @@ class _LevelChip extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
-        gradient: selected ? const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent]) : null,
-        color: selected ? null : theme.colorScheme.surface,
+        gradient: selected && !premiumAndroidEnabled()
+            ? const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent])
+            : null,
+        color: selected ? (premiumAndroidEnabled() ? StitchColors.primaryContainer : null) : theme.colorScheme.surface,
         border: Border.all(color: selected ? Colors.white.withValues(alpha: .35) : theme.colorScheme.outlineVariant),
         boxShadow: premiumShadows(context),
       ),

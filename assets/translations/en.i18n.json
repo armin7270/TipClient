@@ -104,6 +104,11 @@
   "pages": {
     "home": {
       "title": "Home",
+      "secureConnected": "Connected & Protected",
+      "autoMode": "Auto",
+      "manualMode": "Manual",
+      "locations": "Locations",
+      "selectedLocation": "Selected location",
       "quickSettings": "Quick settings",
       "quickSettingsEdit": "Choose the settings this sheet shows",
       "quickSettingsCustomize": "Customize",
@@ -696,7 +701,20 @@
       "addHint": "Add your TipPro subscription to see usage and expiry here.",
       "refresh": "Refresh subscription",
       "details": "Profile details",
-      "brand": "TipPro by TipsTopNetwork"
+      "brand": "TipPro by TipsTopNetwork",
+      "allProfiles": "All profiles",
+      "addProfile": "Add profile"
+    },
+    "traffic": {
+      "title": "Traffic",
+      "liveChart": "Live traffic",
+      "totalDownload": "Total download",
+      "totalUpload": "Total upload",
+      "activeConnections": "Active connections",
+      "currentOutbound": "Current outbound",
+      "protocolBreakdown": "Configs by protocol",
+      "noData": "Connect to see live traffic",
+      "live": "Live"
     },
     "profileDetails": {
       "title": "Profile",

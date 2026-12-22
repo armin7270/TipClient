@@ -9,7 +9,13 @@ void main() {
     expect(premiumAndroidEnabled(override: false), isFalse);
   });
 
-  test('mobile shell branches match the approved four-tab preview', () {
+  test('mobile shell branches match the Stitch five-tab Android preview', () {
+    expect(
+      [for (var i = 0; i < 5; i++) getNameOfBranch(true, false, i, android: true)],
+      ['home', 'subscription', 'configs', 'traffic', 'settings'],
+    );
+    expect(getIndexOfBranch(true, false, 'traffic', android: true), 3);
+    // Non-Android mobile keeps the previous four branches.
     expect(
       [for (var i = 0; i < 4; i++) getNameOfBranch(true, false, i)],
       ['home', 'proxies', 'subscription', 'settings'],
@@ -53,6 +59,7 @@ void main() {
     expect(PremiumHalo.colorOf(PremiumHaloState.disconnected), const Color(0xFFEF4444));
     expect(PremiumHalo.colorOf(PremiumHaloState.connecting), const Color(0xFFF59E0B));
     expect(PremiumHalo.colorOf(PremiumHaloState.connected), const Color(0xFF22C55E));
+    expect(PremiumHalo.colorOf(PremiumHaloState.connected, stitch: true), const Color(0xFF10B981));
     expect(PremiumHalo.connectingPeriod, const Duration(milliseconds: 1250));
     expect(PremiumHalo.connectedPulsePeriod, const Duration(milliseconds: 2400));
   });
@@ -224,6 +231,40 @@ void main() {
     await tester.tap(find.text('Copy all'));
     await tester.tap(find.text('Send to support'));
     expect(taps, 2);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('stitch disc and five-tab pill nav render on Android surface', (tester) async {
+    debugPremiumAndroidOverride = true;
+    addTearDown(() => debugPremiumAndroidOverride = null);
+    var selected = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: const Center(
+            child: SizedBox.square(
+              dimension: 188,
+              child: PremiumDiscFace(state: PremiumHaloState.connected, label: 'متصل'),
+            ),
+          ),
+          bottomNavigationBar: PremiumPillNav(
+            selectedIndex: selected,
+            destinations: const [
+              PremiumNavDestination(icon: Icons.shield_rounded, label: 'خانه'),
+              PremiumNavDestination(icon: Icons.card_membership_rounded, label: 'اشتراک'),
+              PremiumNavDestination(icon: Icons.tune_rounded, label: 'کانفیگ'),
+              PremiumNavDestination(icon: Icons.show_chart_rounded, label: 'ترافیک'),
+              PremiumNavDestination(icon: Icons.settings_rounded, label: 'تنظیمات'),
+            ],
+            onDestinationSelected: (index) => selected = index,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('متصل'), findsOneWidget);
+    expect(find.text('TIPPRO'), findsNothing);
+    await tester.tap(find.text('ترافیک'));
+    expect(selected, 3);
     expect(tester.takeException(), isNull);
   });
 }

@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/crash_report/data/ana_report.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +22,14 @@ class AnaReportTile extends HookConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final busy = useState(false);
     return ListTile(
-      leading: const Icon(Icons.medical_information_rounded),
-      title: Text(t.pages.logs.anaReport),
+      leading: DecoratedBox(
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(13), color: StitchColors.primaryContainer),
+        child: const SizedBox.square(
+          dimension: 38,
+          child: Icon(Icons.medical_information_rounded, color: Colors.white, size: 20),
+        ),
+      ),
+      title: Text(t.pages.logs.anaReport, style: const TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text(t.pages.logs.anaReportMsg),
       trailing: busy.value
           ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator())

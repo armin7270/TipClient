@@ -3,13 +3,14 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
-import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/home/widget/desktop_dashboard.dart';
 import 'package:hiddify/features/home/widget/local_proxy_hint.dart';
+import 'package:hiddify/features/home/widget/stitch_home.dart';
 import 'package:hiddify/features/home/widget/switch_profile_hint.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
@@ -33,6 +34,7 @@ class HomePage extends HookConsumerWidget {
     final activeProfile = ref.watch(activeProfileProvider);
     final premium = premiumUiEnabled();
 
+    if (premiumAndroidEnabled()) return const StitchHomePage();
     // Windows premium dashboard at desktop widths; narrower windows keep
     // the existing home layout with the premium theme.
     if (premiumWindowsEnabled() && MediaQuery.sizeOf(context).width >= 1100) {
@@ -63,29 +65,31 @@ class HomePage extends HookConsumerWidget {
           //         )),
           // wider than a phone, the side menu has it
           if (ref.watch(serviceRunningProvider) && (ref.watch(isMobileBreakpointProvider) ?? true))
-            premium
-                ? PremiumRoundIconButton(
-                    tooltip: t.pages.connections.title,
-                    icon: Icons.swap_vert_rounded,
-                    onPressed: () => context.goNamed('connections'),
-                  )
-                : IconButton(
-                    tooltip: t.pages.connections.title,
-                    icon: const Icon(Icons.swap_vert_rounded),
-                    onPressed: () => context.goNamed('connections'),
-                  ),
+            if (premium)
+              PremiumRoundIconButton(
+                tooltip: t.pages.connections.title,
+                icon: Icons.swap_vert_rounded,
+                onPressed: () => context.goNamed('connections'),
+              )
+            else
+              IconButton(
+                tooltip: t.pages.connections.title,
+                icon: const Icon(Icons.swap_vert_rounded),
+                onPressed: () => context.goNamed('connections'),
+              ),
           if (premium) const Gap(8),
-          premium
-              ? PremiumRoundIconButton(
-                  tooltip: t.pages.leakTest.title,
-                  icon: Icons.water_drop_outlined,
-                  onPressed: () => context.goNamed('leakTest'),
-                )
-              : IconButton(
-                  tooltip: t.pages.leakTest.title,
-                  icon: const Icon(Icons.water_drop_outlined),
-                  onPressed: () => context.goNamed('leakTest'),
-                ),
+          if (premium)
+            PremiumRoundIconButton(
+              tooltip: t.pages.leakTest.title,
+              icon: Icons.water_drop_outlined,
+              onPressed: () => context.goNamed('leakTest'),
+            )
+          else
+            IconButton(
+              tooltip: t.pages.leakTest.title,
+              icon: const Icon(Icons.water_drop_outlined),
+              onPressed: () => context.goNamed('leakTest'),
+            ),
           if (premium) const Gap(8),
           Semantics(
             key: const ValueKey("profile_add_button"),
@@ -244,14 +248,14 @@ class HomePage extends HookConsumerWidget {
                                       mainAxisSize: MainAxisSize.min,
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        ConnectionButton(),
-                                        if (premium) PremiumDottedWave(),
-                                        ActiveProxyDelayIndicator(),
+                                        const ConnectionButton(),
+                                        if (premium) const PremiumDottedWave(),
+                                        const ActiveProxyDelayIndicator(),
                                       ],
                                     ),
                                   ),
-                                  ActiveProxyFooter(),
-                                  Gap(32),
+                                  const ActiveProxyFooter(),
+                                  const Gap(32),
                                 ],
                               ),
                             ),
@@ -335,7 +339,7 @@ class HomeTitle extends ConsumerWidget {
           const PremiumBrandMark(),
           const Gap(11),
           if (premiumAndroidEnabled())
-            const Expanded(child: PremiumBrandHeaderText())
+            Expanded(child: PremiumBrandHeaderText(version: ref.watch(appInfoProvider).requireValue.presentVersion))
           else
             Expanded(
               child: Column(
@@ -370,7 +374,7 @@ class HomeTitle extends ConsumerWidget {
                 ],
               ),
             ),
-          const AppVersionLabel(),
+          if (!premiumAndroidEnabled()) const AppVersionLabel(),
         ],
       );
     }

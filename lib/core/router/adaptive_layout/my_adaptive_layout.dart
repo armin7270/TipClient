@@ -42,7 +42,12 @@ class MyAdaptiveLayout extends HookConsumerWidget {
             if (branchesScope.values.any((node) => node.hasFocus)) {
               navScopeNode.requestFocus();
             } else if (navScopeNode.hasFocus) {
-              branchesScope[getNameOfBranch(isMobileBreakpoint, showProfilesAction, navigationShell.currentIndex)]
+              branchesScope[getNameOfBranch(
+                    isMobileBreakpoint,
+                    showProfilesAction,
+                    navigationShell.currentIndex,
+                    android: premiumAndroidEnabled(),
+                  )]
                   ?.requestFocus();
             }
           }
@@ -71,7 +76,12 @@ class MyAdaptiveLayout extends HookConsumerWidget {
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        final homeIndex = getIndexOfBranch(isMobileBreakpoint, showProfilesAction, 'home');
+        final homeIndex = getIndexOfBranch(
+          isMobileBreakpoint,
+          showProfilesAction,
+          'home',
+          android: premiumAndroidEnabled(),
+        );
         if (navigationShell.currentIndex != homeIndex) {
           // on another branch: go home instead of closing the app
           navigationShell.goBranch(homeIndex);
@@ -200,7 +210,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
           context.goNamed('home');
           return;
         }
-        final index = getIndexOfBranch(isMobileBreakpoint, showProfilesAction, id);
+        final index = getIndexOfBranch(isMobileBreakpoint, showProfilesAction, id, android: premiumAndroidEnabled());
         if (index >= 0) _onTap(context, index);
       },
     );
@@ -212,7 +222,16 @@ class MyAdaptiveLayout extends HookConsumerWidget {
   }
 
   List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) =>
-      isMobileBreakpoint
+      isMobileBreakpoint && premiumAndroidEnabled()
+      ? [
+          // Stitch five-tab floating pill nav.
+          ShellRouteAction(Icons.shield_rounded, t.pages.home.title),
+          ShellRouteAction(Icons.card_membership_rounded, t.pages.subscription.title),
+          ShellRouteAction(Icons.tune_rounded, t.pages.manualConfigs.title),
+          ShellRouteAction(Icons.show_chart_rounded, t.pages.traffic.title),
+          ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),
+        ]
+      : isMobileBreakpoint
       ? [
           ShellRouteAction(Icons.power_settings_new_rounded, t.pages.home.title),
           ShellRouteAction(Icons.language_rounded, t.pages.proxies.title),

@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// packages/AIDL/protobuf names, method channels, the legacy deep-link scheme
 /// accepted invisibly, and the local/LAN proxy username fixed by the core.
 void main() {
-  final forbidden = RegExp(r'hiddify|هیدیفای', caseSensitive: false);
+  final forbidden = RegExp('hiddify|هیدیفای', caseSensitive: false);
 
   String read(String path) => File(path).readAsStringSync();
 
@@ -81,11 +81,9 @@ void main() {
     }
     expect(read('.github/workflows/publish-tipclient-release.yml').toLowerCase(), isNot(contains('hiddify')));
     expect(read('README.md').toLowerCase(), isNot(contains('hiddify')));
-    final aboutVisible = read('lib/features/about/widget/about_page.dart')
-        .split('\n')
-        .where((line) => !line.trimLeft().startsWith('import '))
-        .join('\n')
-        .toLowerCase();
+    final aboutVisible = read(
+      'lib/features/about/widget/about_page.dart',
+    ).split('\n').where((line) => !line.trimLeft().startsWith('import ')).join('\n').toLowerCase();
     expect(aboutVisible, isNot(contains('hiddify')));
   });
 
@@ -99,7 +97,7 @@ void main() {
   });
 
   test('version is the current TipPro release', () {
-    expect(read('pubspec.yaml'), contains('version: 1.0.29+10029'));
+    expect(read('pubspec.yaml'), contains('version: 1.0.30+10030'));
     final metadata = jsonDecode(read('assets/config_editor/config_field_docs.json')) as Map<String, dynamic>;
     expect(metadata.toString().toLowerCase(), isNot(contains('hiddify')));
   });

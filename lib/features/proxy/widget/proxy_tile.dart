@@ -7,6 +7,7 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/unique_keys_layout.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/proxy/active/ip_widget.dart';
@@ -214,11 +215,31 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
         ),
       ),
       selected: selected,
-      selectedTileColor: theme.colorScheme.primaryContainer,
+      selectedTileColor: premiumAndroidEnabled() ? Colors.transparent : theme.colorScheme.primaryContainer,
       onTap: onTap,
       onLongPress: () async => await ref.read(dialogNotifierProvider.notifier).showProxyInfo(outboundInfo: proxy),
       horizontalTitleGap: 4,
     );
+    if (premiumAndroidEnabled()) {
+      // Stitch location card: white/dark radius 20, blue border when selected.
+      return _Quiet(
+        quiet: quiet,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 5, 16, 5),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: StitchColors.card(context),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: selected ? StitchColors.primaryContainer : StitchColors.border(context),
+                width: selected ? 2 : 1,
+              ),
+            ),
+            child: ClipRRect(borderRadius: BorderRadius.circular(20), child: tile),
+          ),
+        ),
+      );
+    }
     return _Quiet(quiet: quiet, child: tile);
   }
 
@@ -516,8 +537,10 @@ class _Logo extends StatelessWidget {
   final List<Color> colors;
 
   /// The first [bars] columns in [color], the rest faint.
-  factory _Logo.lit(Color color, {required int bars}) =>
-      _Logo([for (var b = 0; b < 3; b++) if (b < bars) color else color.withValues(alpha: .25)]);
+  factory _Logo.lit(Color color, {required int bars}) => _Logo([
+    for (var b = 0; b < 3; b++)
+      if (b < bars) color else color.withValues(alpha: .25),
+  ]);
 
   /// Waiting: the columns light up in turn, then dim in turn. Their size never changes. A slow
   /// loop: a page of rows waiting for their first ping should read as calm, not busy.

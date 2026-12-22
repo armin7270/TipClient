@@ -197,7 +197,13 @@ class SettingsPage extends HookConsumerWidget {
               // or save, right under the live log. Windows only in this pass.
               if (premiumWindowsEnabled()) const DiagnosticReportSection(),
               // One-tap diagnostic report for Ana (Armin, 2026-12-21), Android only.
-              if (PlatformUtils.isAndroid) const Material(child: AnaReportTile()),
+              if (PlatformUtils.isAndroid)
+                const PremiumGlassCard(
+                  margin: EdgeInsets.fromLTRB(16, 5, 16, 5),
+                  padding: EdgeInsets.zero,
+                  radius: 20,
+                  child: AnaReportTile(),
+                ),
               // TipCard(message: t.settings.experimentalMsg),
               SettingsSection(
                 title: t.pages.settings.general.title,
@@ -443,9 +449,9 @@ class SettingsSection extends HookConsumerWidget {
     );
     if (!premiumUiEnabled()) return tile;
     return PremiumGlassCard(
-      margin: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+      margin: EdgeInsets.fromLTRB(premiumAndroidEnabled() ? 16 : 20, 5, premiumAndroidEnabled() ? 16 : 20, 5),
       padding: EdgeInsets.zero,
-      radius: 22,
+      radius: premiumAndroidEnabled() ? 20 : 22,
       child: tile,
     );
   }

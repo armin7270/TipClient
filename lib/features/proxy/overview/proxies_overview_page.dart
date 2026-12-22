@@ -42,7 +42,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.pages.proxies.title),
+        title: Text(premiumAndroidEnabled() ? t.pages.home.locations : t.pages.proxies.title),
         actions: [
           // one filter: the profile's, which the core applies (keep top), and the list's "invalid"
           const ProxiesFilterAction(),
@@ -89,204 +89,215 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
           ),
         ],
       ),
-      body: premiumUiEnabled() ? PremiumBackground(child: _body(context, ref, t, proxies, showResting, filter)) : _body(context, ref, t, proxies, showResting, filter),
+      body: premiumUiEnabled()
+          ? PremiumBackground(child: _body(context, ref, t, proxies, showResting, filter))
+          : _body(context, ref, t, proxies, showResting, filter),
     );
   }
 
-  Widget _body(BuildContext context, WidgetRef ref, Translations t, AsyncValue<OutboundGroup?> proxies, bool showResting, ProxiesFilter filter) {
+  Widget _body(
+    BuildContext context,
+    WidgetRef ref,
+    Translations t,
+    AsyncValue<OutboundGroup?> proxies,
+    bool showResting,
+    ProxiesFilter filter,
+  ) {
     return proxies.when(
-        data: (group) => group != null
-            ? LayoutBuilder(
-                builder: (context, constraints) {
-                  final width = constraints.maxWidth;
-                  // Windows premium: one premium table row per server.
-                  final desktopPremium = premiumWindowsEnabled() && width >= 760;
-                  // columns wide enough for a proxy's name: two on a usual window, more only when wider
-                  final crossAxisCount = desktopPremium
-                      ? 1
-                      : PlatformUtils.isMobile && width < 600
-                      ? 1
-                      : max(1, (width / 420).floor());
-                  // the proxies in use, then, folded, the ones keep top left at rest
-                  final inUse = filter.apply(group.items.where((e) => !e.resting).toList(), selectedTag: group.selected);
-                  final resting = filter.apply(group.items.where((e) => e.resting).toList(), selectedTag: group.selected);
-                  // a routing rule's group has its own auto groups, "lowest §rule-1§": by their shown name
-                  final listed = inUse
-                      .where((e) => !(e.isGroup && (e.tagDisplay == lowestGroupTag || e.tagDisplay == balanceGroupTag)))
-                      .length;
-                  final groups = ref.read(proxiesOverviewNotifierProvider.notifier).groups;
-                  Widget grid(List<OutboundInfo> items) => SliverGrid.builder(
-                    itemCount: items.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      mainAxisExtent: desktopPremium ? 92 : 72,
-                    ),
-                    itemBuilder: (context, index) {
-                      final proxy = items[index];
-                      if (desktopPremium) {
-                        return Padding(
-                          padding: const EdgeInsets.fromLTRB(28, 5, 28, 5),
-                          child: _DesktopProxyRow(
-                            proxy: proxy,
-                            key: ValueKey(proxy.tag),
-                            selected: group.selected == proxy.tag,
-                            onTap: () async {
-                              await ref
-                                  .read(proxiesOverviewNotifierProvider.notifier)
-                                  .changeProxy(group.tag, proxy.tag);
-                            },
-                          ),
-                        );
-                      }
-                      return ProxyTile(
-                        proxy,
-                        // a row keeps its own proxy when the list re-sorts, so a pop plays only on arrival
-                        key: ValueKey(proxy.tag),
-                        selected: group.selected == proxy.tag,
-                        // a pick goes through hundreds of proxies, a row or two change every second:
-                        // their values change in place, nothing pops or loops
-                        quiet: group.keepTopPicking,
-                        // selecting one at rest loads it and tests it
-                        onTap: () async {
-                          await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(group.tag, proxy.tag);
-                        },
-                      );
-                    },
-                  );
-                  // Android only: a stable protocol partition of the already-sorted list.
-                  // Selection, pinning, resting and routing behavior stay in the same tiles
-                  // and notifier; a one-protocol list keeps the old header-free layout.
-                  List<Widget> sectioned(List<OutboundInfo> items) {
-                    if (!(groupByProtocol ?? PlatformUtils.isAndroid)) return [grid(items)];
-                    final sections = groupProxiesByProtocol(items);
-                    if (sections.length < 2) return [grid(items)];
-                    return [
-                      for (final section in sections) ...[
-                        SliverToBoxAdapter(child: _ProtocolHeader(section: section)),
-                        grid(section.items),
-                      ],
-                    ];
-                  }
-
-                  // a big profile: how many of its proxies run, and what changes it
-                  final keepTop = SliverToBoxAdapter(
-                    child: KeepTopFooter(listed: listed, picking: group.keepTopPicking, proxies: group.items),
-                  );
-                  return CustomScrollView(
-                    slivers: [
-                      if (desktopPremium)
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(28, 24, 28, 6),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            t.pages.home.desktop.servers,
-                                            style: Theme.of(
-                                              context,
-                                            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
-                                          ),
-                                          const Gap(4),
-                                          Text(
-                                            t.pages.home.desktop.serversSubtitle,
-                                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    OutlinedButton.icon(
-                                      onPressed: () async =>
-                                          await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(group.tag),
-                                      icon: const Icon(Icons.bolt_rounded, size: 18),
-                                      label: Text(t.pages.proxies.testDelay),
-                                    ),
-                                  ],
-                                ),
-                                const Gap(18),
-                                _DesktopTableHeader(t: t),
-                              ],
-                            ),
-                          ),
-                        ),
-                      // the main group and, beside it, the group of each routing rule's proxy filter
-                      if (groups.length > 1)
-                        SliverToBoxAdapter(
-                          child: _GroupSwitcher(
-                            groups: groups,
-                            shown: group.tag,
-                            onShow: ref.read(proxiesOverviewNotifierProvider.notifier).showGroup,
-                          ),
-                        ),
-                      if (filter.active && inUse.isEmpty && resting.isEmpty)
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Text(t.pages.proxies.filter.noMatch, textAlign: TextAlign.center),
-                          ),
-                        ),
-                      // under the proxies that run; over the ones still being tested, none of which
-                      // is kept yet
-                      if (group.keepTopPicking) ...[
-                        keepTop,
-                        const SliverPadding(padding: EdgeInsets.only(top: 12)),
-                        ...sectioned(inUse),
-                      ] else ...[
-                        ...sectioned(inUse),
-                        keepTop,
-                      ],
-                      if (resting.isNotEmpty) ...[
-                        SliverToBoxAdapter(
-                          child: RestingProxiesHeader(
-                            count: resting.length,
-                            shown: showResting,
-                            onToggle: () => ref.read(Preferences.showSleepingProxies.notifier).update(!showResting),
-                          ),
-                        ),
-                        if (showResting) ...sectioned(resting),
-                      ],
-                      // room for the buttons over the list's end
-                      const SliverPadding(padding: EdgeInsets.only(bottom: 140)),
-                    ],
-                  );
-                },
-              )
-            : Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    ref.watch(serviceRunningProvider) ? t.pages.proxies.empty : t.pages.proxies.connectToSeeProxies,
-                    textAlign: TextAlign.center,
+      data: (group) => group != null
+          ? LayoutBuilder(
+              builder: (context, constraints) {
+                final width = constraints.maxWidth;
+                // Windows premium: one premium table row per server.
+                final desktopPremium = premiumWindowsEnabled() && width >= 760;
+                // columns wide enough for a proxy's name: two on a usual window, more only when wider
+                final crossAxisCount = desktopPremium
+                    ? 1
+                    : PlatformUtils.isMobile && width < 600
+                    ? 1
+                    : max(1, (width / 420).floor());
+                // the proxies in use, then, folded, the ones keep top left at rest
+                final inUse = filter.apply(group.items.where((e) => !e.resting).toList(), selectedTag: group.selected);
+                final resting = filter.apply(group.items.where((e) => e.resting).toList(), selectedTag: group.selected);
+                // a routing rule's group has its own auto groups, "lowest §rule-1§": by their shown name
+                final listed = inUse
+                    .where((e) => !(e.isGroup && (e.tagDisplay == lowestGroupTag || e.tagDisplay == balanceGroupTag)))
+                    .length;
+                final groups = ref.read(proxiesOverviewNotifierProvider.notifier).groups;
+                Widget grid(List<OutboundInfo> items) => SliverGrid.builder(
+                  itemCount: items.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    mainAxisExtent: desktopPremium
+                        ? 92
+                        : premiumAndroidEnabled()
+                        ? 86
+                        : 72,
                   ),
+                  itemBuilder: (context, index) {
+                    final proxy = items[index];
+                    if (desktopPremium) {
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(28, 5, 28, 5),
+                        child: _DesktopProxyRow(
+                          proxy: proxy,
+                          key: ValueKey(proxy.tag),
+                          selected: group.selected == proxy.tag,
+                          onTap: () async {
+                            await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(group.tag, proxy.tag);
+                          },
+                        ),
+                      );
+                    }
+                    return ProxyTile(
+                      proxy,
+                      // a row keeps its own proxy when the list re-sorts, so a pop plays only on arrival
+                      key: ValueKey(proxy.tag),
+                      selected: group.selected == proxy.tag,
+                      // a pick goes through hundreds of proxies, a row or two change every second:
+                      // their values change in place, nothing pops or loops
+                      quiet: group.keepTopPicking,
+                      // selecting one at rest loads it and tests it
+                      onTap: () async {
+                        await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(group.tag, proxy.tag);
+                      },
+                    );
+                  },
+                );
+                // Android only: a stable protocol partition of the already-sorted list.
+                // Selection, pinning, resting and routing behavior stay in the same tiles
+                // and notifier; a one-protocol list keeps the old header-free layout.
+                List<Widget> sectioned(List<OutboundInfo> items) {
+                  if (!(groupByProtocol ?? PlatformUtils.isAndroid)) return [grid(items)];
+                  final sections = groupProxiesByProtocol(items);
+                  if (sections.length < 2) return [grid(items)];
+                  return [
+                    for (final section in sections) ...[
+                      SliverToBoxAdapter(child: _ProtocolHeader(section: section)),
+                      grid(section.items),
+                    ],
+                  ];
+                }
+
+                // a big profile: how many of its proxies run, and what changes it
+                final keepTop = SliverToBoxAdapter(
+                  child: KeepTopFooter(listed: listed, picking: group.keepTopPicking, proxies: group.items),
+                );
+                return CustomScrollView(
+                  slivers: [
+                    if (desktopPremium)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(28, 24, 28, 6),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          t.pages.home.desktop.servers,
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
+                                        ),
+                                        const Gap(4),
+                                        Text(
+                                          t.pages.home.desktop.serversSubtitle,
+                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  OutlinedButton.icon(
+                                    onPressed: () async =>
+                                        await ref.read(proxiesOverviewNotifierProvider.notifier).urlTest(group.tag),
+                                    icon: const Icon(Icons.bolt_rounded, size: 18),
+                                    label: Text(t.pages.proxies.testDelay),
+                                  ),
+                                ],
+                              ),
+                              const Gap(18),
+                              _DesktopTableHeader(t: t),
+                            ],
+                          ),
+                        ),
+                      ),
+                    // the main group and, beside it, the group of each routing rule's proxy filter
+                    if (groups.length > 1)
+                      SliverToBoxAdapter(
+                        child: _GroupSwitcher(
+                          groups: groups,
+                          shown: group.tag,
+                          onShow: ref.read(proxiesOverviewNotifierProvider.notifier).showGroup,
+                        ),
+                      ),
+                    if (filter.active && inUse.isEmpty && resting.isEmpty)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(t.pages.proxies.filter.noMatch, textAlign: TextAlign.center),
+                        ),
+                      ),
+                    // under the proxies that run; over the ones still being tested, none of which
+                    // is kept yet
+                    if (group.keepTopPicking) ...[
+                      keepTop,
+                      const SliverPadding(padding: EdgeInsets.only(top: 12)),
+                      ...sectioned(inUse),
+                    ] else ...[
+                      ...sectioned(inUse),
+                      keepTop,
+                    ],
+                    if (resting.isNotEmpty) ...[
+                      SliverToBoxAdapter(
+                        child: RestingProxiesHeader(
+                          count: resting.length,
+                          shown: showResting,
+                          onToggle: () => ref.read(Preferences.showSleepingProxies.notifier).update(!showResting),
+                        ),
+                      ),
+                      if (showResting) ...sectioned(resting),
+                    ],
+                    // room for the buttons over the list's end
+                    const SliverPadding(padding: EdgeInsets.only(bottom: 140)),
+                  ],
+                );
+              },
+            )
+          : Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  ref.watch(serviceRunningProvider) ? t.pages.proxies.empty : t.pages.proxies.connectToSeeProxies,
+                  textAlign: TextAlign.center,
                 ),
               ),
-        error: (error, stackTrace) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(t.pages.proxies.loadFailed, textAlign: TextAlign.center),
-                const Gap(12),
-                TextButton(
-                  onPressed: () => ref.invalidate(proxiesOverviewNotifierProvider),
-                  child: Text(t.connection.tapToRetry),
-                ),
-              ],
             ),
+      error: (error, stackTrace) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(t.pages.proxies.loadFailed, textAlign: TextAlign.center),
+              const Gap(12),
+              TextButton(
+                onPressed: () => ref.invalidate(proxiesOverviewNotifierProvider),
+                child: Text(t.connection.tapToRetry),
+              ),
+            ],
           ),
         ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-      );
+      ),
+      loading: () => const Center(child: CircularProgressIndicator()),
+    );
   }
 }
 
@@ -561,9 +572,7 @@ class _DesktopProxyRow extends HookConsumerWidget {
                                 proxy.groupNowDisplay(t),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
+                                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                               ),
                           ],
                         ),

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/utils/preferences_utils.dart';
@@ -39,7 +40,10 @@ enum _Group { all, subscription, mine }
 /// The v2rayNG-style manual section (Android): every config of every profile in
 /// one flat list, no auto-connect — search, ping, pick, connect by hand.
 class ManualConfigsPage extends HookConsumerWidget {
-  const ManualConfigsPage({super.key});
+  const ManualConfigsPage({super.key, this.standalone = false});
+
+  /// True in the Stitch configs tab: brand header + add-config pill on top.
+  final bool standalone;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -157,6 +161,25 @@ class ManualConfigsPage extends HookConsumerWidget {
 
     return Column(
       children: [
+        if (standalone)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+            child: Row(
+              children: [
+                const PremiumBrandMark(size: 40),
+                const Gap(10),
+                Expanded(
+                  child: PremiumBrandHeaderText(version: ref.watch(appInfoProvider).requireValue.presentVersion),
+                ),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 16)),
+                  onPressed: () => _showAddSheet(context, ref, configs, subProfile, () => reload.value++),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(m.addConfig),
+                ),
+              ],
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
           child: Row(
@@ -215,7 +238,7 @@ class ManualConfigsPage extends HookConsumerWidget {
               prefixIcon: const Icon(Icons.search_rounded),
               filled: true,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide.none),
-              contentPadding: const EdgeInsets.symmetric(vertical: 0),
+              contentPadding: EdgeInsets.zero,
             ),
           ),
         ),
@@ -224,17 +247,24 @@ class ManualConfigsPage extends HookConsumerWidget {
           child: Row(
             children: [
               Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(backgroundColor: PremiumBrand.orange, foregroundColor: Colors.white),
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
                   onPressed: pingAll,
-                  icon: const Icon(Icons.bolt_rounded, size: 18),
-                  label: Text(m.pingAll),
+                  icon: const Icon(Icons.bolt_rounded, size: 18, color: StitchColors.protocolOrange),
+                  label: FittedBox(fit: BoxFit.scaleDown, child: Text(m.pingAll, maxLines: 1, softWrap: false)),
                 ),
               ),
               const Gap(8),
-              OutlinedButton(onPressed: () => sortPing.value = !sortPing.value, child: Text(m.sortByPing)),
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
+                  onPressed: () => sortPing.value = !sortPing.value,
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(m.sortByPing, maxLines: 1, softWrap: false)),
+                ),
+              ),
               const Gap(8),
-              OutlinedButton.icon(
+              FilledButton.icon(
+                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 14)),
                 onPressed: () => _showAddSheet(context, ref, configs, subProfile, () => reload.value++),
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: Text(m.add),
@@ -255,7 +285,7 @@ class ManualConfigsPage extends HookConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    mainAxisExtent: 92,
+                    mainAxisExtent: 104,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
                   ),
@@ -481,7 +511,7 @@ class ManualConfigsPage extends HookConsumerWidget {
 
   Widget _addRow(BuildContext context, IconData icon, String label, VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, color: PremiumBrand.accent),
+      leading: Icon(icon, color: StitchColors.primaryContainer),
       title: Text(label),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       onTap: onTap,
@@ -661,7 +691,27 @@ class _SubscriptionCard extends ConsumerWidget {
             ),
             Text(usage, textDirection: TextDirection.ltr, style: theme.textTheme.bodyMedium),
             const Gap(8),
-            LinearProgressIndicator(value: info?.ratio ?? 0, minHeight: 6, borderRadius: BorderRadius.circular(999)),
+            LayoutBuilder(
+              builder: (context, constraints) => Stack(
+                children: [
+                  Container(
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                  Container(
+                    height: 8,
+                    width: constraints.maxWidth * (info?.ratio ?? 0).clamp(0.0, 1.0),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(colors: [StitchColors.cyanHalo, StitchColors.primaryContainer]),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -704,10 +754,10 @@ class _ConfigCard extends StatelessWidget {
         ? m.timeout
         : '$ping ms';
     final pingColor = ping != null && ping! > 0
-        ? const Color(0xFF16A34A)
+        ? StitchColors.connected
         : ping != null && ping! < 0
-        ? PremiumBrand.red
-        : PremiumBrand.amber;
+        ? StitchColors.disconnected
+        : StitchColors.connecting;
     final menu = PopupMenuButton<String>(
       icon: const Icon(Icons.more_vert_rounded, size: 20),
       padding: EdgeInsets.zero,
@@ -721,19 +771,27 @@ class _ConfigCard extends StatelessWidget {
       ],
     );
     return Material(
-      color: theme.colorScheme.surface.withValues(alpha: .92),
-      borderRadius: BorderRadius.circular(18),
+      color: StitchColors.card(context),
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            color: StitchColors.card(context),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: selected ? const Color(0xFF22C55E) : theme.colorScheme.outlineVariant,
+              color: selected ? StitchColors.primaryContainer : theme.colorScheme.outlineVariant,
               width: selected ? 2 : 1,
             ),
-            boxShadow: premiumShadows(context),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? .3 : .06),
+                blurRadius: 14,
+                offset: const Offset(0, 5),
+                spreadRadius: -6,
+              ),
+            ],
           ),
           padding: EdgeInsets.all(compact ? 10 : 14),
           child: compact
@@ -765,16 +823,49 @@ class _ConfigCard extends StatelessWidget {
                       children: [
                         GestureDetector(
                           onTap: onPing,
-                          child: Text(
-                            pingText,
-                            textDirection: TextDirection.ltr,
-                            style: TextStyle(color: pingColor, fontWeight: FontWeight.w800),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  decoration: BoxDecoration(shape: BoxShape.circle, color: pingColor),
+                                ),
+                                const Gap(5),
+                                Text(
+                                  pingText,
+                                  textDirection: TextDirection.ltr,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: theme.colorScheme.onSurface,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         const Spacer(),
-                        Text(
-                          config.displayType,
-                          style: const TextStyle(color: PremiumBrand.orange, fontWeight: FontWeight.w700),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: StitchColors.protocolOrange.withValues(alpha: .13),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            config.displayType,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: StitchColors.protocolOrange,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -805,11 +896,16 @@ class _ConfigCard extends StatelessWidget {
                               Chip(
                                 label: Text(config.displayType),
                                 visualDensity: VisualDensity.compact,
-                                backgroundColor: PremiumBrand.accent.withValues(alpha: .14),
+                                backgroundColor: StitchColors.protocolOrange.withValues(alpha: .13),
+                                labelStyle: const TextStyle(
+                                  color: StitchColors.protocolOrange,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                                side: BorderSide.none,
                               ),
                               IconButton(
                                 tooltip: m.tcpPing,
-                                icon: const Icon(Icons.bolt_rounded, color: PremiumBrand.orange),
+                                icon: const Icon(Icons.bolt_rounded, color: StitchColors.protocolOrange),
                                 onPressed: onPing,
                               ),
                               menu,
@@ -856,59 +952,42 @@ class _ConnectDock extends ConsumerWidget {
       PremiumHaloState.disconnected => m.disconnected,
     };
     final labelColor = switch (halo) {
-      PremiumHaloState.connected => const Color(0xFF16A34A),
+      PremiumHaloState.connected => StitchColors.connected,
       PremiumHaloState.connecting => PremiumBrand.amber,
-      PremiumHaloState.disconnected => PremiumBrand.red,
+      PremiumHaloState.disconnected => StitchColors.disconnected,
     };
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-      child: PremiumGlassCard(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: theme.textTheme.titleLarge?.copyWith(color: labelColor, fontWeight: FontWeight.w900),
-                    ),
-                    Text(
-                      pick == null ? m.selectedHint : '${pick!.flag} ${pick!.tag} · ${m.lockedManual}',
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                    ),
-                  ],
-                ),
-              ),
-              const Gap(12),
-              GestureDetector(
-                key: const ValueKey('manual_connect_disc'),
-                onTap: () => ref.read(connectionNotifierProvider.notifier).toggleConnection(),
-                child: SizedBox(
-                  width: 92,
-                  height: 92,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      PremiumConnectHalo(state: halo),
-                      Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: PremiumDiscFace(
-                          state: halo,
-                          label: halo == PremiumHaloState.connected ? m.disconnect : m.connect,
-                        ),
-                      ),
-                    ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            key: const ValueKey('manual_connect_disc'),
+            onTap: () => ref.read(connectionNotifierProvider.notifier).toggleConnection(),
+            child: SizedBox(
+              width: 96,
+              height: 96,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  PremiumConnectHalo(state: halo),
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: PremiumDiscFace(state: halo, label: label),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+          const Gap(4),
+          Text(
+            pick == null ? m.selectedHint : '${pick!.flag} ${pick!.tag} · ${m.lockedManual}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(color: labelColor, fontWeight: FontWeight.w700),
+          ),
+        ],
       ),
     );
   }

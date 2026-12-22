@@ -10,9 +10,9 @@ import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
-import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
 import 'package:hiddify/core/widget/animated_text.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/core/widget/unique_keys_layout.dart';
 import 'package:hiddify/features/chain/model/chain_enum.dart';
 import 'package:hiddify/features/chain/overview/chain_mode_icon.dart';
@@ -117,6 +117,7 @@ class ConnectionButton extends HookConsumerWidget {
       upload: upload,
       label: switch (look) {
         _Look.loading => "",
+        _Look.disconnected when premiumAndroidEnabled() => t.pages.manualConfigs.disconnected,
         _Look.disconnected => t.connection.tapToConnect,
         _Look.connecting => t.connection.connecting,
         _Look.waiting => t.connection.waiting,
@@ -125,6 +126,7 @@ class ConnectionButton extends HookConsumerWidget {
         _Look.connected when degraded =>
           health!.pick == HealthState.failed ? h.pickDead : h.hopFailed(chain: chainName),
         _Look.connected when hopPending => h.hopPending(chain: chainName),
+        _Look.connected when premiumAndroidEnabled() => t.pages.home.secureConnected,
         _Look.connected => t.connection.connected,
         _Look.hotReloading => t.connection.hotReloading,
         _Look.disconnecting => t.connection.disconnecting,
@@ -165,12 +167,21 @@ class ConnectionButton extends HookConsumerWidget {
       // radar, the connecting and disconnecting waves keep moving. The system's reduce motion
       // stills the whole button.
       reduceFlow: ref.watch(Preferences.reduceAnimations),
-      discLabel: switch (look) {
-        _Look.connected || _Look.noProxies || _Look.hotReloading => t.connection.disconnect,
-        _Look.connecting || _Look.waiting || _Look.disconnecting => t.common.cancel,
-        _Look.failed => t.connection.tapToRetry,
-        _ => t.connection.connect,
-      },
+      discLabel: premiumAndroidEnabled()
+          ? switch (look) {
+              _Look.connected || _Look.noProxies || _Look.hotReloading => t.pages.manualConfigs.connected,
+              _Look.connecting ||
+              _Look.waiting ||
+              _Look.disconnecting => t.pages.manualConfigs.connecting.replaceAll('…', '').trim(),
+              _Look.failed => t.connection.tapToRetry,
+              _ => t.pages.manualConfigs.disconnected,
+            }
+          : switch (look) {
+              _Look.connected || _Look.noProxies || _Look.hotReloading => t.connection.disconnect,
+              _Look.connecting || _Look.waiting || _Look.disconnecting => t.common.cancel,
+              _Look.failed => t.connection.tapToRetry,
+              _ => t.connection.connect,
+            },
     );
     return button;
   }
@@ -244,9 +255,8 @@ class ConnectionButton extends HookConsumerWidget {
 /// light that stood still and then jumped with the traffic once a second looked as if the app lagged
 /// (#2975).
 @visibleForTesting
-EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) => background
-    ? const EclipseTraffic()
-    : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
+EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) =>
+    background ? const EclipseTraffic() : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
 
 class _ConnectionButton extends HookWidget {
   const _ConnectionButton({
@@ -349,7 +359,7 @@ class _ConnectionButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reduced = MediaQuery.disableAnimationsOf(context);
-    final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height) * (premiumAndroidEnabled() ? 1.38 : 1);
+    final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height) * (premiumAndroidEnabled() ? 1.42 : 1);
     final clock = useMemoized(() => Stopwatch()..start());
     double now() => clock.elapsedMicroseconds / 1e6;
     // keyboard / TV remote focus: a ring round the button, so the face and its logo stay visible
@@ -558,7 +568,9 @@ class _ConnectionButton extends HookWidget {
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: switch (look) {
-                                    _Look.connected => PremiumBrand.green.withValues(alpha: .95),
+                                    _Look.connected =>
+                                      (premiumAndroidEnabled() ? StitchColors.connected : PremiumBrand.green)
+                                          .withValues(alpha: .95),
                                     _Look.connecting ||
                                     _Look.waiting ||
                                     _Look.hotReloading ||
@@ -567,6 +579,8 @@ class _ConnectionButton extends HookWidget {
                                     _ =>
                                       premiumWindowsEnabled()
                                           ? PremiumBrand.red.withValues(alpha: .92)
+                                          : premiumAndroidEnabled()
+                                          ? StitchColors.disconnected.withValues(alpha: .92)
                                           : PremiumBrand.orange.withValues(alpha: .92),
                                   },
                                   width: 4,
@@ -733,15 +747,17 @@ class _ConnectionButton extends HookWidget {
                   ? theme.textTheme.headlineSmall?.copyWith(
                       fontSize: premiumAndroidEnabled() ? 27 : null,
                       fontWeight: FontWeight.w800,
-                      color: switch (look) {
-                        _Look.connected => PremiumBrand.green,
-                        _Look.connecting ||
-                        _Look.waiting ||
-                        _Look.hotReloading ||
-                        _Look.disconnecting => PremiumBrand.amber,
-                        _Look.failed => theme.colorScheme.error,
-                        _ => PremiumBrand.accent,
-                      },
+                      color: premiumAndroidEnabled()
+                          ? theme.colorScheme.onSurface
+                          : switch (look) {
+                              _Look.connected => PremiumBrand.green,
+                              _Look.connecting ||
+                              _Look.waiting ||
+                              _Look.hotReloading ||
+                              _Look.disconnecting => PremiumBrand.amber,
+                              _Look.failed => theme.colorScheme.error,
+                              _ => PremiumBrand.accent,
+                            },
                     )
                   : theme.textTheme.titleMedium,
             ),

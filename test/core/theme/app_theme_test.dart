@@ -33,6 +33,29 @@ void main() {
     }
   });
 
+  test('stitch palette: exact Android tokens, light and dark', () {
+    final theme = AppTheme(AppThemeMode.light, FontFamily.rubik);
+    final light = theme.stitchLightTheme();
+    expect(light.scaffoldBackgroundColor, const Color(0xFFFAF8FF));
+    expect(light.colorScheme.primary, const Color(0xFF004E9F));
+    expect(light.colorScheme.primaryContainer, const Color(0xFF0066CC));
+    expect(light.colorScheme.surface, const Color(0xFFFFFFFF));
+    expect(light.colorScheme.onSurface, const Color(0xFF131B2E));
+    expect(light.colorScheme.onSurfaceVariant, const Color(0xFF414753));
+    expect(light.colorScheme.outlineVariant, const Color(0xFFC1C6D5));
+    expect(light.colorScheme.surfaceContainerLow, const Color(0xFFF2F3FF));
+    expect(light.colorScheme.surfaceContainerHigh, const Color(0xFFE2E7FF));
+    final dark = theme.stitchDarkTheme();
+    expect(dark.scaffoldBackgroundColor, const Color(0xFF0B1326));
+    expect(dark.colorScheme.surface, const Color(0xFF131B2E));
+    expect(dark.colorScheme.surfaceContainer, const Color(0xFF171F33));
+    expect(dark.colorScheme.primary, const Color(0xFFAAC7FF));
+    expect(dark.colorScheme.primaryContainer, const Color(0xFF0066CC));
+    expect(dark.colorScheme.onSurface, const Color(0xFFDAE2FD));
+    expect(dark.colorScheme.onSurfaceVariant, const Color(0xFFC1C6D5));
+    expect(dark.colorScheme.outlineVariant, const Color(0xFF414753));
+  });
+
   test('brand palette: navy dark, clean light, brand blue accent', () {
     final theme = AppTheme(AppThemeMode.dark, FontFamily.rubik);
     expect(theme.darkTheme(null).scaffoldBackgroundColor, const Color(0xFF0A1F44));

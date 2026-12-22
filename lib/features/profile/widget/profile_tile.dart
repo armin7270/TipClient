@@ -13,6 +13,7 @@ import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/widget/adaptive_icon.dart';
 import 'package:hiddify/core/widget/adaptive_menu.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/model/profile_protection.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
@@ -103,8 +104,19 @@ class ProfileTile extends HookConsumerWidget {
     final card = Card(
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        side: profile.active ? BorderSide(color: theme.colorScheme.outline) : BorderSide.none,
-        borderRadius: showLinks ? ProfileTileConst.topOnlyBorderRadius : ProfileTileConst.cardBorderRadius,
+        side: premiumAndroidEnabled()
+            ? BorderSide(
+                color: profile.active ? StitchColors.primaryContainer : theme.colorScheme.outlineVariant,
+                width: profile.active ? 2 : 1,
+              )
+            : profile.active
+            ? BorderSide(color: theme.colorScheme.outline)
+            : BorderSide.none,
+        borderRadius: premiumAndroidEnabled()
+            ? BorderRadius.circular(20)
+            : showLinks
+            ? ProfileTileConst.topOnlyBorderRadius
+            : ProfileTileConst.cardBorderRadius,
       ),
       elevation: profile.active ? 0 : 1,
       child: IntrinsicHeight(
@@ -471,11 +483,7 @@ class ProfileActionsMenu extends HookConsumerWidget {
           title: t.pages.configEditor.cleanUp.title,
           onTap: () {
             if (Breakpoint(context).isMobile()) context.pop();
-            context.goNamed(
-              'profileDetails',
-              pathParameters: {'id': profile.id},
-              queryParameters: {'cleanUp': '1'},
-            );
+            context.goNamed('profileDetails', pathParameters: {'id': profile.id}, queryParameters: {'cleanUp': '1'});
           },
         ),
       if (lock != null && lock.content != ProfileProtection.none)

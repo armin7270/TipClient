@@ -7,6 +7,7 @@ import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
+import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/profile/widget/subscription_info_text.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -24,10 +25,20 @@ class SubscriptionPage extends HookConsumerWidget {
     final activeProfile = ref.watch(activeProfileProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.pages.subscription.title)),
+      appBar: AppBar(
+        title: Text(t.pages.subscription.title),
+        actions: [
+          FilledButton.icon(
+            onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: Text(t.pages.subscription.addProfile),
+          ),
+          const Gap(16),
+        ],
+      ),
       body: PremiumBackground(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 116),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 116),
           children: [
             switch (activeProfile) {
               AsyncData(value: final profile?) => _SubscriptionBody(profile: profile),
@@ -63,7 +74,22 @@ class SubscriptionPage extends HookConsumerWidget {
                 child: Center(child: CircularProgressIndicator()),
               ),
             },
-            const Gap(14),
+            const Gap(18),
+            Text(
+              t.pages.subscription.allProfiles,
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const Gap(10),
+            ...switch (ref.watch(profilesNotifierProvider)) {
+              AsyncData(value: final profiles) => [
+                for (final profile in profiles) ...[
+                  ProfileTile(profile: profile, isMain: profile.active, showSubscriptionDetails: true),
+                  const Gap(10),
+                ],
+              ],
+              _ => [const Center(child: CircularProgressIndicator())],
+            },
+            const Gap(6),
             PremiumGlassCard(
               padding: const EdgeInsets.all(22),
               child: Column(
@@ -85,9 +111,11 @@ class SubscriptionPage extends HookConsumerWidget {
                           text: 'psTop',
                           style: TextStyle(color: theme.colorScheme.onSurface),
                         ),
-                        const TextSpan(
+                        TextSpan(
                           text: 'Network',
-                          style: TextStyle(color: PremiumBrand.accent),
+                          style: TextStyle(
+                            color: premiumAndroidEnabled() ? StitchColors.primaryContainer : PremiumBrand.accent,
+                          ),
                         ),
                       ],
                     ),
@@ -134,7 +162,10 @@ class _SubscriptionBody extends HookConsumerWidget {
             children: [
               Text(
                 t.pages.subscription.active,
-                style: theme.textTheme.labelLarge?.copyWith(color: PremiumBrand.accent, fontWeight: FontWeight.w800),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: premiumAndroidEnabled() ? StitchColors.primaryContainer : PremiumBrand.accent,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const Gap(6),
               Text(profile.name, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
@@ -151,7 +182,9 @@ class _SubscriptionBody extends HookConsumerWidget {
                             value: fraction,
                             strokeWidth: 13,
                             backgroundColor: theme.colorScheme.onSurface.withValues(alpha: .08),
-                            valueColor: const AlwaysStoppedAnimation(PremiumBrand.accent),
+                            valueColor: AlwaysStoppedAnimation(
+                              premiumAndroidEnabled() ? StitchColors.cyanHalo : PremiumBrand.cyan,
+                            ),
                           ),
                           Center(
                             child: Text(
@@ -173,7 +206,11 @@ class _SubscriptionBody extends HookConsumerWidget {
                           Text(
                             subscriptionStatusText(t, subInfo),
                             style: theme.textTheme.titleMedium?.copyWith(
-                              color: subscriptionStatusIsError(subInfo) ? theme.colorScheme.error : PremiumBrand.green,
+                              color: subscriptionStatusIsError(subInfo)
+                                  ? theme.colorScheme.error
+                                  : premiumAndroidEnabled()
+                                  ? StitchColors.connected
+                                  : PremiumBrand.green,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -189,13 +226,29 @@ class _SubscriptionBody extends HookConsumerWidget {
                 ),
                 if (fraction != null) ...[
                   const Gap(16),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(999),
-                    child: LinearProgressIndicator(
-                      value: fraction,
-                      minHeight: 10,
-                      backgroundColor: theme.colorScheme.onSurface.withValues(alpha: .08),
-                      valueColor: const AlwaysStoppedAnimation(PremiumBrand.accent),
+                  LayoutBuilder(
+                    builder: (context, constraints) => Stack(
+                      children: [
+                        Container(
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                        ),
+                        Container(
+                          height: 10,
+                          width: constraints.maxWidth * fraction.clamp(0.0, 1.0),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: premiumAndroidEnabled()
+                                  ? const [StitchColors.cyanHalo, StitchColors.primaryContainer]
+                                  : const [PremiumBrand.cyan, PremiumBrand.accent],
+                            ),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

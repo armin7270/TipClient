@@ -1,17 +1,31 @@
 # TipPro Android premium design
 
-The approved TipsTopNetwork premium preview is implemented only on Android.
-Windows has its own premium desktop design (see windows-premium-design.md), gated separately.
+The approved Stitch design (Armin, 2026-12-22) is implemented only on Android:
+light background `#FAF8FF`, primary `#004E9F`, container `#0066CC`, white
+surface, on-surface `#131B2E`; dark background `#0B1326`, surface
+`#131B2E`/`#171F33`, primary `#AAC7FF`, on-surface `#DAE2FD`. Status colours
+are disconnected `#EF4444`, connecting `#F59E0B`, connected `#10B981`,
+protocol orange `#F97316`, cyan halo `#22D3EE`. Cards use radius 20-24,
+chips/buttons are pills, page margin is 16.
+Windows has its own premium desktop design (see windows-premium-design.md), gated separately and unchanged.
 
 ## Surfaces
 
 - `lib/core/widget/premium_android.dart` holds the Android gate, frosted glass
   cards, soft blue halo background, dotted wave, raised round buttons, brand
   mark and floating pill navigation.
-- `AppTheme._premiumAndroidTheme` applies raised cards, buttons, switches,
-  inputs, dialogs, sheets and FABs only when `premiumAndroidEnabled()` is true.
-- Mobile shell branches are Home, Proxies, Subscription and Settings.
-  Desktop branches are unchanged.
+- `AppTheme.stitchLightTheme`/`stitchDarkTheme` apply the Stitch schemes and
+  component language only when `premiumAndroidEnabled()` is true; Windows
+  keeps `_premiumAndroidTheme`.
+- Mobile Android shell branches are Home, Subscription, Configs (manual),
+  Traffic and Settings, in a floating pill nav. Locations (the proxies page)
+  opens from the home location card. Other mobile and desktop branches are
+  unchanged.
+- `StitchHomePage` shows the brand header with the real version chip and the
+  auto/manual pill switch, the raised status disc, three-state chips, the
+  real location card and the real subscription card.
+- `TrafficPage` reads the real core stats stream (live chart, totals, active
+  connections) and the real protocol mix; it invents no numbers.
 - `SubscriptionPage` reads the real active profile, shows real usage/expiry
   when the panel provides it, and reuses the existing profile refresh and
   profile-details flows. It never invents subscription data.

@@ -7,6 +7,7 @@ import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/custom_transition.dart';
 import 'package:hiddify/core/router/go_router/refresh_listenable.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/about/widget/about_page.dart';
 import 'package:hiddify/features/app_based_routing/overview/app_list_page.dart';
 import 'package:hiddify/features/connections/widget/connections_page.dart';
@@ -17,28 +18,30 @@ import 'package:hiddify/features/home_widget/home_widget_links.dart';
 import 'package:hiddify/features/intro/widget/intro_page.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
 import 'package:hiddify/features/leak_test/widget/leak_test_page.dart';
-import 'package:hiddify/features/manual_configs/widget/manual_configs_page.dart';
 import 'package:hiddify/features/log/overview/logs_page.dart';
+import 'package:hiddify/features/manual_configs/widget/manual_configs_page.dart';
 import 'package:hiddify/features/network_check/widget/network_check_page.dart';
 import 'package:hiddify/features/profile/details/profile_details_page.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_page.dart';
 import 'package:hiddify/features/profile/overview/subscription_page.dart' as premium_subscription;
+import 'package:hiddify/features/proxy/manual/manual_configs_page.dart' as android_manual;
 import 'package:hiddify/features/proxy/overview/proxies_overview_page.dart';
 import 'package:hiddify/features/route_rules/notifier/rule_notifier.dart';
 import 'package:hiddify/features/route_rules/overview/generic_list_page.dart';
 import 'package:hiddify/features/route_rules/overview/package_names_page.dart';
 import 'package:hiddify/features/route_rules/overview/rule_page.dart';
 import 'package:hiddify/features/settings/overview/sections/advanced_page.dart';
+import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/chain_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/dns_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/general_page.dart';
 import 'package:hiddify/features/settings/overview/sections/inbound_options_page.dart';
-import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/routing_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/subscription_page.dart';
 import 'package:hiddify/features/settings/overview/sections/tls_tricks_page.dart';
 import 'package:hiddify/features/settings/overview/settings_page.dart';
+import 'package:hiddify/features/stats/widget/traffic_page.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -52,6 +55,8 @@ final branchesScope = <String, FocusScopeNode>{
   'subscription': FocusScopeNode(),
   'profiles': FocusScopeNode(),
   'settings': FocusScopeNode(),
+  'configs': FocusScopeNode(),
+  'traffic': FocusScopeNode(),
   'logs': FocusScopeNode(),
   'about': FocusScopeNode(),
 };
@@ -61,13 +66,20 @@ final loadingConfig = RoutingConfig(
   routes: <RouteBase>[GoRoute(path: '/home', builder: (context, state) => const Material())],
 );
 
-String getNameOfBranch(bool isMobileBreakpoint, bool showProfilesAction, int index) => isMobileBreakpoint
-    ? ['home', 'proxies', 'subscription', 'settings'][index]
-    : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'][index];
+/// Mobile Android (Stitch): home / subscription / configs / traffic /
+/// settings. Other mobile keeps home / proxies / subscription / settings;
+/// desktop is unchanged.
+List<String> branchNames(bool isMobileBreakpoint, bool showProfilesAction, {bool android = false}) => isMobileBreakpoint
+    ? android
+          ? ['home', 'subscription', 'configs', 'traffic', 'settings']
+          : ['home', 'proxies', 'subscription', 'settings']
+    : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'];
 
-int getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String name) => isMobileBreakpoint
-    ? ['home', 'proxies', 'subscription', 'settings'].indexOf(name)
-    : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'].indexOf(name);
+String getNameOfBranch(bool isMobileBreakpoint, bool showProfilesAction, int index, {bool android = false}) =>
+    branchNames(isMobileBreakpoint, showProfilesAction, android: android)[index];
+
+int getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String name, {bool android = false}) =>
+    branchNames(isMobileBreakpoint, showProfilesAction, android: android).indexOf(name);
 
 @Riverpod(keepAlive: true)
 class RoutingConfigNotifier extends _$RoutingConfigNotifier {
@@ -145,7 +157,7 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                   path: '/home',
                   builder: (_, _) => FocusScope(node: branchesScope['home'], child: const HomePage()),
                   routes: <GoRoute>[
-                    if (!isMobileBreakpoint)
+                    if (!isMobileBreakpoint || premiumAndroidEnabled())
                       GoRoute(
                         name: 'proxies',
                         path: 'proxies',
@@ -181,7 +193,7 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                 ),
               ],
             ),
-            if (isMobileBreakpoint) ...[
+            if (isMobileBreakpoint && !premiumAndroidEnabled())
               StatefulShellBranch(
                 routes: <GoRoute>[
                   GoRoute(
@@ -191,6 +203,7 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                   ),
                 ],
               ),
+            if (isMobileBreakpoint) ...[
               StatefulShellBranch(
                 routes: <GoRoute>[
                   GoRoute(
@@ -211,6 +224,33 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
                         ),
                       ),
                     ],
+                  ),
+                ],
+              ),
+            ],
+            if (isMobileBreakpoint && premiumAndroidEnabled()) ...[
+              StatefulShellBranch(
+                routes: <GoRoute>[
+                  GoRoute(
+                    name: 'manualConfigs',
+                    path: '/configs',
+                    builder: (_, _) => FocusScope(
+                      node: branchesScope['configs'],
+                      child: const Scaffold(
+                        body: PremiumBackground(
+                          child: SafeArea(child: android_manual.ManualConfigsPage(standalone: true)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              StatefulShellBranch(
+                routes: <GoRoute>[
+                  GoRoute(
+                    name: 'traffic',
+                    path: '/traffic',
+                    builder: (_, _) => FocusScope(node: branchesScope['traffic'], child: const TrafficPage()),
                   ),
                 ],
               ),
