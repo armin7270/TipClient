@@ -104,7 +104,7 @@ jobs:
 
       - uses: ./.github/actions/setup-flutter
         with:
-          platform: linux-amd64
+          platform: common
           install-deps: false
           generated-code: true
 
