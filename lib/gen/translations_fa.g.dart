@@ -152,6 +152,7 @@ class Translations$pages$fa extends Translations$pages$en {
 	@override late final Translations$pages$proxies$fa proxies = Translations$pages$proxies$fa._(_root);
 	@override late final Translations$pages$profiles$fa profiles = Translations$pages$profiles$fa._(_root);
 	@override late final Translations$pages$subscription$fa subscription = Translations$pages$subscription$fa._(_root);
+	@override late final Translations$pages$traffic$fa traffic = Translations$pages$traffic$fa._(_root);
 	@override late final Translations$pages$profileDetails$fa profileDetails = Translations$pages$profileDetails$fa._(_root);
 	@override late final Translations$pages$logs$fa logs = Translations$pages$logs$fa._(_root);
 	@override late final Translations$pages$about$fa about = Translations$pages$about$fa._(_root);
@@ -311,6 +312,11 @@ class Translations$pages$home$fa extends Translations$pages$home$en {
 
 	// Translations
 	@override String get title => 'خانه';
+	@override String get secureConnected => 'اتصال امن برقرار است';
+	@override String get autoMode => 'خودکار';
+	@override String get manualMode => 'دستی';
+	@override String get locations => 'لوکیشن‌ها';
+	@override String get selectedLocation => 'لوکیشن انتخاب‌شده';
 	@override String get quickSettings => 'تنظیمات سریع';
 	@override String get quickSettingsEdit => 'تنظیم‌هایی را که اینجا دیده می‌شوند انتخاب کنید';
 	@override String get quickSettingsCustomize => 'سفارشی‌سازی';
@@ -422,6 +428,26 @@ class Translations$pages$subscription$fa extends Translations$pages$subscription
 	@override String get refresh => 'به‌روزرسانی اشتراک';
 	@override String get details => 'جزئیات پروفایل';
 	@override String get brand => 'TipPro از TipsTopNetwork';
+	@override String get allProfiles => 'همه پروفایل‌ها';
+	@override String get addProfile => 'افزودن پروفایل';
+}
+
+// Path: pages.traffic
+class Translations$pages$traffic$fa extends Translations$pages$traffic$en {
+	Translations$pages$traffic$fa._(TranslationsFa root) : this._root = root, super.internal(root);
+
+	final TranslationsFa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ترافیک';
+	@override String get liveChart => 'ترافیک زنده';
+	@override String get totalDownload => 'کل دانلود';
+	@override String get totalUpload => 'کل آپلود';
+	@override String get activeConnections => 'اتصال‌های فعال';
+	@override String get currentOutbound => 'خروجی فعلی';
+	@override String get protocolBreakdown => 'کانفیگ‌ها بر اساس پروتکل';
+	@override String get noData => 'برای دیدن ترافیک زنده وصل شو';
+	@override String get live => 'زنده';
 }
 
 // Path: pages.profileDetails
@@ -5143,6 +5169,11 @@ extension on TranslationsFa {
 			'intro.termsAndPolicyCaution' => ({required InlineSpanBuilder tap}) => TextSpan(children: [ const TextSpan(text: 'با ادامه، شما با '), tap(_root.pages.about.termsAndConditions), const TextSpan(text: ' موافقت می‌کنید'), ]), 
 			'intro.info' => ({required InlineSpanBuilder tap_source, required InlineSpanBuilder tap_license}) => TextSpan(children: [ const TextSpan(text: 'ساخته شده با ❤️ توسط TipsTopNetwork. '), tap_source('متن‌باز'), const TextSpan(text: ' و '), tap_license('مجوز'), ]), 
 			'pages.home.title' => 'خانه',
+			'pages.home.secureConnected' => 'اتصال امن برقرار است',
+			'pages.home.autoMode' => 'خودکار',
+			'pages.home.manualMode' => 'دستی',
+			'pages.home.locations' => 'لوکیشن‌ها',
+			'pages.home.selectedLocation' => 'لوکیشن انتخاب‌شده',
 			'pages.home.quickSettings' => 'تنظیمات سریع',
 			'pages.home.quickSettingsEdit' => 'تنظیم‌هایی را که اینجا دیده می‌شوند انتخاب کنید',
 			'pages.home.quickSettingsCustomize' => 'سفارشی‌سازی',
@@ -5575,13 +5606,13 @@ extension on TranslationsFa {
 			'pages.profiles.removeInactive.reason.noTraffic' => 'حجم تمام شده',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'به‌روزرسانی مدام ناموفق است',
 			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'به‌روزرسانی از ${date} ناموفق است',
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.updateAll.title' => 'در حال به‌روزرسانی اشتراک‌ها',
 			'pages.profiles.updateAll.doneTitle' => 'به‌روزرسانی تمام شد',
 			'pages.profiles.updateAll.preparing' => 'در حال آماده‌سازی…',
 			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} از ${total}',
 			'pages.profiles.updateAll.background' => 'ادامه در پس‌زمینه',
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'به‌روزرسانی ${done}/${total}',
 			'pages.profiles.updateAll.pillDone' => 'به‌روزرسانی تمام شد',
 			'pages.profiles.updateAll.waiting' => 'در صف',
@@ -5604,6 +5635,17 @@ extension on TranslationsFa {
 			'pages.subscription.refresh' => 'به‌روزرسانی اشتراک',
 			'pages.subscription.details' => 'جزئیات پروفایل',
 			'pages.subscription.brand' => 'TipPro از TipsTopNetwork',
+			'pages.subscription.allProfiles' => 'همه پروفایل‌ها',
+			'pages.subscription.addProfile' => 'افزودن پروفایل',
+			'pages.traffic.title' => 'ترافیک',
+			'pages.traffic.liveChart' => 'ترافیک زنده',
+			'pages.traffic.totalDownload' => 'کل دانلود',
+			'pages.traffic.totalUpload' => 'کل آپلود',
+			'pages.traffic.activeConnections' => 'اتصال‌های فعال',
+			'pages.traffic.currentOutbound' => 'خروجی فعلی',
+			'pages.traffic.protocolBreakdown' => 'کانفیگ‌ها بر اساس پروتکل',
+			'pages.traffic.noData' => 'برای دیدن ترافیک زنده وصل شو',
+			'pages.traffic.live' => 'زنده',
 			'pages.profileDetails.title' => 'پروفایل',
 			'pages.profileDetails.lastUpdate' => 'آخرین به‌روزرسانی',
 			'pages.profileDetails.form.nameHint' => 'نام پروفایل',
@@ -6078,6 +6120,8 @@ extension on TranslationsFa {
 			'pages.settings.chain.quick.unblocker.notForPublic' => 'مناسب پروکسی عمومی نیست',
 			'pages.settings.chain.quick.unblocker.slower' => 'سرعت پروکسی کمی کم می‌شود',
 			'pages.settings.chain.title' => 'زنجیره',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.subtitle' => 'امنیت بیشتر و رفع مسدودیت',
 			'pages.settings.chain.needProfile' => 'برای استفاده از زنجیره، ابتدا یک پروفایل اضافه کنید',
 			'pages.settings.chain.finalIp' => 'IP نهایی',
@@ -6094,8 +6138,6 @@ extension on TranslationsFa {
 			'pages.settings.chain.warp.licenseKey' => 'کلید لایسنس',
 			'pages.settings.chain.warp.tunnel' => 'تونل',
 			'pages.settings.chain.warp.cleanIp' => 'IP تمیز',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.warp.port' => 'پورت',
 			'pages.settings.chain.warp.noise.count' => 'تعداد نویز',
 			'pages.settings.chain.warp.noise.mode' => 'حالت نویز',
@@ -6592,6 +6634,8 @@ extension on TranslationsFa {
 			'pages.manualConfigs.pacHint' => 'روی پورت پروکسی محلی فایل PAC می‌ده برای برنامه‌هایی که می‌خوانش.',
 			'pages.manualConfigs.coreNote' => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.',
 			'pages.manualConfigs.remarkFilter' => 'فیلتر ریمارک',
+			_ => null,
+		} ?? switch (path) {
 			'pages.manualConfigs.groupAll' => 'همه گروه‌ها',
 			'pages.manualConfigs.autoTab' => 'اشتراکی / خودکار',
 			'pages.manualConfigs.manualTab' => 'کانفیگ‌ها / دستی',
@@ -6608,8 +6652,6 @@ extension on TranslationsFa {
 			'pages.manualConfigs.policyGroup' => 'گروه سیاستی',
 			'pages.manualConfigs.timeout' => 'تایم‌اوت',
 			'pages.manualConfigs.noPing' => '— ms',
-			_ => null,
-		} ?? switch (path) {
 			'pages.manualConfigs.selectedHint' => 'یک کانفیگ را انتخاب کن و دستی وصل شو',
 			'pages.manualConfigs.lockedManual' => 'حالت دستی: اتصال خودکار نیست، فقط انتخاب خودت',
 			'pages.manualConfigs.edit' => 'ویرایش',
@@ -7106,6 +7148,8 @@ extension on TranslationsFa {
 			'connection.health.notResponding' => 'پاسخ نمی‌دهد',
 			'connection.health.testing' => 'در حال آزمایش…',
 			'connection.health.useFastest' => 'تغییر به سریع‌ترین',
+			_ => null,
+		} ?? switch (path) {
 			'connection.health.hopReady' => 'متصل',
 			'connection.health.hopConnecting' => 'در حال اتصال…',
 			'connection.health.hopBroken' => 'وصل نشد',
@@ -7122,8 +7166,6 @@ extension on TranslationsFa {
 			'errors.connection.unexpected' => 'خطای غیرمنتظره در اتصال',
 			'errors.connection.timeout' => 'اتصال با وقفه زمانی مواجه شد',
 			'errors.connection.badResponse' => 'پاسخ نامعتبر سرور',
-			_ => null,
-		} ?? switch (path) {
 			'errors.connection.connectionError' => 'خطای اتصال',
 			'errors.connection.badCertificate' => 'گواهی‌نامه نامعتبر',
 			'errors.profiles.unexpected' => 'خطای غیرمنتظره',

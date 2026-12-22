@@ -272,6 +272,7 @@ class Translations$pages$en {
 	late final Translations$pages$proxies$en proxies = Translations$pages$proxies$en.internal(_root);
 	late final Translations$pages$profiles$en profiles = Translations$pages$profiles$en.internal(_root);
 	late final Translations$pages$subscription$en subscription = Translations$pages$subscription$en.internal(_root);
+	late final Translations$pages$traffic$en traffic = Translations$pages$traffic$en.internal(_root);
 	late final Translations$pages$profileDetails$en profileDetails = Translations$pages$profileDetails$en.internal(_root);
 	late final Translations$pages$configEditor$en configEditor = Translations$pages$configEditor$en.internal(_root);
 	late final Translations$pages$logs$en logs = Translations$pages$logs$en.internal(_root);
@@ -503,6 +504,21 @@ class Translations$pages$home$en {
 	/// en: 'Home'
 	String get title => 'Home';
 
+	/// en: 'Connected & Protected'
+	String get secureConnected => 'Connected & Protected';
+
+	/// en: 'Auto'
+	String get autoMode => 'Auto';
+
+	/// en: 'Manual'
+	String get manualMode => 'Manual';
+
+	/// en: 'Locations'
+	String get locations => 'Locations';
+
+	/// en: 'Selected location'
+	String get selectedLocation => 'Selected location';
+
 	/// en: 'Quick settings'
 	String get quickSettings => 'Quick settings';
 
@@ -715,6 +731,48 @@ class Translations$pages$subscription$en {
 
 	/// en: 'TipPro by TipsTopNetwork'
 	String get brand => 'TipPro by TipsTopNetwork';
+
+	/// en: 'All profiles'
+	String get allProfiles => 'All profiles';
+
+	/// en: 'Add profile'
+	String get addProfile => 'Add profile';
+}
+
+// Path: pages.traffic
+class Translations$pages$traffic$en {
+	Translations$pages$traffic$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Traffic'
+	String get title => 'Traffic';
+
+	/// en: 'Live traffic'
+	String get liveChart => 'Live traffic';
+
+	/// en: 'Total download'
+	String get totalDownload => 'Total download';
+
+	/// en: 'Total upload'
+	String get totalUpload => 'Total upload';
+
+	/// en: 'Active connections'
+	String get activeConnections => 'Active connections';
+
+	/// en: 'Current outbound'
+	String get currentOutbound => 'Current outbound';
+
+	/// en: 'Configs by protocol'
+	String get protocolBreakdown => 'Configs by protocol';
+
+	/// en: 'Connect to see live traffic'
+	String get noData => 'Connect to see live traffic';
+
+	/// en: 'Live'
+	String get live => 'Live';
 }
 
 // Path: pages.profileDetails
@@ -9818,6 +9876,11 @@ extension on Translations {
 			'intro.termsAndPolicyCaution' => ({required InlineSpanBuilder tap}) => TextSpan(children: [ const TextSpan(text: 'By continuing you agree to '), tap(_root.pages.about.termsAndConditions), ]), 
 			'intro.info' => ({required InlineSpanBuilder tap_source, required InlineSpanBuilder tap_license}) => TextSpan(children: [ const TextSpan(text: 'Made with ❤️ by TipsTopNetwork. '), tap_source('Open source'), const TextSpan(text: ' and '), tap_license('License'), ]), 
 			'pages.home.title' => 'Home',
+			'pages.home.secureConnected' => 'Connected & Protected',
+			'pages.home.autoMode' => 'Auto',
+			'pages.home.manualMode' => 'Manual',
+			'pages.home.locations' => 'Locations',
+			'pages.home.selectedLocation' => 'Selected location',
 			'pages.home.quickSettings' => 'Quick settings',
 			'pages.home.quickSettingsEdit' => 'Choose the settings this sheet shows',
 			'pages.home.quickSettingsCustomize' => 'Customize',
@@ -10250,13 +10313,13 @@ extension on Translations {
 			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'Expired on ${date}',
 			'pages.profiles.removeInactive.reason.noTraffic' => 'No traffic left',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'Updates keep failing',
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Updates failing since ${date}',
 			'pages.profiles.updateAll.title' => 'Updating subscriptions',
 			'pages.profiles.updateAll.doneTitle' => 'Update finished',
 			'pages.profiles.updateAll.preparing' => 'Getting ready…',
 			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} of ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.updateAll.background' => 'Continue in background',
 			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Updating ${done}/${total}',
 			'pages.profiles.updateAll.pillDone' => 'Update finished',
@@ -10280,6 +10343,17 @@ extension on Translations {
 			'pages.subscription.refresh' => 'Refresh subscription',
 			'pages.subscription.details' => 'Profile details',
 			'pages.subscription.brand' => 'TipPro by TipsTopNetwork',
+			'pages.subscription.allProfiles' => 'All profiles',
+			'pages.subscription.addProfile' => 'Add profile',
+			'pages.traffic.title' => 'Traffic',
+			'pages.traffic.liveChart' => 'Live traffic',
+			'pages.traffic.totalDownload' => 'Total download',
+			'pages.traffic.totalUpload' => 'Total upload',
+			'pages.traffic.activeConnections' => 'Active connections',
+			'pages.traffic.currentOutbound' => 'Current outbound',
+			'pages.traffic.protocolBreakdown' => 'Configs by protocol',
+			'pages.traffic.noData' => 'Connect to see live traffic',
+			'pages.traffic.live' => 'Live',
 			'pages.profileDetails.title' => 'Profile',
 			'pages.profileDetails.lastUpdate' => 'Last update',
 			'pages.profileDetails.form.nameHint' => 'Profile name',
@@ -10753,6 +10827,8 @@ extension on Translations {
 			'pages.settings.routing.ipv6RouteTurnOn' => 'Turn on',
 			'pages.settings.routing.ipv6RouteHelp' => 'Most proxies have no IPv6 at their exit.\n\nA connection the proxy cannot carry dies right after it opens, and browsers never retry it over IPv4, so Google and YouTube fail to load.\n\nWhen on, every proxy is checked once at its connection test. IPv6 is used only through a proxy that carries it; everything else goes over IPv4, unnoticed.\n\nIPv6 always travels inside the VPN, never around it.',
 			'pages.settings.routing.ipv6Modes.ipv4Only' => 'Off (IPv4 only)',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.routing.ipv6Modes.preferIpv4' => 'On, IPv4 first',
 			'pages.settings.routing.ipv6Modes.preferIpv6' => 'On, IPv6 first',
 			'pages.settings.routing.ipv6Modes.ipv4OnlyDescription' => 'Apps use IPv4 only. IPv6 is refused at once.',
@@ -10769,8 +10845,6 @@ extension on Translations {
 			'pages.settings.routing.unownedTunModes.offDescription' => 'Follow the usual rules.',
 			'pages.settings.routing.unownedTunModes.blockDescription' => 'Refuse connections Android cannot trace to an app.',
 			'pages.settings.routing.unownedTunModes.bypassDescription' => 'Send connections Android cannot trace to an app direct, not through the proxy.',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'Remote DNS',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Remote DNS domain strategy',
@@ -11267,6 +11341,8 @@ extension on Translations {
 			'pages.killSwitch.customRoutingWarning.title' => 'Turn on custom routing?',
 			'pages.killSwitch.customRoutingWarning.msg' => 'Sites of your region and those your routing rules send direct will go around the proxy. They may leak your IP: they see your own IP and network, not the VPN\'s.',
 			'pages.killSwitch.customRoutingWarning.confirm' => 'Turn on',
+			_ => null,
+		} ?? switch (path) {
 			'pages.killSwitch.hold' => 'Hold to stop',
 			'pages.killSwitch.holdSubtitle' => 'A tap on the connect button, the tray, the notification or the tile doesn\'t stop the VPN.',
 			'pages.killSwitch.quick' => 'Show in quick settings',
@@ -11283,8 +11359,6 @@ extension on Translations {
 			'pages.killSwitch.warning.region' => 'Sites of your region also go through the proxy: they may be slower, and sites that open only from inside your country may not open. Custom routing in the kill switch\'s options sends them direct.',
 			'pages.killSwitch.warning.hold' => 'To disconnect, hold the connect button.',
 			'pages.killSwitch.warning.confirm' => 'Turn on',
-			_ => null,
-		} ?? switch (path) {
 			'pages.killSwitch.warning.system' => 'Apple\'s VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.',
 			'pages.killSwitch.bySystem' => 'Kept by the system',
 			'pages.killSwitch.bySystemSubtitle' => 'Apple\'s VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.',
@@ -11781,6 +11855,8 @@ extension on Translations {
 			'dialogs.keepTop.region' => 'Region',
 			'dialogs.keepTop.anyRegion' => 'Any region',
 			'dialogs.keepTop.kind' => 'Protocol',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.keepTop.anyKind' => 'Any protocol',
 			'dialogs.keepTop.protocols' => 'Protocols',
 			'dialogs.keepTop.transports' => 'Transports',
@@ -11797,8 +11873,6 @@ extension on Translations {
 			'dialogs.keepTop.firstFound' => 'Stop at the first working',
 			'dialogs.keepTop.firstFoundHint' => ({required Object found, required Object keep}) => 'Stops once ${found} proxies work, keeps the ${keep} fastest',
 			'dialogs.keepTop.firstFoundStop' => ({required Object found, required Object keep}) => 'Testing stops as soon as ${found} proxies answer; the ${keep} fastest of them stay, the rest are not tested',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.keepTop.firstFoundSaves' => 'Saves data, battery and memory on a big subscription where few proxies work',
 			'dialogs.keepTop.firstFoundLater' => 'Every hour the others are tested again, and a faster one takes a place',
 			'dialogs.keepTags.title' => 'Choose proxies',
