@@ -3271,8 +3271,8 @@ class Translations$pages$home$desktop$en {
 	/// en: 'Connection dashboard'
 	String get dashboard => 'Connection dashboard';
 
-	/// en: 'Connection, server and traffic at a glance'
-	String get dashboardSubtitle => 'Connection, server and traffic at a glance';
+	/// en: 'Manage secure tunnel and live network telemetry'
+	String get dashboardSubtitle => 'Manage secure tunnel and live network telemetry';
 
 	/// en: 'Selected server'
 	String get selectedServer => 'Selected server';
@@ -3348,6 +3348,45 @@ class Translations$pages$home$desktop$en {
 
 	/// en: 'Server'
 	String get serverName => 'Server';
+
+	/// en: 'Tunnel Mode'
+	String get tunnelMode => 'Tunnel Mode';
+
+	/// en: 'Active Exit Location'
+	String get exitLocation => 'Active Exit Location';
+
+	/// en: 'Exit IP'
+	String get exitIp => 'Exit IP';
+
+	/// en: 'Latency (Ping)'
+	String get latency => 'Latency (Ping)';
+
+	/// en: 'Live Throughput'
+	String get liveThroughput => 'Live Throughput';
+
+	/// en: 'Session:'
+	String get session => 'Session:';
+
+	/// en: 'Connected to Secure Network'
+	String get secureConnected => 'Connected to Secure Network';
+
+	/// en: 'Optimal'
+	String get optimal => 'Optimal';
+
+	/// en: 'Off'
+	String get stateOff => 'Off';
+
+	/// en: 'Connecting'
+	String get stateConnecting => 'Connecting';
+
+	/// en: 'Connected'
+	String get stateConnected => 'Connected';
+
+	/// en: 'Dashboard'
+	String get navDashboard => 'Dashboard';
+
+	/// en: 'Subscriptions'
+	String get navSubscriptions => 'Subscriptions';
 
 	/// en: 'What goes through the VPN'
 	String get connectionsSubtitle => 'What goes through the VPN';
@@ -9886,7 +9925,7 @@ extension on Translations {
 			'pages.home.quickSettingsCustomize' => 'Customize',
 			'pages.home.quickSettingsEditDone' => 'Done',
 			'pages.home.desktop.dashboard' => 'Connection dashboard',
-			'pages.home.desktop.dashboardSubtitle' => 'Connection, server and traffic at a glance',
+			'pages.home.desktop.dashboardSubtitle' => 'Manage secure tunnel and live network telemetry',
 			'pages.home.desktop.selectedServer' => 'Selected server',
 			'pages.home.desktop.changeServer' => 'Change server',
 			'pages.home.desktop.fastestServers' => 'Fastest servers',
@@ -9912,6 +9951,19 @@ extension on Translations {
 			'pages.home.desktop.protocol' => 'Protocol',
 			'pages.home.desktop.location' => 'Location',
 			'pages.home.desktop.serverName' => 'Server',
+			'pages.home.desktop.tunnelMode' => 'Tunnel Mode',
+			'pages.home.desktop.exitLocation' => 'Active Exit Location',
+			'pages.home.desktop.exitIp' => 'Exit IP',
+			'pages.home.desktop.latency' => 'Latency (Ping)',
+			'pages.home.desktop.liveThroughput' => 'Live Throughput',
+			'pages.home.desktop.session' => 'Session:',
+			'pages.home.desktop.secureConnected' => 'Connected to Secure Network',
+			'pages.home.desktop.optimal' => 'Optimal',
+			'pages.home.desktop.stateOff' => 'Off',
+			'pages.home.desktop.stateConnecting' => 'Connecting',
+			'pages.home.desktop.stateConnected' => 'Connected',
+			'pages.home.desktop.navDashboard' => 'Dashboard',
+			'pages.home.desktop.navSubscriptions' => 'Subscriptions',
 			'pages.home.desktop.connectionsSubtitle' => 'What goes through the VPN',
 			'pages.home.tapProfileToSwitch' => 'Tap the profile to switch profiles',
 			'pages.homeWidget.openApp' => 'Open TipPro',
@@ -10300,6 +10352,8 @@ extension on Translations {
 			'pages.profiles.msg.update.failure' => 'Failed to update profile',
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => 'Failed to update “${name}”',
 			'pages.profiles.msg.update.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} profile updated', other: '${count} profiles updated', ), 
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.msg.update.bulkPartial' => ({required Object success, required Object failed, required Object names}) => '${success} updated\n${failed} failed: ${names}',
 			'pages.profiles.msg.delete.success' => 'Profile deleted',
 			'pages.profiles.msg.delete.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} profile deleted', other: '${count} profiles deleted', ), 
@@ -10313,8 +10367,6 @@ extension on Translations {
 			'pages.profiles.removeInactive.reason.expiredOn' => ({required Object date}) => 'Expired on ${date}',
 			'pages.profiles.removeInactive.reason.noTraffic' => 'No traffic left',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'Updates keep failing',
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Updates failing since ${date}',
 			'pages.profiles.updateAll.title' => 'Updating subscriptions',
 			'pages.profiles.updateAll.doneTitle' => 'Update finished',
@@ -10814,6 +10866,8 @@ extension on Translations {
 			'pages.settings.routing.regions.ru' => 'Russia (ru)',
 			'pages.settings.routing.regions.af' => 'Afghanistan (af)',
 			'pages.settings.routing.regions.id' => 'Indonesia (id)',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.routing.regions.tr' => 'Türkiye (tr)',
 			'pages.settings.routing.regions.br' => 'Brazil (br)',
 			'pages.settings.routing.regions.other' => 'Other',
@@ -10827,8 +10881,6 @@ extension on Translations {
 			'pages.settings.routing.ipv6RouteTurnOn' => 'Turn on',
 			'pages.settings.routing.ipv6RouteHelp' => 'Most proxies have no IPv6 at their exit.\n\nA connection the proxy cannot carry dies right after it opens, and browsers never retry it over IPv4, so Google and YouTube fail to load.\n\nWhen on, every proxy is checked once at its connection test. IPv6 is used only through a proxy that carries it; everything else goes over IPv4, unnoticed.\n\nIPv6 always travels inside the VPN, never around it.',
 			'pages.settings.routing.ipv6Modes.ipv4Only' => 'Off (IPv4 only)',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.routing.ipv6Modes.preferIpv4' => 'On, IPv4 first',
 			'pages.settings.routing.ipv6Modes.preferIpv6' => 'On, IPv6 first',
 			'pages.settings.routing.ipv6Modes.ipv4OnlyDescription' => 'Apps use IPv4 only. IPv6 is refused at once.',
@@ -11328,6 +11380,8 @@ extension on Translations {
 			'pages.killSwitch.how.directApps' => 'Apps you picked as direct stay direct, even while the kill switch blocks everything else.',
 			'pages.killSwitch.options' => 'Options',
 			'pages.killSwitch.firewall' => 'Firewall block',
+			_ => null,
+		} ?? switch (path) {
 			'pages.killSwitch.firewallSubtitle' => 'A system firewall rule blocks everything outside the tunnel, also if the core crashes.',
 			'pages.killSwitch.firewallStatus' => 'Firewall',
 			'pages.killSwitch.firewallActive' => 'Active: traffic outside the tunnel is blocked',
@@ -11341,8 +11395,6 @@ extension on Translations {
 			'pages.killSwitch.customRoutingWarning.title' => 'Turn on custom routing?',
 			'pages.killSwitch.customRoutingWarning.msg' => 'Sites of your region and those your routing rules send direct will go around the proxy. They may leak your IP: they see your own IP and network, not the VPN\'s.',
 			'pages.killSwitch.customRoutingWarning.confirm' => 'Turn on',
-			_ => null,
-		} ?? switch (path) {
 			'pages.killSwitch.hold' => 'Hold to stop',
 			'pages.killSwitch.holdSubtitle' => 'A tap on the connect button, the tray, the notification or the tile doesn\'t stop the VPN.',
 			'pages.killSwitch.quick' => 'Show in quick settings',
@@ -11842,6 +11894,8 @@ extension on Translations {
 			'dialogs.crashReport.trace.stop' => 'Stop',
 			'dialogs.crashReport.trace.ended' => 'Detailed logging ended. Send it from Report a problem.',
 			'dialogs.crashReport.encrypted' => 'Report encrypted for TipPro support',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.crashReport.encryptingLogs' => 'Encrypting logs',
 			'dialogs.keepTop.title' => 'A big subscription',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxies · running them all costs battery, data and memory',
@@ -11855,8 +11909,6 @@ extension on Translations {
 			'dialogs.keepTop.region' => 'Region',
 			'dialogs.keepTop.anyRegion' => 'Any region',
 			'dialogs.keepTop.kind' => 'Protocol',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.keepTop.anyKind' => 'Any protocol',
 			'dialogs.keepTop.protocols' => 'Protocols',
 			'dialogs.keepTop.transports' => 'Transports',

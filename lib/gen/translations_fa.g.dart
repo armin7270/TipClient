@@ -1561,7 +1561,7 @@ class Translations$pages$home$desktop$fa extends Translations$pages$home$desktop
 
 	// Translations
 	@override String get dashboard => 'داشبورد اتصال';
-	@override String get dashboardSubtitle => 'وضعیت اتصال، سرور و ترافیک در یک نگاه';
+	@override String get dashboardSubtitle => 'مدیریت تونل امن و وضعیت لحظه‌ای شبکه';
 	@override String get selectedServer => 'سرور انتخاب‌شده';
 	@override String get changeServer => 'تغییر سرور';
 	@override String get fastestServers => 'سریع‌ترین سرورها';
@@ -1587,6 +1587,19 @@ class Translations$pages$home$desktop$fa extends Translations$pages$home$desktop
 	@override String get protocol => 'پروتکل';
 	@override String get location => 'لوکیشن';
 	@override String get serverName => 'نام سرور';
+	@override String get tunnelMode => 'حالت تونل';
+	@override String get exitLocation => 'موقعیت خروجی فعال';
+	@override String get exitIp => 'آی‌پی خروجی';
+	@override String get latency => 'تأخیر (پینگ)';
+	@override String get liveThroughput => 'سرعت لحظه‌ای';
+	@override String get session => 'مدت اتصال:';
+	@override String get secureConnected => 'متصل به شبکه امن';
+	@override String get optimal => 'عالی';
+	@override String get stateOff => 'قطع';
+	@override String get stateConnecting => 'در حال اتصال';
+	@override String get stateConnected => 'متصل';
+	@override String get navDashboard => 'داشبورد';
+	@override String get navSubscriptions => 'اشتراک‌ها';
 	@override String get connectionsSubtitle => 'چی از VPN رد میشه';
 }
 
@@ -5179,7 +5192,7 @@ extension on TranslationsFa {
 			'pages.home.quickSettingsCustomize' => 'سفارشی‌سازی',
 			'pages.home.quickSettingsEditDone' => 'تمام',
 			'pages.home.desktop.dashboard' => 'داشبورد اتصال',
-			'pages.home.desktop.dashboardSubtitle' => 'وضعیت اتصال، سرور و ترافیک در یک نگاه',
+			'pages.home.desktop.dashboardSubtitle' => 'مدیریت تونل امن و وضعیت لحظه‌ای شبکه',
 			'pages.home.desktop.selectedServer' => 'سرور انتخاب‌شده',
 			'pages.home.desktop.changeServer' => 'تغییر سرور',
 			'pages.home.desktop.fastestServers' => 'سریع‌ترین سرورها',
@@ -5205,6 +5218,19 @@ extension on TranslationsFa {
 			'pages.home.desktop.protocol' => 'پروتکل',
 			'pages.home.desktop.location' => 'لوکیشن',
 			'pages.home.desktop.serverName' => 'نام سرور',
+			'pages.home.desktop.tunnelMode' => 'حالت تونل',
+			'pages.home.desktop.exitLocation' => 'موقعیت خروجی فعال',
+			'pages.home.desktop.exitIp' => 'آی‌پی خروجی',
+			'pages.home.desktop.latency' => 'تأخیر (پینگ)',
+			'pages.home.desktop.liveThroughput' => 'سرعت لحظه‌ای',
+			'pages.home.desktop.session' => 'مدت اتصال:',
+			'pages.home.desktop.secureConnected' => 'متصل به شبکه امن',
+			'pages.home.desktop.optimal' => 'عالی',
+			'pages.home.desktop.stateOff' => 'قطع',
+			'pages.home.desktop.stateConnecting' => 'در حال اتصال',
+			'pages.home.desktop.stateConnected' => 'متصل',
+			'pages.home.desktop.navDashboard' => 'داشبورد',
+			'pages.home.desktop.navSubscriptions' => 'اشتراک‌ها',
 			'pages.home.desktop.connectionsSubtitle' => 'چی از VPN رد میشه',
 			'pages.home.tapProfileToSwitch' => 'برای جابه‌جایی پروفایل، روی پروفایل بزنید',
 			'pages.homeWidget.openApp' => 'باز کردن TipPro',
@@ -5593,6 +5619,8 @@ extension on TranslationsFa {
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => 'به‌روزرسانی «${name}» ناموفق بود',
 			'pages.profiles.msg.update.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: '${count} پروفایل به‌روزرسانی شد', other: '${count} پروفایل به‌روزرسانی شد', ), 
 			'pages.profiles.msg.update.bulkPartial' => ({required Object success, required Object failed, required Object names}) => '${success} به‌روزرسانی شد\n${failed} ناموفق: ${names}',
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.msg.delete.success' => 'پروفایل حذف شد',
 			'pages.profiles.msg.delete.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: '${count} پروفایل حذف شد', other: '${count} پروفایل حذف شد', ), 
 			'pages.profiles.msg.delete.bulkPartial' => ({required Object deleted, required Object total}) => '${deleted} از ${total} پروفایل حذف شد',
@@ -5606,8 +5634,6 @@ extension on TranslationsFa {
 			'pages.profiles.removeInactive.reason.noTraffic' => 'حجم تمام شده',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'به‌روزرسانی مدام ناموفق است',
 			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'به‌روزرسانی از ${date} ناموفق است',
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.updateAll.title' => 'در حال به‌روزرسانی اشتراک‌ها',
 			'pages.profiles.updateAll.doneTitle' => 'به‌روزرسانی تمام شد',
 			'pages.profiles.updateAll.preparing' => 'در حال آماده‌سازی…',
@@ -6107,6 +6133,8 @@ extension on TranslationsFa {
 			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'روش fake-ttl به دسترسی root نیاز ندارد. بستهٔ جعلی با TTL کم فرستاده می‌شود تا به سرور نرسد: TTL را کمتر از تعداد گام‌ها تا سرور بگذارید. اگر اتصال برقرار نشد، آن را کمتر کنید.',
 			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'روش fake-ttl را انتخاب کنید: اینجا بدون دسترسی root کار می‌کند. روش‌های دیگر root می‌خواهند و با آن‌ها جعل SNI خاموش می‌ماند.',
 			'pages.settings.chain.quick.off' => 'خاموش',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.chain.quick.extraSecurity.title' => 'امنیت بیشتر',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'وقتی به پروکسی اعتماد نداری',
 			'pages.settings.chain.quick.extraSecurity.ipBy' => ({required Object mode}) => 'IP شما را ${mode} تعیین می‌کند',
@@ -6120,8 +6148,6 @@ extension on TranslationsFa {
 			'pages.settings.chain.quick.unblocker.notForPublic' => 'مناسب پروکسی عمومی نیست',
 			'pages.settings.chain.quick.unblocker.slower' => 'سرعت پروکسی کمی کم می‌شود',
 			'pages.settings.chain.title' => 'زنجیره',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.chain.subtitle' => 'امنیت بیشتر و رفع مسدودیت',
 			'pages.settings.chain.needProfile' => 'برای استفاده از زنجیره، ابتدا یک پروفایل اضافه کنید',
 			'pages.settings.chain.finalIp' => 'IP نهایی',
@@ -6621,6 +6647,8 @@ extension on TranslationsFa {
 			'pages.manualConfigs.expires' => ({required Object date}) => 'انقضا ${date}',
 			'pages.manualConfigs.unlimited' => 'نامحدود',
 			'pages.manualConfigs.updateSubscription' => 'به‌روزرسانی',
+			_ => null,
+		} ?? switch (path) {
 			'pages.manualConfigs.connected' => 'متصل',
 			'pages.manualConfigs.connecting' => 'در حال اتصال…',
 			'pages.manualConfigs.disconnected' => 'قطع',
@@ -6634,8 +6662,6 @@ extension on TranslationsFa {
 			'pages.manualConfigs.pacHint' => 'روی پورت پروکسی محلی فایل PAC می‌ده برای برنامه‌هایی که می‌خوانش.',
 			'pages.manualConfigs.coreNote' => 'هسته: TipCore (sing-box). تعویض Xray/mihomo داخل برنامه نیست.',
 			'pages.manualConfigs.remarkFilter' => 'فیلتر ریمارک',
-			_ => null,
-		} ?? switch (path) {
 			'pages.manualConfigs.groupAll' => 'همه گروه‌ها',
 			'pages.manualConfigs.autoTab' => 'اشتراکی / خودکار',
 			'pages.manualConfigs.manualTab' => 'کانفیگ‌ها / دستی',
@@ -7135,6 +7161,8 @@ extension on TranslationsFa {
 			'connection.tapToRetry' => 'برای تلاش دوباره ضربه بزنید',
 			'connection.errorDetails' => 'جزئیات خطا',
 			'connection.reconnect' => 'اتصال مجدد',
+			_ => null,
+		} ?? switch (path) {
 			'connection.reconnectMsg' => 'در حال اتصال مجدد برای اعمال تغییرات…',
 			'connection.health.title' => 'بررسی اتصال',
 			'connection.health.allGood' => 'ترافیک شما برقرار است',
@@ -7148,8 +7176,6 @@ extension on TranslationsFa {
 			'connection.health.notResponding' => 'پاسخ نمی‌دهد',
 			'connection.health.testing' => 'در حال آزمایش…',
 			'connection.health.useFastest' => 'تغییر به سریع‌ترین',
-			_ => null,
-		} ?? switch (path) {
 			'connection.health.hopReady' => 'متصل',
 			'connection.health.hopConnecting' => 'در حال اتصال…',
 			'connection.health.hopBroken' => 'وصل نشد',
