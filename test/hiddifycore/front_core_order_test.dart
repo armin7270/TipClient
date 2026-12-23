@@ -62,7 +62,7 @@ void main() {
     release.complete();
     await closed;
     expect((await setUp).isRight(), isTrue);
-    expect(events, ['close', 'close', 'setup']);
+    expect(events, ['close', 'setup']);
   });
 
   test('a failed setup does not hold up the close after it', () async {
@@ -71,7 +71,7 @@ void main() {
     final service = container.read(_service);
     expect((await service.setup().run()).isLeft(), isTrue);
     await service.closeFront().timeout(const Duration(seconds: 5));
-    expect(events, ['setup', 'close', 'close']);
+    expect(events, ['setup', 'close']);
   });
 }
 

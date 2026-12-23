@@ -66,7 +66,7 @@ void main() {
     expect(events, isNot(contains('close')));
     answer.complete();
     expect((await fetched).statusCode, 200);
-    while (events.where((e) => e == 'close').length < 2) {
+    while (!events.contains('close')) {
       await Future<void>.delayed(const Duration(milliseconds: 5));
     }
     expect(events.where((e) => e == 'setup'), hasLength(1));
