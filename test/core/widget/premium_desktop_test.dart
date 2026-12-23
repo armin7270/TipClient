@@ -52,7 +52,7 @@ void main() {
     expect(find.textContaining('TipsTop'), findsOneWidget);
     expect(find.text('Network'), findsOneWidget);
     expect(find.textContaining('Tip'), findsWidgets);
-    expect(find.text('WINDOWS'), findsOneWidget);
+    expect(find.text('WINDOWS'), findsNothing);
   });
 
   testWidgets('ping pill and rank medal render their values', (tester) async {
