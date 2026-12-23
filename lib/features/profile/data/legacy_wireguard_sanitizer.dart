@@ -198,6 +198,11 @@ abstract final class LegacyWireGuardSanitizer {
       'balancer',
       'fallback',
       'awg',
+      // SSH is not ready until its handshake finishes and carries no UDP,
+      // so a DNS detour defaulting to it fails every query in the startup
+      // window (Armin's 1.0.34 log: lowest started on SSH and the
+      // dns-remote-group errors returned until the group switched away).
+      'ssh',
       'shadowtls',
       'wireguard',
       'wireguard_legacy',
