@@ -61,6 +61,25 @@ class HiddifyCoreService with InfraLogger {
   // Counts the stops the app sent, so a start knows when a stop came after it.
   final _stopRequests = BehaviorSubject<int>.seeded(0);
 
+  /// A start the user asked for is still on its way (Armin's 1.0.32 log,
+  /// 2026-12-23): the platform reported its service stopped between the
+  /// app's CONNECTING and the service coming up, so the home button
+  /// flickered CONNECTING -> DISCONNECTED -> CONNECTING. A plain stopped
+  /// from the platform while this is set is that gap, not a disconnect;
+  /// a stopped with an alert is a real failure and still goes through.
+  bool _startInProgress = false;
+
+  /// Publishes [status] unless it is the state already published: the
+  /// platform and the core both report the same transitions, and the log
+  /// showed CONNECTING three times for one start.
+  void _publishStatus(CoreStatus status) {
+    if (statusController.valueOrNull == status) {
+      currentState = status;
+      return;
+    }
+    statusController.add(currentState = status);
+  }
+
   // Numbers the status listeners. Setting the core up again (when the app comes back) moves it on
   // before the old channel is closed, so the end of the old listener's stream isn't taken for the
   // core stopping; the new listener reports the core's real state first thing.
@@ -155,8 +174,7 @@ class HiddifyCoreService with InfraLogger {
   /// up again by the next call, unless a setup already replaced that client.
   bool _frontGone(CoreClient client, Object error) {
     final gone =
-        isCoreGoneError(error) ||
-        (error is GrpcError && (error.message ?? '').contains('Connection shutting down'));
+        isCoreGoneError(error) || (error is GrpcError && (error.message ?? '').contains('Connection shutting down'));
     if (gone && identical(client, core.fgClient)) _frontUp = false;
     return gone;
   }
@@ -206,16 +224,21 @@ class HiddifyCoreService with InfraLogger {
     String carrier = '',
   }) => _onFront(
     (c) => c.encodifyEncode(
-      EncodifyEncodeRequest(content: utf8.encode(content), method: method, lang: lang, secret: secret, carrier: carrier),
+      EncodifyEncodeRequest(
+        content: utf8.encode(content),
+        method: method,
+        lang: lang,
+        secret: secret,
+        carrier: carrier,
+      ),
     ),
   );
 
   /// Encrypts [content] with the app public key, [mode] fields or full, with an optional
   /// decryption [password].
-  Future<ConfigEncryptResponse> configEncrypt(String content, {required String mode, String password = ''}) =>
-      _onFront((c) => c.configEncrypt(
-        ConfigEncryptRequest(content: utf8.encode(content), mode: mode, password: password),
-      ));
+  Future<ConfigEncryptResponse> configEncrypt(String content, {required String mode, String password = ''}) => _onFront(
+    (c) => c.configEncrypt(ConfigEncryptRequest(content: utf8.encode(content), mode: mode, password: password)),
+  );
 
   /// How [content] is protected, without revealing it; empty content gives the app public key.
   Future<ConfigInspectResponse> configInspect(String content) =>
@@ -406,23 +429,28 @@ class HiddifyCoreService with InfraLogger {
       // not a background core that has not started
       try {
         final res = await _onFront(
-          (c) => c.changeHiddifySettings(
-            ChangeHiddifySettingsRequest(hiddifySettingsJson: jsonEncode(options.toJson())),
-          ),
+          (c) =>
+              c.changeHiddifySettings(ChangeHiddifySettingsRequest(hiddifySettingsJson: jsonEncode(options.toJson()))),
         );
         if (res.messageType != MessageType.EMPTY) return left("${res.messageType} ${res.message}");
       } catch (e) {
         return left(e.toString());
       }
-      try {
-        await core.bgClient.changeHiddifySettings(
-          ChangeHiddifySettingsRequest(hiddifySettingsJson: jsonEncode(options.toJson())),
-        );
-      } on GrpcError catch (e) {
-        if (e.code == StatusCode.unavailable) {
-          loggy.debug("background core is not started yet! $e");
-        } else {
-          rethrow;
+      // The background core only needs the options while it runs (a hot
+      // reload or reconnect); before a start it reads the same settings
+      // the front core just saved. Calling it anyway logged a full gRPC
+      // UNAVAILABLE error on every connect (Armin's 1.0.32 log).
+      if (!core.isSingleChannel() && await core.isBgClientAvailable()) {
+        try {
+          await core.bgClient.changeHiddifySettings(
+            ChangeHiddifySettingsRequest(hiddifySettingsJson: jsonEncode(options.toJson())),
+          );
+        } on GrpcError catch (e) {
+          if (e.code == StatusCode.unavailable) {
+            loggy.debug("background core is not started yet, options apply at start");
+          } else {
+            rethrow;
+          }
         }
       }
       if (forConnection) _sentOptions = options;
@@ -435,7 +463,10 @@ class HiddifyCoreService with InfraLogger {
       final stops = _stopRequests.value;
       // the last connection's list, or a new one would first show its proxies and flags
       latest = OutboundGroupList();
-      statusController.add(currentState = const CoreStatus.starting());
+      _startInProgress = true;
+      // a start that never reports must not suppress a later real stop
+      Timer(const Duration(seconds: 30), () => _startInProgress = false);
+      _publishStatus(const CoreStatus.starting());
       loggy.debug("starting");
       if (core.managesLifecycle) {
         try {
@@ -445,13 +476,15 @@ class HiddifyCoreService with InfraLogger {
           return right(unit);
         } catch (error, stackTrace) {
           final failure = ConnectionFailure.fromError(error, stackTrace);
-          statusController.add(currentState = const CoreStatus.stopped());
+          _startInProgress = false;
+          _publishStatus(const CoreStatus.stopped());
           return left(failure);
         }
       }
       final background = await core.setupBackground(path, name);
       if (background != const CoreStatus.started()) {
-        statusController.add(currentState = const CoreStatus.stopped());
+        _startInProgress = false;
+        _publishStatus(const CoreStatus.stopped());
         // the user disconnected while the background core was starting, which stopped it: the start
         // was cancelled, it did not fail
         if (_stopRequests.value != stops) return right(unit);
@@ -557,6 +590,7 @@ class HiddifyCoreService with InfraLogger {
   TaskEither<String, Unit> stop() {
     return TaskEither(() async {
       loggy.debug("stopping");
+      _startInProgress = false;
       // a start still waiting gives up, whoever manages the core
       _stopRequests.add(_stopRequests.value + 1);
       // Mobile (and macOS) publish status via managedStatus from the platform VPN
@@ -998,7 +1032,14 @@ class HiddifyCoreService with InfraLogger {
           }
           if (status is CoreStopped) _coreFailure = null;
         }
-        statusController.add(currentState = status);
+        if (_startInProgress && status is CoreStopped && status.alert == null) {
+          // the gap between asking the service to start and it coming up
+          return;
+        }
+        if (status is CoreStarted || status is CoreWaiting || status is CoreNoAvailableProxies) {
+          _startInProgress = false;
+        }
+        _publishStatus(status);
       });
       return;
     }

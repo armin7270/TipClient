@@ -93,7 +93,10 @@ class AppProxyDao extends DatabaseAccessor<Db> with _$AppProxyDaoMixin, InfraLog
 
   @override
   Stream<List<String>> watchActivePackages({required Set<String> phonePkgs, required AppProxyMode mode}) {
-    if (phonePkgs.isEmpty) return Stream.value([]);
+    // An empty installed-apps list means the listing failed, not that the
+    // user cleared their selection: emitting [] here wiped the saved
+    // per-app lists the VPN service reads (Armin's 1.0.32 log).
+    if (phonePkgs.isEmpty) return const Stream.empty();
 
     final query = selectOnly(appProxyEntries)..addColumns([appProxyEntries.pkgName]);
 

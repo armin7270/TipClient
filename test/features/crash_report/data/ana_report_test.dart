@@ -87,4 +87,17 @@ void main() {
     expect(notes, contains('Balancer member down: 1 خط'));
     expect(notes, contains('gRPC پس‌زمینه: 1 خط'));
   });
+
+  test('classifyLogLines explains the 1.0.32 log lines', () {
+    final notes = classifyLogLines([
+      'endpoint/awg[x]: failed to send handshake initiation: no connection to the peer yet: dialing it',
+      'connection download closed: anytls: remote: open connection: i/o timeout',
+      'MONITORING result x Tor ES VLESS Reality: failed: EOF',
+      'MONITORING server of x Psiphon NO: Country: DE, ASN: 0',
+    ]);
+    expect(notes, contains('هندشیک اول'));
+    expect(notes, contains('AnyTLS timeout'));
+    expect(notes, contains('Tor لوکیشن ناموفق'));
+    expect(notes, contains('متادیتای سرور ناقص'));
+  });
 }

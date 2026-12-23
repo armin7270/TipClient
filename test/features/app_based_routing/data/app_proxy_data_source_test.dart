@@ -63,4 +63,14 @@ void main() {
     expect(autoPatternMatches('ru.*', 'ru'), isFalse);
     expect(autoPatternMatches('com.x', 'com.x'), isFalse);
   });
+
+  test('empty installed list emits nothing instead of wiping the selection', () async {
+    await dao.updatePkg(pkg: 'ru.a', mode: AppProxyMode.exclude);
+    final events = await dao
+        .watchActivePackages(phonePkgs: const {}, mode: AppProxyMode.exclude)
+        .timeout(const Duration(milliseconds: 200), onTimeout: (sink) => sink.close())
+        .toList();
+    expect(events, isEmpty);
+    expect(await active({'ru.a'}, AppProxyMode.exclude), {'ru.a'});
+  });
 }

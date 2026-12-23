@@ -132,4 +132,46 @@ void main() {
         '{"type":"vless","tag":"v"}]}';
     expect(LegacyWireGuardSanitizer.sanitize(config, enabled: true), config);
   });
+
+  test('detour-only ShadowTLS outbound is hidden, chain and real proxies stay', () {
+    const profile = """
+{
+  "outbounds": [
+    {"type": "selector", "tag": "select", "outbounds": ["de-shadow", "de-trojan"]},
+    {"type": "shadowsocks", "tag": "de-shadow", "server": "203.0.113.30", "server_port": 443,
+     "detour": "de-shadow-shadowtls"},
+    {"type": "shadowtls", "tag": "de-shadow-shadowtls", "server": "203.0.113.30", "server_port": 443},
+    {"type": "trojan", "tag": "de-trojan", "server": "203.0.113.31", "server_port": 443},
+    {"type": "direct", "tag": "direct"}
+  ],
+  "route": {"final": "select"}
+}
+""";
+    final cleaned = LegacyWireGuardSanitizer.sanitize(profile, enabled: true);
+    final config = jsonDecode(cleaned) as Map<String, dynamic>;
+    final outbounds = (config['outbounds'] as List).cast<Map<String, dynamic>>();
+    expect(outbounds.map((o) => o['tag']), contains('de-shadow-shadowtls §hide§'));
+    final chain = outbounds.firstWhere((o) => o['tag'] == 'de-shadow');
+    expect(chain['detour'], 'de-shadow-shadowtls §hide§');
+    final select = outbounds.firstWhere((o) => o['tag'] == 'select');
+    expect(select['outbounds'], ['de-shadow', 'de-trojan']);
+    expect(select['default'], 'de-shadow');
+    // idempotent: a second pass changes nothing
+    expect(LegacyWireGuardSanitizer.sanitize(cleaned, enabled: true), cleaned);
+  });
+
+  test('a detour target that is also a group member stays visible', () {
+    const profile = """
+{
+  "outbounds": [
+    {"type": "selector", "tag": "select", "outbounds": ["de-shadow", "de-shadow-shadowtls"]},
+    {"type": "shadowsocks", "tag": "de-shadow", "detour": "de-shadow-shadowtls"},
+    {"type": "shadowtls", "tag": "de-shadow-shadowtls"}
+  ],
+  "route": {"final": "select"}
+}
+""";
+    final cleaned = LegacyWireGuardSanitizer.sanitize(profile, enabled: true);
+    expect(cleaned, isNot(contains('§hide§')));
+  });
 }

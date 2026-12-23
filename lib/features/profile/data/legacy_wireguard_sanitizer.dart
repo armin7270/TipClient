@@ -38,7 +38,8 @@ abstract final class LegacyWireGuardSanitizer {
     }
     if (decoded is! Map<String, dynamic>) return content;
     if (!_containsRawWireGuard(decoded) || _isWireGuardOnly(decoded)) {
-      return _withGroupDefaults(decoded) ? const JsonEncoder.withIndent('  ').convert(decoded) : content;
+      final changed = _hideDetourOnlyOutbounds(decoded) | _withGroupDefaults(decoded);
+      return changed ? const JsonEncoder.withIndent('  ').convert(decoded) : content;
     }
 
     final removedOutbounds = <String>{};
@@ -99,8 +100,78 @@ abstract final class LegacyWireGuardSanitizer {
     }
 
     _cleanReferences(decoded, removedOutbounds, removedDnsServers, isFinal: true);
+    _hideDetourOnlyOutbounds(decoded);
     _withGroupDefaults(decoded);
     return const JsonEncoder.withIndent('  ').convert(decoded);
+  }
+
+  /// Hides outbounds that exist only as another outbound's detour (the
+  /// panel's ShadowTLS chain: a shadowsocks outbound whose detour is a
+  /// `…-shadowtls` outbound). Left visible, the core counts the detour as
+  /// a proxy of its own: it joins the balancer groups, gets tested alone
+  /// (a plain test request inside ShadowTLS is reset by the server), is
+  /// marked down and its connections are closed, every connect (Armin's
+  /// 1.0.32 log: four ShadowTLS resets while the real ShadowTLS proxies
+  /// answered 103-233 ms). The `§hide§` mark is the core's own way to
+  /// keep an outbound out of the groups and the proxy list; the detour
+  /// reference is renamed with it, so the chain itself is untouched.
+  /// An outbound referenced anywhere else (a group, a route rule, DNS)
+  /// is a real choice and stays visible.
+  static bool _hideDetourOnlyOutbounds(Map<String, dynamic> config) {
+    final detourRefs = <String>{};
+    final otherRefs = <String>{};
+    for (final section in const ['endpoints', 'outbounds']) {
+      for (final item in _maps(config[section])) {
+        final detour = item['detour'];
+        if (detour is String) detourRefs.add(detour);
+        final members = item['outbounds'];
+        if (members is List) otherRefs.addAll(members.whereType<String>());
+        final fallback = item['default'];
+        if (fallback is String) otherRefs.add(fallback);
+      }
+    }
+    void collectRefs(Object? value) {
+      if (value is List) {
+        for (final item in value) {
+          collectRefs(item);
+        }
+      } else if (value is Map) {
+        for (final entry in value.entries) {
+          if ((entry.key == 'outbound' || entry.key == 'final' || entry.key == 'detour') && entry.value is String) {
+            otherRefs.add(entry.value as String);
+          } else {
+            collectRefs(entry.value);
+          }
+        }
+      }
+    }
+
+    collectRefs(config['route']);
+    final dns = config['dns'];
+    if (dns is Map<String, dynamic>) {
+      for (final server in _maps(dns['servers'])) {
+        final detour = server['detour'];
+        if (detour is String) otherRefs.add(detour);
+      }
+    }
+    var changed = false;
+    for (final section in const ['endpoints', 'outbounds']) {
+      for (final item in _maps(config[section])) {
+        final tag = item['tag'];
+        if (tag is! String || tag.isEmpty || tag.contains('§hide§')) continue;
+        if (_groupTypes.contains(item['type']) || item['type'] == 'direct') continue;
+        if (!detourRefs.contains(tag) || otherRefs.contains(tag)) continue;
+        final hidden = '$tag §hide§';
+        item['tag'] = hidden;
+        for (final otherSection in const ['endpoints', 'outbounds']) {
+          for (final other in _maps(config[otherSection])) {
+            if (other['detour'] == tag) other['detour'] = hidden;
+          }
+        }
+        changed = true;
+      }
+    }
+    return changed;
   }
 
   /// Sets a concrete `default` on each group that lacks a usable one, so a
@@ -127,6 +198,7 @@ abstract final class LegacyWireGuardSanitizer {
       'balancer',
       'fallback',
       'awg',
+      'shadowtls',
       'wireguard',
       'wireguard_legacy',
       'warp',
@@ -140,7 +212,7 @@ abstract final class LegacyWireGuardSanitizer {
       if (tags.isEmpty) continue;
       final current = item['default'];
       if (current is String && tags.contains(current) && !unready.contains(types[current])) continue;
-      final pick = tags.where((tag) => !unready.contains(types[tag])).firstOrNull;
+      final pick = tags.where((tag) => !unready.contains(types[tag]) && !tag.contains('§hide§')).firstOrNull;
       if (pick == null) continue;
       if (current != pick) {
         item['default'] = pick;

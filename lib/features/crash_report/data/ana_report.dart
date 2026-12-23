@@ -229,10 +229,7 @@ String classifyLogLines(List<String> lines) {
   final ipInfo = lines
       .where(
         (l) =>
-            l.contains('IP info') ||
-            l.contains('ipwho') ||
-            l.contains('IP: unknown') ||
-            l.contains('non-200 response'),
+            l.contains('IP info') || l.contains('ipwho') || l.contains('IP: unknown') || l.contains('non-200 response'),
       )
       .length;
   if (ipInfo > 0) {
@@ -246,6 +243,36 @@ String classifyLogLines(List<String> lines) {
     notes.add(
       'Balancer member down: $memberDown خط — عضوهای ناموفق از گروه کنار گذاشته و اتصال‌هایشان بسته شد؛ '
       'رفتار عادی balancer است، ملاک عضو نهایی و ترافیک واقعی است.',
+    );
+  }
+  final awgDialing = lines.where((l) => l.contains('no connection to the peer yet')).length;
+  if (awgDialing > 0) {
+    notes.add(
+      'AmneziaWG هندشیک اول: $awgDialing خط — تایمر peer پیش از dial شدن سوکت ارسال کرد (نویز شروع هسته)؛ '
+      'ملاک نتیجه تست AWG بعدش است، اگر پینگ گرفت AWG سالم است.',
+    );
+  }
+  final anytlsTimeout = lines.where((l) => l.contains('anytls: remote') && l.contains('i/o timeout')).length;
+  if (anytlsTimeout > 0) {
+    notes.add(
+      'AnyTLS timeout سمت سرور: $anytlsTimeout اتصال — سرور AnyTLS اتصال خروجی را در مهلت باز نکرد و آن جریان‌ها '
+      'بسته شدند؛ اگر balancer روی عضو دیگری ترافیک سالم دارد تونل سالم است ولی آن سرور/مسیر کند است.',
+    );
+  }
+  final torEof = lines
+      .where((l) => l.contains('Tor ') && (l.contains('EOF') || l.contains('deadline exceeded')))
+      .length;
+  if (torEof > 0) {
+    notes.add(
+      'Tor لوکیشن ناموفق: $torEof تست — مسیر Tor آن کشور جواب نداد (EOF/timeout سمت مسیر/سرور)؛ '
+      'لوکیشن‌های دیگر Tor و Direct ملاک سلامت برنامه‌اند.',
+    );
+  }
+  final emptyServer = lines.where((l) => l.contains('MONITORING server of') && l.contains('ASN: 0')).length;
+  if (emptyServer > 0) {
+    notes.add(
+      'متادیتای سرور ناقص: $emptyServer عضو — برای خروجی‌های زنجیره‌ای (Psiphon/Tor) اطلاعات سرور واسط کامل نیست '
+      '(ASN/شهر خالی)؛ IP و کشور خروجی نهایی جداگانه ثبت می‌شود و روی اتصال اثر ندارد.',
     );
   }
   final grpcBg = lines.where((l) => l.contains('background core is not started yet')).length;

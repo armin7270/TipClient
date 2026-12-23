@@ -148,7 +148,11 @@ in Explorer) take the same way, after a confirmation that lists their names
   connect/reload. AmneziaWG (`awg`) and WARP are preserved; other platforms are untouched. The same pass gives
   every group a concrete proxy `default` when it has none, so the remote DNS detour through the
   group is ready before its first probe round instead of failing every query in that window
-  (`no DNS server of dns-remote-group has a ready detour`).
+  (`no DNS server of dns-remote-group has a ready detour`). The same pass hides outbounds that
+  exist only as another outbound's detour (the panel's `…-shadowtls` chain hop) with the core's
+  `§hide§` mark, so the core does not count the detour as a proxy, test it alone (the server
+  resets a plain test request inside ShadowTLS) or close its connections as a down balancer
+  member; the chain reference is renamed with it.
 - **In the list:** each remote profile in the profiles list (`ProfileTile`, not the home card) shows
   how long ago it last updated, short beside its name (`ProfileUpdatedAgo`: an icon and `2m`, `3h`,
   `5d`; the whole sentence of `profileUpdatedAgo` on hover), so one that keeps failing stands out.

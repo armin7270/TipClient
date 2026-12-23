@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:hiddify/core/model/region.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
+import 'package:hiddify/core/utils/preferences_utils.dart';
 import 'package:hiddify/features/app_based_routing/data/auto_selection_repository.dart';
 import 'package:hiddify/features/app_based_routing/data/auto_selection_repository_provider.dart';
 import 'package:hiddify/features/app_based_routing/data/selected_data_provider.dart';
@@ -9,6 +10,7 @@ import 'package:hiddify/features/app_based_routing/model/per_app_proxy_mode.dart
 import 'package:hiddify/features/app_based_routing/overview/auto_selection_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/utils/utils.dart';
+import 'package:hooks_riverpod/legacy.dart';
 import 'package:installed_apps/installed_apps.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -37,11 +39,11 @@ class AppBasedRouting extends _$AppBasedRouting with AppLogger {
     _includeSubscription = ref
         .read(appProxyDataSourceProvider)
         .watchActivePackages(phonePkgs: phonePkgs, mode: AppProxyMode.include)
-        .listen((pkgs) => ref.read(Preferences.includeApps.notifier).update(pkgs));
+        .listen((pkgs) => _mirror(pkgs, Preferences.includeApps));
     _excludeSubscription = ref
         .read(appProxyDataSourceProvider)
         .watchActivePackages(phonePkgs: phonePkgs, mode: AppProxyMode.exclude)
-        .listen((pkgs) => ref.read(Preferences.excludeApps.notifier).update(pkgs));
+        .listen((pkgs) => _mirror(pkgs, Preferences.excludeApps));
 
     _timer = Timer.periodic(const Duration(days: 1), (_) async => await _autoSelectionUpdate());
     ref.onDispose(() {
@@ -50,6 +52,18 @@ class AppBasedRouting extends _$AppBasedRouting with AppLogger {
       _timer?.cancel();
     });
     await _autoSelectionUpdate();
+  }
+
+  /// Mirrors the active packages into the preference the VPN service reads,
+  /// only when they actually changed: rewriting the same list on every
+  /// build churned the preference (and the log) for nothing.
+  void _mirror(
+    List<String> pkgs,
+    StateNotifierProvider<PreferencesNotifier<List<String>, List<String>>, List<String>> pref,
+  ) {
+    final current = ref.read(pref);
+    if (current.length == pkgs.length && current.toSet().containsAll(pkgs)) return;
+    ref.read(pref.notifier).update(pkgs);
   }
 
   AppProxyMode? get _mode => ref.read(Preferences.perAppProxyModeInUse);
