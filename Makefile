@@ -55,13 +55,15 @@ else
 	CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/draft
 endif
 
-# Android uses the current upstream core release, pinned by tag for a
-# reproducible APK. The app migrated to the core's sing-ffi bindings
-# (com.hiddify.core) with the 6.1.1 sync; TipCore publishes no Android
-# release asset, so upstream is the Android core (its 6.1.x line carries
-# the WireGuard bind fix). Upstream removed the v6.1.1 release assets on
-# 2026-12-22, so Android pins v6.2.1. Windows keeps TipCore below, untouched.
-ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v6.2.1
+# Android uses TipCore, TipPro's own core fork (armin7270/TipCore), synced
+# to hiddify-core v6.2.1 (the sing-ffi com.hiddify.core bindings the app
+# uses are unchanged) with the DNS group fix: a query no longer fails at
+# once with "no DNS server of dns-remote-group has a ready detour" while
+# the chosen proxy is still connecting. Pinned by tag and SHA-256; bump
+# both together when TipCore publishes a new build. Windows keeps its own
+# TipCore pin below, untouched.
+ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.2.1-tippro.1
+ANDROID_CORE_SHA256=2cc5704b7f6f5ae981ed61f449f5fb2e2904c139338f5f08f2c8b3db1871f2b9
 
 # Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
 # AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
@@ -521,7 +523,10 @@ ios-simulator-validate:
 
 android-libs:
 	$(MKDIR) $(ANDROID_OUT) || echo Folder already exists. Skipping...
-	curl -fL --retry 5 --retry-delay 5 --retry-all-errors $(ANDROID_CORE_URL)/$(CORE_NAME)-android.tar.gz | tar xz -C $(ANDROID_OUT)/
+	curl -fL --retry 5 --retry-delay 5 --retry-all-errors -o $(ANDROID_OUT)/$(CORE_NAME)-android.tar.gz $(ANDROID_CORE_URL)/$(CORE_NAME)-android.tar.gz
+	echo "$(ANDROID_CORE_SHA256)  $(ANDROID_OUT)/$(CORE_NAME)-android.tar.gz" | sha256sum -c -
+	tar xz -C $(ANDROID_OUT)/ -f $(ANDROID_OUT)/$(CORE_NAME)-android.tar.gz
+	rm -f $(ANDROID_OUT)/$(CORE_NAME)-android.tar.gz
 
 android-apk-libs: android-libs
 android-aab-libs: android-libs
