@@ -59,8 +59,9 @@ endif
 # reproducible APK. The app migrated to the core's sing-ffi bindings
 # (com.hiddify.core) with the 6.1.1 sync; TipCore publishes no Android
 # release asset, so upstream is the Android core (its 6.1.x line carries
-# the WireGuard bind fix). Windows keeps TipCore below, untouched.
-ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v6.1.1
+# the WireGuard bind fix). Upstream removed the v6.1.1 release assets on
+# 2026-12-22, so Android pins v6.2.1. Windows keeps TipCore below, untouched.
+ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v6.2.1
 
 # Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
 # AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
