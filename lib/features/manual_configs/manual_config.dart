@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:hiddify/features/proxy/manual/manual_config.dart' as proxy_manual;
+import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
+
 /// Rows of the active profile shown on the configs page, whatever the
 /// profile type: a local profile's servers are the ones the user may be
 /// connected with, so they belong in the list exactly like a remote
@@ -17,6 +20,93 @@ List<T> profileConfigRows<T>(
     for (final item in items)
       if (isConfig(item) && (q.isEmpty || searchText(item).toLowerCase().contains(q))) item,
   ];
+}
+
+/// One profile config row of the configs page: the core's live [item] when
+/// the core reports it, else the stored profile file's own outbound.
+typedef ProfileConfigRow = ({
+  OutboundInfo item,
+  String groupTag,
+  bool selected,
+  bool inCore,
+  String profileId,
+  bool isSubscription,
+});
+
+const _nonConfigTypes = {'direct', 'block', 'dns', 'reject', 'pass', 'selector', 'urltest', 'loadbalance'};
+
+/// The core names repeated tags `name § 0`, `name § 1`, …; the stored file
+/// keeps the bare name.
+String _baseTag(String tag) => tag.replaceFirst(RegExp(r'\s*§\s*\d+\s*$'), '');
+
+/// Every config of every stored profile, merged with what the core reports.
+///
+/// The configs page used to list only the shown core group's non-resting
+/// items, so a big subscription showed only the keep-top handful and a
+/// local profile's connected config could vanish entirely. The stored
+/// profile files are the full list (as on Android); the core only adds
+/// delay, selection and resting state. Core-only outbounds (chain hops and
+/// the like) are listed too, hidden `§hide§` ones never are.
+List<ProfileConfigRow> mergeProfileConfigRows({
+  required List<OutboundGroup> coreGroups,
+  required List<proxy_manual.ManualConfig> fileConfigs,
+}) {
+  // Core items by bare tag, in the order the core sent them, so repeated
+  // names pair with the file's repeated names one to one.
+  final coreByBase = <String, List<({OutboundInfo item, String groupTag, bool selected})>>{};
+  for (final group in coreGroups) {
+    for (final item in group.items) {
+      if (item.isGroup || _nonConfigTypes.contains(item.type.toLowerCase())) continue;
+      if (item.tag.contains('§hide§')) continue;
+      coreByBase.putIfAbsent(_baseTag(item.tag), () => []).add((
+        item: item,
+        groupTag: group.tag,
+        selected: item.isSelected || group.selected == item.tag,
+      ));
+    }
+  }
+  final fallbackGroup = coreGroups.where((g) => g.tag == 'select').firstOrNull?.tag ??
+      coreGroups.firstOrNull?.tag ??
+      'select';
+  final rows = <ProfileConfigRow>[];
+  final usedCore = <OutboundInfo>{};
+  for (final config in fileConfigs) {
+    if (config.isGroup || _nonConfigTypes.contains(config.type.toLowerCase())) continue;
+    final candidates = coreByBase[_baseTag(config.tag)] ?? const [];
+    final match = candidates.where((c) => !usedCore.contains(c.item)).firstOrNull;
+    if (match != null) usedCore.add(match.item);
+    rows.add((
+      item:
+          match?.item ??
+          OutboundInfo(
+            tag: config.tag,
+            tagDisplay: config.tag,
+            type: config.type,
+            host: config.server,
+            port: config.port,
+          ),
+      groupTag: match?.groupTag ?? fallbackGroup,
+      selected: match?.selected ?? false,
+      inCore: match != null,
+      profileId: config.profileId,
+      isSubscription: config.isSubscription,
+    ));
+  }
+  // Whatever the core runs that no stored file named (chain hops, …).
+  for (final candidates in coreByBase.values) {
+    for (final c in candidates) {
+      if (usedCore.contains(c.item)) continue;
+      rows.add((
+        item: c.item,
+        groupTag: c.groupTag,
+        selected: c.selected,
+        inCore: true,
+        profileId: '',
+        isSubscription: false,
+      ));
+    }
+  }
+  return rows;
 }
 
 /// One manual config row (v2rayN-style): a single proxy link the user keeps

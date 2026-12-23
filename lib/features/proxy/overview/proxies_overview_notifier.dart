@@ -223,6 +223,10 @@ class ProxiesOverviewNotifier extends _$ProxiesOverviewNotifier with AppLogger {
   /// shows: what keep top reads to know what the core runs. Null while there is no list.
   OutboundGroup? get mainGroup => state.value == null ? null : groups.firstOrNull ?? state.value;
 
+  /// Every group of the last list the core sent, not only the shown one:
+  /// the configs page merges all of them over the stored profile files.
+  List<OutboundGroup> get allGroups => _last?.items ?? groups;
+
   /// The group of [list] the page shows, and the ones it can switch to ([groups]).
   OutboundGroup? _shown(OutboundGroupList list) {
     _last = list;

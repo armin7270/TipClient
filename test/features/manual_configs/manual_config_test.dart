@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/features/manual_configs/manual_config.dart';
+import 'package:hiddify/features/proxy/manual/manual_config.dart' as proxy_manual;
+import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 
 void main() {
   const vless =
@@ -117,6 +119,76 @@ void main() {
     test('search filters profile rows', () {
       expect(rows(hasActiveProfile: true, query: 'anytls'), ['khodam.pc']);
       expect(rows(hasActiveProfile: true, query: 'trojan'), isEmpty);
+    });
+  });
+
+  group('merged profile rows (device shape)', () {
+    // Armin's PC: LOCAL profile, one AnyTLS outbound the core names
+    // «khodam.pc § 0», connected. The shown group carries it resting (or not
+    // at all), so the 1.0.37 list stayed empty on the device.
+    final fileConfigs = proxy_manual.parseManualConfigs(
+      profileId: 'p1',
+      profileName: 'khodam',
+      isSubscription: false,
+      content: jsonEncode({
+        'outbounds': [
+          {'type': 'selector', 'tag': 'select', 'outbounds': ['khodam.pc']},
+          {'type': 'anytls', 'tag': 'khodam.pc', 'server': 'srv.example.net', 'server_port': 443},
+        ],
+      }),
+    );
+    final coreGroups = [
+      OutboundGroup(tag: 'select', type: 'selector', selected: 'khodam.pc § 0', items: [
+        OutboundInfo(tag: 'lowest', type: 'urltest', isGroup: true),
+        OutboundInfo(tag: 'khodam.pc § 0', type: 'anytls', resting: true, isSelected: true, host: 'srv.example.net', port: 443),
+      ]),
+    ];
+
+    test('connected local-profile config is listed once and marked selected', () {
+      final rows = mergeProfileConfigRows(coreGroups: coreGroups, fileConfigs: fileConfigs);
+      expect(rows, hasLength(1));
+      expect(rows.single.item.type, 'anytls');
+      expect(rows.single.selected, isTrue);
+      expect(rows.single.groupTag, 'select');
+    });
+
+    test('every config of a big profile is listed, resting ones included', () {
+      // Keep-top leaves most of a subscription resting and the shown group
+      // carries only the kept handful: the page must still list all ten.
+      final many = proxy_manual.parseManualConfigs(
+        profileId: 'p2',
+        profileName: 'sub',
+        isSubscription: true,
+        content: jsonEncode({
+          'outbounds': [
+            {
+              'type': 'selector',
+              'tag': 'select',
+              'outbounds': [for (var i = 0; i < 10; i++) 'srv$i'],
+            },
+            for (var i = 0; i < 10; i++)
+              {'type': 'anytls', 'tag': 'srv$i', 'server': 'srv$i.example.net', 'server_port': 443},
+          ],
+        }),
+      );
+      final groups = [
+        OutboundGroup(tag: 'select', type: 'selector', selected: 'srv0 § 0', items: [
+          OutboundInfo(tag: 'lowest', type: 'urltest', isGroup: true),
+          OutboundInfo(tag: 'srv0 § 0', type: 'anytls', isSelected: true, urlTestDelay: 168),
+          for (var i = 1; i < 10; i++) OutboundInfo(tag: 'srv$i § 0', type: 'anytls', resting: true),
+        ]),
+      ];
+      final rows = mergeProfileConfigRows(coreGroups: groups, fileConfigs: many);
+      expect(rows, hasLength(10));
+      expect(rows.where((r) => r.selected), hasLength(1));
+      expect(rows.every((r) => r.inCore), isTrue);
+    });
+
+    test('profile file alone lists the config when the core stream is empty', () {
+      final rows = mergeProfileConfigRows(coreGroups: const [], fileConfigs: fileConfigs);
+      expect(rows, hasLength(1));
+      expect(rows.single.item.tag, 'khodam.pc');
+      expect(rows.single.item.host, 'srv.example.net');
     });
   });
 }

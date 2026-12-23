@@ -18,6 +18,8 @@ import 'package:hiddify/features/profile/data/profile_data_providers.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
+import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
+import 'package:hiddify/features/proxy/manual/manual_config.dart' as proxy_manual;
 import 'package:hiddify/features/proxy/overview/proxies_overview_notifier.dart';
 import 'package:hiddify/features/qr_image/notifier/qr_image_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -47,6 +49,12 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
   final Set<String> _checked = {};
   HttpServer? _pacServer;
 
+  /// Every config of every stored profile, read from the profile files
+  /// (as on Android): the core's shown group alone hides the resting
+  /// majority of a big subscription.
+  Future<List<proxy_manual.ManualConfig>>? _fileConfigsFuture;
+  String _fileConfigsKey = '';
+
   @override
   void dispose() {
     unawaited(_pacServer?.close(force: true));
@@ -64,25 +72,84 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
     final status = ref.watch(connectionNotifierProvider).value;
     final activeProfile = ref.watch(activeProfileProvider).value;
     final proxies = ref.watch(proxiesOverviewNotifierProvider).value;
-    // Any active profile counts, local included: the connected config of a
-    // local profile must be visible, pingable and selectable here.
-    final subscriptionItems = profileConfigRows<OutboundInfo>(
-      proxies?.items ?? const [],
-      hasActiveProfile: activeProfile != null,
-      isConfig: (e) => !e.isGroup && !e.resting,
-      searchText: (e) => '${e.tagDisplay} ${e.tag} ${e.type} ${e.host}',
-      query: _query,
+    final profiles = ref.watch(profilesNotifierProvider).value ?? const <ProfileEntity>[];
+    final profilesKey = profiles.map((p) => '${p.id}:${p.lastUpdate}').join(',');
+    if (profilesKey != _fileConfigsKey) {
+      _fileConfigsKey = profilesKey;
+      _fileConfigsFuture = () async {
+        final repo = await ref.read(profileRepositoryProvider.future);
+        final all = <proxy_manual.ManualConfig>[];
+        for (final p in profiles) {
+          final raw = await repo.getRawConfig(p.id).run();
+          raw.fold((_) {}, (content) {
+            all.addAll(
+              proxy_manual.parseManualConfigs(
+                profileId: p.id,
+                profileName: p.name,
+                isSubscription: p is RemoteProfileEntity,
+                content: content,
+              ),
+            );
+          });
+        }
+        return all;
+      }();
+    }
+    return FutureBuilder<List<proxy_manual.ManualConfig>>(
+      future: _fileConfigsFuture,
+      builder: (context, snapshot) => _buildPage(
+        context,
+        t: t,
+        m: m,
+        manual: manual,
+        grid: grid,
+        manualOnly: manualOnly,
+        connectedId: connectedId,
+        status: status,
+        activeProfile: activeProfile,
+        proxies: proxies,
+        fileConfigs: snapshot.data ?? const [],
+      ),
     );
+  }
+
+  Widget _buildPage(
+    BuildContext context, {
+    required TranslationsEn t,
+    required Translations$pages$manualConfigs$en m,
+    required List<ManualConfig> manual,
+    required bool grid,
+    required bool manualOnly,
+    required String connectedId,
+    required ConnectionStatus? status,
+    required ProfileEntity? activeProfile,
+    required OutboundGroup? proxies,
+    required List<proxy_manual.ManualConfig> fileConfigs,
+  }) {
+    // Every config of every profile, resting ones included, merged with
+    // the core's live delay/selection over all its groups.
+    final allRows = mergeProfileConfigRows(
+      coreGroups: ref.read(proxiesOverviewNotifierProvider.notifier).allGroups,
+      fileConfigs: fileConfigs,
+    );
+    final q = _query.trim().toLowerCase();
+    final subscriptionItems = [
+      for (final row in allRows)
+        if (q.isEmpty ||
+            '${row.item.tagDisplay} ${row.item.tag} ${row.item.type} ${row.item.host}'.toLowerCase().contains(q))
+          row,
+    ];
     switch (_sort) {
       case ManualSort.ping || ManualSort.tcpPing:
-        subscriptionItems.sort((a, b) => _delayKey(a).compareTo(_delayKey(b)));
+        subscriptionItems.sort((a, b) => _delayKey(a.item).compareTo(_delayKey(b.item)));
       case ManualSort.name:
         subscriptionItems.sort(
-          (a, b) =>
-              (a.tagDisplay.isEmpty ? a.tag : a.tagDisplay).compareTo(b.tagDisplay.isEmpty ? b.tag : b.tagDisplay),
+          (a, b) => (a.item.tagDisplay.isEmpty ? a.item.tag : a.item.tagDisplay).compareTo(
+            b.item.tagDisplay.isEmpty ? b.item.tag : b.item.tagDisplay,
+          ),
         );
       case ManualSort.protocol:
-        subscriptionItems.sort((a, b) => a.type.compareTo(b.type));
+        subscriptionItems.sort((a, b) => a.item.type.compareTo(b.item.type));
       case ManualSort.manual || ManualSort.speed:
         break;
     }
@@ -135,7 +202,7 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
                   child: ListView(
                     children: [
                       if (showSubscription && subscriptionItems.isNotEmpty) ...[
-                        for (final item in subscriptionItems) _subscriptionRow(context, m, item, proxies),
+                        for (final row in subscriptionItems) _subscriptionRow(context, m, row),
                         const Gap(8),
                       ],
                       if (showSubscription && subscriptionItems.isEmpty && _tab == _Tab.subscription)
@@ -205,7 +272,7 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
     BuildContext context,
     Translations$pages$manualConfigs$en m,
     List<ManualConfig> visible,
-    List<OutboundInfo> profileItems,
+    List<ProfileConfigRow> profileItems,
   ) {
     final notifier = ref.read(manualConfigsProvider.notifier);
     return Wrap(
@@ -232,7 +299,7 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
                   if (visible.isNotEmpty) notifier.pingAll(visible.map((e) => e.id));
                   if (profileItems.isNotEmpty) {
                     ref.read(proxiesOverviewNotifierProvider.notifier).urlTestProxies([
-                      for (final e in profileItems) e.tag,
+                      for (final e in profileItems) e.item.tag,
                     ]);
                   }
                 },
@@ -427,19 +494,17 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
     );
   }
 
-  Widget _subscriptionRow(
-    BuildContext context,
-    Translations$pages$manualConfigs$en m,
-    OutboundInfo item,
-    OutboundGroup? group,
-  ) {
-    final selected = group?.selected == item.tag;
+  Widget _subscriptionRow(BuildContext context, Translations$pages$manualConfigs$en m, ProfileConfigRow row) {
+    final item = row.item;
+    final selected = row.selected;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: PremiumGlassCard(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         onTap: () async {
-          if (group != null) await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(group.tag, item.tag);
+          if (row.inCore) {
+            await ref.read(proxiesOverviewNotifierProvider.notifier).changeProxy(row.groupTag, item.tag);
+          }
         },
         child: Row(
           children: [

@@ -14,11 +14,14 @@ kept beside the subscription, pinged and connected by hand.
 - Ping per row and ping-all measure the TCP connect time to the server
   (`ManualConfigsNotifier.tcpPing`), which works while another profile is
   connected. Subscription rows keep the core's real url-test delay.
-- The active profile's own servers are listed beside the manual rows
-  whatever the profile type (`profileConfigRows`): a local profile's
-  connected config is visible, searchable, sortable, pingable (ping-all
-  url-tests it through the core) and selectable, exactly like a remote
-  subscription's. Only the subscription usage card stays remote-only.
+- Every config of every profile is listed beside the manual rows, whatever
+  the profile type: the stored profile files are parsed
+  (`parseManualConfigs`, as on Android) and merged with the core's live
+  delay/selection over all its groups (`mergeProfileConfigRows`). Resting
+  (keep-top) configs are listed too — the shown core group alone hid the
+  majority of a big subscription. Rows are searchable, sortable, pingable
+  (ping-all url-tests them through the core) and selectable. Only the
+  subscription usage card stays remote-only.
 - Connecting a manual config writes its link into one dedicated local profile
   (created once, updated in place with `offlineUpdate`), makes it active and
   starts the connection on it, so the real core carries the traffic. The
