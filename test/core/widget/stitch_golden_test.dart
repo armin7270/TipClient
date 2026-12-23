@@ -80,7 +80,9 @@ void main() {
           theme: theme.stitchLightTheme(),
           darkTheme: theme.stitchDarkTheme(),
           themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-          locale: Locale(locale.languageCode),
+          locale: locale.flutterLocale,
+          supportedLocales: AppLocaleUtils.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Scaffold(
             body: const StitchHomePage(),
             bottomNavigationBar: PremiumPillNav(
@@ -195,8 +197,8 @@ class _AppInfo extends AppInfo {
   @override
   Future<AppInfoEntity> build() async => const AppInfoEntity(
     name: 'TipPro',
-    version: '1.0.30',
-    buildNumber: '10030',
+    version: '1.0.32',
+    buildNumber: '10032',
     release: Release.general,
     operatingSystem: 'android',
     operatingSystemVersion: '15',

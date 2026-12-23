@@ -169,6 +169,10 @@ class _PremiumHaloPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.shortestSide / 2;
+    if (stitch) {
+      _paintStitch(canvas, center, radius);
+      return;
+    }
     switch (state) {
       case PremiumHaloState.disconnected:
         _glow(canvas, center, radius, PremiumHalo.red, scale: 1, opacity: 1);
@@ -208,6 +212,64 @@ class _PremiumHaloPainter extends CustomPainter {
           ..drawArc(ring, 0, 2 * math.pi, false, paint)
           ..restore();
     }
+  }
+
+  /// Stitch halo: a clean ring just outside the disc (wrapper 208, disc 160,
+  /// ring inset 4, 4px stroke, 20% fill, soft 38px shadow), never a diffuse
+  /// blob over the disc. Connected pulses gently, connecting rotates an
+  /// amber arc, disconnected is a calm red ring.
+  void _paintStitch(Canvas canvas, Offset center, double radius) {
+    final color = switch (state) {
+      PremiumHaloState.disconnected => StitchColors.disconnected,
+      PremiumHaloState.connecting => StitchColors.connecting,
+      PremiumHaloState.connected => StitchColors.connected,
+    };
+    final ringRadius = radius - 4;
+    // soft shadow/glow outside the ring only
+    canvas.drawCircle(
+      center,
+      ringRadius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 10
+        ..color = color.withValues(alpha: .30)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
+    );
+    if (state == PremiumHaloState.connecting) {
+      canvas
+        ..save()
+        ..translate(center.dx, center.dy)
+        ..rotate(phase * 2 * math.pi);
+      final ring = Rect.fromCircle(center: Offset.zero, radius: ringRadius);
+      canvas.drawArc(
+        ring,
+        0,
+        2 * math.pi,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6
+          ..strokeCap = StrokeCap.round
+          ..shader = SweepGradient(
+            colors: [color, color.withValues(alpha: .12), color],
+            stops: const [0, .65, 1],
+          ).createShader(ring),
+      );
+      canvas.restore();
+      return;
+    }
+    final eased = state == PremiumHaloState.connected ? Curves.easeInOut.transform(phase) : 0.0;
+    final pulse = state == PremiumHaloState.connected ? .85 + .15 * eased : 1.0;
+    // 20% fill inside the ring, behind the disc
+    canvas.drawCircle(center, ringRadius, Paint()..color = color.withValues(alpha: .16 * pulse));
+    canvas.drawCircle(
+      center,
+      ringRadius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = state == PremiumHaloState.disconnected ? 5 : 4
+        ..color = color.withValues(alpha: (state == PremiumHaloState.disconnected ? .80 : .85) * pulse),
+    );
   }
 
   void _glow(
@@ -824,9 +886,10 @@ class PremiumDiscFace extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: StitchColors.card(context),
-            border: Border.all(color: status, width: 3),
+            // Stitch disc border is white; the status ring is the halo's.
+            border: Border.all(color: StitchColors.card(context), width: 1),
             boxShadow: [
-              BoxShadow(color: status.withValues(alpha: .35), blurRadius: 36, spreadRadius: -6),
+              BoxShadow(color: status.withValues(alpha: .22), blurRadius: 28, spreadRadius: -8),
               BoxShadow(
                 color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? .45 : .12),
                 blurRadius: 24,

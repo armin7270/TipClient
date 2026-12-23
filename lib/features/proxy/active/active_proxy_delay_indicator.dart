@@ -49,7 +49,7 @@ class ActiveProxyDelayIndicator extends HookConsumerWidget with InfraLogger {
     final card = ref.watch(activeProxyCardProvider);
     final green = theme.extension<ConnectionButtonTheme>()!.connectedColor!;
     final error = theme.colorScheme.error;
-    final bold = theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600);
+    final bold = theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600, fontFamily: 'Rubik');
     // The selected proxy can be dead while the hop shows no delay yet, so the card says so too.
     final dead = (delay > 0 && !isValid) || card?.serverStatus == StepStatus.failed;
     final offer = card?.offerLowest ?? false;
@@ -88,6 +88,7 @@ class ActiveProxyDelayIndicator extends HookConsumerWidget with InfraLogger {
           const Gap(6),
           if (isValid)
             Text.rich(
+              textDirection: TextDirection.ltr,
               semanticsLabel: t.pages.proxies.delay.result(delay: delay),
               TextSpan(
                 children: [

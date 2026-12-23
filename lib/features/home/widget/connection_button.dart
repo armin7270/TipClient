@@ -359,7 +359,8 @@ class _ConnectionButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reduced = MediaQuery.disableAnimationsOf(context);
-    final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height) * (premiumAndroidEnabled() ? 1.42 : 1);
+    // Stitch disc is 160 in a 208 halo wrapper; 148 * .85 * 1.27 = 160 at full height.
+    final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height) * (premiumAndroidEnabled() ? 1.27 : 1);
     final clock = useMemoized(() => Stopwatch()..start());
     double now() => clock.elapsedMicroseconds / 1e6;
     // keyboard / TV remote focus: a ring round the button, so the face and its logo stay visible
@@ -542,10 +543,10 @@ class _ConnectionButton extends HookWidget {
                       ),
                       if (premiumAndroidEnabled())
                         Positioned(
-                          left: -30,
-                          top: -30,
-                          right: -30,
-                          bottom: -30,
+                          left: -22,
+                          top: -22,
+                          right: -22,
+                          bottom: -22,
                           child: IgnorePointer(
                             child: PremiumConnectHalo(
                               state: switch (look) {

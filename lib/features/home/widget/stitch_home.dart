@@ -164,7 +164,8 @@ class _StitchAutoHome extends HookConsumerWidget {
     final protocol = (proxy != null && proxy.tag.isNotEmpty) ? proxy.typeWithoutStatus.trim() : '';
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 116),
+      // top room for the halo ring/glow so the viewport never clips it flat
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 116),
       children: [
         const Center(child: ConnectionButton()),
         if (protocol.isNotEmpty && status.isRunning)
@@ -177,7 +178,7 @@ class _StitchAutoHome extends HookConsumerWidget {
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
-        const Gap(14),
+        const Gap(10),
         Center(
           child: _StateChips(active: stateIndex, t: t),
         ),
@@ -279,14 +280,13 @@ class _LocationCard extends ConsumerWidget {
         ? (proxy!.ipinfo.countryCode.isNotEmpty ? proxy!.ipinfo.countryCode : proxy!.serverIpinfo.countryCode)
         : '';
     return PremiumGlassCard(
-      padding: const EdgeInsets.all(18),
       onTap: () => context.goNamed('proxies'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              if (country.isNotEmpty) ...[IPCountryFlag(countryCode: country, size: 40), const Gap(12)],
+              if (country.isNotEmpty) ...[IPCountryFlag(countryCode: country, size: 36), const Gap(12)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -335,7 +335,7 @@ class _LocationCard extends ConsumerWidget {
                 ),
             ],
           ),
-          const Gap(16),
+          const Gap(12),
           Row(
             children: [
               Expanded(
@@ -373,8 +373,8 @@ class _Speed extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 36,
-          height: 36,
+          width: 32,
+          height: 32,
           decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerLow, shape: BoxShape.circle),
           child: Icon(icon, size: 18, color: theme.colorScheme.primary),
         ),
@@ -389,7 +389,7 @@ class _Speed extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800, fontFamily: 'Rubik'),
               ),
             ],
           ),
@@ -412,8 +412,7 @@ class _SubscriptionCard extends ConsumerWidget {
     final info = remote?.subInfo;
     if (profile == null) {
       return PremiumGlassCard(
-        padding: const EdgeInsets.all(18),
-        child: Column(
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
@@ -442,7 +441,6 @@ class _SubscriptionCard extends ConsumerWidget {
         : info.remainingBWratio;
     final update = remote == null ? null : ref.watch(updateProfileNotifierProvider(remote.id));
     return PremiumGlassCard(
-      padding: const EdgeInsets.all(18),
       onTap: () => context.goNamed('subscription'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -73,4 +73,18 @@ void main() {
     expect(notes, contains('AmneziaWG: 1 خط'));
     expect(notes, contains('Context canceled'));
   });
+  test('classifyLogLines separates server/network noise from tunnel failure', () {
+    final notes = classifyLogLines([
+      'outbound/shadowtls[x]: connection reset by peer',
+      'endpoint/awg[x]: write: broken pipe',
+      'monitoring: Failed try 0 to get IP info: non-200 response: 429',
+      'outbound/balancer[lowest]: member down, closing connections',
+      'background core is not started yet! gRPC UNAVAILABLE',
+    ]);
+    expect(notes, contains('ShadowTLS reset: 1 خط'));
+    expect(notes, contains('Broken pipe: 1 خط'));
+    expect(notes, contains('چک اطلاعات IP: 1 خط'));
+    expect(notes, contains('Balancer member down: 1 خط'));
+    expect(notes, contains('gRPC پس‌زمینه: 1 خط'));
+  });
 }

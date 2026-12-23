@@ -212,6 +212,49 @@ String classifyLogLines(List<String> lines) {
   if (resets > 0) {
     notes.add('Connection reset: $resets خط — یک اتصال از سمت مقابل بسته شد؛ به‌تنهایی خرابی تونل نیست.');
   }
+  final shadowTls = lines.where((l) => l.toLowerCase().contains('shadowtls') && l.contains('reset')).length;
+  if (shadowTls > 0) {
+    notes.add(
+      'ShadowTLS reset: $shadowTls خط — سرور/مسیر آن لوکیشن تست را ریست کرد (سمت سرور/شبکه)؛ '
+      'balancer آن عضو را کنار می‌گذارد و از بقیه استفاده می‌کند.',
+    );
+  }
+  final brokenPipe = lines.where((l) => l.contains('broken pipe')).length;
+  if (brokenPipe > 0) {
+    notes.add(
+      'Broken pipe: $brokenPipe خط — هنگام سوییچ balancer به عضو تازه، اتصال‌های عضو قبلی بسته شدند؛ '
+      'اگر بعدش ترافیک روی عضو تازه سالم است خرابی نیست.',
+    );
+  }
+  final ipInfo = lines
+      .where(
+        (l) =>
+            l.contains('IP info') ||
+            l.contains('ipwho') ||
+            l.contains('IP: unknown') ||
+            l.contains('non-200 response'),
+      )
+      .length;
+  if (ipInfo > 0) {
+    notes.add(
+      'چک اطلاعات IP: $ipInfo خط — سرویس IP (403/429/timeout) جواب نداد یا IP خروجی آن عضو معلوم نشد؛ '
+      'این چک نمایشی است و روی خود تونل اثر ندارد.',
+    );
+  }
+  final memberDown = lines.where((l) => l.contains('member down') || l.contains('closing connections')).length;
+  if (memberDown > 0) {
+    notes.add(
+      'Balancer member down: $memberDown خط — عضوهای ناموفق از گروه کنار گذاشته و اتصال‌هایشان بسته شد؛ '
+      'رفتار عادی balancer است، ملاک عضو نهایی و ترافیک واقعی است.',
+    );
+  }
+  final grpcBg = lines.where((l) => l.contains('background core is not started yet')).length;
+  if (grpcBg > 0) {
+    notes.add(
+      'gRPC پس‌زمینه: $grpcBg خط — گزینه‌ها پیش از استارت هسته پس‌زمینه فرستاده شدند و هنگام استارت دوباره '
+      'اعمال می‌شوند؛ به‌تنهایی خرابی نیست.',
+    );
+  }
   return notes.isEmpty ? '(نکته شناخته‌شده‌ای در انتهای لاگ نیست)' : notes.join('\n');
 }
 

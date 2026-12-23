@@ -37,11 +37,22 @@ class CrashReportNotifier extends Notifier<CrashReport?> {
 
   Future<void> _checkAfterCrash() async {
     if (!ref.read(Preferences.introCompleted)) return;
-    try {
-      final reports = await ref.read(hiddifyCoreServiceProvider).core.fgClient.listCrashReports(Empty());
-      await _offer(reports.reports);
-    } catch (e) {
-      _log.debug('crash reports not available after the crash: $e');
+    // The hang check can fire while the app is backgrounded and the fg client
+    // is closed (seen on device: UNAVAILABLE right after pause, then no
+    // recheck on resume). Retry a few times like checkOnStart instead of
+    // giving up on the first failure.
+    for (var attempt = 0; attempt < 4; attempt++) {
+      try {
+        final reports = await ref.read(hiddifyCoreServiceProvider).core.fgClient.listCrashReports(Empty());
+        await _offer(reports.reports);
+        return;
+      } catch (e) {
+        if (attempt == 3) {
+          _log.debug('crash reports not available after the crash: $e');
+        } else {
+          await Future<void>.delayed(const Duration(seconds: 5));
+        }
+      }
     }
   }
 
