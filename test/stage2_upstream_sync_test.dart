@@ -6,9 +6,9 @@ String read(String path) => File(path).readAsStringSync();
 
 void main() {
   group('core migration to upstream 6.1.1 sing-ffi', () {
-    test('Android core pin is 6.1.1, Windows TipCore pin untouched', () {
+    test('Android core pin is 6.2.1, Windows TipCore pin untouched', () {
       final makefile = read('Makefile');
-      expect(makefile, contains('ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v6.1.1'));
+      expect(makefile, contains('ANDROID_CORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v6.2.1'));
       expect(makefile, contains('WINDOWS_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.1.0-tippro.1'));
       expect(read('dependencies.properties'), contains('core.version=6.1.1'));
     });
