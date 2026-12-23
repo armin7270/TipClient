@@ -126,6 +126,17 @@ void main() {
     expect(LegacyWireGuardSanitizer.sanitize(cleaned, enabled: true), cleaned);
   });
 
+  test('SSH group default is replaced so the DNS detour is ready at start', () {
+    const config =
+        '{"outbounds":[{"type":"balancer","tag":"lowest","outbounds":["ssh-1","vless-1"],"default":"ssh-1"},'
+        '{"type":"ssh","tag":"ssh-1"},{"type":"vless","tag":"vless-1"}]}';
+    final cleaned = LegacyWireGuardSanitizer.sanitize(config, enabled: true);
+    final decoded = jsonDecode(cleaned) as Map<String, dynamic>;
+    final lowest = (decoded['outbounds'] as List).cast<Map<String, dynamic>>().first;
+    expect(lowest['default'], 'vless-1');
+    expect(LegacyWireGuardSanitizer.sanitize(cleaned, enabled: true), cleaned);
+  });
+
   test('group with a concrete default is untouched', () {
     const config =
         '{"outbounds":[{"type":"urltest","tag":"auto","outbounds":["v"],"default":"v"},'
