@@ -1280,17 +1280,21 @@ class HiddifyCoreService with InfraLogger {
       await stopListenSingle("fg");
       await stopListenSingle("bg");
       // Only one of the two modes matches how the channel was opened, so the
-      // other one always throws. Both are attempted and the failure is logged.
-      try {
-        await core.fgClient.close(CloseRequest(mode: SetupMode.GRPC_NORMAL_INSECURE));
-      } catch (e) {
-        loggy.debug("closing fg client in insecure mode failed: $e");
+      // other one always throws (seen on device at every backgrounding:
+      // "closing fg client in normal mode failed: HTTP/2 ... forcefully
+      // terminated"). Stop at the first mode that closes; only a failure of
+      // both is worth a log line.
+      Object? failure;
+      for (final mode in const [SetupMode.GRPC_NORMAL_INSECURE, SetupMode.GRPC_NORMAL]) {
+        try {
+          await core.fgClient.close(CloseRequest(mode: mode));
+          failure = null;
+          break;
+        } catch (e) {
+          failure = e;
+        }
       }
-      try {
-        await core.fgClient.close(CloseRequest(mode: SetupMode.GRPC_NORMAL));
-      } catch (e) {
-        loggy.debug("closing fg client in normal mode failed: $e");
-      }
+      if (failure != null) loggy.debug("closing fg client failed: $failure");
     }
   }
 

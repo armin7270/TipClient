@@ -34,6 +34,7 @@ class CrashReportNotifier extends Notifier<CrashReport?> {
 
   bool _checked = false;
   bool _offering = false;
+  bool _pendingAfterCrash = false;
 
   Future<void> _checkAfterCrash() async {
     if (!ref.read(Preferences.introCompleted)) return;
@@ -48,12 +49,24 @@ class CrashReportNotifier extends Notifier<CrashReport?> {
         return;
       } catch (e) {
         if (attempt == 3) {
-          _log.debug('crash reports not available after the crash: $e');
+          // Still unreachable (the app stayed backgrounded past the retries,
+          // seen on device): keep it pending and recheck on resume instead
+          // of dropping the report for this run.
+          _pendingAfterCrash = true;
+          _log.debug('crash reports not available after the crash, will recheck on resume: $e');
         } else {
           await Future<void>.delayed(const Duration(seconds: 5));
         }
       }
     }
+  }
+
+  /// The app came back to the foreground: a crash check that could not reach
+  /// the core while backgrounded runs again now that the fg client is back.
+  Future<void> checkOnResume() async {
+    if (!_pendingAfterCrash) return;
+    _pendingAfterCrash = false;
+    await _checkAfterCrash();
   }
 
   /// Called once the first frame is up. The core may still be setting up, so the list is asked

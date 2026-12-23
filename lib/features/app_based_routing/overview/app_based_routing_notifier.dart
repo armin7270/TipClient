@@ -57,11 +57,20 @@ class AppBasedRouting extends _$AppBasedRouting with AppLogger {
   /// Mirrors the active packages into the preference the VPN service reads,
   /// only when they actually changed: rewriting the same list on every
   /// build churned the preference (and the log) for nothing.
+  final _mirroredOnce = <Object>{};
+
   void _mirror(
     List<String> pkgs,
     StateNotifierProvider<PreferencesNotifier<List<String>, List<String>>, List<String>> pref,
   ) {
     final current = ref.read(pref);
+    // The first emission after a (re)build is the database as it stands at
+    // startup; on device it arrived empty right after connecting and wiped
+    // the saved lists the VPN service reads, on every run. A saved list is
+    // only emptied by an empty emission after that first sync, which is the
+    // user clearing their selection in the UI.
+    final first = _mirroredOnce.add(pref);
+    if (first && pkgs.isEmpty && current.isNotEmpty) return;
     if (current.length == pkgs.length && current.toSet().containsAll(pkgs)) return;
     ref.read(pref.notifier).update(pkgs);
   }
