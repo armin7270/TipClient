@@ -1,5 +1,24 @@
 import 'dart:convert';
 
+/// Rows of the active profile shown on the configs page, whatever the
+/// profile type: a local profile's servers are the ones the user may be
+/// connected with, so they belong in the list exactly like a remote
+/// subscription's. [isConfig] drops groups and resting outbounds.
+List<T> profileConfigRows<T>(
+  Iterable<T> items, {
+  required bool hasActiveProfile,
+  required bool Function(T item) isConfig,
+  required String Function(T item) searchText,
+  String query = '',
+}) {
+  if (!hasActiveProfile) return const [];
+  final q = query.trim().toLowerCase();
+  return [
+    for (final item in items)
+      if (isConfig(item) && (q.isEmpty || searchText(item).toLowerCase().contains(q))) item,
+  ];
+}
+
 /// One manual config row (v2rayN-style): a single proxy link the user keeps
 /// beside the subscription, with its own ping/speed/usage marks. Stored as
 /// JSON in preferences; connecting runs it through a dedicated local profile

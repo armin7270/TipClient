@@ -64,10 +64,28 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
     final status = ref.watch(connectionNotifierProvider).value;
     final activeProfile = ref.watch(activeProfileProvider).value;
     final proxies = ref.watch(proxiesOverviewNotifierProvider).value;
-    final subscriptionItems = <OutboundInfo>[
-      if (activeProfile is RemoteProfileEntity && proxies != null)
-        ...proxies.items.where((e) => !e.isGroup && !e.resting),
-    ];
+    // Any active profile counts, local included: the connected config of a
+    // local profile must be visible, pingable and selectable here.
+    final subscriptionItems = profileConfigRows<OutboundInfo>(
+      proxies?.items ?? const [],
+      hasActiveProfile: activeProfile != null,
+      isConfig: (e) => !e.isGroup && !e.resting,
+      searchText: (e) => '${e.tagDisplay} ${e.tag} ${e.type} ${e.host}',
+      query: _query,
+    );
+    switch (_sort) {
+      case ManualSort.ping || ManualSort.tcpPing:
+        subscriptionItems.sort((a, b) => _delayKey(a).compareTo(_delayKey(b)));
+      case ManualSort.name:
+        subscriptionItems.sort(
+          (a, b) =>
+              (a.tagDisplay.isEmpty ? a.tag : a.tagDisplay).compareTo(b.tagDisplay.isEmpty ? b.tag : b.tagDisplay),
+        );
+      case ManualSort.protocol:
+        subscriptionItems.sort((a, b) => a.type.compareTo(b.type));
+      case ManualSort.manual || ManualSort.speed:
+        break;
+    }
     final visibleManual = sortManualConfigs(filterManualConfigs(manual, _query), _sort);
     final showManual = _tab != _Tab.subscription;
     final showSubscription = _tab != _Tab.manual;
@@ -111,7 +129,7 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
                 ],
                 _tabs(m, manual.length, subscriptionItems.length),
                 const Gap(12),
-                _toolbar(context, m, visibleManual),
+                _toolbar(context, m, visibleManual, subscriptionItems),
                 const Gap(12),
                 Expanded(
                   child: ListView(
@@ -122,7 +140,8 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
                       ],
                       if (showSubscription && subscriptionItems.isEmpty && _tab == _Tab.subscription)
                         _empty(context, m.emptySubscription),
-                      if (showManual && visibleManual.isEmpty) _empty(context, m.empty),
+                      if (showManual && visibleManual.isEmpty && (_tab == _Tab.manual || subscriptionItems.isEmpty))
+                        _empty(context, m.empty),
                       if (showManual && visibleManual.isNotEmpty)
                         grid
                             ? _grid(context, m, visibleManual, connectedId)
@@ -139,6 +158,8 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
       ),
     );
   }
+
+  int _delayKey(OutboundInfo e) => e.urlTestDelay > 0 ? e.urlTestDelay : 1 << 30;
 
   Widget _displayToggle(Translations$pages$manualConfigs$en m, bool grid) {
     return SegmentedButton<bool>(
@@ -180,7 +201,12 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
     );
   }
 
-  Widget _toolbar(BuildContext context, Translations$pages$manualConfigs$en m, List<ManualConfig> visible) {
+  Widget _toolbar(
+    BuildContext context,
+    Translations$pages$manualConfigs$en m,
+    List<ManualConfig> visible,
+    List<OutboundInfo> profileItems,
+  ) {
     final notifier = ref.read(manualConfigsProvider.notifier);
     return Wrap(
       spacing: 8,
@@ -200,7 +226,16 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
           ),
         ),
         FilledButton.tonalIcon(
-          onPressed: visible.isEmpty ? null : () => notifier.pingAll(visible.map((e) => e.id)),
+          onPressed: visible.isEmpty && profileItems.isEmpty
+              ? null
+              : () {
+                  if (visible.isNotEmpty) notifier.pingAll(visible.map((e) => e.id));
+                  if (profileItems.isNotEmpty) {
+                    ref.read(proxiesOverviewNotifierProvider.notifier).urlTestProxies([
+                      for (final e in profileItems) e.tag,
+                    ]);
+                  }
+                },
           icon: const Icon(Icons.bolt_rounded),
           label: Text(m.pingAll),
         ),
@@ -802,7 +837,13 @@ class _ManualConfigsPageState extends ConsumerState<ManualConfigsPage> {
                     child: IgnorePointer(child: PremiumConnectHalo(state: halo)),
                   ),
                   Positioned.fill(
-                    child: PremiumDiscFace(state: halo, label: running ? m.disconnect : m.connectManual),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: SizedBox.square(
+                        dimension: 124,
+                        child: PremiumDiscFace(state: halo, label: running ? m.disconnect : m.connectManual),
+                      ),
+                    ),
                   ),
                 ],
               ),

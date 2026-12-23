@@ -86,4 +86,37 @@ void main() {
       expect(pickByPolicy(const [], ManualPolicy.fastest), isNull);
     });
   });
+
+  group('profile config rows', () {
+    // Regression: connected through a LOCAL profile, the configs page was
+    // empty because only remote-subscription outbounds were listed.
+    final items = [
+      (tag: 'khodam.pc', type: 'anytls', isGroup: false, resting: false),
+      (tag: 'select', type: 'selector', isGroup: true, resting: false),
+      (tag: 'down', type: 'vless', isGroup: false, resting: true),
+    ];
+    List<String> rows({required bool hasActiveProfile, String query = ''}) => [
+      for (final e in profileConfigRows(
+        items,
+        hasActiveProfile: hasActiveProfile,
+        isConfig: (e) => !e.isGroup && !e.resting,
+        searchText: (e) => '${e.tag} ${e.type}',
+        query: query,
+      ))
+        e.tag,
+    ];
+
+    test('local profile configs are listed, groups and resting dropped', () {
+      expect(rows(hasActiveProfile: true), ['khodam.pc']);
+    });
+
+    test('no active profile lists nothing', () {
+      expect(rows(hasActiveProfile: false), isEmpty);
+    });
+
+    test('search filters profile rows', () {
+      expect(rows(hasActiveProfile: true, query: 'anytls'), ['khodam.pc']);
+      expect(rows(hasActiveProfile: true, query: 'trojan'), isEmpty);
+    });
+  });
 }
