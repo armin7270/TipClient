@@ -44,7 +44,6 @@ class SubscriptionPage extends HookConsumerWidget {
               AsyncData(value: final profile?) => _SubscriptionBody(profile: profile),
               AsyncError(:final error) => PremiumGlassCard(child: Text(t.presentShortError(error))),
               AsyncData() => PremiumGlassCard(
-                padding: const EdgeInsets.all(22),
                 child: Column(
                   children: [
                     const PremiumBrandMark(size: 72),
@@ -91,7 +90,6 @@ class SubscriptionPage extends HookConsumerWidget {
             },
             const Gap(6),
             PremiumGlassCard(
-              padding: const EdgeInsets.all(22),
               child: Column(
                 children: [
                   const PremiumBrandMark(size: 82),
@@ -156,7 +154,6 @@ class _SubscriptionBody extends HookConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PremiumGlassCard(
-          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

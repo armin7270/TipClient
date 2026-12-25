@@ -226,14 +226,16 @@ class _PremiumHaloPainter extends CustomPainter {
     };
     final ringRadius = radius - 4;
     // soft shadow/glow outside the ring only
+    // One even, contained glow: symmetric round the ring, never a blob
+    // spilling past the disc frame (Armin, 2026-12-25).
     canvas.drawCircle(
       center,
       ringRadius,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 10
-        ..color = color.withValues(alpha: .30)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
+        ..strokeWidth = 6
+        ..color = color.withValues(alpha: .18)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
     );
     if (state == PremiumHaloState.connecting) {
       canvas
@@ -261,7 +263,7 @@ class _PremiumHaloPainter extends CustomPainter {
     final eased = state == PremiumHaloState.connected ? Curves.easeInOut.transform(phase) : 0.0;
     final pulse = state == PremiumHaloState.connected ? .85 + .15 * eased : 1.0;
     // 20% fill inside the ring, behind the disc
-    canvas.drawCircle(center, ringRadius, Paint()..color = color.withValues(alpha: .16 * pulse));
+    canvas.drawCircle(center, ringRadius, Paint()..color = color.withValues(alpha: .10 * pulse));
     canvas.drawCircle(
       center,
       ringRadius,
@@ -322,7 +324,7 @@ BoxDecoration premiumGlassDecoration(BuildContext context, {double radius = 26, 
   final dark = theme.brightness == Brightness.dark;
   if (premiumAndroidEnabled()) {
     // Stitch card: solid white / #171F33, radius 20-24, outline-variant border.
-    final r = radius >= 36 ? radius : radius.clamp(20.0, 24.0);
+    final r = radius >= 36 ? 36.0 : 24.0; // one card radius everywhere on Android
     return BoxDecoration(
       borderRadius: BorderRadius.circular(r),
       color: StitchColors.card(context),
@@ -379,7 +381,7 @@ class PremiumGlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = premiumAndroidEnabled() && radius < 36 ? radius.clamp(20.0, 24.0) : radius;
+    final r = premiumAndroidEnabled() ? (radius >= 36 ? 36.0 : 24.0) : radius;
     final content = ClipRRect(
       borderRadius: BorderRadius.circular(r),
       child: BackdropFilter(
@@ -432,11 +434,13 @@ class PremiumBackground extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: RadialGradient(
-                  center: const Alignment(0, -.28),
-                  radius: .92,
+                  // Android: centred low and faint so no bright spot sits
+                  // lopsided above the connect disc.
+                  center: stitch ? const Alignment(0, -.12) : const Alignment(0, -.28),
+                  radius: stitch ? .78 : .92,
                   colors: [
                     (stitch ? StitchColors.cyanHalo : PremiumBrand.accent).withValues(
-                      alpha: stitch ? (dark ? .16 : .18) : (dark ? .28 : .20),
+                      alpha: stitch ? (dark ? .10 : .12) : (dark ? .28 : .20),
                     ),
                     PremiumBrand.cyan.withValues(alpha: dark ? .08 : .05),
                     Colors.transparent,
@@ -518,7 +522,16 @@ class PremiumRoundIconButton extends StatelessWidget {
             border: Border.all(
               color: stitch ? StitchColors.border(context) : PremiumBrand.amber.withValues(alpha: .42),
             ),
-            boxShadow: premiumShadows(context),
+            boxShadow: stitch
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: dark ? .35 : .08),
+                      blurRadius: 14,
+                      offset: const Offset(0, 5),
+                      spreadRadius: -6,
+                    ),
+                  ]
+                : premiumShadows(context),
           ),
           child: Material(
             color: Colors.transparent,
@@ -528,7 +541,7 @@ class PremiumRoundIconButton extends StatelessWidget {
               onTap: onPressed,
               customBorder: const CircleBorder(),
               child: SizedBox.square(
-                dimension: 42,
+                dimension: stitch ? 44 : 42,
                 child: Icon(
                   icon,
                   size: 20,
@@ -643,7 +656,9 @@ class PremiumBrandHeaderText extends StatelessWidget {
                 if (version != null && version!.isNotEmpty) ...[
                   const SizedBox(width: 7),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    height: 20,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
                     decoration: BoxDecoration(
                       color: dark ? StitchColors.darkContainer : StitchColors.lightContainerLow,
                       borderRadius: BorderRadius.circular(999),
@@ -755,7 +770,7 @@ class PremiumPillNav extends StatelessWidget {
             child: DecoratedBox(
               decoration: premiumGlassDecoration(context, radius: 36, large: true),
               child: SizedBox(
-                height: premiumAndroidEnabled() ? 64 : 70,
+                height: premiumAndroidEnabled() ? 68 : 70,
                 child: Padding(
                   padding: const EdgeInsets.all(7),
                   child: Row(
@@ -888,12 +903,13 @@ class PremiumDiscFace extends StatelessWidget {
             color: StitchColors.card(context),
             // Stitch disc border is white; the status ring is the halo's.
             border: Border.all(color: StitchColors.card(context), width: 1),
+            // One soft shadow under the disc; the halo ring carries the
+            // status colour. Stacked shadows made the lopsided top blob.
             boxShadow: [
-              BoxShadow(color: status.withValues(alpha: .22), blurRadius: 28, spreadRadius: -8),
               BoxShadow(
-                color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? .45 : .12),
+                color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? .40 : .10),
                 blurRadius: 24,
-                offset: const Offset(0, 12),
+                offset: const Offset(0, 10),
                 spreadRadius: -8,
               ),
             ],

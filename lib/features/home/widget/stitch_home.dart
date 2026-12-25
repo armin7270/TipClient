@@ -38,6 +38,8 @@ class StitchHomePage extends HookConsumerWidget {
     final manual = ref.watch(manualModeProvider);
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 56,
+        titleSpacing: 16,
         title: const HomeTitle(),
         actions: [
           _AutoManualSwitch(
@@ -55,18 +57,20 @@ class StitchHomePage extends HookConsumerWidget {
             // Existing home actions stay reachable (superset): connections,
             // leak test and add profile, as small round buttons.
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  if (ref.watch(serviceRunningProvider)) ...[
+                  // Stable slot: the row never shifts when connecting.
+                  if (ref.watch(serviceRunningProvider))
                     PremiumRoundIconButton(
                       tooltip: t.pages.connections.title,
                       icon: Icons.swap_vert_rounded,
                       onPressed: () => context.goNamed('connections'),
-                    ),
-                    const Gap(8),
-                  ],
+                    )
+                  else
+                    const SizedBox.square(dimension: 44),
+                  const Gap(8),
                   PremiumRoundIconButton(
                     tooltip: t.pages.leakTest.title,
                     icon: Icons.water_drop_outlined,
@@ -117,14 +121,17 @@ class _AutoManualSwitch extends StatelessWidget {
         child: InkWell(
           onTap: () => onChanged(value),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            child: Text(
-              label,
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-                color: selected ? Colors.white : theme.colorScheme.onSurfaceVariant,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                  color: selected ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
@@ -133,13 +140,18 @@ class _AutoManualSwitch extends StatelessWidget {
     }
 
     return Container(
+      height: 44,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: StitchColors.card(context),
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: StitchColors.border(context)),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [segment(false, autoLabel), segment(true, manualLabel)]),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [segment(false, autoLabel), segment(true, manualLabel)],
+      ),
     );
   }
 }
@@ -165,7 +177,7 @@ class _StitchAutoHome extends HookConsumerWidget {
 
     return ListView(
       // top room for the halo ring/glow so the viewport never clips it flat
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 116),
+      padding: const EdgeInsets.fromLTRB(16, 28, 16, 116),
       children: [
         const Center(child: ConnectionButton()),
         if (protocol.isNotEmpty && status.isRunning)
@@ -220,45 +232,55 @@ class _StateChips extends StatelessWidget {
       (m.connecting.replaceAll('…', '').trim(), StitchColors.connecting),
       (m.connected, StitchColors.connected),
     ];
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: StitchColors.card(context),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: StitchColors.border(context)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < items.length; i++)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: i == active ? StitchColors.primaryContainer : Colors.transparent,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: items[i].$2),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 360),
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: StitchColors.card(context),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: StitchColors.border(context)),
+        ),
+        child: Row(
+          children: [
+            for (var i = 0; i < items.length; i++)
+              Expanded(
+                child: Container(
+                  height: 36,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: BoxDecoration(
+                    color: i == active ? StitchColors.primaryContainer : Colors.transparent,
+                    borderRadius: BorderRadius.circular(999),
                   ),
-                  const Gap(5),
-                  Text(
-                    items[i].$1,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: i == active ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(shape: BoxShape.circle, color: items[i].$2),
+                        ),
+                        const Gap(5),
+                        Text(
+                          items[i].$1,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: i == active ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -310,7 +332,9 @@ class _LocationCard extends ConsumerWidget {
               ),
               if (ConnectionConst.isValidDelay(delay))
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  height: 28,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
                     color: theme.colorScheme.surfaceContainerLow,
                     borderRadius: BorderRadius.circular(999),
@@ -373,8 +397,8 @@ class _Speed extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 32,
-          height: 32,
+          width: 40,
+          height: 40,
           decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerLow, shape: BoxShape.circle),
           child: Icon(icon, size: 18, color: theme.colorScheme.primary),
         ),
@@ -412,7 +436,7 @@ class _SubscriptionCard extends ConsumerWidget {
     final info = remote?.subInfo;
     if (profile == null) {
       return PremiumGlassCard(
-          child: Column(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
@@ -426,6 +450,7 @@ class _SubscriptionCard extends ConsumerWidget {
             ),
             const Gap(14),
             FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
               onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
               icon: const Icon(Icons.add_rounded),
               label: Text(t.pages.profiles.add),
@@ -457,7 +482,9 @@ class _SubscriptionCard extends ConsumerWidget {
               ),
               if (info != null)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  height: 28,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
                     color: theme.colorScheme.surfaceContainerLow,
                     borderRadius: BorderRadius.circular(999),

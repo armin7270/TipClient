@@ -5,8 +5,10 @@ light background `#FAF8FF`, primary `#004E9F`, container `#0066CC`, white
 surface, on-surface `#131B2E`; dark background `#0B1326`, surface
 `#131B2E`/`#171F33`, primary `#AAC7FF`, on-surface `#DAE2FD`. Status colours
 are disconnected `#EF4444`, connecting `#F59E0B`, connected `#10B981`,
-protocol orange `#F97316`, cyan halo `#22D3EE`. Cards use radius 20-24,
-chips/buttons are pills, page margin is 16.
+protocol orange `#F97316`, cyan halo `#22D3EE`. Cards use radius 24 and padding 16, chips/buttons are pills, page margin
+is 16. Header controls share one 48-high row (brand mark and auto/manual
+switch both 44); round home actions are 44 with a stable slot so the row
+never shifts on connect; the three state chips are equal-width segments.
 Windows has its own premium desktop design (see windows-premium-design.md), gated separately and unchanged.
 
 ## Surfaces
@@ -31,7 +33,11 @@ Windows has its own premium desktop design (see windows-premium-design.md), gate
   profile-details flows. It never invents subscription data.
 - The connection disc keeps the real core status and tap/hold behaviour. The
   premium ring, gloss and shadow are decoration only; connected is still
-  reported by the core, never by the preview simulation.
+  reported by the core, never by the preview simulation. On Android the
+  Eclipse overflow light is not drawn: its spill was clipped by the scroll
+  viewport and stacked with the halo/disc shadows into a lopsided blob above
+  the disc (Armin, 2026-12-25). The contained halo ring plus one soft disc
+  shadow remain, and the background glow stays centred and faint.
 
 ## Rules
 

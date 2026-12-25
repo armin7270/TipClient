@@ -334,48 +334,51 @@ class HomeTitle extends ConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     if (premiumUiEnabled()) {
       final theme = Theme.of(context);
-      return Row(
-        children: [
-          const PremiumBrandMark(),
-          const Gap(11),
-          if (premiumAndroidEnabled())
-            Expanded(child: PremiumBrandHeaderText(version: ref.watch(appInfoProvider).requireValue.presentVersion))
-          else
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Tip',
-                          style: TextStyle(color: theme.colorScheme.onSurface),
-                        ),
-                        const TextSpan(
-                          text: 'Pro',
-                          style: TextStyle(color: PremiumBrand.accent),
-                        ),
-                      ],
+      return SizedBox(
+        height: premiumAndroidEnabled() ? 48 : null,
+        child: Row(
+          children: [
+            PremiumBrandMark(size: premiumAndroidEnabled() ? 44 : 43),
+            const Gap(11),
+            if (premiumAndroidEnabled())
+              Expanded(child: PremiumBrandHeaderText(version: ref.watch(appInfoProvider).requireValue.presentVersion))
+            else
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: 'Tip',
+                            style: TextStyle(color: theme.colorScheme.onSurface),
+                          ),
+                          const TextSpan(
+                            text: 'Pro',
+                            style: TextStyle(color: PremiumBrand.accent),
+                          ),
+                        ],
+                      ),
+                      textDirection: TextDirection.ltr,
+                      style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
                     ),
-                    textDirection: TextDirection.ltr,
-                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -.6),
-                  ),
-                  Text(
-                    'TIPSTOPNETWORK',
-                    textDirection: TextDirection.ltr,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.5,
+                    Text(
+                      'TIPSTOPNETWORK',
+                      textDirection: TextDirection.ltr,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.5,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          if (!premiumAndroidEnabled()) const AppVersionLabel(),
-        ],
+            if (!premiumAndroidEnabled()) const AppVersionLabel(),
+          ],
+        ),
       );
     }
     return Row(

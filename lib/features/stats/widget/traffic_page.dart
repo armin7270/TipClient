@@ -51,7 +51,6 @@ class TrafficPage extends HookConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 116),
           children: [
             PremiumGlassCard(
-              padding: const EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -152,7 +151,6 @@ class TrafficPage extends HookConsumerWidget {
             ),
             const Gap(12),
             PremiumGlassCard(
-              padding: const EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -175,7 +173,6 @@ class TrafficPage extends HookConsumerWidget {
             if (protocols.isNotEmpty) ...[
               const Gap(12),
               PremiumGlassCard(
-                padding: const EdgeInsets.all(18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

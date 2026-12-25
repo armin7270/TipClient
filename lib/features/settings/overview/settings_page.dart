@@ -201,7 +201,7 @@ class SettingsPage extends HookConsumerWidget {
                 const PremiumGlassCard(
                   margin: EdgeInsets.fromLTRB(16, 5, 16, 5),
                   padding: EdgeInsets.zero,
-                  radius: 20,
+                  radius: 24,
                   child: AnaReportTile(),
                 ),
               // TipCard(message: t.settings.experimentalMsg),
@@ -432,6 +432,8 @@ class SettingsSection extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tile = ListTile(
+      minTileHeight: premiumAndroidEnabled() ? 64 : null,
+      contentPadding: premiumAndroidEnabled() ? const EdgeInsets.symmetric(horizontal: 16) : null,
       leading: premiumUiEnabled()
           ? DecoratedBox(
               decoration: BoxDecoration(
@@ -439,7 +441,10 @@ class SettingsSection extends HookConsumerWidget {
                 gradient: const LinearGradient(colors: [Color(0xFF38BDF8), PremiumBrand.accent]),
                 boxShadow: premiumShadows(context),
               ),
-              child: SizedBox.square(dimension: 38, child: Icon(icon, color: Colors.white, size: 20)),
+              child: SizedBox.square(
+                dimension: premiumAndroidEnabled() ? 40 : 38,
+                child: Icon(icon, color: Colors.white, size: 20),
+              ),
             )
           : Icon(icon),
       title: Text(title, style: premiumUiEnabled() ? const TextStyle(fontWeight: FontWeight.w700) : null),
@@ -451,7 +456,7 @@ class SettingsSection extends HookConsumerWidget {
     return PremiumGlassCard(
       margin: EdgeInsets.fromLTRB(premiumAndroidEnabled() ? 16 : 20, 5, premiumAndroidEnabled() ? 16 : 20, 5),
       padding: EdgeInsets.zero,
-      radius: premiumAndroidEnabled() ? 20 : 22,
+      radius: premiumAndroidEnabled() ? 24 : 22,
       child: tile,
     );
   }

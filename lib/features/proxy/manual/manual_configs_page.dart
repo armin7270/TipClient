@@ -166,13 +166,16 @@ class ManualConfigsPage extends HookConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
             child: Row(
               children: [
-                const PremiumBrandMark(size: 40),
+                const PremiumBrandMark(size: 44),
                 const Gap(10),
                 Expanded(
                   child: PremiumBrandHeaderText(version: ref.watch(appInfoProvider).requireValue.presentVersion),
                 ),
                 FilledButton.icon(
-                  style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 16)),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                  ),
                   onPressed: () => _showAddSheet(context, ref, configs, subProfile, () => reload.value++),
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: Text(m.addConfig),
@@ -231,14 +234,17 @@ class ManualConfigsPage extends HookConsumerWidget {
           ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: TextField(
-            onChanged: (v) => search.value = v,
-            decoration: InputDecoration(
-              hintText: m.search,
-              prefixIcon: const Icon(Icons.search_rounded),
-              filled: true,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide.none),
-              contentPadding: EdgeInsets.zero,
+          child: SizedBox(
+            height: 48,
+            child: TextField(
+              onChanged: (v) => search.value = v,
+              decoration: InputDecoration(
+                hintText: m.search,
+                prefixIcon: const Icon(Icons.search_rounded),
+                filled: true,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide.none),
+                contentPadding: EdgeInsets.zero,
+              ),
             ),
           ),
         ),
@@ -248,7 +254,10 @@ class ManualConfigsPage extends HookConsumerWidget {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
                   onPressed: pingAll,
                   icon: const Icon(Icons.bolt_rounded, size: 18, color: StitchColors.protocolOrange),
                   label: FittedBox(fit: BoxFit.scaleDown, child: Text(m.pingAll, maxLines: 1, softWrap: false)),
@@ -257,14 +266,20 @@ class ManualConfigsPage extends HookConsumerWidget {
               const Gap(8),
               Expanded(
                 child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
                   onPressed: () => sortPing.value = !sortPing.value,
                   child: FittedBox(fit: BoxFit.scaleDown, child: Text(m.sortByPing, maxLines: 1, softWrap: false)),
                 ),
               ),
               const Gap(8),
               FilledButton.icon(
-                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 14)),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                ),
                 onPressed: () => _showAddSheet(context, ref, configs, subProfile, () => reload.value++),
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: Text(m.add),
@@ -328,7 +343,18 @@ class ManualConfigsPage extends HookConsumerWidget {
   }
 
   Widget _groupChip(String label, int count, bool selected, VoidCallback onTap) {
-    return ChoiceChip(label: Text('$label  $count'), selected: selected, onSelected: (_) => onTap());
+    return SizedBox(
+      height: 28,
+      child: ChoiceChip(
+        label: Text('$label  $count'),
+        selected: selected,
+        onSelected: (_) => onTap(),
+        visualDensity: VisualDensity.compact,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        labelPadding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: EdgeInsets.zero,
+      ),
+    );
   }
 
   Future<void> _overflow(
@@ -772,14 +798,14 @@ class _ConfigCard extends StatelessWidget {
     );
     return Material(
       color: StitchColors.card(context),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(24),
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
             color: StitchColors.card(context),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: selected ? StitchColors.primaryContainer : theme.colorScheme.outlineVariant,
               width: selected ? 2 : 1,
@@ -793,7 +819,8 @@ class _ConfigCard extends StatelessWidget {
               ),
             ],
           ),
-          padding: EdgeInsets.all(compact ? 10 : 14),
+          constraints: BoxConstraints(minHeight: compact ? 0 : 64),
+          padding: EdgeInsets.all(compact ? 12 : 16),
           child: compact
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -824,7 +851,9 @@ class _ConfigCard extends StatelessWidget {
                         GestureDetector(
                           onTap: onPing,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            height: 28,
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             decoration: BoxDecoration(
                               color: theme.colorScheme.surfaceContainerLow,
                               borderRadius: BorderRadius.circular(999),
@@ -853,7 +882,9 @@ class _ConfigCard extends StatelessWidget {
                         ),
                         const Spacer(),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          height: 28,
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
                           decoration: BoxDecoration(
                             color: StitchColors.protocolOrange.withValues(alpha: .13),
                             borderRadius: BorderRadius.circular(999),

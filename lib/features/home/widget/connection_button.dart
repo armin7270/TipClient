@@ -493,60 +493,66 @@ class _ConnectionButton extends HookWidget {
                     fit: StackFit.expand,
                     clipBehavior: Clip.none,
                     children: [
-                      Positioned(
-                        left: -_glow,
-                        top: -_glow,
-                        right: -_glow,
-                        bottom: -_glow,
-                        child: IgnorePointer(
-                          child: RepaintBoundary(
-                            child: ValueListenableBuilder(
-                              valueListenable: frame,
-                              builder: (context, _, _) {
-                                final c = change.value;
-                                // What the frame shows is worked out here, for the moment it is
-                                // drawn at, not for the moment the timer asked for it: the two
-                                // are up to a screen refresh apart, by a different part of one
-                                // each time, and the motion went on unevenly.
-                                final at = now();
-                                if (moving) {
-                                  light.advance(at, target, flowing: c.look != EclipseLook.idle || at - c.at <= 1);
-                                } else {
-                                  light.pause();
-                                }
-                                return CustomPaint(
-                                  isComplex: true,
-                                  // a light that stands still is kept as it was drawn
-                                  willChange: moving,
-                                  painter: EclipseButtonPainter(
-                                    frame: EclipseFrame(
-                                      look: c.look,
-                                      previous: c.previous,
-                                      since: still ? 10 : at - c.at,
-                                      time: light.time,
-                                      color: c.color,
-                                      previousColor: c.previousColor,
+                      // Android premium: no Eclipse overflow light. Its
+                      // 110-unit spill was clipped flat by the scroll
+                      // viewport and stacked with the halo/disc shadows
+                      // into the bad shadow above the disc (2026-12-25).
+                      // The contained halo ring + one disc shadow remain.
+                      if (!premiumAndroidEnabled())
+                        Positioned(
+                          left: -_glow,
+                          top: -_glow,
+                          right: -_glow,
+                          bottom: -_glow,
+                          child: IgnorePointer(
+                            child: RepaintBoundary(
+                              child: ValueListenableBuilder(
+                                valueListenable: frame,
+                                builder: (context, _, _) {
+                                  final c = change.value;
+                                  // What the frame shows is worked out here, for the moment it is
+                                  // drawn at, not for the moment the timer asked for it: the two
+                                  // are up to a screen refresh apart, by a different part of one
+                                  // each time, and the motion went on unevenly.
+                                  final at = now();
+                                  if (moving) {
+                                    light.advance(at, target, flowing: c.look != EclipseLook.idle || at - c.at <= 1);
+                                  } else {
+                                    light.pause();
+                                  }
+                                  return CustomPaint(
+                                    isComplex: true,
+                                    // a light that stands still is kept as it was drawn
+                                    willChange: moving,
+                                    painter: EclipseButtonPainter(
+                                      frame: EclipseFrame(
+                                        look: c.look,
+                                        previous: c.previous,
+                                        since: still ? 10 : at - c.at,
+                                        time: light.time,
+                                        color: c.color,
+                                        previousColor: c.previousColor,
+                                      ),
+                                      radius: _size / 2,
+                                      traffic: still ? stillLightTraffic(target, background: !ambient) : light.traffic,
+                                      dark: theme.brightness == Brightness.dark,
+                                      drawLogo: !useImage && !premiumWindowsEnabled(),
+                                      logoOpacity: look == _Look.loading ? .38 : 1,
+                                      pixelRatio: MediaQuery.devicePixelRatioOf(context),
+                                      simple: still,
                                     ),
-                                    radius: _size / 2,
-                                    traffic: still ? stillLightTraffic(target, background: !ambient) : light.traffic,
-                                    dark: theme.brightness == Brightness.dark,
-                                    drawLogo: !useImage && !premiumWindowsEnabled(),
-                                    logoOpacity: look == _Look.loading ? .38 : 1,
-                                    pixelRatio: MediaQuery.devicePixelRatioOf(context),
-                                    simple: still,
-                                  ),
-                                );
-                              },
+                                  );
+                                },
+                              ),
                             ),
                           ),
                         ),
-                      ),
                       if (premiumAndroidEnabled())
                         Positioned(
-                          left: -22,
-                          top: -22,
-                          right: -22,
-                          bottom: -22,
+                          left: -18,
+                          top: -18,
+                          right: -18,
+                          bottom: -18,
                           child: IgnorePointer(
                             child: PremiumConnectHalo(
                               state: switch (look) {
@@ -602,24 +608,28 @@ class _ConnectionButton extends HookWidget {
                                       blurRadius: 52,
                                       spreadRadius: 6,
                                     ),
-                                  BoxShadow(
-                                    color: PremiumBrand.accent.withValues(alpha: .48),
-                                    blurRadius: 42,
-                                    offset: const Offset(0, 22),
-                                    spreadRadius: -10,
-                                  ),
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: .24),
-                                    blurRadius: 18,
-                                    offset: const Offset(0, 8),
-                                    spreadRadius: -6,
-                                  ),
+                                  if (!premiumAndroidEnabled()) ...[
+                                    BoxShadow(
+                                      color: PremiumBrand.accent.withValues(alpha: .48),
+                                      blurRadius: 42,
+                                      offset: const Offset(0, 22),
+                                      spreadRadius: -10,
+                                    ),
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: .24),
+                                      blurRadius: 18,
+                                      offset: const Offset(0, 8),
+                                      spreadRadius: -6,
+                                    ),
+                                  ],
                                 ],
                                 gradient: RadialGradient(
-                                  center: const Alignment(-.42, -.55),
+                                  center: premiumAndroidEnabled()
+                                      ? const Alignment(-.30, -.35)
+                                      : const Alignment(-.42, -.55),
                                   radius: .9,
                                   colors: [
-                                    Colors.white.withValues(alpha: .34),
+                                    Colors.white.withValues(alpha: premiumAndroidEnabled() ? .18 : .34),
                                     Colors.white.withValues(alpha: .08),
                                     Colors.transparent,
                                   ],
