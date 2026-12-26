@@ -10,6 +10,7 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
+import com.hiddify.core.close as coreClose
 import com.hiddify.core.getServerPublicKey
 import com.hiddify.core.redirectStderr
 import com.hiddify.core.setup as coreSetup
@@ -129,7 +130,19 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                     result.answer(call.method) {
                         val mainActivity = MainActivity.instance
                         when (mainActivity.serviceStatus.value) {
-                            Status.Stopped, null -> Log.w(TAG, "service is not running")
+                            // Android can end the VPN service without stopping it: the status
+                            // reads Stopped while the old core box stays open in this process,
+                            // holding the cache.db lock, and every later start then fails with
+                            // "initialize cache-file: timeout" (1.0.39 device log, 2026-12-26).
+                            // Close the background core modes anyway; closing a core that is
+                            // not running is harmless, as BoxService.teardown relies on.
+                            Status.Stopped, null -> {
+                                Log.w(TAG, "service is not running, closing any leftover background core")
+                                for (mode in listOf(2, 4)) {
+                                    runCatching { coreClose(mode) }
+                                        .onFailure { Log.e(TAG, "closing leftover core ($mode)", it) }
+                                }
+                            }
                             Status.Stopping -> {
                                 Log.i(TAG, "stop already in progress, waiting")
                                 var i = 0

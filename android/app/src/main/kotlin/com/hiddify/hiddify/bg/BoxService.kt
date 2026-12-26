@@ -564,6 +564,18 @@ class BoxService(
         recordState("destroyed in ${status.value?.name}")
         if (activePlatformInterface === platformInterface) activePlatformInterface = null
         binder.close()
+        // Destroyed without a stop, the core box stays open in this process and keeps the
+        // cache.db lock, so the next start fails with "initialize cache-file: timeout"
+        // (1.0.39 device log, 2026-12-26). Close it here; after a normal teardown this is a
+        // second close of modes that are already closed, which teardown itself relies on
+        // being harmless.
+        if (status.value != Status.Stopped) {
+            GlobalScope.launch(Dispatchers.IO) {
+                for (mode in linkedSetOf(grpcSetupMode, 2, 4)) {
+                    runCatching { coreClose(mode) }.onFailure { Log.e(TAG, "closing the core on destroy ($mode)", it) }
+                }
+            }
+        }
     }
 
     fun onRevoke() {

@@ -82,6 +82,19 @@ server list, the stats and the settings reconnect depend on it.
   (`startedByUser`): three tries, 0, 3 and 6 s apart, and only the last failure is shown.
 - On mobile the VPN outlives the app; on the next launch `setup` reads its status from the platform.
 
+## Cache file locked by a leftover core
+
+Android can end the VPN service without stopping it (an unclean exit): the status reads
+Stopped while the old core box stays open in the process, holding the sing-box cache file
+(`cache.db`, a bbolt database) lock. Every later start then failed after about ten seconds
+with `initialize cache-file: timeout` (1.0.39 device log, 2026-12-26). Three layers keep that
+from stranding the user: `BoxService.onDestroy` closes the background core when the service
+is destroyed unstopped; the Android `stop` method channel closes the background core modes
+even when the service already reads Stopped; and `ConnectionRepository.connect` recognises
+the timeout (`isCacheFileTimeout` in `lib/hiddifycore/cache_file_recovery.dart`), stops,
+deletes only `cache.db` under the core directories and retries once. Profiles and settings
+are never deleted by the recovery.
+
 ## Pitfalls
 
 - A connect that seems to do nothing is usually waiting on `_startAndWait` or `startAndConfirm`

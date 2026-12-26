@@ -17,6 +17,7 @@ import 'package:hiddify/features/profile/data/profile_path_resolver.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/settings/data/app_proxy.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
+import 'package:hiddify/hiddifycore/cache_file_recovery.dart';
 import 'package:hiddify/hiddifycore/core_interface/admin_permission_refused.dart';
 import 'package:hiddify/hiddifycore/core_interface/core_interface_desktop_tun.dart';
 import 'package:hiddify/hiddifycore/core_interface/core_interface_macos.dart';
@@ -108,11 +109,26 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
   @override
   TaskEither<ConnectionFailure, Unit> connect(ProfileEntity activeProfile, bool disableMemoryLimit) => setup().flatMap(
     (_) => TaskEither(() async {
+      var cacheRecovered = false;
       while (true) {
         _vpnChoiceShown = false;
         _adminRefused = false;
         final result = await _connectOnce(activeProfile, disableMemoryLimit).run();
-        if (result.isRight() || !_vpnChoiceShown || !_adminRefused) return result;
+        if (result.isRight()) return result;
+        // The cache file stayed locked by a core instance Android left behind when it ended
+        // the VPN service without stopping it (1.0.39 device log, 2026-12-26). Stop whatever
+        // is left, drop only cache.db and start once more, so the user never has to clear
+        // app data by hand. A second timeout is reported as the failure it is.
+        final failure = result.getLeft().toNullable();
+        if (!cacheRecovered && isCacheFileTimeout(failure)) {
+          cacheRecovered = true;
+          loggy.warning("cache file locked by a leftover core, clearing it and retrying once");
+          await disconnect().run();
+          final deleted = await clearCoreCacheFiles(directories);
+          loggy.info("cleared core cache files: $deleted");
+          continue;
+        }
+        if (!_vpnChoiceShown || !_adminRefused) return result;
         loggy.info("administrator permission was not given, offering the choice again");
       }
     }),
