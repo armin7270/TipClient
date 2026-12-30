@@ -76,12 +76,17 @@ jobs:
           fi
 
           # A new release must name the version in pubspec.yaml at this commit.
-          # windows-only may also replace the Windows assets of that same
-          # version's existing release, so an existing release is only an
-          # error in the modes that create one unconditionally.
+          # Windows releases live in their own channel, tagged windows-vX.Y.Z,
+          # fully separate from the Android vX.Y.Z releases; windows-only must
+          # use that tag so the two channels never mix. windows-only may also
+          # replace the Windows assets of that same version's existing release,
+          # so an existing release is only an error in the modes that create
+          # one unconditionally.
           version="$(sed -n 's/^version: *\([^+]*\)+.*/\1/p' pubspec.yaml)"
-          if [ "v$version" != "$TAG" ]; then
-            echo "::error::tag $TAG does not match pubspec version $version"
+          expected="v$version"
+          if [ "$WINDOWS_ONLY" = "true" ]; then expected="windows-v$version"; fi
+          if [ "$expected" != "$TAG" ]; then
+            echo "::error::tag $TAG does not match expected $expected for pubspec version $version"
             exit 1
           fi
           if [ "$WINDOWS_ONLY" != "true" ] && gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
