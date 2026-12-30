@@ -46,8 +46,18 @@ sealed class ConnectionFailure with _$ConnectionFailure, Failure {
   @With<ExpectedMeasuredFailure>()
   const factory ConnectionFailure.missingPsiphonLicense() = MissingPsiphonLicense;
 
+  /// Whether [error] is the core failing to claim the TUN's address because another VPN
+  /// (Hiddify, WhiteAesther, another sing-box core) already holds it. The user can act on
+  /// that — close the other VPN — so it must not surface as a raw "Bad state" failure.
+  static bool isTunAddressInUse(Object? error) {
+    final text = '$error'.toLowerCase();
+    return text.contains('is in use by the interface') ||
+        (text.contains('configure tun interface') && text.contains('object already exists'));
+  }
+
   factory ConnectionFailure.fromError(Object error, [StackTrace? stackTrace]) => switch (error) {
     ConnectionFailure() => error,
+    _ when isTunAddressInUse(error) => const ConnectionFailure.tunAddressInUse(),
     PlatformException(code: 'MACOS_VPN_APPROVAL_REQUIRED', :final message) => ConnectionFailure.missingVpnPermission(
       message,
     ),
@@ -70,6 +80,11 @@ sealed class ConnectionFailure with _$ConnectionFailure, Failure {
   @override
   ({String type, String? message}) present(TranslationsEn t) {
     return switch (this) {
+      // paths that wrap the core error as unexpected still show the actionable message
+      UnexpectedConnectionFailure(:final error) when isTunAddressInUse(error) => (
+        type: t.errors.singbox.tunAddressInUse,
+        message: t.errors.singbox.tunAddressInUseMsg,
+      ),
       UnexpectedConnectionFailure(:final error) when error != null => (
         type: t.errors.connectivity.unexpected,
         message: "$error",

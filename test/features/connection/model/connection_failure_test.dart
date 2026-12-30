@@ -50,6 +50,18 @@ void main() {
     expect(message, contains('CONN_RESET'));
   });
 
+  test('another VPN holding the TUN address is the friendly tunAddressInUse, not raw Bad state', () {
+    const raw = 'Bad state: START_SERVICE: start inbound: start inbound/tun[tun-in]: configure tun '
+        'interface: set IPv6 address: fdfe:dcba:9876::1 is in use by the interface WhiteAesther; '
+        'another VPN or a TipPro core that is still running holds it: The object already exists.';
+    final t = TranslationsEn();
+    expect(ConnectionFailure.fromError(StateError(raw)), isA<TunAddressInUse>());
+    final presented = ConnectionFailure.unexpected(StateError(raw)).present(t);
+    expect(presented.type, t.errors.singbox.tunAddressInUse);
+    expect(presented.message, t.errors.singbox.tunAddressInUseMsg);
+    expect(ConnectionFailure.fromError(StateError('boom')), isA<UnexpectedConnectionFailure>());
+  });
+
   test('a missing config with no download behind it keeps the plain message', () {
     final t = TranslationsEn();
     expect(ConnectionFailure.missingConfig(t).present(t).message, t.errors.singbox.missingConfig);
