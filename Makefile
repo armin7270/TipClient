@@ -68,8 +68,8 @@ ANDROID_CORE_SHA256=3639dfab91a1dbca8cf71c7e02b9b478810eaedaf8da262b4a3feea5125a
 # Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
 # AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
 # tag and SHA-256; bump both together when TipCore publishes a new build.
-WINDOWS_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.1.0-tippro.1
-WINDOWS_CORE_SHA256=0927e342e4b89f6aa560028abd3c45a3a4d13f30ad0ffbcf802bcb6e73ff2f0b
+WINDOWS_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.2.1-tippro.3
+WINDOWS_CORE_SHA256=21c2ba16e45127f1c421544e6b40aa71080c197b0c747d69c967a4343ba15d2d
 
 ifeq ($(CHANNEL),prod)
 	TARGET=lib/main_prod.dart
