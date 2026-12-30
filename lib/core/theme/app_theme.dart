@@ -86,109 +86,114 @@ class AppTheme {
     inversePrimary: Color(0xFF7FC4FF),
   );
 
-  /// Stitch schemes (Armin, 2026-12-22), Android only.
-  static const stitchLightScheme = ColorScheme(
+  /// Aurora (شفق قطبی) schemes approved by Armin (2026-12-30), Android
+  /// only. Windows keeps [_darkScheme]/[_lightScheme] untouched.
+  static const auroraLightScheme = ColorScheme(
     brightness: Brightness.light,
-    primary: Color(0xFF004E9F),
+    primary: Color(0xFF0284C7),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFF0066CC),
-    onPrimaryContainer: Color(0xFFDFE8FF),
-    secondary: Color(0xFF006780),
+    primaryContainer: Color(0xFFD9F2E6),
+    onPrimaryContainer: Color(0xFF0B1E3A),
+    secondary: Color(0xFF0E7490),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFF76DCFF),
-    onSecondaryContainer: Color(0xFF006077),
-    tertiary: Color(0xFF873900),
+    secondaryContainer: Color(0xFFE2F0FF),
+    onSecondaryContainer: Color(0xFF0B1E3A),
+    tertiary: Color(0xFF6D5DF0),
     onTertiary: Color(0xFFFFFFFF),
-    tertiaryContainer: Color(0xFFAD4B00),
-    onTertiaryContainer: Color(0xFFFFE3D6),
-    error: Color(0xFFBA1A1A),
+    tertiaryContainer: Color(0xFFF3EFFF),
+    onTertiaryContainer: Color(0xFF0B1E3A),
+    error: Color(0xFFC62828),
     onError: Color(0xFFFFFFFF),
-    errorContainer: Color(0xFFFFDAD6),
-    onErrorContainer: Color(0xFF93000A),
+    errorContainer: Color(0xFFFFE0E4),
+    onErrorContainer: Color(0xFF5C1620),
     surface: Color(0xFFFFFFFF),
-    onSurface: Color(0xFF131B2E),
-    surfaceDim: Color(0xFFD2D9F4),
-    surfaceBright: Color(0xFFFAF8FF),
+    onSurface: Color(0xFF0B1E3A),
+    surfaceDim: Color(0xFFE2F0FF),
+    surfaceBright: Color(0xFFFFFFFF),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFF2F3FF),
-    surfaceContainer: Color(0xFFEAEDFF),
-    surfaceContainerHigh: Color(0xFFE2E7FF),
-    surfaceContainerHighest: Color(0xFFDAE2FD),
-    onSurfaceVariant: Color(0xFF414753),
-    outline: Color(0xFF727784),
-    outlineVariant: Color(0xFFC1C6D5),
-    shadow: Color(0xFF131B2E),
+    surfaceContainerLow: Color(0xFFE2F0FF),
+    surfaceContainer: Color(0xFFFFFFFF),
+    surfaceContainerHigh: Color(0xFFF3EFFF),
+    surfaceContainerHighest: Color(0xFFE2F0FF),
+    onSurfaceVariant: Color(0xFF5B718C),
+    outline: Color(0xFF8AA5BE),
+    outlineVariant: Color(0x1A0A1F44),
+    shadow: Color(0xFF0A1F44),
     scrim: Color(0xFF000000),
-    inverseSurface: Color(0xFF283044),
-    onInverseSurface: Color(0xFFEEF0FF),
-    inversePrimary: Color(0xFFAAC7FF),
+    inverseSurface: Color(0xFF0B1E3A),
+    onInverseSurface: Color(0xFFEEF6FF),
+    inversePrimary: Color(0xFF38BDF8),
+    surfaceTint: Colors.transparent,
   );
 
-  static const stitchDarkScheme = ColorScheme(
+  static const auroraDarkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFFAAC7FF),
-    onPrimary: Color(0xFF002F65),
-    primaryContainer: Color(0xFF0066CC),
-    onPrimaryContainer: Color(0xFFDFE8FF),
-    secondary: Color(0xFF6CD3F7),
-    onSecondary: Color(0xFF003543),
-    secondaryContainer: Color(0xFF269DBE),
-    onSecondaryContainer: Color(0xFF001F29),
-    tertiary: Color(0xFFFFB690),
-    onTertiary: Color(0xFF552100),
-    tertiaryContainer: Color(0xFFAD4B00),
-    onTertiaryContainer: Color(0xFFFFE3D6),
-    error: Color(0xFFFFB4AB),
-    onError: Color(0xFF690005),
-    errorContainer: Color(0xFF93000A),
-    onErrorContainer: Color(0xFFFFDAD6),
-    surface: Color(0xFF131B2E),
-    onSurface: Color(0xFFDAE2FD),
-    surfaceDim: Color(0xFF0B1326),
-    surfaceBright: Color(0xFF31394D),
-    surfaceContainerLowest: Color(0xFF060E20),
-    surfaceContainerLow: Color(0xFF131B2E),
-    surfaceContainer: Color(0xFF171F33),
-    surfaceContainerHigh: Color(0xFF222A3D),
-    surfaceContainerHighest: Color(0xFF2D3449),
-    onSurfaceVariant: Color(0xFFC1C6D5),
-    outline: Color(0xFF8B919E),
-    outlineVariant: Color(0xFF414753),
-    shadow: Color(0xFF000000),
+    primary: Color(0xFF38BDF8),
+    onPrimary: Color(0xFF04263B),
+    primaryContainer: Color(0xFF0B2A4A),
+    onPrimaryContainer: Color(0xFFEEF6FF),
+    secondary: Color(0xFF22D3EE),
+    onSecondary: Color(0xFF04263B),
+    secondaryContainer: Color(0xFF1A3050),
+    onSecondaryContainer: Color(0xFFEEF6FF),
+    tertiary: Color(0xFFA394FF),
+    onTertiary: Color(0xFF0B1E3A),
+    tertiaryContainer: Color(0xFF162848),
+    onTertiaryContainer: Color(0xFFEEF6FF),
+    error: Color(0xFFFF7A86),
+    onError: Color(0xFF3A0A10),
+    errorContainer: Color(0xFF4A1620),
+    onErrorContainer: Color(0xFFFFD9DE),
+    surface: Color(0xFF102038),
+    onSurface: Color(0xFFEEF6FF),
+    surfaceDim: Color(0xFF050B1A),
+    surfaceBright: Color(0xFF1A3050),
+    surfaceContainerLowest: Color(0xFF050B1A),
+    surfaceContainerLow: Color(0xFF1A3050),
+    surfaceContainer: Color(0xFF102038),
+    surfaceContainerHigh: Color(0xFF162848),
+    surfaceContainerHighest: Color(0xFF1A3050),
+    onSurfaceVariant: Color(0xFF9DB4D0),
+    outline: Color(0xFF3D5A86),
+    outlineVariant: Color(0x21C9EFFF),
+    shadow: Color(0xFF020A1C),
     scrim: Color(0xFF000000),
-    inverseSurface: Color(0xFFDAE2FD),
-    onInverseSurface: Color(0xFF283044),
-    inversePrimary: Color(0xFF005CBA),
+    inverseSurface: Color(0xFFEEF6FF),
+    onInverseSurface: Color(0xFF0B1E3A),
+    inversePrimary: Color(0xFF0284C7),
+    surfaceTint: Colors.transparent,
   );
 
-  ThemeData stitchLightTheme() => _stitchTheme(
+  ThemeData auroraLightTheme() => _auroraTheme(
     ThemeData(
       useMaterial3: true,
-      colorScheme: stitchLightScheme,
-      scaffoldBackgroundColor: StitchColors.lightBackground,
+      colorScheme: auroraLightScheme,
+      scaffoldBackgroundColor: AuroraColors.lightBackground,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
-      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
+      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.auroraLight},
     ),
   );
 
-  ThemeData stitchDarkTheme() => _stitchTheme(
+  ThemeData auroraDarkTheme() => _auroraTheme(
     ThemeData(
       useMaterial3: true,
-      colorScheme: stitchDarkScheme,
-      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : StitchColors.darkBackground,
+      colorScheme: auroraDarkScheme,
+      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : AuroraColors.darkBackground,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
-      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.dark},
+      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.auroraDark},
     ),
   );
 
-  /// Stitch component language: cards radius 20, chips/buttons pill,
-  /// page margin 16 (applied by pages), floating pill nav (custom widget).
-  ThemeData _stitchTheme(ThemeData base) {
+  /// Aurora component language: cards radius 20 on the aurora surface with
+  /// the ice border, chips/buttons pill, sheets/dialogs radius 24,
+  /// floating pill nav radius 33 (custom widget).
+  ThemeData _auroraTheme(ThemeData base) {
     final scheme = base.colorScheme;
     final dark = base.brightness == Brightness.dark;
     final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(999));
+    final surface = dark ? AuroraColors.darkSurface : AuroraColors.lightSurface;
     return base.copyWith(
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -199,12 +204,12 @@ class AppTheme {
         titleTextStyle: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: scheme.onSurface),
       ),
       cardTheme: CardThemeData(
-        color: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        color: surface,
         elevation: 0,
         shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .65)),
+          side: BorderSide(color: scheme.outlineVariant),
         ),
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.zero,
@@ -220,8 +225,8 @@ class AppTheme {
         style: FilledButton.styleFrom(
           minimumSize: const Size(0, 52),
           shape: pill,
-          backgroundColor: StitchColors.primaryContainer,
-          foregroundColor: Colors.white,
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
           elevation: 0,
           textStyle: TextStyle(
             fontFamily: fontFamily,
@@ -234,8 +239,8 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(0, 52),
           shape: pill,
-          backgroundColor: StitchColors.primaryContainer,
-          foregroundColor: Colors.white,
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
           elevation: 0,
           textStyle: TextStyle(
             fontFamily: fontFamily,
@@ -250,7 +255,7 @@ class AppTheme {
           shape: pill,
           foregroundColor: scheme.primary,
           side: BorderSide(color: scheme.outlineVariant),
-          backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+          backgroundColor: surface,
           textStyle: TextStyle(
             fontFamily: fontFamily,
             fontFamilyFallback: fontFamilyFallback,
@@ -265,7 +270,7 @@ class AppTheme {
         thumbColor: WidgetStateProperty.resolveWith((states) => Colors.white),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? StitchColors.primaryContainer
+              ? (dark ? AuroraColors.connected : AuroraColors.connectedLight)
               : scheme.onSurface.withValues(alpha: .16),
         ),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
@@ -273,8 +278,8 @@ class AppTheme {
       chipTheme: base.chipTheme.copyWith(
         shape: pill,
         side: BorderSide(color: scheme.outlineVariant),
-        backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
-        selectedColor: StitchColors.primaryContainer,
+        backgroundColor: surface,
+        selectedColor: scheme.primary,
         labelStyle: TextStyle(
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
@@ -284,10 +289,10 @@ class AppTheme {
         secondaryLabelStyle: TextStyle(
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
-          color: Colors.white,
+          color: scheme.onPrimary,
           fontWeight: FontWeight.w700,
         ),
-        checkmarkColor: Colors.white,
+        checkmarkColor: scheme.onPrimary,
         showCheckmark: false,
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -295,12 +300,10 @@ class AppTheme {
           shape: WidgetStateProperty.all(pill),
           side: WidgetStateProperty.all(BorderSide(color: scheme.outlineVariant)),
           backgroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? StitchColors.primaryContainer
-                : (dark ? StitchColors.darkContainer : StitchColors.lightSurface),
+            (states) => states.contains(WidgetState.selected) ? scheme.primary : surface,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected) ? Colors.white : scheme.onSurfaceVariant,
+            (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurfaceVariant,
           ),
           textStyle: WidgetStateProperty.all(
             TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontWeight: FontWeight.w700),
@@ -309,7 +312,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        fillColor: surface,
         hintStyle: TextStyle(
           fontFamily: fontFamily,
           fontFamilyFallback: fontFamilyFallback,
@@ -325,37 +328,39 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: StitchColors.primaryContainer, width: 1.4),
+          borderSide: BorderSide(color: scheme.primary, width: 1.4),
         ),
       ),
       dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         elevation: 0,
-        backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        backgroundColor: surface,
       ),
       bottomSheetTheme: BottomSheetThemeData(
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         elevation: 0,
-        backgroundColor: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        backgroundColor: surface,
         showDragHandle: true,
+        dragHandleColor: scheme.onSurfaceVariant,
+        dragHandleSize: const Size(44, 5),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-        backgroundColor: StitchColors.primaryContainer,
-        foregroundColor: Colors.white,
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
       ),
-      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: .6), thickness: 1),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: StitchColors.primaryContainer),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary),
       popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        color: dark ? StitchColors.darkContainer : StitchColors.lightSurface,
+        color: surface,
       ),
     );
   }
 
   ThemeData lightTheme(ColorScheme? lightColorScheme) {
-    if (premiumAndroidEnabled()) return stitchLightTheme();
+    if (premiumAndroidEnabled()) return auroraLightTheme();
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: _lightScheme,
@@ -368,7 +373,7 @@ class AppTheme {
   }
 
   ThemeData darkTheme(ColorScheme? darkColorScheme) {
-    if (premiumAndroidEnabled()) return stitchDarkTheme();
+    if (premiumAndroidEnabled()) return auroraDarkTheme();
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: _darkScheme,

@@ -1,8 +1,11 @@
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hiddify/core/localization/locale_preferences.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:hiddify/core/theme/app_theme_mode.dart';
+import 'package:hiddify/core/theme/theme_preferences.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
@@ -26,11 +29,11 @@ import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Stitch home (Android only): brand header with the auto/manual pill switch,
+/// Aurora home (Android only): brand header with the auto/manual pill switch,
 /// raised status disc, three-state chips, location card and subscription
 /// card — all from real connection/profile/stats data.
-class StitchHomePage extends HookConsumerWidget {
-  const StitchHomePage({super.key});
+class AuroraHomePage extends HookConsumerWidget {
+  const AuroraHomePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,8 +62,15 @@ class StitchHomePage extends HookConsumerWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
+                  // Theme + language toggles at the top of home (Armin,
+                  // 2026-12-30), TipFree header style: round surface
+                  // buttons, wired to the existing persisted settings
+                  // (theme_mode / locale shared preferences).
+                  const _ThemeToggleButton(),
+                  const Gap(8),
+                  const _LocaleToggleButton(),
+                  const Spacer(),
                   // Stable slot: the row never shifts when connecting.
                   if (ref.watch(serviceRunningProvider))
                     PremiumRoundIconButton(
@@ -89,8 +99,96 @@ class StitchHomePage extends HookConsumerWidget {
                 ],
               ),
             ),
-            Expanded(child: manual ? const ManualConfigsPage() : const _StitchAutoHome()),
+            Expanded(child: manual ? const ManualConfigsPage() : const _AuroraAutoHome()),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Dark/light toggle: flips the existing persisted theme mode between
+/// dark and light (system/black resolve by current brightness).
+class _ThemeToggleButton extends ConsumerWidget {
+  const _ThemeToggleButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Semantics(
+      key: const ValueKey('home_theme_toggle'),
+      button: true,
+      label: t.pages.settings.general.themeMode,
+      child: PremiumRoundIconButton(
+        tooltip: t.pages.settings.general.themeMode,
+        icon: dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+        onPressed: () =>
+            ref.read(themePreferencesProvider.notifier).changeThemeMode(dark ? AppThemeMode.light : AppThemeMode.dark),
+      ),
+    );
+  }
+}
+
+/// Persian/English toggle: shows the language it switches to (EN in
+/// Persian, فا in English), persisted via the existing locale setting.
+class _LocaleToggleButton extends ConsumerWidget {
+  const _LocaleToggleButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(translationsProvider).requireValue;
+    final locale = ref.watch(localePreferencesProvider);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Tooltip(
+      message: t.pages.settings.general.locale,
+      child: Semantics(
+        key: const ValueKey('home_locale_toggle'),
+        button: true,
+        label: t.pages.settings.general.locale,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            color: AuroraColors.card(context),
+            border: Border.all(color: AuroraColors.border(context)),
+            boxShadow: [
+              BoxShadow(
+                color: (dark ? const Color(0xFF020A1C) : const Color(0xFF0A1F44)).withValues(alpha: dark ? .40 : .10),
+                blurRadius: 14,
+                offset: const Offset(0, 5),
+                spreadRadius: -6,
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => ref
+                  .read(localePreferencesProvider.notifier)
+                  .changeLocale(locale == AppLocale.fa ? AppLocale.en : AppLocale.fa),
+              child: SizedBox(
+                height: 44,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      locale == AppLocale.fa ? 'EN' : 'فا',
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1,
+                        fontWeight: FontWeight.w900,
+                        color: AuroraColors.primary(context),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -115,7 +213,7 @@ class _AutoManualSwitch extends StatelessWidget {
     Widget segment(bool value, String label) {
       final selected = manual == value;
       return Material(
-        color: selected ? StitchColors.primaryContainer : Colors.transparent,
+        color: selected ? AuroraColors.primary(context) : Colors.transparent,
         borderRadius: BorderRadius.circular(999),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -130,7 +228,7 @@ class _AutoManualSwitch extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: selected ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                  color: selected ? AuroraColors.onPrimary(context) : theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -141,11 +239,11 @@ class _AutoManualSwitch extends StatelessWidget {
 
     return Container(
       height: 44,
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: StitchColors.card(context),
+        color: AuroraColors.surfaceVariant(context),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: StitchColors.border(context)),
+        border: Border.all(color: AuroraColors.border(context)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -156,8 +254,8 @@ class _AutoManualSwitch extends StatelessWidget {
   }
 }
 
-class _StitchAutoHome extends HookConsumerWidget {
-  const _StitchAutoHome();
+class _AuroraAutoHome extends HookConsumerWidget {
+  const _AuroraAutoHome();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -226,31 +324,35 @@ class _StateChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
     final m = t.pages.manualConfigs;
+    // Aurora status pills: orange disconnected, amber connecting, green
+    // connected; active fill is the status colour at 20% (dark) / 14%
+    // (light) on the surface-variant container.
     final items = <(String, Color)>[
-      (m.disconnected, StitchColors.disconnected),
-      (m.connecting.replaceAll('…', '').trim(), StitchColors.connecting),
-      (m.connected, StitchColors.connected),
+      (m.disconnected, AuroraColors.disconnectedFor(context)),
+      (m.connecting.replaceAll('…', '').trim(), AuroraColors.connectingFor(context)),
+      (m.connected, AuroraColors.connectedFor(context)),
     ];
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 360),
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: StitchColors.card(context),
+          color: AuroraColors.surfaceVariant(context),
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: StitchColors.border(context)),
+          border: Border.all(color: AuroraColors.border(context)),
         ),
         child: Row(
           children: [
             for (var i = 0; i < items.length; i++)
               Expanded(
                 child: Container(
-                  height: 36,
+                  height: 38,
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   decoration: BoxDecoration(
-                    color: i == active ? StitchColors.primaryContainer : Colors.transparent,
+                    color: i == active ? items[i].$2.withValues(alpha: dark ? .20 : .14) : Colors.transparent,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: FittedBox(
@@ -271,7 +373,7 @@ class _StateChips extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: i == active ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                            color: i == active ? items[i].$2 : theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -338,7 +440,7 @@ class _LocationCard extends ConsumerWidget {
                   decoration: BoxDecoration(
                     color: theme.colorScheme.surfaceContainerLow,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: StitchColors.border(context)),
+                    border: Border.all(color: AuroraColors.border(context)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -346,7 +448,7 @@ class _LocationCard extends ConsumerWidget {
                       Container(
                         width: 7,
                         height: 7,
-                        decoration: const BoxDecoration(shape: BoxShape.circle, color: StitchColors.connected),
+                        decoration: BoxDecoration(shape: BoxShape.circle, color: AuroraColors.connectedFor(context)),
                       ),
                       const Gap(6),
                       Text(
@@ -513,14 +615,14 @@ class _SubscriptionCard extends ConsumerWidget {
           ),
           if (info != null) ...[
             const Gap(14),
-            // Stitch gradient progress: cyan to blue, remaining share filled.
+            // Aurora gradient progress: cyan to sky to green, remaining share filled.
             LayoutBuilder(
               builder: (context, constraints) => Stack(
                 children: [
                   Container(
                     height: 10,
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHigh,
+                      color: AuroraColors.surfaceVariant(context),
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),
@@ -528,7 +630,7 @@ class _SubscriptionCard extends ConsumerWidget {
                     height: 10,
                     width: constraints.maxWidth * (remainingRatio ?? 0).clamp(0.0, 1.0),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [StitchColors.cyanHalo, StitchColors.primaryContainer]),
+                      gradient: const LinearGradient(colors: [Color(0xFF22D3EE), Color(0xFF38BDF8), Color(0xFF2EE6A8)]),
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),

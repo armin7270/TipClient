@@ -12,36 +12,69 @@ bool? debugPremiumAndroidOverride;
 /// Windows layout and behaviour stay exactly as they were.
 bool premiumAndroidEnabled({bool? override}) => override ?? debugPremiumAndroidOverride ?? PlatformUtils.isAndroid;
 
-/// Stitch design tokens approved by Armin (2026-12-22), Android only.
+/// Aurora (شفق قطبی) design tokens approved by Armin (2026-12-30), Android
+/// only. Values are the TipFree aurora tokens from the approved preview;
 /// Windows keeps the previous premium palette untouched.
-abstract final class StitchColors {
-  static const lightBackground = Color(0xFFFAF8FF);
-  static const lightPrimary = Color(0xFF004E9F);
-  static const primaryContainer = Color(0xFF0066CC);
-  static const lightSurface = Color(0xFFFFFFFF);
-  static const lightOnSurface = Color(0xFF131B2E);
-  static const lightVariant = Color(0xFF414753);
-  static const lightOutlineVariant = Color(0xFFC1C6D5);
-  static const lightContainerLow = Color(0xFFF2F3FF);
-  static const lightContainerHigh = Color(0xFFE2E7FF);
-  static const darkBackground = Color(0xFF0B1326);
-  static const darkSurface = Color(0xFF131B2E);
-  static const darkContainer = Color(0xFF171F33);
-  static const darkPrimary = Color(0xFFAAC7FF);
-  static const darkOnSurface = Color(0xFFDAE2FD);
-  static const darkVariant = Color(0xFFC1C6D5);
-  static const darkOutlineVariant = Color(0xFF414753);
-  static const disconnected = Color(0xFFEF4444);
-  static const connecting = Color(0xFFF59E0B);
-  static const connected = Color(0xFF10B981);
-  static const protocolOrange = Color(0xFFF97316);
-  static const cyanHalo = Color(0xFF22D3EE);
+abstract final class AuroraColors {
+  static const lightBackground = Color(0xFFE8F4FF);
+  static const lightBackgroundBottom = Color(0xFFEEFBF4);
+  static const lightPrimary = Color(0xFF0284C7);
+  static const lightOnPrimary = Color(0xFFFFFFFF);
 
-  static Color card(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? darkContainer : lightSurface;
-  static Color border(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? darkOutlineVariant : lightOutlineVariant;
+  /// Filled-primary blue that keeps white labels readable in both themes
+  /// (the dark primary #38BDF8 itself takes dark text, see [onPrimary]).
+  static const primaryContainer = Color(0xFF0284C7);
+  static const lightSurface = Color(0xFFFFFFFF);
+  static const lightElevated = Color(0xFFF3EFFF);
+  static const lightVariantSurface = Color(0xFFE2F0FF);
+  static const lightOnSurface = Color(0xFF0B1E3A);
+  static const lightVariant = Color(0xFF5B718C);
+  static const lightOutlineVariant = Color(0x1A0A1F44); // #0A1F44 at 10%
+  static const lightContainerLow = Color(0xFFE2F0FF);
+  static const lightContainerHigh = Color(0xFFE2F0FF);
+  static const darkBackground = Color(0xFF050B1A);
+  static const darkBackgroundBottom = Color(0xFF0A1E38);
+  static const darkSurface = Color(0xFF102038);
+  static const darkContainer = Color(0xFF102038);
+  static const darkElevated = Color(0xFF162848);
+  static const darkVariantSurface = Color(0xFF1A3050);
+  static const darkPrimary = Color(0xFF38BDF8);
+  static const darkOnPrimary = Color(0xFF04263B);
+  static const darkOnSurface = Color(0xFFEEF6FF);
+  static const darkVariant = Color(0xFF9DB4D0);
+  static const darkOutlineVariant = Color(0x21C9EFFF); // ice #C9EFFF at 13%
+  static const ice = Color(0xFFC9EFFF);
+  static const discDark = Color(0xFF0B2A4A);
+  static const disconnected = Color(0xFFFF8A1E);
+  static const disconnectedLight = Color(0xFFE56F00);
+  static const connecting = Color(0xFFF59E0B);
+  static const connectingLight = Color(0xFFB45309);
+  static const connected = Color(0xFF2EE6A8);
+  static const connectedLight = Color(0xFF07976A);
+  static const redDark = Color(0xFFFF7A86);
+  static const redLight = Color(0xFFC62828);
+  static const protocolOrange = Color(0xFFFF8A1E);
+  static const cyanHalo = Color(0xFF22D3EE);
+  static const accentCyan = Color(0xFF22D3EE);
+  static const accentGreen = Color(0xFF2EE6A8);
+  static const accentViolet = Color(0xFFA394FF);
+
+  static bool _dark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
+  static Color card(BuildContext context) => _dark(context) ? darkContainer : lightSurface;
+  static Color elevated(BuildContext context) => _dark(context) ? darkElevated : lightElevated;
+  static Color surfaceVariant(BuildContext context) => _dark(context) ? darkVariantSurface : lightVariantSurface;
+  static Color border(BuildContext context) => _dark(context) ? darkOutlineVariant : lightOutlineVariant;
+  static Color primary(BuildContext context) => _dark(context) ? darkPrimary : lightPrimary;
+  static Color onPrimary(BuildContext context) => _dark(context) ? darkOnPrimary : lightOnPrimary;
+  static Color disconnectedFor(BuildContext context) => _dark(context) ? disconnected : disconnectedLight;
+  static Color connectingFor(BuildContext context) => _dark(context) ? connecting : connectingLight;
+  static Color connectedFor(BuildContext context) => _dark(context) ? connected : connectedLight;
+  static Color redFor(BuildContext context) => _dark(context) ? redDark : redLight;
 }
+
+/// Legacy name kept so Android pages that referenced the previous token
+/// class pick up the aurora values without churn.
+typedef StitchColors = AuroraColors;
 
 /// The approved premium desktop design, gated to Windows so the Android
 /// layout and behaviour stay exactly as they were.
@@ -65,8 +98,17 @@ abstract final class PremiumBrand {
   static const cyan = Color(0xFF22D3EE);
   static const orange = Color(0xFFFF8A1E);
   static const amber = Color(0xFFF59E0B);
+
+  /// Legacy green retained outside Android (Windows goldens unchanged).
   static const green = Color(0xFF16A34A);
   static const darkGreen = Color(0xFF22C55E);
+
+  /// Aurora greens (Armin, 2026-12-30): Android only.
+  static const auroraGreenDark = Color(0xFF2EE6A8);
+  static const auroraGreenLight = Color(0xFF07976A);
+  static Color greenFor(BuildContext context) => premiumAndroidEnabled()
+      ? (Theme.of(context).brightness == Brightness.dark ? auroraGreenDark : auroraGreenLight)
+      : green;
   static const red = Color(0xFFFF3344);
 }
 
@@ -82,15 +124,16 @@ abstract final class PremiumHalo {
   static const amberLight = Color(0xFFFDE68A);
 
   /// Legacy premium green retained outside Android (including Windows).
-  /// Android Stitch surfaces use [StitchColors.connected] instead.
+  /// Android aurora surfaces use [AuroraColors.connected] instead.
   static const green = Color(0xFF22C55E);
   static const connectingPeriod = Duration(milliseconds: 1250);
   static const connectedPulsePeriod = Duration(milliseconds: 2400);
 
-  static Color colorOf(PremiumHaloState state, {bool stitch = false}) => switch (state) {
-    PremiumHaloState.disconnected => red,
+  static Color colorOf(PremiumHaloState state, {bool android = false}) => switch (state) {
+    // Aurora Android: orange disconnected, amber connecting, green connected.
+    PremiumHaloState.disconnected => android ? AuroraColors.disconnected : red,
     PremiumHaloState.connecting => amber,
-    PremiumHaloState.connected => stitch ? StitchColors.connected : green,
+    PremiumHaloState.connected => android ? AuroraColors.connected : green,
   };
 }
 
@@ -151,7 +194,8 @@ class _PremiumConnectHaloState extends State<PremiumConnectHalo> with SingleTick
         painter: _PremiumHaloPainter(
           state: widget.state,
           phase: still ? 0 : _controller.value,
-          stitch: premiumAndroidEnabled(),
+          android: premiumAndroidEnabled(),
+          dark: Theme.of(context).brightness == Brightness.dark,
         ),
         size: Size.infinite,
       ),
@@ -160,17 +204,18 @@ class _PremiumConnectHaloState extends State<PremiumConnectHalo> with SingleTick
 }
 
 class _PremiumHaloPainter extends CustomPainter {
-  const _PremiumHaloPainter({required this.state, required this.phase, required this.stitch});
+  const _PremiumHaloPainter({required this.state, required this.phase, required this.android, this.dark = true});
   final PremiumHaloState state;
   final double phase;
-  final bool stitch;
+  final bool android;
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.shortestSide / 2;
-    if (stitch) {
-      _paintStitch(canvas, center, radius);
+    if (android) {
+      _paintAurora(canvas, center, radius);
       return;
     }
     switch (state) {
@@ -182,7 +227,7 @@ class _PremiumHaloPainter extends CustomPainter {
           canvas,
           center,
           radius,
-          PremiumHalo.colorOf(state, stitch: stitch),
+          PremiumHalo.colorOf(state, android: android),
           scale: .97 + .08 * eased,
           opacity: .78 + .22 * eased,
         );
@@ -214,20 +259,18 @@ class _PremiumHaloPainter extends CustomPainter {
     }
   }
 
-  /// Stitch halo: a clean ring just outside the disc (wrapper 208, disc 160,
-  /// ring inset 4, 4px stroke, 20% fill, soft 38px shadow), never a diffuse
-  /// blob over the disc. Connected pulses gently, connecting rotates an
-  /// amber arc, disconnected is a calm red ring.
-  void _paintStitch(Canvas canvas, Offset center, double radius) {
+  /// Aurora halo: a clean ring just outside the disc with three contained
+  /// accent arcs (cyan/green/violet) between disc and ring, and one even
+  /// symmetric glow — never a diffuse blob or clipped top shadow
+  /// (Armin, 2026-12-25 / 2026-12-30). Connected pulses gently, connecting
+  /// rotates an amber arc, disconnected is a calm orange ring.
+  void _paintAurora(Canvas canvas, Offset center, double radius) {
     final color = switch (state) {
-      PremiumHaloState.disconnected => StitchColors.disconnected,
-      PremiumHaloState.connecting => StitchColors.connecting,
-      PremiumHaloState.connected => StitchColors.connected,
+      PremiumHaloState.disconnected => dark ? AuroraColors.disconnected : AuroraColors.disconnectedLight,
+      PremiumHaloState.connecting => dark ? AuroraColors.connecting : AuroraColors.connectingLight,
+      PremiumHaloState.connected => dark ? AuroraColors.connected : AuroraColors.connectedLight,
     };
     final ringRadius = radius - 4;
-    // soft shadow/glow outside the ring only
-    // One even, contained glow: symmetric round the ring, never a blob
-    // spilling past the disc frame (Armin, 2026-12-25).
     canvas.drawCircle(
       center,
       ringRadius,
@@ -237,6 +280,22 @@ class _PremiumHaloPainter extends CustomPainter {
         ..color = color.withValues(alpha: .18)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
     );
+    // Contained aurora accent arcs, symmetric at 120° apart.
+    const accents = [AuroraColors.accentCyan, AuroraColors.accentGreen, AuroraColors.accentViolet];
+    final accentRect = Rect.fromCircle(center: center, radius: ringRadius - 8);
+    for (var i = 0; i < accents.length; i++) {
+      canvas.drawArc(
+        accentRect,
+        -math.pi / 2 + i * 2 * math.pi / 3 - .42,
+        .84,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round
+          ..color = accents[i].withValues(alpha: dark ? .55 : .45),
+      );
+    }
     if (state == PremiumHaloState.connecting) {
       canvas
         ..save()
@@ -262,15 +321,14 @@ class _PremiumHaloPainter extends CustomPainter {
     }
     final eased = state == PremiumHaloState.connected ? Curves.easeInOut.transform(phase) : 0.0;
     final pulse = state == PremiumHaloState.connected ? .85 + .15 * eased : 1.0;
-    // 20% fill inside the ring, behind the disc
     canvas.drawCircle(center, ringRadius, Paint()..color = color.withValues(alpha: .10 * pulse));
     canvas.drawCircle(
       center,
       ringRadius,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = state == PremiumHaloState.disconnected ? 5 : 4
-        ..color = color.withValues(alpha: (state == PremiumHaloState.disconnected ? .80 : .85) * pulse),
+        ..strokeWidth = 4
+        ..color = color.withValues(alpha: .90 * pulse),
     );
   }
 
@@ -298,7 +356,8 @@ class _PremiumHaloPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PremiumHaloPainter old) => old.state != state || old.phase != phase || old.stitch != stitch;
+  bool shouldRepaint(_PremiumHaloPainter old) =>
+      old.state != state || old.phase != phase || old.android != android || old.dark != dark;
 }
 
 List<BoxShadow> premiumShadows(BuildContext context, {bool large = false}) {
@@ -323,18 +382,19 @@ BoxDecoration premiumGlassDecoration(BuildContext context, {double radius = 26, 
   final theme = Theme.of(context);
   final dark = theme.brightness == Brightness.dark;
   if (premiumAndroidEnabled()) {
-    // Stitch card: solid white / #171F33, radius 20-24, outline-variant border.
-    final r = radius >= 36 ? 36.0 : 24.0; // one card radius everywhere on Android
+    // Aurora card: surface, ice border, one soft downward shadow.
+    // Radius 20 for cards, 33 for the floating bottom-nav pill.
+    final r = radius >= 36 ? 33.0 : 20.0;
     return BoxDecoration(
       borderRadius: BorderRadius.circular(r),
-      color: StitchColors.card(context),
-      border: Border.all(color: StitchColors.border(context).withValues(alpha: dark ? .8 : .65)),
+      color: AuroraColors.card(context).withValues(alpha: radius >= 36 ? .92 : 1),
+      border: Border.all(color: AuroraColors.border(context)),
       boxShadow: [
         BoxShadow(
-          color: (dark ? Colors.black : const Color(0xFF004E9F)).withValues(alpha: dark ? .35 : .08),
-          blurRadius: large ? 28 : 18,
-          offset: Offset(0, large ? 12 : 6),
-          spreadRadius: -6,
+          color: (dark ? const Color(0xFF020A1C) : const Color(0xFF0A1F44)).withValues(alpha: dark ? .40 : .10),
+          blurRadius: 20,
+          offset: const Offset(0, 12),
+          spreadRadius: -8,
         ),
       ],
     );
@@ -381,7 +441,7 @@ class PremiumGlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = premiumAndroidEnabled() ? (radius >= 36 ? 36.0 : 24.0) : radius;
+    final r = premiumAndroidEnabled() ? (radius >= 36 ? 33.0 : 20.0) : radius;
     final content = ClipRRect(
       borderRadius: BorderRadius.circular(r),
       child: BackdropFilter(
@@ -412,46 +472,129 @@ class PremiumBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final stitch = premiumAndroidEnabled();
+    if (!premiumAndroidEnabled()) {
+      // Windows / other platforms: previous background, unchanged.
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: dark ? const [Color(0xFF0A1F44), Color(0xFF071633)] : const [Color(0xFFF4F7FB), Color(0xFFEAF2FB)],
+          ),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -.28),
+                    radius: .92,
+                    colors: [
+                      PremiumBrand.accent.withValues(alpha: dark ? .28 : .20),
+                      PremiumBrand.cyan.withValues(alpha: dark ? .08 : .05),
+                      Colors.transparent,
+                    ],
+                    stops: const [0, .48, 1],
+                  ),
+                ),
+              ),
+            ),
+            child,
+          ],
+        ),
+      );
+    }
+    // Aurora Android: bg -> bgBottom gradient, radial accent glow at the
+    // top centre, and three blurred ribbons (height 46 at 2%/9%/16%,
+    // stretched -20% past both edges, transparent ends).
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: stitch
-              ? (dark
-                    ? const [StitchColors.darkBackground, StitchColors.darkBackground]
-                    : const [StitchColors.lightBackground, StitchColors.lightBackground])
-              : dark
-              ? const [Color(0xFF0A1F44), Color(0xFF071633)]
-              : const [Color(0xFFF4F7FB), Color(0xFFEAF2FB)],
+          colors: dark
+              ? const [AuroraColors.darkBackground, AuroraColors.darkBackgroundBottom]
+              : const [AuroraColors.lightBackground, AuroraColors.lightBackgroundBottom],
         ),
       ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  // Android: centred low and faint so no bright spot sits
-                  // lopsided above the connect disc.
-                  center: stitch ? const Alignment(0, -.12) : const Alignment(0, -.28),
-                  radius: stitch ? .78 : .92,
-                  colors: [
-                    (stitch ? StitchColors.cyanHalo : PremiumBrand.accent).withValues(
-                      alpha: stitch ? (dark ? .10 : .12) : (dark ? .28 : .20),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          final h = constraints.maxHeight;
+          Widget ribbon(double topFraction, double alpha, List<Color> colors, List<double> stops) {
+            return Positioned(
+              left: -w * .2,
+              right: -w * .2,
+              top: h * topFraction,
+              height: 46,
+              child: IgnorePointer(
+                child: RepaintBoundary(
+                  child: ImageFiltered(
+                    imageFilter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.transparent,
+                            for (final c in colors) c.withValues(alpha: alpha),
+                            Colors.transparent,
+                          ],
+                          stops: stops,
+                        ),
+                      ),
                     ),
-                    PremiumBrand.cyan.withValues(alpha: dark ? .08 : .05),
-                    Colors.transparent,
-                  ],
-                  stops: const [0, .48, 1],
+                  ),
                 ),
               ),
-            ),
-          ),
-          child,
-        ],
+            );
+          }
+
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                top: -140,
+                left: w / 2 - 230,
+                width: 460,
+                height: 340,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        colors: [
+                          AuroraColors.primary(context).withValues(alpha: dark ? .20 : .12),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              ribbon(
+                .02,
+                dark ? .34 : .30,
+                const [Color(0xFF2EE6A8), Color(0xFF22D3EE), Color(0xFF8B7CF6)],
+                const [0, .22, .52, .80, 1],
+              ),
+              ribbon(
+                .09,
+                dark ? .30 : .26,
+                const [Color(0xFFF472B6), Color(0xFF8B7CF6), Color(0xFF22D3EE)],
+                const [0, .20, .52, .82, 1],
+              ),
+              ribbon(
+                .16,
+                dark ? .26 : .24,
+                const [Color(0xFF2EE6A8), Color(0xFF38BDF8), Color(0xFFA394FF)],
+                const [0, .24, .54, .80, 1],
+              ),
+              child,
+            ],
+          );
+        },
       ),
     );
   }
@@ -500,7 +643,7 @@ class PremiumRoundIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final stitch = premiumAndroidEnabled();
+    final android = premiumAndroidEnabled();
     return Tooltip(
       message: tooltip,
       child: Semantics(
@@ -509,8 +652,8 @@ class PremiumRoundIconButton extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: stitch ? StitchColors.card(context) : null,
-            gradient: stitch
+            color: android ? AuroraColors.card(context) : null,
+            gradient: android
                 ? null
                 : LinearGradient(
                     begin: Alignment.topLeft,
@@ -520,12 +663,14 @@ class PremiumRoundIconButton extends StatelessWidget {
                         : [Colors.white.withValues(alpha: .94), const Color(0xFFDBEAFE).withValues(alpha: .76)],
                   ),
             border: Border.all(
-              color: stitch ? StitchColors.border(context) : PremiumBrand.amber.withValues(alpha: .42),
+              color: android ? AuroraColors.border(context) : PremiumBrand.amber.withValues(alpha: .42),
             ),
-            boxShadow: stitch
+            boxShadow: android
                 ? [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: dark ? .35 : .08),
+                      color: (dark ? const Color(0xFF020A1C) : const Color(0xFF0A1F44)).withValues(
+                        alpha: dark ? .40 : .10,
+                      ),
                       blurRadius: 14,
                       offset: const Offset(0, 5),
                       spreadRadius: -6,
@@ -541,11 +686,11 @@ class PremiumRoundIconButton extends StatelessWidget {
               onTap: onPressed,
               customBorder: const CircleBorder(),
               child: SizedBox.square(
-                dimension: stitch ? 44 : 42,
+                dimension: android ? 44 : 42,
                 child: Icon(
                   icon,
                   size: 20,
-                  color: stitch
+                  color: android
                       ? Theme.of(context).colorScheme.primary
                       : dark
                       ? const Color(0xFFE8EEF7)
@@ -567,15 +712,23 @@ class PremiumBrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (premiumAndroidEnabled()) {
-      // Stitch: twin-peaks mark in a white/dark circle with cyan halo.
+      // Aurora: pale ice-blue double peak on the dark disc in both themes,
+      // with a soft cyan glow (the one official logo, never recoloured).
       return DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: StitchColors.card(context),
-          border: Border.all(color: StitchColors.border(context)),
+          color: AuroraColors.discDark,
+          border: Border.all(color: AuroraColors.border(context)),
           boxShadow: [
-            BoxShadow(color: StitchColors.cyanHalo.withValues(alpha: .35), blurRadius: 16, spreadRadius: -4),
-            ...premiumShadows(context),
+            BoxShadow(color: AuroraColors.cyanHalo.withValues(alpha: .35), blurRadius: 16, spreadRadius: -4),
+            BoxShadow(
+              color:
+                  (Theme.of(context).brightness == Brightness.dark ? const Color(0xFF020A1C) : const Color(0xFF0A1F44))
+                      .withValues(alpha: Theme.of(context).brightness == Brightness.dark ? .40 : .10),
+              blurRadius: 20,
+              offset: const Offset(0, 12),
+              spreadRadius: -8,
+            ),
           ],
         ),
         child: SizedBox.square(
@@ -615,8 +768,9 @@ class PremiumBrandHeaderText extends StatelessWidget {
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
     if (premiumAndroidEnabled()) {
-      // Stitch header: full TipsTopNetwork, TipPro below in vivid blue with
-      // the real version chip beside it.
+      // Aurora header: TipsTop in text colour + Network in primary (white
+      // on the dark aurora), TipPro below in primary, version chip on the
+      // surface-variant pill.
       return Directionality(
         textDirection: TextDirection.ltr,
         child: Column(
@@ -626,17 +780,22 @@ class PremiumBrandHeaderText extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
-              child: Text(
-                'TipsTopNetwork',
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'TipsTop',
+                      style: TextStyle(color: theme.colorScheme.onSurface),
+                    ),
+                    TextSpan(
+                      text: 'Network',
+                      style: TextStyle(color: AuroraColors.primary(context)),
+                    ),
+                  ],
+                ),
                 maxLines: 1,
                 softWrap: false,
-                style: TextStyle(
-                  fontSize: 19,
-                  height: 1.1,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -.3,
-                  color: theme.colorScheme.onSurface,
-                ),
+                style: const TextStyle(fontSize: 19, height: 1.1, fontWeight: FontWeight.w800, letterSpacing: -.3),
               ),
             ),
             const SizedBox(height: 3),
@@ -650,7 +809,7 @@ class PremiumBrandHeaderText extends StatelessWidget {
                     fontSize: 15,
                     height: 1,
                     fontWeight: FontWeight.w800,
-                    color: dark ? StitchColors.darkPrimary : StitchColors.primaryContainer,
+                    color: AuroraColors.primary(context),
                   ),
                 ),
                 if (version != null && version!.isNotEmpty) ...[
@@ -660,9 +819,9 @@ class PremiumBrandHeaderText extends StatelessWidget {
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 7),
                     decoration: BoxDecoration(
-                      color: dark ? StitchColors.darkContainer : StitchColors.lightContainerLow,
+                      color: AuroraColors.surfaceVariant(context),
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: StitchColors.border(context)),
+                      border: Border.all(color: AuroraColors.border(context)),
                     ),
                     child: Text(
                       version!,
@@ -754,25 +913,23 @@ class PremiumPillNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final android = premiumAndroidEnabled();
+    final dark = theme.brightness == Brightness.dark;
+    final activeColor = android ? AuroraColors.primary(context) : Colors.white;
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          premiumAndroidEnabled() ? 16 : 18,
-          6,
-          premiumAndroidEnabled() ? 16 : 18,
-          premiumAndroidEnabled() ? 12 : 14,
-        ),
+        padding: EdgeInsets.fromLTRB(android ? 20 : 18, 6, android ? 20 : 18, android ? 14 : 14),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(36),
+          borderRadius: BorderRadius.circular(android ? 33 : 36),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
             child: DecoratedBox(
               decoration: premiumGlassDecoration(context, radius: 36, large: true),
               child: SizedBox(
-                height: premiumAndroidEnabled() ? 68 : 70,
+                height: android ? 66 : 70,
                 child: Padding(
-                  padding: const EdgeInsets.all(7),
+                  padding: EdgeInsets.all(android ? 6 : 7),
                   child: Row(
                     children: [
                       for (var i = 0; i < destinations.length; i++)
@@ -785,25 +942,21 @@ class PremiumPillNav extends StatelessWidget {
                               duration: const Duration(milliseconds: 280),
                               curve: Curves.easeOutCubic,
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(29),
-                                color: i == selectedIndex && premiumAndroidEnabled()
-                                    ? StitchColors.primaryContainer
+                                borderRadius: BorderRadius.circular(android ? 27 : 29),
+                                color: i == selectedIndex && android
+                                    ? AuroraColors.primary(context).withValues(alpha: dark ? .20 : .14)
                                     : null,
-                                gradient: i == selectedIndex && !premiumAndroidEnabled()
+                                gradient: i == selectedIndex && !android
                                     ? const LinearGradient(
                                         begin: Alignment.topLeft,
                                         end: Alignment.bottomRight,
                                         colors: [Color(0xFF38BDF8), PremiumBrand.accent, Color(0xFF1565C0)],
                                       )
                                     : null,
-                                boxShadow: i == selectedIndex
+                                boxShadow: i == selectedIndex && !android
                                     ? [
                                         BoxShadow(
-                                          color:
-                                              (premiumAndroidEnabled()
-                                                      ? StitchColors.primaryContainer
-                                                      : PremiumBrand.accent)
-                                                  .withValues(alpha: .45),
+                                          color: PremiumBrand.accent.withValues(alpha: .45),
                                           blurRadius: 22,
                                           offset: const Offset(0, 10),
                                           spreadRadius: -8,
@@ -813,7 +966,7 @@ class PremiumPillNav extends StatelessWidget {
                               ),
                               child: Material(
                                 color: Colors.transparent,
-                                borderRadius: BorderRadius.circular(29),
+                                borderRadius: BorderRadius.circular(android ? 27 : 29),
                                 clipBehavior: Clip.antiAlias,
                                 child: InkWell(
                                   onTap: () => onDestinationSelected(i),
@@ -823,7 +976,7 @@ class PremiumPillNav extends StatelessWidget {
                                       Icon(
                                         destinations[i].icon,
                                         size: 22,
-                                        color: i == selectedIndex ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                                        color: i == selectedIndex ? activeColor : theme.colorScheme.onSurfaceVariant,
                                       ),
                                       const SizedBox(height: 3),
                                       Text(
@@ -832,7 +985,7 @@ class PremiumPillNav extends StatelessWidget {
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.labelSmall?.copyWith(
                                           fontWeight: FontWeight.w800,
-                                          color: i == selectedIndex ? Colors.white : theme.colorScheme.onSurfaceVariant,
+                                          color: i == selectedIndex ? activeColor : theme.colorScheme.onSurfaceVariant,
                                         ),
                                       ),
                                     ],
@@ -886,30 +1039,32 @@ class PremiumDiscFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (premiumAndroidEnabled()) {
-      // Stitch disc: raised white/dark circle, status ring + halo, power
-      // glyph in a pale status circle, status label inside.
+      // Aurora disc: #0B2A4A in dark, white in light; orange ring when
+      // disconnected, amber connecting, green connected (ring is the halo's
+      // plus the connection button's border), power glyph in a pale status
+      // circle, status label inside.
       final status = failed
-          ? StitchColors.disconnected
+          ? AuroraColors.redFor(context)
           : switch (state) {
-              PremiumHaloState.disconnected => StitchColors.disconnected,
-              PremiumHaloState.connecting => StitchColors.connecting,
-              PremiumHaloState.connected => StitchColors.connected,
+              PremiumHaloState.disconnected => AuroraColors.disconnectedFor(context),
+              PremiumHaloState.connecting => AuroraColors.connectingFor(context),
+              PremiumHaloState.connected => AuroraColors.connectedFor(context),
             };
       final theme = Theme.of(context);
+      final dark = theme.brightness == Brightness.dark;
       return IgnorePointer(
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: StitchColors.card(context),
-            // Stitch disc border is white; the status ring is the halo's.
-            border: Border.all(color: StitchColors.card(context), width: 1),
+            color: dark ? AuroraColors.discDark : Colors.white,
+            border: Border.all(color: AuroraColors.border(context), width: 1),
             // One soft shadow under the disc; the halo ring carries the
             // status colour. Stacked shadows made the lopsided top blob.
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: theme.brightness == Brightness.dark ? .40 : .10),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
+                color: (dark ? const Color(0xFF020A1C) : const Color(0xFF0A1F44)).withValues(alpha: dark ? .40 : .10),
+                blurRadius: 20,
+                offset: const Offset(0, 12),
                 spreadRadius: -8,
               ),
             ],
@@ -923,7 +1078,7 @@ class PremiumDiscFace extends StatelessWidget {
                   Container(
                     width: d * .34,
                     height: d * .34,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: status.withValues(alpha: .13)),
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: status.withValues(alpha: .16)),
                     child: Icon(Icons.power_settings_new_rounded, size: d * .20, color: status),
                   ),
                   SizedBox(height: d * .05),
@@ -1064,29 +1219,29 @@ class PremiumLogToolButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final filled = variant != PremiumLogToolVariant.normal;
-    final stitch = premiumAndroidEnabled();
+    final android = premiumAndroidEnabled();
     final foreground = filled
         ? Colors.white
-        : stitch
+        : android
         ? Theme.of(context).colorScheme.primary
         : (dark ? const Color(0xFFE8EEF7) : const Color(0xFF155E9C));
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
-        color: stitch && !filled ? StitchColors.card(context) : null,
-        gradient: stitch && !filled
+        color: android && !filled ? AuroraColors.card(context) : null,
+        gradient: android && !filled
             ? null
             : LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: switch (variant) {
                   PremiumLogToolVariant.primary =>
-                    stitch
-                        ? const [StitchColors.primaryContainer, StitchColors.primaryContainer]
+                    android
+                        ? const [AuroraColors.primaryContainer, AuroraColors.primaryContainer]
                         : const [Color(0xFF38BDF8), PremiumBrand.accent, Color(0xFF1565C0)],
                   PremiumLogToolVariant.support =>
-                    stitch
-                        ? const [StitchColors.protocolOrange, StitchColors.protocolOrange]
+                    android
+                        ? const [AuroraColors.protocolOrange, AuroraColors.protocolOrange]
                         : const [Color(0xFFFFB454), PremiumBrand.orange, Color(0xFFF97316)],
                   PremiumLogToolVariant.normal =>
                     dark
@@ -1097,8 +1252,8 @@ class PremiumLogToolButton extends StatelessWidget {
         border: Border.all(
           color: filled
               ? Colors.white.withValues(alpha: .35)
-              : stitch
-              ? StitchColors.border(context)
+              : android
+              ? AuroraColors.border(context)
               : PremiumBrand.accent.withValues(alpha: .30),
         ),
         boxShadow: premiumShadows(context),

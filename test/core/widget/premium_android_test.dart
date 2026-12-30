@@ -9,7 +9,7 @@ void main() {
     expect(premiumAndroidEnabled(override: false), isFalse);
   });
 
-  test('mobile shell branches match the Stitch five-tab Android preview', () {
+  test('mobile shell branches match the aurora five-tab Android preview', () {
     expect(
       [for (var i = 0; i < 5; i++) getNameOfBranch(true, false, i, android: true)],
       ['home', 'subscription', 'configs', 'traffic', 'settings'],
@@ -59,7 +59,11 @@ void main() {
     expect(PremiumHalo.colorOf(PremiumHaloState.disconnected), const Color(0xFFEF4444));
     expect(PremiumHalo.colorOf(PremiumHaloState.connecting), const Color(0xFFF59E0B));
     expect(PremiumHalo.colorOf(PremiumHaloState.connected), const Color(0xFF22C55E));
-    expect(PremiumHalo.colorOf(PremiumHaloState.connected, stitch: true), const Color(0xFF10B981));
+    expect(PremiumHalo.colorOf(PremiumHaloState.disconnected, android: true), const Color(0xFFFF8A1E));
+    expect(PremiumHalo.colorOf(PremiumHaloState.connecting, android: true), const Color(0xFFF59E0B));
+    expect(PremiumHalo.colorOf(PremiumHaloState.connected, android: true), const Color(0xFF2EE6A8));
+    expect(PremiumBrand.auroraGreenDark, const Color(0xFF2EE6A8));
+    expect(PremiumBrand.auroraGreenLight, const Color(0xFF07976A));
     expect(PremiumHalo.connectingPeriod, const Duration(milliseconds: 1250));
     expect(PremiumHalo.connectedPulsePeriod, const Duration(milliseconds: 2400));
   });
@@ -234,7 +238,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('stitch disc and five-tab pill nav render on Android surface', (tester) async {
+  testWidgets('aurora disc and five-tab pill nav render on Android surface', (tester) async {
     debugPremiumAndroidOverride = true;
     addTearDown(() => debugPremiumAndroidOverride = null);
     var selected = 0;

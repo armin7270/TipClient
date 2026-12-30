@@ -6,12 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/locale_extensions.dart';
+import 'package:hiddify/core/localization/locale_preferences.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/app_info_entity.dart';
 import 'package:hiddify/core/model/environment.dart';
 import 'package:hiddify/core/preferences/preferences_provider.dart';
 import 'package:hiddify/core/theme/app_theme.dart';
 import 'package:hiddify/core/theme/app_theme_mode.dart';
+import 'package:hiddify/core/theme/theme_preferences.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
@@ -34,7 +36,7 @@ import 'package:hooks_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Golden renders of the real Stitch Android surfaces (home FA light, manual
+/// Golden renders of the real aurora Android surfaces (home FA light, manual
 /// grid/list FA light, home EN dark) with test-fixture data through the real
 /// providers. Regenerate with `flutter test --update-goldens`.
 void main() {
@@ -65,6 +67,10 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'locale': locale == AppLocale.fa ? 'fa' : 'en',
+      'theme_mode': dark ? 'dark' : 'light',
+    });
     final container = ProviderContainer(overrides: _overrides(locale == AppLocale.fa ? fa : en));
     addTearDown(container.dispose);
     await tester.runAsync(() async {
@@ -77,14 +83,14 @@ void main() {
         container: container,
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: theme.stitchLightTheme(),
-          darkTheme: theme.stitchDarkTheme(),
+          theme: theme.auroraLightTheme(),
+          darkTheme: theme.auroraDarkTheme(),
           themeMode: dark ? ThemeMode.dark : ThemeMode.light,
           locale: locale.flutterLocale,
           supportedLocales: AppLocaleUtils.supportedLocales,
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Scaffold(
-            body: const StitchHomePage(),
+            body: const AuroraHomePage(),
             bottomNavigationBar: PremiumPillNav(
               selectedIndex: 0,
               destinations: [
@@ -114,21 +120,48 @@ void main() {
     }
   }
 
-  testWidgets('stitch home fa light golden', (tester) async {
+  testWidgets('aurora home fa light golden', (tester) async {
     await pumpHome(tester, locale: AppLocale.fa, dark: false);
     expect(find.text('TipsTopNetwork'), findsOneWidget);
     expect(find.text('اتصال امن برقرار است'), findsWidgets);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/stitch-home-fa-light.png'));
   });
 
-  testWidgets('stitch home en dark golden', (tester) async {
+  testWidgets('aurora home en dark golden', (tester) async {
     await pumpHome(tester, locale: AppLocale.en, dark: true);
     expect(find.text('Connected & Protected'), findsWidgets);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/stitch-home-en-dark.png'));
   });
 
+  testWidgets('aurora header toggles switch persisted theme and locale', (tester) async {
+    SharedPreferences.setMockInitialValues({'locale': 'fa', 'theme_mode': 'light'});
+    await pumpHome(tester, locale: AppLocale.fa, dark: false);
+    // Both toggles visible at the top of home, no overflow at 390 width.
+    expect(find.byKey(const ValueKey('home_theme_toggle')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home_locale_toggle')), findsOneWidget);
+    expect(find.text('EN'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    final container = ProviderScope.containerOf(tester.element(find.byType(AuroraHomePage)));
+    expect(container.read(themePreferencesProvider), AppThemeMode.light);
+    expect(container.read(localePreferencesProvider), AppLocale.fa);
+
+    await tester.tap(find.byKey(const ValueKey('home_theme_toggle')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(container.read(themePreferencesProvider), AppThemeMode.dark);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('theme_mode'), 'dark');
+
+    await tester.tap(find.byKey(const ValueKey('home_locale_toggle')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(container.read(localePreferencesProvider), AppLocale.en);
+    expect(prefs.getString('locale'), 'en');
+    expect(find.text('فا'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final grid in [true, false]) {
-    testWidgets('stitch manual ${grid ? 'grid' : 'list'} fa light golden', (tester) async {
+    testWidgets('aurora manual ${grid ? 'grid' : 'list'} fa light golden', (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -144,7 +177,7 @@ void main() {
           container: container,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: theme.stitchLightTheme(),
+            theme: theme.auroraLightTheme(),
             locale: const Locale('fa'),
             home: const Scaffold(
               body: PremiumBackground(child: SafeArea(child: ManualConfigsPage(standalone: true))),
@@ -197,8 +230,8 @@ class _AppInfo extends AppInfo {
   @override
   Future<AppInfoEntity> build() async => const AppInfoEntity(
     name: 'TipPro',
-    version: '1.0.32',
-    buildNumber: '10032',
+    version: '1.0.43',
+    buildNumber: '10043',
     release: Release.general,
     operatingSystem: 'android',
     operatingSystemVersion: '15',

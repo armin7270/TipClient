@@ -359,7 +359,7 @@ class _ConnectionButton extends HookWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final reduced = MediaQuery.disableAnimationsOf(context);
-    // Stitch disc is 160 in a 208 halo wrapper; 148 * .85 * 1.27 = 160 at full height.
+    // Aurora disc is 160 in a 208 halo wrapper; 148 * .85 * 1.27 = 160 at full height.
     final scale = _compact * _scaleFor(MediaQuery.sizeOf(context).height) * (premiumAndroidEnabled() ? 1.27 : 1);
     final clock = useMemoized(() => Stopwatch()..start());
     double now() => clock.elapsedMicroseconds / 1e6;
@@ -575,19 +575,24 @@ class _ConnectionButton extends HookWidget {
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: switch (look) {
+                                    // Aurora Android ring: green connected,
+                                    // amber connecting, orange disconnected.
                                     _Look.connected =>
-                                      (premiumAndroidEnabled() ? StitchColors.connected : PremiumBrand.green)
+                                      (premiumAndroidEnabled()
+                                              ? AuroraColors.connectedFor(context)
+                                              : PremiumBrand.green)
                                           .withValues(alpha: .95),
-                                    _Look.connecting ||
-                                    _Look.waiting ||
-                                    _Look.hotReloading ||
-                                    _Look.disconnecting => PremiumBrand.amber.withValues(alpha: .95),
+                                    _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting =>
+                                      (premiumAndroidEnabled()
+                                              ? AuroraColors.connectingFor(context)
+                                              : PremiumBrand.amber)
+                                          .withValues(alpha: .95),
                                     _Look.failed => theme.colorScheme.error.withValues(alpha: .95),
                                     _ =>
                                       premiumWindowsEnabled()
                                           ? PremiumBrand.red.withValues(alpha: .92)
                                           : premiumAndroidEnabled()
-                                          ? StitchColors.disconnected.withValues(alpha: .92)
+                                          ? AuroraColors.disconnectedFor(context).withValues(alpha: .92)
                                           : PremiumBrand.orange.withValues(alpha: .92),
                                   },
                                   width: 4,

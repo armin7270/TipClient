@@ -16,6 +16,17 @@ class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {
     connectedColor: Color(0xFF22C55E),
   );
 
+  /// Aurora Android variants (2026-12-30); Windows keeps light/dark above.
+  static const ConnectionButtonTheme auroraLight = ConnectionButtonTheme(
+    idleColor: Color(0xFF0284C7),
+    connectedColor: Color(0xFF07976A),
+  );
+
+  static const ConnectionButtonTheme auroraDark = ConnectionButtonTheme(
+    idleColor: Color(0xFF38BDF8),
+    connectedColor: Color(0xFF2EE6A8),
+  );
+
   @override
   ThemeExtension<ConnectionButtonTheme> copyWith({Color? idleColor, Color? connectedColor}) => ConnectionButtonTheme(
     idleColor: idleColor ?? this.idleColor,

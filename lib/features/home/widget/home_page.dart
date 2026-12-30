@@ -34,7 +34,7 @@ class HomePage extends HookConsumerWidget {
     final activeProfile = ref.watch(activeProfileProvider);
     final premium = premiumUiEnabled();
 
-    if (premiumAndroidEnabled()) return const StitchHomePage();
+    if (premiumAndroidEnabled()) return const AuroraHomePage();
     // Windows premium dashboard at desktop widths; narrower windows keep
     // the existing home layout with the premium theme.
     if (premiumWindowsEnabled() && MediaQuery.sizeOf(context).width >= 1100) {
