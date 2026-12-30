@@ -86,6 +86,79 @@ class AppTheme {
     inversePrimary: Color(0xFF7FC4FF),
   );
 
+  /// Aurora schemes (Armin, 2026-12-30), Windows only: dark «شب قطبی»
+  /// #050B1A → #0A1E38 and light «سپیده‌دم شفق» #E8F4FF → #EEFBF4,
+  /// teal/green/violet accents from the approved TipFree Aurora design.
+  static const auroraDarkScheme = ColorScheme(
+    brightness: Brightness.dark,
+    primary: Color(0xFF2DD4BF),
+    onPrimary: Color(0xFF04241F),
+    primaryContainer: Color(0xFF0E3A4A),
+    onPrimaryContainer: Color(0xFFD9FBF2),
+    secondary: Color(0xFF34D399),
+    onSecondary: Color(0xFF052E1B),
+    secondaryContainer: Color(0xFF0C3B2E),
+    onSecondaryContainer: Color(0xFFD9FBF2),
+    tertiary: Color(0xFFA78BFA),
+    onTertiary: Color(0xFF2A1650),
+    tertiaryContainer: Color(0xFF34215E),
+    onTertiaryContainer: Color(0xFFEDE9FE),
+    error: Color(0xFFFF3344),
+    onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFF5C1620),
+    onErrorContainer: Color(0xFFFFD9DE),
+    surface: Color(0xFF0A1E38),
+    onSurface: Color(0xFFE8F4FF),
+    surfaceContainerLowest: Color(0xFF050B1A),
+    surfaceContainerLow: Color(0xFF081830),
+    surfaceContainer: Color(0xFF0A1E38),
+    surfaceContainerHigh: Color(0xFF0E2A4A),
+    surfaceContainerHighest: Color(0xFF14365E),
+    onSurfaceVariant: Color(0xFF9FB8D8),
+    outline: Color(0xFF2E5A7A),
+    outlineVariant: Color(0xFF1C4066),
+    shadow: Color(0xFF02060F),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFFE8F4FF),
+    onInverseSurface: Color(0xFF0A1E38),
+    inversePrimary: Color(0xFF0F766E),
+  );
+
+  static const auroraLightScheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: Color(0xFF0D9488),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFCCFBF1),
+    onPrimaryContainer: Color(0xFF04241F),
+    secondary: Color(0xFF059669),
+    onSecondary: Color(0xFFFFFFFF),
+    secondaryContainer: Color(0xFFD1FAE5),
+    onSecondaryContainer: Color(0xFF052E1B),
+    tertiary: Color(0xFF7C3AED),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFFEDE9FE),
+    onTertiaryContainer: Color(0xFF2A1650),
+    error: Color(0xFFFF3344),
+    onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFFFFE0E4),
+    onErrorContainer: Color(0xFF5C1620),
+    surface: Color(0xFFFFFFFF),
+    onSurface: Color(0xFF0B2239),
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainerLow: Color(0xFFEEFBF4),
+    surfaceContainer: Color(0xFFE8F4FF),
+    surfaceContainerHigh: Color(0xFFDCEFFB),
+    surfaceContainerHighest: Color(0xFFCDE8F7),
+    onSurfaceVariant: Color(0xFF46617E),
+    outline: Color(0xFF8FB4CC),
+    outlineVariant: Color(0xFFBFDCEC),
+    shadow: Color(0xFF0B2239),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFF0A1E38),
+    onInverseSurface: Color(0xFFE8F4FF),
+    inversePrimary: Color(0xFF5EEAD4),
+  );
+
   /// Stitch schemes (Armin, 2026-12-22), Android only.
   static const stitchLightScheme = ColorScheme(
     brightness: Brightness.light,
@@ -356,10 +429,11 @@ class AppTheme {
 
   ThemeData lightTheme(ColorScheme? lightColorScheme) {
     if (premiumAndroidEnabled()) return stitchLightTheme();
+    final windows = premiumWindowsEnabled();
     final base = ThemeData(
       useMaterial3: true,
-      colorScheme: _lightScheme,
-      scaffoldBackgroundColor: const Color(0xFFF6F8FB),
+      colorScheme: windows ? auroraLightScheme : _lightScheme,
+      scaffoldBackgroundColor: windows ? AuroraColors.lightTop : const Color(0xFFF6F8FB),
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
@@ -369,10 +443,15 @@ class AppTheme {
 
   ThemeData darkTheme(ColorScheme? darkColorScheme) {
     if (premiumAndroidEnabled()) return stitchDarkTheme();
+    final windows = premiumWindowsEnabled();
     final base = ThemeData(
       useMaterial3: true,
-      colorScheme: _darkScheme,
-      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : const Color(0xFF0A1F44),
+      colorScheme: windows ? auroraDarkScheme : _darkScheme,
+      scaffoldBackgroundColor: mode.trueBlack
+          ? Colors.black
+          : windows
+          ? AuroraColors.darkTop
+          : const Color(0xFF0A1F44),
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.dark},
@@ -387,13 +466,17 @@ class AppTheme {
     final scheme = base.colorScheme;
     final dark = base.brightness == Brightness.dark;
     final cardShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(premiumWindowsEnabled() ? 16 : 26),
+      borderRadius: BorderRadius.circular(premiumWindowsEnabled() ? AuroraColors.cardRadius : 26),
       side: BorderSide(
         color: dark ? Colors.white.withValues(alpha: .11) : const Color(0xFF0E1A2B).withValues(alpha: .09),
       ),
     );
     return base.copyWith(
-      scaffoldBackgroundColor: dark ? base.scaffoldBackgroundColor : const Color(0xFFF6F8FB),
+      scaffoldBackgroundColor: premiumWindowsEnabled()
+          ? base.scaffoldBackgroundColor
+          : dark
+          ? base.scaffoldBackgroundColor
+          : const Color(0xFFF6F8FB),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
@@ -403,7 +486,13 @@ class AppTheme {
         titleTextStyle: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
       ),
       cardTheme: CardThemeData(
-        color: dark ? const Color(0xFF163468).withValues(alpha: .78) : Colors.white.withValues(alpha: .88),
+        color: premiumWindowsEnabled()
+            ? dark
+                  ? const Color(0xFF0E2A4A).withValues(alpha: .62)
+                  : Colors.white.withValues(alpha: .72)
+            : dark
+            ? const Color(0xFF163468).withValues(alpha: .78)
+            : Colors.white.withValues(alpha: .88),
         elevation: dark ? 10 : 7,
         shadowColor: dark ? Colors.black.withValues(alpha: .55) : const Color(0xFF0E2A5A).withValues(alpha: .22),
         shape: cardShape,

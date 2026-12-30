@@ -60,6 +60,22 @@ Color premiumHaloColor({required bool connected, required bool connecting, requi
   return PremiumBrand.red;
 }
 
+/// Aurora (شفق قطبی) tokens from the approved TipFree Aurora design,
+/// applied on Windows in both themes: dark «شب قطبی» and light
+/// «سپیده‌دم شفق». The ribbons stay clearly visible in both; fixing one
+/// theme must never wash out the other.
+abstract final class AuroraColors {
+  static const darkTop = Color(0xFF050B1A);
+  static const darkBottom = Color(0xFF0A1E38);
+  static const lightTop = Color(0xFFE8F4FF);
+  static const lightBottom = Color(0xFFEEFBF4);
+  static const teal = Color(0xFF2DD4BF);
+  static const green = Color(0xFF34D399);
+  static const violet = Color(0xFF8B5CF6);
+  static const pink = Color(0xFFF472B6);
+  static const cardRadius = 20.0;
+}
+
 abstract final class PremiumBrand {
   static const accent = Color(0xFF2196F3);
   static const cyan = Color(0xFF22D3EE);
@@ -339,17 +355,26 @@ BoxDecoration premiumGlassDecoration(BuildContext context, {double radius = 26, 
       ],
     );
   }
+  final windows = premiumWindowsEnabled();
   return BoxDecoration(
-    borderRadius: BorderRadius.circular(radius),
+    borderRadius: BorderRadius.circular(windows ? AuroraColors.cardRadius : radius),
     gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: dark
+      colors: windows
+          ? dark
+                ? [const Color(0xFF0E2A4A).withValues(alpha: .62), const Color(0xFF0A1E38).withValues(alpha: .48)]
+                : [Colors.white.withValues(alpha: .72), Colors.white.withValues(alpha: .52)]
+          : dark
           ? [const Color(0xFF26508F).withValues(alpha: .72), const Color(0xFF163468).withValues(alpha: .54)]
           : [Colors.white.withValues(alpha: .90), Colors.white.withValues(alpha: .68)],
     ),
     border: Border.all(
-      color: dark ? Colors.white.withValues(alpha: .12) : const Color(0xFF0E1A2B).withValues(alpha: .09),
+      color: windows
+          ? (dark ? AuroraColors.teal : AuroraColors.violet).withValues(alpha: dark ? .28 : .22)
+          : dark
+          ? Colors.white.withValues(alpha: .12)
+          : const Color(0xFF0E1A2B).withValues(alpha: .09),
     ),
     boxShadow: [
       ...premiumShadows(context, large: large),
@@ -413,12 +438,17 @@ class PremiumBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final stitch = premiumAndroidEnabled();
+    final windows = premiumWindowsEnabled();
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: stitch
+          colors: windows
+              ? (dark
+                    ? const [AuroraColors.darkTop, AuroraColors.darkBottom]
+                    : const [AuroraColors.lightTop, AuroraColors.lightBottom])
+              : stitch
               ? (dark
                     ? const [StitchColors.darkBackground, StitchColors.darkBackground]
                     : const [StitchColors.lightBackground, StitchColors.lightBackground])
@@ -430,6 +460,12 @@ class PremiumBackground extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          if (windows)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: CustomPaint(painter: _AuroraRibbonsPainter(dark: dark)),
+              ),
+            ),
           IgnorePointer(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -455,6 +491,67 @@ class PremiumBackground extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Three blurred aurora ribbons across the top of the window, plus stars
+/// on the dark theme. Painted strong in BOTH themes so the aurora is
+/// clearly visible in light «سپیده‌دم شفق» and dark «شب قطبی» alike.
+class _AuroraRibbonsPainter extends CustomPainter {
+  const _AuroraRibbonsPainter({required this.dark});
+
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ribbons = <(Color, double, double, double)>[
+      (AuroraColors.green, .02, .30, dark ? .50 : .55),
+      (AuroraColors.teal, .10, .38, dark ? .45 : .50),
+      (AuroraColors.violet, .18, .34, dark ? .42 : .45),
+      (AuroraColors.pink, .26, .26, dark ? .30 : .34),
+    ];
+    for (final (color, top, height, alpha) in ribbons) {
+      final path = Path()
+        ..moveTo(-size.width * .1, size.height * (top + height * .55))
+        ..cubicTo(
+          size.width * .25,
+          size.height * top,
+          size.width * .55,
+          size.height * (top + height),
+          size.width * 1.1,
+          size.height * (top + height * .35),
+        )
+        ..lineTo(size.width * 1.1, size.height * (top + height * .35) + size.height * height * .55)
+        ..cubicTo(
+          size.width * .55,
+          size.height * (top + height * 1.55),
+          size.width * .25,
+          size.height * (top + height * .55),
+          -size.width * .1,
+          size.height * (top + height * 1.1),
+        )
+        ..close();
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = color.withValues(alpha: alpha)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 42),
+      );
+    }
+    if (dark) {
+      final star = Paint()..color = Colors.white.withValues(alpha: .75);
+      final rng = math.Random(42);
+      for (var i = 0; i < 90; i++) {
+        canvas.drawCircle(
+          Offset(rng.nextDouble() * size.width, rng.nextDouble() * size.height * .55),
+          rng.nextDouble() * 1.3 + .4,
+          star,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_AuroraRibbonsPainter oldDelegate) => oldDelegate.dark != dark;
 }
 
 class PremiumDottedWave extends StatelessWidget {

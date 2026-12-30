@@ -490,7 +490,7 @@ class PremiumDesktopSidebar extends HookConsumerWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF0B2A5B), Color(0xFF071A3A), Color(0xFF05122A)],
+          colors: [AuroraColors.darkBottom, Color(0xFF071633), AuroraColors.darkTop],
         ),
       ),
       child: SizedBox(
@@ -627,14 +627,14 @@ class _SidebarItem extends StatelessWidget {
               ? const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF26508F), Color(0xFF1D4E89)],
+                  colors: [AuroraColors.teal, AuroraColors.green, AuroraColors.violet],
                 )
               : null,
-          border: Border.all(color: selected ? PremiumBrand.cyan.withValues(alpha: .35) : Colors.transparent),
+          border: Border.all(color: selected ? AuroraColors.teal.withValues(alpha: .55) : Colors.transparent),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: PremiumBrand.accent.withValues(alpha: .35),
+                    color: AuroraColors.teal.withValues(alpha: .45),
                     blurRadius: 18,
                     offset: const Offset(0, 8),
                     spreadRadius: -8,
@@ -655,7 +655,7 @@ class _SidebarItem extends StatelessWidget {
                   Icon(
                     destination.icon,
                     size: 21,
-                    color: selected ? Colors.white : Colors.white.withValues(alpha: .72),
+                    color: selected ? const Color(0xFF04241F) : Colors.white.withValues(alpha: .72),
                   ),
                   const Gap(12),
                   Expanded(
@@ -664,7 +664,7 @@ class _SidebarItem extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: selected ? Colors.white : Colors.white.withValues(alpha: .82),
+                        color: selected ? const Color(0xFF04241F) : Colors.white.withValues(alpha: .82),
                         fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                         fontSize: 14.5,
                       ),
@@ -711,7 +711,7 @@ class _RoundGlossyButton extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF38BDF8), PremiumBrand.accent, Color(0xFF1565C0)],
+            colors: [AuroraColors.green, AuroraColors.teal, AuroraColors.violet],
           ),
           border: Border.all(color: PremiumBrand.amber.withValues(alpha: .45)),
           boxShadow: [

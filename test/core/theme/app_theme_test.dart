@@ -3,6 +3,7 @@ import 'package:hiddify/core/localization/locale_extensions.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/theme/app_theme.dart';
 import 'package:hiddify/core/theme/app_theme_mode.dart';
+import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/gen/fonts.gen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,6 +55,28 @@ void main() {
     expect(dark.colorScheme.onSurface, const Color(0xFFDAE2FD));
     expect(dark.colorScheme.onSurfaceVariant, const Color(0xFFC1C6D5));
     expect(dark.colorScheme.outlineVariant, const Color(0xFF414753));
+  });
+
+  test('aurora palette: Windows dark شب قطبی and light سپیده‌دم شفق tokens', () {
+    debugPremiumWindowsOverride = true;
+    addTearDown(() => debugPremiumWindowsOverride = null);
+    final theme = AppTheme(AppThemeMode.dark, FontFamily.rubik);
+    final dark = theme.darkTheme(null);
+    expect(dark.scaffoldBackgroundColor, const Color(0xFF050B1A));
+    expect(dark.colorScheme.surface, const Color(0xFF0A1E38));
+    expect(dark.colorScheme.primary, AuroraColors.teal);
+    expect(dark.colorScheme.secondary, AuroraColors.green);
+    expect(dark.colorScheme.tertiary, const Color(0xFFA78BFA));
+    final light = theme.lightTheme(null);
+    expect(light.scaffoldBackgroundColor, const Color(0xFFE8F4FF));
+    expect(light.colorScheme.surfaceContainerLow, const Color(0xFFEEFBF4));
+    expect(light.colorScheme.primary, const Color(0xFF0D9488));
+    expect(light.colorScheme.tertiary, const Color(0xFF7C3AED));
+    // card radius 20 in both themes
+    for (final t in [dark, light]) {
+      final shape = t.cardTheme.shape! as RoundedRectangleBorder;
+      expect(shape.borderRadius, BorderRadius.circular(20));
+    }
   });
 
   test('brand palette: navy dark, clean light, brand blue accent', () {
