@@ -8,6 +8,11 @@ abstract class Constants {
   static const licenseUrl = "https://github.com/armin7270/TipClient/blob/main/LICENSE.md";
   static const githubReleasesApiUrl = "https://api.github.com/repos/armin7270/TipClient/releases";
   static const githubLatestReleaseUrl = "https://github.com/armin7270/TipClient/releases/latest";
+
+  /// The separate Windows release channel (tags `windows-vX.Y.Z`); a Windows install
+  /// must never be sent to the shared latest release, which is the Android one.
+  static const githubWindowsReleasesUrl =
+      "https://github.com/armin7270/TipClient/releases?q=windows-v&expanded=true";
   static const telegramChannelUrl = "https://t.me/TipsTopNetwork_bot";
   static const telegramChannelHandle = "@TipsTopNetwork_bot";
 

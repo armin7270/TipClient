@@ -21,10 +21,12 @@ abstract interface class AppUpdateRepository {
   });
 }
 
-/// Picks the newest release with an asset for [kind]. A platform-only release (for
-/// example an Android-only TipPro release) is therefore invisible to a Windows
-/// install instead of being offered and then landing on the release page. An
-/// older release that does carry this install's file still wins over it.
+/// Picks the newest release with an asset for [kind] in this install's own
+/// channel. Windows releases are tagged `windows-vX.Y.Z` and are the only
+/// releases a Windows install sees; every other install ignores that channel,
+/// so an Android-only release can never be offered to Windows (or land it on
+/// the Android release page) and a Windows release is never offered to Android.
+/// A platform-only release without this install's file is likewise invisible.
 ///
 /// Installs that cannot update themselves keep the old informational behavior:
 /// the newest release is shown and its page is opened.
@@ -34,7 +36,11 @@ RemoteVersionEntity? latestReleaseForInstall(
   List<String> abis = const [],
   bool arm64 = false,
 }) {
-  final eligible = releases.where((release) => _hasAssetForInstall(release, kind: kind, abis: abis, arm64: arm64));
+  final windows = kind == InstallKind.windowsSetup || kind == InstallKind.windowsPortable;
+  final eligible = releases.where(
+    (release) =>
+        release.isWindowsChannel == windows && _hasAssetForInstall(release, kind: kind, abis: abis, arm64: arm64),
+  );
   if (eligible.isEmpty) return null;
   return eligible.reduce((a, b) => Version.parse(b.version) > Version.parse(a.version) ? b : a);
 }

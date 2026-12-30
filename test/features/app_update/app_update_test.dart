@@ -194,9 +194,35 @@ void main() {
 
     test('Windows setup and portable ignore the Android-only release', () {
       for (final kind in [InstallKind.windowsSetup, InstallKind.windowsPortable]) {
-        expect(latestReleaseForInstall([androidOnly105, combined104], kind: kind)?.version, '1.0.4', reason: '$kind');
+        // the shared-channel combined release is not a Windows-channel release
+        expect(latestReleaseForInstall([androidOnly105, combined104], kind: kind), isNull, reason: '$kind');
         expect(latestReleaseForInstall([androidOnly105], kind: kind), isNull, reason: '$kind');
       }
+    });
+
+    test('channels are fully separate: windows-v for Windows, v for Android', () {
+      // like the real releases: Android-only v1.0.40 and the separate Windows channel
+      final android140 = GithubReleaseParser.parse(_release('v1.0.40', assets: ['TipPro-Android-arm64.apk']))!;
+      final windows140 = GithubReleaseParser.parse(
+        _release('windows-v1.0.40', assets: ['TipPro-Windows-Setup-x64.exe', 'TipPro-Windows-Portable-x64.zip']),
+      )!;
+      final android141 = GithubReleaseParser.parse(_release('v1.0.41', assets: ['TipPro-Android-arm64.apk']))!;
+      expect(windows140.version, '1.0.40');
+      expect(windows140.isWindowsChannel, isTrue);
+      expect(android140.isWindowsChannel, isFalse);
+      final all = [android141, windows140, android140];
+      for (final kind in [InstallKind.windowsSetup, InstallKind.windowsPortable]) {
+        final latest = latestReleaseForInstall(all, kind: kind);
+        expect(latest?.releaseTag, 'windows-v1.0.40', reason: '$kind');
+        expect(kind.updateUrlFor(latest!), contains('TipPro-Windows-'), reason: '$kind');
+        expect(kind.updateUrlFor(latest), isNot(contains('Android')), reason: '$kind');
+      }
+      final androidLatest = latestReleaseForInstall(all, kind: InstallKind.androidApk, abis: ['arm64-v8a']);
+      expect(androidLatest?.releaseTag, 'v1.0.41');
+      expect(InstallKind.androidApk.updateUrlFor(androidLatest!, abis: ['arm64-v8a']), contains('TipPro-Android-'));
+      // Android alone with only a Windows-channel release gets nothing
+      expect(latestReleaseForInstall([windows140], kind: InstallKind.androidApk, abis: ['arm64-v8a']), isNull);
+      expect(latestReleaseForInstall([windows140], kind: InstallKind.androidApk), isNull);
     });
 
     test('an Android device without the release ABI is not offered the arm64 APK', () {

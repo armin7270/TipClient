@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:hiddify/core/db/db.dart';
@@ -88,7 +89,7 @@ class _Prompt extends StatelessWidget {
                 FilledButton(onPressed: () => _confirmWipe(context), child: Text(broken.wipeData)),
               if (_newer)
                 FilledButton(
-                  onPressed: () => UriUtils.tryLaunch(Uri.parse(Constants.githubLatestReleaseUrl)),
+                  onPressed: () => UriUtils.tryLaunch(Uri.parse(Platform.isWindows ? Constants.githubWindowsReleasesUrl : Constants.githubLatestReleaseUrl)),
                   child: Text(newer.downloadLatest),
                 ),
             ],

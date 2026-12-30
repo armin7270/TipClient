@@ -23,6 +23,11 @@ abstract class RemoteVersionEntity with _$RemoteVersionEntity {
 
   String get presentVersion => version;
 
+  /// Windows releases live in their own channel, tagged `windows-vX.Y.Z`, fully
+  /// separate from the Android `vX.Y.Z` releases: a Windows install only ever
+  /// sees windows-channel releases and every other install never sees them.
+  bool get isWindowsChannel => releaseTag.startsWith('windows-');
+
   /// The asset named [name], if the release has it.
   ReleaseAsset? asset(String name) => assets.where((e) => e.name == name).firstOrNull;
 }
