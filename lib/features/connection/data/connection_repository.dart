@@ -117,7 +117,7 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
         if (result.isRight()) return result;
         // The cache file stayed locked by a core instance Android left behind when it ended
         // the VPN service without stopping it (1.0.39 device log, 2026-12-26). Stop whatever
-        // is left, drop only cache.db and start once more, so the user never has to clear
+        // is left, drop only data/clash.db and start once more, so the user never has to clear
         // app data by hand. A second timeout is reported as the failure it is.
         final failure = result.getLeft().toNullable();
         if (!cacheRecovered && isCacheFileTimeout(failure)) {

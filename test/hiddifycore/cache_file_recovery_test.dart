@@ -41,17 +41,26 @@ void main() {
       await root.delete(recursive: true);
     });
 
-    test('deletes only cache.db in each core directory, never other files', () async {
+    test('deletes the real core cache file data/clash.db, never other files', () async {
+      // The core builder sets experimental.cache_file.path to "data/clash.db" resolved
+      // against the working directory; the 1.0.40 recovery looked for cache.db, deleted
+      // nothing and the retry hit the same lock (1.0.41 device log, 2026-12-30).
       for (final dir in [directories.baseDir, directories.workingDir, directories.tempDir]) {
-        await File(p.join(dir.path, 'cache.db')).writeAsString('locked');
+        await Directory(p.join(dir.path, 'data')).create(recursive: true);
+        await File(p.join(dir.path, 'data', 'clash.db')).writeAsString('locked');
+        await File(p.join(dir.path, 'cache.db')).writeAsString('legacy');
+        await File(p.join(dir.path, 'data', 'current-config.json')).writeAsString('keep');
         await File(p.join(dir.path, 'profile.json')).writeAsString('keep');
       }
 
       final deleted = await clearCoreCacheFiles(directories);
 
-      expect(deleted, hasLength(3));
+      expect(deleted, hasLength(6));
+      expect(deleted, contains(p.join(directories.workingDir.path, 'data', 'clash.db')));
       for (final dir in [directories.baseDir, directories.workingDir, directories.tempDir]) {
+        expect(await File(p.join(dir.path, 'data', 'clash.db')).exists(), isFalse);
         expect(await File(p.join(dir.path, 'cache.db')).exists(), isFalse);
+        expect(await File(p.join(dir.path, 'data', 'current-config.json')).exists(), isTrue);
         expect(await File(p.join(dir.path, 'profile.json')).exists(), isTrue);
       }
     });
@@ -66,9 +75,11 @@ void main() {
         workingDir: directories.workingDir,
         tempDir: directories.workingDir,
       );
-      await File(p.join(directories.workingDir.path, 'cache.db')).writeAsString('locked');
+      await Directory(p.join(directories.workingDir.path, 'data')).create(recursive: true);
+      await File(p.join(directories.workingDir.path, 'data', 'clash.db')).writeAsString('locked');
+      await File(p.join(directories.workingDir.path, 'cache.db')).writeAsString('legacy');
 
-      expect(await clearCoreCacheFiles(same), hasLength(1));
+      expect(await clearCoreCacheFiles(same), hasLength(2));
     });
   });
 }

@@ -11,15 +11,20 @@ import 'package:path/path.dart' as p;
 /// the 9.6 s gap in that log.
 bool isCacheFileTimeout(Object? error) => '$error'.contains('initialize cache-file: timeout');
 
-/// The cache.db candidates under the core's directories. The core resolves the relative
-/// "cache.db" against its working directory; base and temp are checked too so a layout change
-/// cannot leave the locked file behind. Only files named cache.db are ever touched: profiles,
-/// subscriptions and settings live elsewhere and are never deleted here.
+/// The cache file candidates under the core's directories. The core builder sets
+/// experimental.cache_file.path to "data/clash.db" (TipCore v2/config/builder.go), resolved
+/// against the working directory by sing-box's filemanager, so the locked bbolt file is
+/// workingDir/data/clash.db — not cache.db. The 1.0.40 recovery looked only for cache.db,
+/// deleted nothing ("cleared core cache files: []", 1.0.41 device log 2026-12-30) and the
+/// retry hit the same lock. Base and temp are checked too, and the legacy cache.db name, so a
+/// layout change cannot leave the locked file behind. Only these two file names are ever
+/// touched: profiles, subscriptions and settings live elsewhere and are never deleted here.
 List<File> coreCacheFiles(Directories directories) {
   final seen = <String>{};
   return [
     for (final dir in [directories.workingDir, directories.baseDir, directories.tempDir])
-      if (seen.add(p.normalize(dir.path))) File(p.join(dir.path, 'cache.db')),
+      for (final name in [p.join('data', 'clash.db'), 'cache.db'])
+        if (seen.add(p.normalize(p.join(dir.path, name)))) File(p.join(dir.path, name)),
   ];
 }
 

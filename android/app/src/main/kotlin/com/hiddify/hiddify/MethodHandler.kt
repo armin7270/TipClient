@@ -132,7 +132,7 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                         when (mainActivity.serviceStatus.value) {
                             // Android can end the VPN service without stopping it: the status
                             // reads Stopped while the old core box stays open in this process,
-                            // holding the cache.db lock, and every later start then fails with
+                            // holding the data/clash.db lock, and every later start then fails with
                             // "initialize cache-file: timeout" (1.0.39 device log, 2026-12-26).
                             // Close the background core modes anyway; closing a core that is
                             // not running is harmless, as BoxService.teardown relies on.
