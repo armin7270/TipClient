@@ -31,10 +31,18 @@ import 'package:logging/logging.dart' as logging;
 import 'package:rxdart/rxdart.dart';
 
 class HiddifyCoreService with InfraLogger {
-  HiddifyCoreService(this.ref, {CoreInterface? core}) : core = core ?? getCoreInterface();
+  HiddifyCoreService(this.ref, {CoreInterface? core, bool? verifyManagedStop})
+    : core = core ?? getCoreInterface(),
+      _verifyManagedStop = verifyManagedStop ?? PlatformUtils.isAndroid;
   final Ref ref;
 
   final CoreInterface core;
+
+  /// Android: a managed stop is only reported once the platform confirms the core stopped;
+  /// a timeout, a false answer or a thrown stop surfaces as an error and Stopped is not
+  /// published while the core may still be alive (audit 1.0.44 item 23). Other platforms
+  /// keep their existing stop behaviour. Injectable so it can be tested off-device.
+  final bool _verifyManagedStop;
 
   CoreStatus currentState = const CoreStatus.stopped();
   final statusController = BehaviorSubject<CoreStatus>();
@@ -481,7 +489,19 @@ class HiddifyCoreService with InfraLogger {
           return left(failure);
         }
       }
-      final background = await core.setupBackground(path, name);
+      final CoreStatus background;
+      try {
+        background = await core.setupBackground(path, name);
+      } catch (error, stackTrace) {
+        // The platform refused the start itself (Android: the service was still stopping
+        // after its wait, MethodHandler.kt). Surface it as the connect failure it is
+        // instead of throwing past the caller or sitting on Connecting (audit 1.0.44
+        // item 24); Stopped is not published, the platform may still be stopping.
+        _startInProgress = false;
+        if (_stopRequests.value != stops) return right(unit);
+        loggy.warning("background core start refused: $error");
+        return left(ConnectionFailure.fromError(error, stackTrace));
+      }
       if (background != const CoreStatus.started()) {
         _startInProgress = false;
         _publishStatus(const CoreStatus.stopped());
@@ -599,17 +619,28 @@ class HiddifyCoreService with InfraLogger {
       if (core.managesLifecycle || core.managedStatus != null) {
         try {
           // Bound like _stopAndWait: a hung VPN channel must not leave Disconnecting forever.
-          await core.stop().timeout(
+          final stopped = await core.stop().timeout(
             const Duration(seconds: 12),
             onTimeout: () {
               loggy.warning("managed core stop timed out after 12s");
               return false;
             },
           );
+          if (!stopped && _verifyManagedStop) {
+            // The core may still be alive holding the cache lock: say so instead of
+            // publishing a Stopped the next connect would race (audit 1.0.44 item 23).
+            // The platform status stream still reports the real Stopped when it comes.
+            loggy.warning("managed core did not confirm it stopped");
+            return left("the core did not stop in time; it may still be running");
+          }
           statusController.add(currentState = const CoreStatus.stopped());
           return right(unit);
         } catch (error) {
-          statusController.add(currentState = const CoreStatus.stopped());
+          if (!_verifyManagedStop) {
+            statusController.add(currentState = const CoreStatus.stopped());
+          } else {
+            loggy.warning("managed core stop failed: $error");
+          }
           return left(error.toString());
         }
       }

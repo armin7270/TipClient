@@ -354,9 +354,12 @@ class CoreInterfaceMobile extends CoreInterface with InfraLogger {
       if (!await waitUntilPort(portBack, false, null)) {
         loggy.warning('background port $portBack still open after stop');
         _checkForHang();
-        // Platform stop finished; do not leave Disconnecting forever (#2395).
         _isBgClientAvailable = false;
-        return true;
+        // Android: the background core is still alive, so the stop is not confirmed and
+        // the caller must not report Stopped over it (audit 1.0.44 item 23). iOS keeps
+        // the old answer: its tunnel can be down while the extension port lingers, and
+        // Disconnecting must not hang on it (#2395).
+        return !Platform.isAndroid;
       }
 
       _isBgClientAvailable = false;

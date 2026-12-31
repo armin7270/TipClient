@@ -82,4 +82,70 @@ void main() {
       expect(await clearCoreCacheFiles(same), hasLength(2));
     });
   });
+
+  group('preClearCacheIfUncleanExit', () {
+    late Directory root;
+    late Directories directories;
+
+    setUp(() async {
+      root = await Directory.systemTemp.createTemp('cache_pre_clear_test');
+      directories = (
+        baseDir: Directory(p.join(root.path, 'base')),
+        workingDir: Directory(p.join(root.path, 'working')),
+        tempDir: Directory(p.join(root.path, 'temp')),
+      );
+      for (final dir in [directories.baseDir, directories.workingDir, directories.tempDir]) {
+        await Directory(p.join(dir.path, 'data')).create(recursive: true);
+        await File(p.join(dir.path, 'data', 'clash.db')).writeAsString('cache');
+        await File(p.join(dir.path, 'cache.db')).writeAsString('legacy');
+        await File(p.join(dir.path, 'data', 'current-config.json')).writeAsString('keep');
+      }
+    });
+
+    tearDown(() async {
+      await root.delete(recursive: true);
+    });
+
+    test('unclean exit (no marker) deletes only data/clash.db before the first connect', () async {
+      // The 1.0.44 device log: the first start waited 9783 ms on the orphaned core's
+      // lock, the recovery deleted data/clash.db and the retry connected in ~2 s.
+      final deleted = await preClearCacheIfUncleanExit(directories);
+
+      expect(deleted, hasLength(3));
+      for (final dir in [directories.baseDir, directories.workingDir, directories.tempDir]) {
+        expect(await File(p.join(dir.path, 'data', 'clash.db')).exists(), isFalse);
+        expect(await File(p.join(dir.path, 'cache.db')).exists(), isTrue);
+        expect(await File(p.join(dir.path, 'data', 'current-config.json')).exists(), isTrue);
+      }
+    });
+
+    test('clean exit (marker present) preserves the cache', () async {
+      await markCleanShutdown(directories);
+      expect(await wasPreviousExitClean(directories), isTrue);
+
+      expect(await preClearCacheIfUncleanExit(directories), isEmpty);
+      for (final dir in [directories.baseDir, directories.workingDir, directories.tempDir]) {
+        expect(await File(p.join(dir.path, 'data', 'clash.db')).exists(), isTrue);
+      }
+    });
+
+    test('clearing the marker on connect makes the next exit unclean again', () async {
+      await markCleanShutdown(directories);
+      await clearCleanShutdownMarker(directories);
+
+      expect(await wasPreviousExitClean(directories), isFalse);
+      expect(await preClearCacheIfUncleanExit(directories), hasLength(3));
+    });
+
+    test('marker write and clear are best effort when the working dir is gone', () async {
+      final gone = (
+        baseDir: directories.baseDir,
+        workingDir: Directory(p.join(root.path, 'gone')),
+        tempDir: directories.tempDir,
+      );
+      await markCleanShutdown(gone);
+      await clearCleanShutdownMarker(gone);
+      expect(await wasPreviousExitClean(gone), isFalse);
+    });
+  });
 }

@@ -50,7 +50,13 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
     required this.singbox,
     required this.configOptionRepository,
     required this.profilePathResolver,
-  });
+    bool? isAndroid,
+  }) : _isAndroid = isAndroid ?? Platform.isAndroid;
+
+  /// The cache-lock pre-clear and the clean-shutdown marker are Android behaviour (the VPN
+  /// service Android can end unstopped); other platforms keep their cache and stop paths
+  /// exactly as they were. Injectable so the wiring can be tested off-device.
+  final bool _isAndroid;
 
   final Ref ref;
 
@@ -110,9 +116,26 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
   TaskEither<ConnectionFailure, Unit> connect(ProfileEntity activeProfile, bool disableMemoryLimit) => setup().flatMap(
     (_) => TaskEither(() async {
       var cacheRecovered = false;
+      var firstAttempt = true;
       while (true) {
         _vpnChoiceShown = false;
         _adminRefused = false;
+        if (_isAndroid) {
+          // An unclean previous exit can leave an orphaned core holding the data/clash.db
+          // lock, and the first start then waits out its ~10 s timeout before the recovery
+          // below can help (1.0.44 device log, 2026-12-31). Drop only that file up front,
+          // and only then: on a clean exit the cache is preserved. The marker is cleared
+          // before every attempt (also the recovery retry, whose disconnect writes it), so
+          // an exit from here on counts as unclean until a verified stop.
+          if (firstAttempt) {
+            final preCleared = await preClearCacheIfUncleanExit(directories);
+            if (preCleared.isNotEmpty) {
+              loggy.warning("previous exit was unclean, pre-cleared core cache before first connect: $preCleared");
+            }
+          }
+          await clearCleanShutdownMarker(directories);
+        }
+        firstAttempt = false;
         final result = await _connectOnce(activeProfile, disableMemoryLimit).run();
         if (result.isRight()) return result;
         // The cache file stayed locked by a core instance Android left behind when it ended
@@ -374,7 +397,17 @@ class ConnectionRepositoryImpl with ExceptionHandler, InfraLogger implements Con
   }, UnexpectedConnectionFailure.new);
 
   @override
-  TaskEither<ConnectionFailure, Unit> disconnect() => singbox.stop().mapLeft(UnexpectedConnectionFailure.new);
+  TaskEither<ConnectionFailure, Unit> disconnect() => singbox
+      .stop()
+      .mapLeft(UnexpectedConnectionFailure.new)
+      .flatMap(
+        (unit) => TaskEither(() async {
+          // Only a verified stop earns the marker: a stop that timed out or reported the core
+          // still alive leaves it absent, so the next first connect pre-clears the cache.
+          if (_isAndroid) await markCleanShutdown(directories);
+          return right(unit);
+        }),
+      );
 
   static String _serviceMode(SingboxConfigOption options) =>
       options.routerMode ? 'router' : (options.enableTun ? 'vpn' : (options.setSystemProxy ? 'system-proxy' : 'proxy'));

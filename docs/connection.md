@@ -53,9 +53,17 @@ start the service natively, without Dart ([platforms.md](platforms.md)).
 `HiddifyCoreService.stop()`. That counts the stop, so a start still waiting gives up as cancelled.
 When the platform manages the core or reports its status (mobile, macOS, Windows and Linux), it
 calls `core.stop()` for at most 12 s and then publishes Stopped itself. It does not wait for the
-core to report it. Otherwise `_stopAndWait` sends `Stop` to `bgClient` and waits for Stopped, for
-at most 8 s for the reply and 15 s for the status. A stop is always allowed, also in the middle of
-a start.
+core to report it — except on Android, where the stop is verified: a timeout, a false answer
+(the background port still open, `CoreInterfaceMobile.stop`) or a thrown stop (the native
+service never reached Stopped, `MethodHandler.kt`) surfaces as an error and Stopped is not
+published while the core may still be alive; the platform status stream reports the real
+Stopped when it comes. Otherwise `_stopAndWait` sends `Stop` to `bgClient` and waits for
+Stopped, for at most 8 s for the reply and 15 s for the status. A stop is always allowed, also
+in the middle of a start. A connect tapped while `Disconnecting` is queued
+(`ConnectionNotifier._queuedConnect`) and runs once the stop settles; tapping again cancels
+the queue. A native Android start that finds the service still stopping after its wait is
+refused with an error instead of racing the close, and `HiddifyCoreService.start` surfaces
+that refusal as the connect failure.
 
 ## Status
 
@@ -86,14 +94,20 @@ server list, the stats and the settings reconnect depend on it.
 
 Android can end the VPN service without stopping it (an unclean exit): the status reads
 Stopped while the old core box stays open in the process, holding the sing-box cache file
-(`cache.db`, a bbolt database) lock. Every later start then failed after about ten seconds
-with `initialize cache-file: timeout` (1.0.39 device log, 2026-12-26). Three layers keep that
-from stranding the user: `BoxService.onDestroy` closes the background core when the service
-is destroyed unstopped; the Android `stop` method channel closes the background core modes
-even when the service already reads Stopped; and `ConnectionRepository.connect` recognises
-the timeout (`isCacheFileTimeout` in `lib/hiddifycore/cache_file_recovery.dart`), stops,
-deletes only `cache.db` under the core directories and retries once. Profiles and settings
-are never deleted by the recovery.
+(`data/clash.db`, a bbolt database) lock. Every later start then failed after about ten
+seconds with `initialize cache-file: timeout` (1.0.39 device log, 2026-12-26; again as a
+9783 ms first-connect delay in 1.0.44, 2026-12-31). Layers keep that from stranding the
+user: `BoxService.onDestroy` closes the background core when the service is destroyed
+unstopped; the Android `stop` method channel closes the background core modes even when the
+service already reads Stopped; a clean-shutdown marker (`tippro_clean_shutdown` in the
+working directory, kept in step by `BoxService.kt` for tile/always-on starts and stops) is
+written on a verified stop and cleared before every connect attempt, so
+`ConnectionRepository.connect` deletes only `data/clash.db` before the first attempt when
+the previous exit was unclean — never on a clean exit, whose fake-IP, group-selection and
+key-share cache is preserved; and the timeout recovery remains as backstop:
+`ConnectionRepository.connect` recognises the timeout (`isCacheFileTimeout` in
+`lib/hiddifycore/cache_file_recovery.dart`), stops, deletes the cache files under the core
+directories and retries once. Profiles and settings are never deleted by the recovery.
 
 ## Pitfalls
 

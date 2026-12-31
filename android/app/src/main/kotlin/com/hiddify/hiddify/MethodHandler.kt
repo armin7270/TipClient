@@ -108,12 +108,23 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                         when (val current = mainActivity.serviceStatus.value) {
                             Status.Stopping, Status.Starting -> {
                                 Log.i(TAG, "waiting for service to settle before start: $current")
-                                awaitStatus(Status.Stopped)
+                                // A start that races a stop still under way after the wait
+                                // is dropped or races the core's close; refuse it loudly
+                                // instead (audit 1.0.44 item 24).
+                                if (!awaitStatus(Status.Stopped)) {
+                                    throw IllegalStateException(
+                                        "service did not stop in time, start not attempted"
+                                    )
+                                }
                             }
                             Status.Started -> {
                                 Log.i(TAG, "stopping running service before start")
                                 BoxService.stop()
-                                awaitStatus(Status.Stopped)
+                                if (!awaitStatus(Status.Stopped)) {
+                                    throw IllegalStateException(
+                                        "service did not stop in time, start not attempted"
+                                    )
+                                }
                             }
                             Status.Stopped, null -> {}
                         }
@@ -159,6 +170,16 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                                     i++
                                 }
                             }
+                        }
+                        // The wait is bounded, but its outcome is not assumed: reporting a
+                        // stop the service never reached let the UI say Stopped while the
+                        // core was still alive (audit 1.0.44 item 23).
+                        if (mainActivity.serviceStatus.value != Status.Stopped &&
+                            mainActivity.serviceStatus.value != null
+                        ) {
+                            throw IllegalStateException(
+                                "service did not stop in time: ${mainActivity.serviceStatus.value}"
+                            )
                         }
                         true
                     }

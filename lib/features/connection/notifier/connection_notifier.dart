@@ -94,6 +94,18 @@ class ConnectionNotifier extends _$ConnectionNotifier with AppLogger {
     // Riverpod closes what ref.listen opened as the notifier rebuilds or goes
     ref.onDispose(() => _storeReviewWatch = null);
     listenSelf((previous, next) {
+      // A connect tapped while Disconnecting was queued, not dropped (audit 1.0.44
+      // item 24): run it once the stop settles, whether it ended disconnected or in
+      // error — a failed stop is retried by the connect's own stop-before-start.
+      final stopSettled = switch (next) {
+        AsyncError<ConnectionStatus>() => true,
+        AsyncData<ConnectionStatus>(value: Disconnected()) => true,
+        _ => false,
+      };
+      if (_queuedConnect && stopSettled) {
+        _queuedConnect = false;
+        unawaited(_connect());
+      }
       if (previous == next) return;
       if (next case AsyncData(value: Connected())) {
         if (previous case AsyncData(:final value) when !value.isConnected) _watchForStoreReview();
@@ -256,8 +268,19 @@ class ConnectionNotifier extends _$ConnectionNotifier with AppLogger {
           await haptic.mediumImpact();
           await ref.read(Preferences.startedByUser.notifier).update(false);
           await _disconnect();
-        default:
-          loggy.warning("switching status, debounce");
+        case Disconnecting():
+          // Queue the connect for when the stop settles instead of silently dropping
+          // the tap (audit 1.0.44 item 24); tapping again cancels the queued connect.
+          await haptic.lightImpact();
+          _queuedConnect = !_queuedConnect;
+          await ref.read(Preferences.startedByUser.notifier).update(_queuedConnect);
+          loggy.info(_queuedConnect ? "connect queued while disconnecting" : "queued connect cancelled");
+          // The stop may already have settled before this tap read the state; then no
+          // further status event is coming to release the queue.
+          if (_queuedConnect && ref.read(hiddifyCoreServiceProvider).currentState is CoreStopped) {
+            _queuedConnect = false;
+            await _connect();
+          }
       }
     }
   }
@@ -291,6 +314,9 @@ class ConnectionNotifier extends _$ConnectionNotifier with AppLogger {
       }
     }
   }
+
+  /// A connect tapped while Disconnecting, run once the stop settles (see toggleConnection).
+  bool _queuedConnect = false;
 
   final _singleStart = SingleCall();
 
@@ -401,6 +427,8 @@ class ConnectionNotifier extends _$ConnectionNotifier with AppLogger {
   });
 
   Future<void> _disconnect() async {
+    // A fresh disconnect supersedes a connect queued behind an earlier one.
+    _queuedConnect = false;
     // Free a stuck connect lock so the next tap can start again.
     _connectEpoch++;
     _singleStart.reset();

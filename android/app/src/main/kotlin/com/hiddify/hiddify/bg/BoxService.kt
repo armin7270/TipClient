@@ -135,6 +135,28 @@ class BoxService(
             )
         }
 
+        // The clean-shutdown marker the Dart side gates its cache pre-clear on
+        // (cache_file_recovery.dart, same name in the working directory): deleted when a
+        // start begins, written when a stop completes cleanly. Kept in step here so a
+        // tile/always-on start or stop, which bypasses Dart, counts too. Best effort.
+        private fun cleanShutdownMarker(): File? {
+            val dir = if (Settings.workingDir == "./") {
+                if (!::workingDir.isInitialized) return null
+                workingDir.path
+            } else {
+                Settings.workingDir
+            }
+            return File(dir, "tippro_clean_shutdown")
+        }
+
+        fun clearCleanShutdownMarker() {
+            runCatching { cleanShutdownMarker()?.delete() }
+        }
+
+        fun markCleanShutdown() {
+            runCatching { cleanShutdownMarker()?.writeText("clean\n") }
+        }
+
 
     }
 
@@ -196,6 +218,8 @@ class BoxService(
      */
     private suspend fun startService(startCore: Boolean): StartFailure? {
         try {
+            // From here an exit is unclean until a verified stop (see cleanShutdownMarker).
+            clearCleanShutdownMarker()
             // Starting is set by who started this (onStartCommand, a reload), on the main thread:
             // posted from here it could land after a stop's Stopping
             Log.d(TAG, "starting service")
@@ -397,6 +421,9 @@ class BoxService(
             runCatching { coreClose(mode) }.onFailure { Log.e(TAG, "closing the core ($mode)", it) }
         }
         Log.i(TAG, "core closed in ${System.currentTimeMillis() - closeStart}ms")
+        // A user stop that closed the core is a clean exit: the next first connect keeps
+        // the cache. A teardown after a failure is not, and leaves the marker absent.
+        if (failure == null) markCleanShutdown()
         // after the core: until it is closed it may still ask for the default network
         DefaultNetworkMonitor.stop()
         withContext(Dispatchers.Main) {
