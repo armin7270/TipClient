@@ -230,8 +230,8 @@ class _AppInfo extends AppInfo {
   @override
   Future<AppInfoEntity> build() async => const AppInfoEntity(
     name: 'TipPro',
-    version: '1.0.43',
-    buildNumber: '10043',
+    version: '1.0.44',
+    buildNumber: '10044',
     release: Release.general,
     operatingSystem: 'android',
     operatingSystemVersion: '15',

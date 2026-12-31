@@ -979,13 +979,25 @@ class PremiumPillNav extends StatelessWidget {
                                         color: i == selectedIndex ? activeColor : theme.colorScheme.onSurfaceVariant,
                                       ),
                                       const SizedBox(height: 3),
-                                      Text(
-                                        destinations[i].label,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.labelSmall?.copyWith(
-                                          fontWeight: FontWeight.w800,
-                                          color: i == selectedIndex ? activeColor : theme.colorScheme.onSurfaceVariant,
+                                      // Long labels (e.g. "Subscription") scale
+                                      // down to fit the pill instead of being
+                                      // clipped with an ellipsis (Armin's
+                                      // 1.0.43 screenshot, 2026-12-31).
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            destinations[i].label,
+                                            maxLines: 1,
+                                            softWrap: false,
+                                            style: theme.textTheme.labelSmall?.copyWith(
+                                              fontWeight: FontWeight.w800,
+                                              color: i == selectedIndex
+                                                  ? activeColor
+                                                  : theme.colorScheme.onSurfaceVariant,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ],

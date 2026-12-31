@@ -161,7 +161,7 @@ void main() {
     final name = await addRemote(
       parser((link, identity, {required cancel}) async {
         tried.add(link);
-        if (tried.length < 3) {
+        if (tried.length < 2) {
           return FetchUrlResponse(error: FetchUrlError.FETCH_URL_ERROR_TIMEOUT, errorDetail: 'dial tcp: i/o timeout');
         }
         return coreResponse();
@@ -169,8 +169,8 @@ void main() {
       'https://panel.example:2053/api/sub/token/tippro',
     );
     expect(name, 'core');
+    // Recovery first: no duplicate retry of the dead panel port.
     expect(tried, [
-      'https://panel.example:2053/api/sub/token/tippro',
       'https://panel.example:2053/api/sub/token/tippro',
       'https://panel.example/api/sub/token/tippro',
     ]);

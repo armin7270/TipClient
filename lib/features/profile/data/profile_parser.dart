@@ -283,11 +283,13 @@ class ProfileParser with InfraLogger {
         try {
           return await _downloadOnce(candidates[candidate], tempFilePath, token);
         } on ProfileDownloadFailure catch (failure) {
-          final retrySame = inner < tries && failure.problem.mayPass;
+          // A timeout/404 on a link with a recovery candidate goes straight
+          // to the canonical path: retrying the same dead panel port first
+          // wasted a full ~27s attempt on Armin's device (2026-12-31 log).
           final tryRecovery =
-              !retrySame &&
               candidate + 1 < candidates.length &&
               (failure.problem == DownloadProblem.notFound || failure.problem == DownloadProblem.timeout);
+          final retrySame = inner < tries && failure.problem.mayPass && !tryRecovery;
           if (!retrySame && !tryRecovery) rethrow;
           if (tryRecovery) {
             // Never log the URL: it carries the subscription token.

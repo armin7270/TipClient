@@ -55,6 +55,42 @@ void main() {
     expect(selected, 2);
   });
 
+  testWidgets('premium pill nav fits full labels at 390 width in en and fa', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const labelSets = [
+      ['Home', 'Subscription', 'Configs', 'Traffic', 'Settings'],
+      ['خانه', 'اشتراک', 'کانفیگ‌ها', 'ترافیک', 'تنظیمات'],
+    ];
+    for (final labels in labelSets) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            bottomNavigationBar: PremiumPillNav(
+              selectedIndex: 0,
+              destinations: [
+                for (final label in labels)
+                  PremiumNavDestination(icon: Icons.circle_outlined, label: label),
+              ],
+              onDestinationSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      for (final label in labels) {
+        final finder = find.text(label);
+        expect(finder, findsOneWidget);
+        // Full label rendered inside its fifth of the bar: no ellipsis clip.
+        expect(tester.getRect(finder).width, lessThanOrEqualTo(390 / 5));
+        final text = tester.widget<Text>(finder);
+        expect(text.overflow, isNot(TextOverflow.ellipsis));
+      }
+    }
+  });
+
   test('halo law maps states to red, amber and green', () {
     expect(PremiumHalo.colorOf(PremiumHaloState.disconnected), const Color(0xFFEF4444));
     expect(PremiumHalo.colorOf(PremiumHaloState.connecting), const Color(0xFFF59E0B));

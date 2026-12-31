@@ -138,7 +138,8 @@ in Explorer) take the same way, after a confirmation that lists their names
   panel's secret path and port, which 404s or times out while the subscription lives at the
   canonical root path (`/api/sub/…` or `/sub/…`) on the default port. After a 404/timeout the
   download tries that canonical same-host form (`ProfileParser.subscriptionUrlCandidates`); the
-  stored link is always tried first and the URL is never logged. If every form fails, the failure
+  stored link is always tried first, the canonical form comes before any same-link retry on a
+  timeout/404 (retrying a dead panel port first wasted a full attempt), and the URL is never logged. If every form fails, the failure
   dialog tells the user to turn the VPN off and update again, or delete the profile and add a
   fresh link.
 - **Legacy raw WireGuard (Android):** subscriptions stored before the panel removed raw
