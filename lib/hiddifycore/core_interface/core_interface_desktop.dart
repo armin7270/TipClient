@@ -20,6 +20,7 @@ import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore_service.pbgrpc.dart
 import 'package:hiddify/hiddifycore/generated/v2/hello/hello.pb.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hello/hello_service.pbgrpc.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:meta/meta.dart';
 
 import 'package:path/path.dart' as p;
@@ -51,9 +52,9 @@ class CoreInterfaceDesktop extends CoreInterface with InfraLogger {
     if (Platform.environment.containsKey('FLUTTER_TEST')) {
       fullPath = "hiddify-core";
     }
-    if (Platform.isWindows) {
+    if (PlatformUtils.isWindows) {
       fullPath = p.join(fullPath, "hiddify-core.dll");
-    } else if (Platform.isMacOS) {
+    } else if (PlatformUtils.isMacOS) {
       fullPath = p.join(fullPath, "hiddify-core.dylib");
     } else {
       fullPath = p.join(fullPath, "hiddify-core.so");
@@ -126,7 +127,7 @@ class CoreInterfaceDesktop extends CoreInterface with InfraLogger {
   int get port => _frontPort ?? preferredPort;
   static String generateRandomPassword(int length) {
     const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    final random = Random();
+    final random = Random.secure();
     return List.generate(length, (_) => characters[random.nextInt(characters.length)]).join();
   }
 
@@ -455,12 +456,9 @@ class CoreInterfaceDesktop extends CoreInterface with InfraLogger {
     }
   }
 
+  // The app's core process crashed and was not started again (it kept crashing, or its restart
+  // failed): the next setup starts it.
   bool _processGivenUp = false;
-
-  /// Whether the app's core process crashed and was not started again (it kept crashing, or its
-  /// restart failed): the next setup starts it.
-  @protected
-  bool get coreProcessGivenUp => _processGivenUp;
 
   @override
   bool get frontNeedsSetup => _processGivenUp || _frontMoved;
@@ -613,7 +611,7 @@ class CoreInterfaceDesktop extends CoreInterface with InfraLogger {
   }
 
   @override
-  Future<bool> stop() async {
+  Future<bool> stop({required bool byUser}) async {
     return false;
   }
 }
