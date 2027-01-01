@@ -49,6 +49,21 @@ be encrypted to a key TipPro support does not hold.
 
 ```bash
 dart run tool/diagnostics_decrypt.dart decrypt <private-key-file> <report.zip> <out.zip>
+```text
+diagnostics-<time>/
+  README.txt               what is encrypted and what is not, and the list of encrypted files
+  metadata.json            generic, readable: build, system, connection, settings without
+                           secrets, crash report list, the working folder from the Hiddify one on
+  goroutines/              readable: the previous run's goroutine snapshots
+  crash_reports/           readable: the core's panics and fatal errors with their stacks
+  app/                     readable: the app's own exceptions with their stack traces
+  sensitive.encrypted.age  age-encrypted zip of:
+    config.json            the running config, servers and keys removed
+    logs/                  box.log, the logs of the runs before it (box-<time>.log) and the
+                           cores' stderr (data/stderr<mode>.log)
+    oom_reports/ power_reports/
+    app/                   the app's logs, description.txt, the full app-info.json,
+                           the background core's own zip
 ```
 
 The private-key file may be the base64 scalar written by `generate`, or an
