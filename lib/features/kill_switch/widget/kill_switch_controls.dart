@@ -54,6 +54,21 @@ Future<void> setKillSwitchAllowLan(WidgetRef ref, bool allow) async {
   await _systemFollows(ref.read);
 }
 
+/// Sends Apple's push notifications through the VPN, or not (iOS). It works only with the kill
+/// switch, so turning it on while that is off turns the kill switch on, after its warning.
+Future<void> setKillSwitchApplePush(ProviderReader read, bool on) async {
+  final applePush = read(ConfigOptions.killSwitchApplePush.notifier);
+  final before = read(ConfigOptions.killSwitchApplePush);
+  // before the kill switch, so a running connection takes both in one change
+  await applePush.update(on);
+  if (on && !read(ConfigOptions.killSwitch)) {
+    await setKillSwitchWith(read, true);
+    if (!read(ConfigOptions.killSwitch)) await applePush.update(before);
+  } else {
+    await _systemFollows(read);
+  }
+}
+
 /// Lets the user's routing (the region and its bypass rule) apply under the kill switch, after the
 /// user has read that the sites it sends direct see their own IP, or not.
 Future<void> setKillSwitchCustomRouting(WidgetRef ref, bool on) async {
@@ -71,9 +86,11 @@ Future<void> setKillSwitchCustomRouting(WidgetRef ref, bool on) async {
 
 /// Apple's VPN profile follows the kill switch at once (includeAllNetworks), so a tunnel that is
 /// down stops holding the traffic back as soon as the user turns it off.
-Future<void> _systemFollows(ProviderReader read) => read(
-  hiddifyCoreServiceProvider,
-).core.killSwitchChanged(on: read(ConfigOptions.killSwitch), allowLan: read(ConfigOptions.killSwitchAllowLan));
+Future<void> _systemFollows(ProviderReader read) => read(hiddifyCoreServiceProvider).core.killSwitchChanged(
+  on: read(ConfigOptions.killSwitch),
+  allowLan: read(ConfigOptions.killSwitchAllowLan),
+  applePush: read(ConfigOptions.killSwitchApplePush),
+);
 
 /// Removes the firewall rule, with the administrator prompt if the service does not answer; when
 /// even that fails (the prompt cancelled, the service down), offers to try again until the user
@@ -127,13 +144,13 @@ class KillSwitchQuickRow extends HookConsumerWidget {
       children: [
         if (divider) const Divider(height: 2, thickness: 2),
         ListTile(
-          // the same 22 px slot as the chain rows above, so the titles line up; the disc may spill out of it
-          leading: SizedBox.square(
-            dimension: 22,
-            child: OverflowBox(
-              maxWidth: 36,
-              maxHeight: 36,
-              child: KillSwitchIcon(on: on, size: 20),
+          // the same 22 px slot and 1.15 scale as the chain rows above, so the titles line up and the
+          // icons look as big; no disc, its colour shows it is on (#2984)
+          leading: Transform.scale(
+            scale: 1.15,
+            child: SizedBox.square(
+              dimension: 22,
+              child: Center(child: KillSwitchIcon(on: on, size: 20, disc: false)),
             ),
           ),
           title: Text(k.title),

@@ -114,19 +114,14 @@ enum TerminalShell { posix, powershell, cmd }
   if (vpn && !shared && !ref.read(ConfigOptions.localProxyInVpn)) return null;
   final secret = ref.read(localPortSecretProvider);
   final auth = secret.isNotEmpty;
-  return (
-    port: port,
-    user: auth ? 'tippro' : null,
-    password: auth ? secret : null,
-  );
+  return (port: port, user: auth ? 'tippro' : null, password: auth ? secret : null);
 }
 
 /// Percent-encodes [s] for the user-info part of a URL. [Uri.encodeComponent] leaves `! ' ( ) * ~`, which a shell
 /// reads as syntax, so they are encoded too: what is left is safe unquoted in POSIX shells, PowerShell and cmd.
-String _encodeSecret(String s) => Uri.encodeComponent(s).replaceAllMapped(
-  RegExp(r"[!'()*~]"),
-  (m) => '%${m[0]!.codeUnitAt(0).toRadixString(16).toUpperCase()}',
-);
+String _encodeSecret(String s) =>
+    Uri.encodeComponent(s)
+        .replaceAllMapped(RegExp(r"[!'()*~]"), (m) => '%${m[0]!.codeUnitAt(0).toRadixString(16).toUpperCase()}');
 
 /// The command that sets the proxy in [shell] for the programs started from it, to the local
 /// port [port] (HTTP, which curl, git, npm, pip and most others read from these variables).
@@ -141,10 +136,12 @@ String terminalProxyCommand(TerminalShell shell, int port, {String? user, String
           'HTTP_PROXY=$http HTTPS_PROXY=$http ALL_PROXY=$socks no_proxy=$local NO_PROXY=$local',
     TerminalShell.powershell =>
       '\$env:HTTP_PROXY="$http"; \$env:HTTPS_PROXY="$http"; \$env:ALL_PROXY="$socks"; \$env:NO_PROXY="$local"',
-    TerminalShell.cmd => 'set "HTTP_PROXY=$http" & set "HTTPS_PROXY=$http" & set "ALL_PROXY=$socks" & set "NO_PROXY=$local"',
+    TerminalShell.cmd =>
+      'set "HTTP_PROXY=$http" & set "HTTPS_PROXY=$http" & set "ALL_PROXY=$socks" & set "NO_PROXY=$local"',
   };
 }
 
 /// The shells this desktop's terminal commands are offered for.
-List<TerminalShell> terminalShells() =>
-    PlatformUtils.isWindows ? const [TerminalShell.powershell, TerminalShell.cmd, TerminalShell.posix] : const [TerminalShell.posix];
+List<TerminalShell> terminalShells() => PlatformUtils.isWindows
+    ? const [TerminalShell.powershell, TerminalShell.cmd, TerminalShell.posix]
+    : const [TerminalShell.posix];

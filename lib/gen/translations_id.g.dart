@@ -44,6 +44,7 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$pages$id pages = Translations$pages$id._(_root);
 	@override late final Translations$components$id components = Translations$components$id._(_root);
 	@override late final Translations$dialogs$id dialogs = Translations$dialogs$id._(_root);
+	@override late final Translations$desktopControl$id desktopControl = Translations$desktopControl$id._(_root);
 	@override late final Translations$connection$id connection = Translations$connection$id._(_root);
 	@override late final Translations$errors$id errors = Translations$errors$id._(_root);
 }
@@ -99,6 +100,7 @@ class Translations$common$id extends Translations$common$en {
 	@override String get hide => 'Sembunyikan';
 	@override String get exit => 'Keluar';
 	@override String get reset => 'Setel ulang';
+	@override String get invalidValue => 'Nilai tidak valid';
 	@override String get done => 'Selesai';
 	@override String get decline => 'Tolak';
 	@override String get agree => 'Setuju';
@@ -145,12 +147,19 @@ class Translations$pages$id extends Translations$pages$en {
 
 	// Translations
 	@override late final Translations$pages$home$id home = Translations$pages$home$id._(_root);
+	@override late final Translations$pages$homeWidget$id homeWidget = Translations$pages$homeWidget$id._(_root);
 	@override late final Translations$pages$proxies$id proxies = Translations$pages$proxies$id._(_root);
 	@override late final Translations$pages$profiles$id profiles = Translations$pages$profiles$id._(_root);
 	@override late final Translations$pages$profileDetails$id profileDetails = Translations$pages$profileDetails$id._(_root);
+	@override late final Translations$pages$configEditor$id configEditor = Translations$pages$configEditor$id._(_root);
 	@override late final Translations$pages$logs$id logs = Translations$pages$logs$id._(_root);
 	@override late final Translations$pages$about$id about = Translations$pages$about$id._(_root);
 	@override late final Translations$pages$settings$id settings = Translations$pages$settings$id._(_root);
+	@override late final Translations$pages$filternet$id filternet = Translations$pages$filternet$id._(_root);
+	@override late final Translations$pages$networkCheck$id networkCheck = Translations$pages$networkCheck$id._(_root);
+	@override late final Translations$pages$leakTest$id leakTest = Translations$pages$leakTest$id._(_root);
+	@override late final Translations$pages$connections$id connections = Translations$pages$connections$id._(_root);
+	@override late final Translations$pages$killSwitch$id killSwitch = Translations$pages$killSwitch$id._(_root);
 }
 
 // Path: components
@@ -181,6 +190,7 @@ class Translations$dialogs$id extends Translations$dialogs$en {
 	@override late final Translations$dialogs$noActiveProfile$id noActiveProfile = Translations$dialogs$noActiveProfile$id._(_root);
 	@override late final Translations$dialogs$unknownDomainsWarning$id unknownDomainsWarning = Translations$dialogs$unknownDomainsWarning$id._(_root);
 	@override late final Translations$dialogs$proxyInfo$id proxyInfo = Translations$dialogs$proxyInfo$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$id serviceCheck = Translations$dialogs$serviceCheck$id._(_root);
 	@override late final Translations$dialogs$windowClosing$id windowClosing = Translations$dialogs$windowClosing$id._(_root);
 	@override late final Translations$dialogs$qrCode$id qrCode = Translations$dialogs$qrCode$id._(_root);
 	@override late final Translations$dialogs$qrScanner$id qrScanner = Translations$dialogs$qrScanner$id._(_root);
@@ -191,6 +201,26 @@ class Translations$dialogs$id extends Translations$dialogs$en {
 	@override late final Translations$dialogs$dbNewerThanApp$id dbNewerThanApp = Translations$dialogs$dbNewerThanApp$id._(_root);
 	@override late final Translations$dialogs$dbBroken$id dbBroken = Translations$dialogs$dbBroken$id._(_root);
 	@override late final Translations$dialogs$telegramChannel$id telegramChannel = Translations$dialogs$telegramChannel$id._(_root);
+}
+
+// Path: desktopControl
+class Translations$desktopControl$id extends Translations$desktopControl$en {
+	Translations$desktopControl$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get profiles => 'Profil';
+	@override String get proxies => 'Proxy';
+	@override String get moreProxies => 'Semua proxy…';
+	@override String get copyProxyCommand => 'Salin perintah proxy terminal';
+	@override String get shellPosix => 'Bash / Zsh';
+	@override String get shellPowershell => 'PowerShell';
+	@override String get shellCmd => 'Command Prompt';
+	@override String get proxyCommandCopied => 'Perintah proxy disalin: tempel di terminal';
+	@override String get localPortClosed => 'Proxy lokal ditutup dalam mode VPN. Untuk memakainya dari terminal, aktifkan "Tetap terbuka dalam mode VPN" di bawah Proksi lokal.';
+	@override String get killSwitchKeepsVpn => 'Kill switch mempertahankan mode VPN';
+	@override String get noOtherMode => 'Tidak ada mode lain untuk dialihkan';
 }
 
 // Path: connection
@@ -215,6 +245,9 @@ class Translations$connection$id extends Translations$connection$en {
 	@override String get errorDetails => 'Detail kesalahan';
 	@override String get reconnect => 'Sambungkan kembali';
 	@override String get reconnectMsg => 'Menyambungkan kembali untuk menerapkan perubahan…';
+	@override String get linkConnectAsk => 'Sebuah tautan meminta TipPro untuk menyambung. Sambungkan sekarang?';
+	@override String get linkDisconnectAsk => 'Sebuah tautan meminta TipPro untuk memutuskan koneksi. Putuskan sekarang?';
+	@override late final Translations$connection$forwarding$id forwarding = Translations$connection$forwarding$id._(_root);
 	@override late final Translations$connection$health$id health = Translations$connection$health$id._(_root);
 }
 
@@ -225,6 +258,8 @@ class Translations$errors$id extends Translations$errors$en {
 	final TranslationsId _root; // ignore: unused_field
 
 	// Translations
+	@override String get githubUnreachable => 'Tidak dapat mengunduh dari GitHub, yang mungkin diblokir di jaringan ini. Sambungkan ke proxy lalu coba lagi, atau atur proxy GitHub di Pengaturan › Perutean.';
+	@override String get tryAgain => 'Coba lagi';
 	@override String get unexpected => 'Kesalahan tak terduga';
 	@override late final Translations$errors$connection$id connection = Translations$errors$connection$id._(_root);
 	@override late final Translations$errors$profiles$id profiles = Translations$errors$profiles$id._(_root);
@@ -276,6 +311,23 @@ class Translations$pages$home$id extends Translations$pages$home$en {
 	// Translations
 	@override String get title => 'Beranda';
 	@override String get quickSettings => 'Pengaturan cepat';
+	@override String get quickSettingsEdit => 'Pilih pengaturan yang ditampilkan di lembar ini';
+	@override String get quickSettingsCustomize => 'Kustomisasi';
+	@override String get quickSettingsEditDone => 'Selesai';
+	@override String get tapProfileToSwitch => 'Ketuk profil untuk berganti profil';
+}
+
+// Path: pages.homeWidget
+class Translations$pages$homeWidget$id extends Translations$pages$homeWidget$en {
+	Translations$pages$homeWidget$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get openApp => 'Buka TipPro';
+	@override String get tapAgainToStop => 'Ketuk lagi untuk menghentikan';
+	@override late final Translations$pages$homeWidget$actions$id actions = Translations$pages$homeWidget$actions$id._(_root);
+	@override late final Translations$pages$homeWidget$config$id config = Translations$pages$homeWidget$config$id._(_root);
 }
 
 // Path: pages.proxies
@@ -287,6 +339,8 @@ class Translations$pages$proxies$id extends Translations$pages$proxies$en {
 	// Translations
 	@override String get title => 'Proxy';
 	@override String get sort => 'Urutkan proxy';
+	@override late final Translations$pages$proxies$filter$id filter = Translations$pages$proxies$filter$id._(_root);
+	@override String get invalidConfig => 'Konfigurasi ini memiliki kesalahan, sehingga tidak dapat tersambung';
 	@override String get testDelay => 'Uji latensi';
 	@override String get empty => 'Tidak ada proxy yang tersedia';
 	@override String get connectToSeeProxies => 'Sambungkan untuk melihat proksi';
@@ -295,17 +349,28 @@ class Translations$pages$proxies$id extends Translations$pages$proxies$en {
 	@override String get unknownIp => 'IP tidak dikenal';
 	@override String get checkingIp => 'Memeriksa IP…';
 	@override String get switchFailed => 'Tidak dapat beralih ke proxy ini. Coba lagi.';
+	@override String get testFailed => 'Tidak dapat menguji proxy. Coba lagi.';
 	@override String get notResponding => 'Tidak merespons';
 	@override String get noneResponding => 'Tidak ada proxy yang merespons';
+	@override String get mainGroup => 'Utama';
+	@override String ruleGroupNote({required Object filter}) => 'Aturan perutean mengirim situs-situsnya melalui grup ini: proxy yang namanya cocok dengan “${filter}”. Pilih salah satunya, atau biarkan “Tercepat” yang memilih.';
+	@override late final Translations$pages$proxies$deepSearch$id deepSearch = Translations$pages$proxies$deepSearch$id._(_root);
 	@override late final Translations$pages$proxies$sortOptions$id sortOptions = Translations$pages$proxies$sortOptions$id._(_root);
 	@override late final Translations$pages$proxies$ipInfo$id ipInfo = Translations$pages$proxies$ipInfo$id._(_root);
 	@override late final Translations$pages$proxies$delay$id delay = Translations$pages$proxies$delay$id._(_root);
 	@override late final Translations$pages$proxies$status$id status = Translations$pages$proxies$status$id._(_root);
 	@override String get signalStyle => 'Gaya sinyal';
+	@override String get usedBefore => 'Pernah dipakai';
+	@override String get clearUsedMarks => 'Hapus tanda pernah dipakai';
+	@override String get clearUsedMarksFailed => 'Tidak dapat menghapus tanda pernah dipakai. Coba lagi.';
+	@override late final Translations$pages$proxies$flag$id flag = Translations$pages$proxies$flag$id._(_root);
 	@override late final Translations$pages$proxies$keepTop$id keepTop = Translations$pages$proxies$keepTop$id._(_root);
 	@override late final Translations$pages$proxies$upload$id upload = Translations$pages$proxies$upload$id._(_root);
+	@override late final Translations$pages$proxies$speedCheck$id speedCheck = Translations$pages$proxies$speedCheck$id._(_root);
 	@override late final Translations$pages$proxies$speedTest$id speedTest = Translations$pages$proxies$speedTest$id._(_root);
 	@override late final Translations$pages$proxies$single$id single = Translations$pages$proxies$single$id._(_root);
+	@override late final Translations$pages$proxies$insecure$id insecure = Translations$pages$proxies$insecure$id._(_root);
+	@override late final Translations$pages$proxies$serverUpgrade$id serverUpgrade = Translations$pages$proxies$serverUpgrade$id._(_root);
 }
 
 // Path: pages.profiles
@@ -318,19 +383,28 @@ class Translations$pages$profiles$id extends Translations$pages$profiles$en {
 	@override String get title => 'Profil';
 	@override String get add => 'Tambah profil';
 	@override late final Translations$pages$profiles$fromPhone$id fromPhone = Translations$pages$profiles$fromPhone$id._(_root);
+	@override late final Translations$pages$profiles$fromDevice$id fromDevice = Translations$pages$profiles$fromDevice$id._(_root);
 	@override late final Translations$pages$profiles$qrImage$id qrImage = Translations$pages$profiles$qrImage$id._(_root);
 	@override late final Translations$pages$profiles$addFrom$id addFrom = Translations$pages$profiles$addFrom$id._(_root);
+	@override late final Translations$pages$profiles$severalLinks$id severalLinks = Translations$pages$profiles$severalLinks$id._(_root);
+	@override late final Translations$pages$profiles$duplicate$id duplicate = Translations$pages$profiles$duplicate$id._(_root);
 	@override String get update => 'Perbarui profil';
 	@override String get viewAllProfiles => 'Lihat semua profil';
 	@override String activeProfileName({required Object name}) => 'Nama profil aktif: “${name}”';
 	@override String nonActiveProfileName({required Object name}) => 'Pilih “${name}” sebagai profil aktif';
+	@override String get serverless => 'Tanpa server';
+	@override String get serverlessHint => 'Hanya tanpa server: proxy-nya terhubung langsung ke situs, tanpa server di antaranya. Situs yang diblokir berdasarkan IP tetap tidak dapat dijangkau.';
 	@override String get freeSubNotFound => 'Tidak ada langganan gratis yang ditemukan';
 	@override String freeSubNotFoundForRegion({required Object region}) => 'Tidak ada langganan gratis yang ditemukan untuk wilayah “${region}”';
 	@override String get failedToLoad => 'Gagal memuat';
 	@override String get updateSubscriptions => 'Perbarui langganan';
+	@override late final Translations$pages$profiles$credentials$id credentials = Translations$pages$profiles$credentials$id._(_root);
+	@override late final Translations$pages$profiles$protection$id protection = Translations$pages$profiles$protection$id._(_root);
+	@override String get reorder => 'Seret untuk mengurutkan ulang';
 	@override late final Translations$pages$profiles$share$id share = Translations$pages$profiles$share$id._(_root);
 	@override late final Translations$pages$profiles$msg$id msg = Translations$pages$profiles$msg$id._(_root);
 	@override late final Translations$pages$profiles$removeInactive$id removeInactive = Translations$pages$profiles$removeInactive$id._(_root);
+	@override late final Translations$pages$profiles$updateAll$id updateAll = Translations$pages$profiles$updateAll$id._(_root);
 }
 
 // Path: pages.profileDetails
@@ -344,6 +418,86 @@ class Translations$pages$profileDetails$id extends Translations$pages$profileDet
 	@override String get lastUpdate => 'Terakhir diperbarui';
 	@override late final Translations$pages$profileDetails$form$id form = Translations$pages$profileDetails$form$id._(_root);
 	@override late final Translations$pages$profileDetails$filter$id filter = Translations$pages$profileDetails$filter$id._(_root);
+}
+
+// Path: pages.configEditor
+class Translations$pages$configEditor$id extends Translations$pages$configEditor$en {
+	Translations$pages$configEditor$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$configEditor$aether$id aether = Translations$pages$configEditor$aether$id._(_root);
+	@override String get proxies => 'Proxy';
+	@override String get endpoints => 'Endpoint';
+	@override String get addProxy => 'Tambah proxy';
+	@override String get search => 'Cari proxy';
+	@override String get editAsJson => 'Edit sebagai JSON';
+	@override String get jsonTitle => 'Konfigurasi sebagai JSON';
+	@override String get emptyTitle => 'Belum ada proxy';
+	@override String get emptyBody => 'Pilih protokol dan panduan singkat akan mengatur server, transportasi, dan keamanan. Anda dapat mengubah setiap opsi setelahnya.';
+	@override String noMatch({required Object query}) => 'Tidak ada proxy yang cocok dengan “${query}”.';
+	@override String get duplicate => 'Gandakan';
+	@override String get remove => 'Hapus';
+	@override String removed({required Object name}) => '${name} dihapus';
+	@override String removedDetour({required Object name}) => '${name} dihapus. Proxy yang terhubung melaluinya kini terhubung langsung.';
+	@override String invalidJson({required Object error}) => 'JSON tidak valid: ${error}';
+	@override String get notAnObject => 'Konfigurasi harus berupa objek JSON.';
+	@override String get unparsable => 'Konfigurasi ini bukan JSON, jadi ditampilkan sebagai teks.';
+	@override String get learnMore => 'Pelajari selengkapnya';
+	@override String get docs => 'Dokumentasi';
+	@override String newItem({required Object protocol}) => '${protocol} baru';
+	@override String get editItem => 'Edit proxy';
+	@override String get discardTitle => 'Buang perubahan?';
+	@override String get discardBody => 'Perubahan Anda pada proxy ini akan hilang.';
+	@override String get general => 'Umum';
+	@override String get security => 'Keamanan';
+	@override String get transport => 'Transportasi';
+	@override String get multiplex => 'Multipleks';
+	@override String get otherOptions => 'Opsi lainnya';
+	@override String get connectionOptions => 'Opsi koneksi';
+	@override String get connectionOptionsHint => 'Cara inti menjangkau server: melalui proxy lain, antarmuka jaringan, batas waktu, dan trik paket.';
+	@override String get addOption => 'Tambah opsi';
+	@override String get searchOptions => 'Cari opsi';
+	@override String get required => 'Wajib diisi';
+	@override String get invalidNumber => 'Masukkan angka';
+	@override String outOfRange({required Object min, required Object max}) => 'Antara ${min} dan ${max}';
+	@override String get invalidFormat => 'Nilai tidak valid.';
+	@override String get durationHint => 'Contoh: 30s, 5m, atau 1h';
+	@override String get defaultValue => 'Default';
+	@override String get none => 'Tidak ada';
+	@override String get kind => 'Jenis';
+	@override String get addItem => 'Tambah';
+	@override String get addEntry => 'Tambah entri';
+	@override String get addValueHint => 'Tambah nilai';
+	@override String get entryName => 'Nama';
+	@override String get entryValue => 'Nilai';
+	@override String unknownProtocol({required Object type}) => 'Inti tidak mengenal protokol “${type}”, jadi diedit sebagai JSON.';
+	@override String get formView => 'Formulir';
+	@override String get jsonView => 'JSON';
+	@override String get tagTaken => 'Proxy lain sudah memakai nama ini.';
+	@override String loadFailed({required Object error}) => 'Editor konfigurasi tidak dapat dimuat: ${error}';
+	@override String get pickTitle => 'Tambah proxy';
+	@override String get pickSubtitle => 'Pilih protokol yang dipakai server Anda.';
+	@override String get pickSearch => 'Cari protokol';
+	@override String get endpointBadge => 'Endpoint';
+	@override String get addFromQr => 'Pindai kode QR';
+	@override String get addFromClipboard => 'Tempel tautan dari papan klip';
+	@override String get addManually => 'Atur manual';
+	@override String get addManuallyHint => 'Pilih protokol lalu isi data server';
+	@override String get importEmpty => 'Tautan proxy tidak ditemukan.';
+	@override String importFailed({required Object error}) => 'Tidak dapat membaca tautan: ${error}';
+	@override String deviceFields({required Object fields}) => 'File dan antarmuka jaringan di perangkat ini tidak dipakai: ${fields}. Letakkan sertifikat dan kunci di dalam konfigurasi itu sendiri.';
+	@override String get importProtected => 'Profil yang dilindungi tidak dapat ditambahkan ke profil lain.';
+	@override String imported({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(count,
+		one: '${count} proxy ditambahkan',
+		other: '${count} proxy ditambahkan',
+	);
+	@override late final Translations$pages$configEditor$cleanUp$id cleanUp = Translations$pages$configEditor$cleanUp$id._(_root);
+	@override late final Translations$pages$configEditor$category$id category = Translations$pages$configEditor$category$id._(_root);
+	@override late final Translations$pages$configEditor$wizard$id wizard = Translations$pages$configEditor$wizard$id._(_root);
+	@override late final Translations$pages$configEditor$manual$id manual = Translations$pages$configEditor$manual$id._(_root);
+	@override late final Translations$pages$configEditor$jsonEditor$id jsonEditor = Translations$pages$configEditor$jsonEditor$id._(_root);
 }
 
 // Path: pages.logs
@@ -374,6 +528,7 @@ class Translations$pages$logs$id extends Translations$pages$logs$en {
 	@override String get diagnostics => 'Laporan diagnostik';
 	@override String get diagnosticsMsg => 'Laporan kerusakan, log, dan pengaturan Anda tanpa server atau kata sandi, dalam satu file zip';
 	@override String get fullReport => 'Laporan lengkap';
+	@override late final Translations$pages$logs$toPhone$id toPhone = Translations$pages$logs$toPhone$id._(_root);
 }
 
 // Path: pages.about
@@ -388,6 +543,8 @@ class Translations$pages$about$id extends Translations$pages$about$en {
 	@override String get checkForUpdate => 'Periksa pembaruan';
 	@override String get betaUpdates => 'Pembaruan beta';
 	@override String get betaUpdatesMsg => 'Dapatkan versi baru sebelum dirilis untuk semua orang';
+	@override String get autoCheckUpdates => 'Periksa pembaruan';
+	@override String get autoCheckUpdatesMsg => 'Cari versi baru saat aplikasi dimulai dan selama berjalan: sekali sehari, atau setiap 6 jam dengan pembaruan beta. Versi baru sering lolos dari pemblokiran baru';
 	@override String get openWorkingDir => 'Buka direktori kerja';
 	@override String get sourceCode => 'Kode sumber';
 	@override String get telegramChannel => 'Saluran Telegram';
@@ -395,6 +552,8 @@ class Translations$pages$about$id extends Translations$pages$about$en {
 	@override String get privacyPolicy => 'Kebijakan privasi';
 	@override String get reportProblem => 'Laporkan masalah';
 	@override String get reportProblemMsg => 'Kirim log dan status aplikasi ke pengembang';
+	@override String get appCommit => 'Commit aplikasi';
+	@override String get coreVersion => 'Inti';
 }
 
 // Path: pages.settings
@@ -406,13 +565,173 @@ class Translations$pages$settings$id extends Translations$pages$settings$en {
 	// Translations
 	@override String get title => 'Pengaturan';
 	@override String get resetTunnel => 'Setel ulang profil VPN';
+	@override late final Translations$pages$settings$hotkeys$id hotkeys = Translations$pages$settings$hotkeys$id._(_root);
 	@override late final Translations$pages$settings$options$id options = Translations$pages$settings$options$id._(_root);
+	@override late final Translations$pages$settings$subscription$id subscription = Translations$pages$settings$subscription$id._(_root);
 	@override late final Translations$pages$settings$general$id general = Translations$pages$settings$general$id._(_root);
+	@override late final Translations$pages$settings$autoSelect$id autoSelect = Translations$pages$settings$autoSelect$id._(_root);
 	@override late final Translations$pages$settings$routing$id routing = Translations$pages$settings$routing$id._(_root);
 	@override late final Translations$pages$settings$dns$id dns = Translations$pages$settings$dns$id._(_root);
 	@override late final Translations$pages$settings$inbound$id inbound = Translations$pages$settings$inbound$id._(_root);
+	@override late final Translations$pages$settings$advanced$id advanced = Translations$pages$settings$advanced$id._(_root);
 	@override late final Translations$pages$settings$tlsTricks$id tlsTricks = Translations$pages$settings$tlsTricks$id._(_root);
 	@override late final Translations$pages$settings$chain$id chain = Translations$pages$settings$chain$id._(_root);
+}
+
+// Path: pages.filternet
+class Translations$pages$filternet$id extends Translations$pages$filternet$en {
+	Translations$pages$filternet$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Analisis filternet';
+	@override String get entrySubtitle => 'Laporan lengkap tentang internet Anda dan pemfilterannya, untuk disimpan atau diajukan sebagai keluhan';
+	@override String get intro => 'Menguji internet Anda dari perangkat ini, tanpa VPN, dan menulis laporan yang dapat dibuka di browser, disimpan sebagai PDF, atau dikirim bersama keluhan. Prosesnya memakan waktu satu atau dua menit dan mengunduh beberapa file uji untuk tes kecepatan.';
+	@override String get checks => 'Memeriksa DNS (dan apakah jawabannya dipalsukan), DNS over HTTPS, TLS, QUIC dan DoQ, situs mana yang diblokir berdasarkan nama (SNI), Fastly dan penyedia cloud, serta membandingkan kecepatan ke server di dalam negeri Anda dengan server di luar negeri. Dari situ dapat dibedakan antena, modem, atau Wi-Fi yang lemah dari pemfilteran oleh operator Anda, dan disarankan apa yang bisa lolos.';
+	@override String get privacy => 'Alamat IP Anda disembunyikan dalam laporan. Tidak ada yang dikirim ke mana pun: laporan tetap di perangkat ini sampai Anda membagikannya.';
+	@override String get credit => 'Dibuat dengan FilterNet';
+	@override String get creditSubtitle => 'Oleh Aiden Azad (V7lthronyx), sumber terbuka dengan lisensi MIT. Ketuk untuk melihat proyeknya.';
+	@override String get disconnectFirst => 'Putuskan koneksi dulu: saat VPN aktif, tes melewatinya dan tidak menunjukkan apa pun tentang internet Anda.';
+	@override String get start => 'Analisis';
+	@override String get again => 'Analisis lagi';
+	@override String get stop => 'Berhenti';
+	@override String running({required Object percent}) => 'Menganalisis: ${percent}%';
+	@override late final Translations$pages$filternet$stages$id stages = Translations$pages$filternet$stages$id._(_root);
+	@override String get done => 'Laporan sudah siap.';
+	@override String get open => 'Buka laporan';
+	@override String get save => 'Simpan';
+	@override String failed({required Object error}) => 'Analisis tidak selesai: ${error}';
+	@override String get noReport => 'inti berhenti tanpa laporan';
+}
+
+// Path: pages.networkCheck
+class Translations$pages$networkCheck$id extends Translations$pages$networkCheck$en {
+	Translations$pages$networkCheck$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pemeriksaan jaringan';
+	@override String get entry => 'Periksa jaringan';
+	@override String get entryMsg => 'Lihat apa yang diizinkan jaringan Anda tanpa VPN';
+	@override String get intro => 'Menguji dari perangkat ini, tanpa VPN, apa yang diizinkan jaringan Anda, dan menyarankan jenis proxy yang bisa lolos. Prosesnya hanya beberapa detik dan membuat sekitar selusin koneksi.';
+	@override String get disconnectFirst => 'Putuskan koneksi dulu: saat VPN aktif, pemeriksaan melewatinya dan tidak menunjukkan apa pun tentang jaringan Anda.';
+	@override String get start => 'Periksa';
+	@override String get again => 'Periksa lagi';
+	@override String failed({required Object error}) => 'Pemeriksaan tidak berjalan: ${error}';
+	@override String answered({required Object ok, required Object total}) => '${ok} dari ${total} menjawab';
+	@override String time({required Object ms}) => '${ms} ms';
+	@override late final Translations$pages$networkCheck$checks$id checks = Translations$pages$networkCheck$checks$id._(_root);
+	@override late final Translations$pages$networkCheck$status$id status = Translations$pages$networkCheck$status$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$id suggestion = Translations$pages$networkCheck$suggestion$id._(_root);
+}
+
+// Path: pages.leakTest
+class Translations$pages$leakTest$id extends Translations$pages$leakTest$en {
+	Translations$pages$leakTest$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tes kebocoran';
+	@override String get entry => 'Periksa kebocoran';
+	@override String get again => 'Uji lagi';
+	@override late final Translations$pages$leakTest$hero$id hero = Translations$pages$leakTest$hero$id._(_root);
+	@override late final Translations$pages$leakTest$route$id route = Translations$pages$leakTest$route$id._(_root);
+	@override late final Translations$pages$leakTest$identity$id identity = Translations$pages$leakTest$identity$id._(_root);
+	@override late final Translations$pages$leakTest$kind$id kind = Translations$pages$leakTest$kind$id._(_root);
+	@override late final Translations$pages$leakTest$source$id source = Translations$pages$leakTest$source$id._(_root);
+	@override late final Translations$pages$leakTest$dns$id dns = Translations$pages$leakTest$dns$id._(_root);
+	@override late final Translations$pages$leakTest$webrtc$id webrtc = Translations$pages$leakTest$webrtc$id._(_root);
+	@override late final Translations$pages$leakTest$routing$id routing = Translations$pages$leakTest$routing$id._(_root);
+	@override late final Translations$pages$leakTest$browser$id browser = Translations$pages$leakTest$browser$id._(_root);
+	@override late final Translations$pages$leakTest$action$id action = Translations$pages$leakTest$action$id._(_root);
+	@override late final Translations$pages$leakTest$details$id details = Translations$pages$leakTest$details$id._(_root);
+	@override late final Translations$pages$leakTest$ipv6$id ipv6 = Translations$pages$leakTest$ipv6$id._(_root);
+	@override late final Translations$pages$leakTest$torrent$id torrent = Translations$pages$leakTest$torrent$id._(_root);
+	@override late final Translations$pages$leakTest$services$id services = Translations$pages$leakTest$services$id._(_root);
+	@override late final Translations$pages$leakTest$more$id more = Translations$pages$leakTest$more$id._(_root);
+	@override String get copied => 'Disalin';
+	@override String get privacy => 'Tes ini menanyakan ipleak.net, bash.ws, ip.sb, dan server STUN milik Google dan Cloudflare. Tidak ada yang dikirim ke TipPro.';
+}
+
+// Path: pages.connections
+class Translations$pages$connections$id extends Translations$pages$connections$en {
+	Translations$pages$connections$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Koneksi';
+	@override String get notRunning => 'Sambungkan untuk melihat apa yang melewati VPN.';
+	@override String get empty => 'Tidak ada koneksi saat ini.';
+	@override String error({required Object message}) => 'Tidak dapat membaca koneksi: ${message}';
+	@override String get filter => 'Cari, atau ketik situs untuk diuji';
+	@override String noMatch({required Object query}) => 'Tidak ada koneksi ke ${query} saat ini. Uji ke mana koneksi akan diarahkan:';
+	@override String get testRoute => 'Uji rute';
+	@override String routeOf({required Object query}) => 'Rute ${query}';
+	@override String count({required Object n}) => '${n} koneksi';
+	@override String get close => 'Tutup koneksi';
+	@override String get closeAll => 'Tutup semua koneksi';
+	@override String closeFailed({required Object message}) => 'Tidak dapat menutup: ${message}';
+	@override String get finalRule => 'Tanpa aturan: keluar akhir';
+	@override String get showPrograms => 'Tampilkan nama program';
+	@override String get showProgramsMsg => 'Menanyakan ke sistem program mana yang membuka setiap koneksi. Memakai sedikit lebih banyak CPU, dan menyambung ulang.';
+	@override late final Translations$pages$connections$routeTest$id routeTest = Translations$pages$connections$routeTest$id._(_root);
+}
+
+// Path: pages.killSwitch
+class Translations$pages$killSwitch$id extends Translations$pages$killSwitch$en {
+	Translations$pages$killSwitch$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kill switch';
+	@override String get subtitle => 'Tanpa kebocoran, bahkan jika VPN terputus';
+	@override String get on => 'Aktif';
+	@override String get off => 'Nonaktif';
+	@override String get modeLocked => 'Kill switch menjaga mode VPN tetap aktif';
+	@override String get stopHint => 'Kill switch aktif. Tahan tombol untuk berhenti, atau nonaktifkan kill switch di pengaturannya.';
+	@override String get holdToStop => 'Tahan untuk berhenti';
+	@override String get tipBlocks => 'Tidak ada yang keluar melewati VPN';
+	@override String get tipHold => 'Tahan tombol sambung untuk berhenti';
+	@override String get tipStrict => 'Mode VPN, rute ketat, tanpa bypass wilayah';
+	@override String get tipCustomRouting => 'Mode VPN, rute ketat, aturan perutean Anda';
+	@override String get heroOn => 'Lalu lintas Anda hanya dapat keluar melalui VPN';
+	@override String get heroOff => 'Aktifkan agar tidak ada yang keluar di luar VPN';
+	@override late final Translations$pages$killSwitch$how$id how = Translations$pages$killSwitch$how$id._(_root);
+	@override String get options => 'Opsi';
+	@override String get firewall => 'Blokir firewall';
+	@override String get firewallSubtitle => 'Aturan firewall sistem memblokir semua yang berada di luar tunnel, juga jika inti mengalami crash.';
+	@override String get firewallStatus => 'Firewall';
+	@override String get firewallActive => 'Aktif: lalu lintas di luar tunnel diblokir';
+	@override String get firewallInactive => 'Tidak aktif';
+	@override String get firewallUnknown => 'Tidak dapat diketahui: sambungkan sekali untuk memeriksa';
+	@override String get firewallCheck => 'Periksa';
+	@override String get allowLan => 'Izinkan jaringan lokal';
+	@override String get allowLanSubtitle => 'Printer, NAS, dan router Anda tetap berfungsi saat lalu lintas diblokir.';
+	@override String get applePush => 'Notifikasi push melalui VPN';
+	@override String get applePushSubtitle => 'Notifikasi Apple memakai proxy dan berhenti jika proxy mati. iOS 16.4 atau lebih baru. Sambungkan ulang untuk menerapkan.';
+	@override String get applePushTurnsOn => 'Mengaktifkan kill switch.';
+	@override String get customRouting => 'Perutean kustom';
+	@override String get customRoutingSubtitle => 'Wilayah dan aturan perutean Anda berlaku seperti tanpa kill switch. Situs yang dikirim langsung melihat IP Anda sendiri.';
+	@override late final Translations$pages$killSwitch$customRoutingWarning$id customRoutingWarning = Translations$pages$killSwitch$customRoutingWarning$id._(_root);
+	@override String get hold => 'Tahan untuk berhenti';
+	@override String get holdSubtitle => 'Ketukan pada tombol sambung, baki sistem, notifikasi, atau ubin tidak menghentikan VPN.';
+	@override String get quick => 'Tampilkan di pengaturan cepat';
+	@override String get quickSubtitle => 'Selama kill switch aktif, selalu ditampilkan di sana.';
+	@override String get exitTimeZone => 'Sarankan zona waktu yang cocok';
+	@override String get exitTimeZoneSubtitle => 'Tes kebocoran membandingkan zona waktu perangkat ini dengan zona waktu server Anda, dan memeriksa lagi saat server berganti. Zona waktu tidak pernah diubah olehnya.';
+	@override String get alwaysOn => 'VPN selalu aktif';
+	@override String get alwaysOnSubtitle => 'Aktifkan juga Blokir koneksi tanpa VPN di pengaturan Android, agar lalu lintas tetap diblokir bahkan saat TipPro tidak berjalan.';
+	@override String get leakTest => 'Periksa kebocoran';
+	@override String get leakTestSubtitle => 'Lihat apa yang dapat diketahui situs tentang Anda';
+	@override late final Translations$pages$killSwitch$warning$id warning = Translations$pages$killSwitch$warning$id._(_root);
+	@override String get bySystem => 'Dijaga oleh sistem';
+	@override String get bySystemSubtitle => 'VPN Apple mengirim semua lalu lintas ke tunnel dan memblokirnya saat tunnel mati. Tidak perlu aturan firewall atau hak administrator.';
+	@override late final Translations$pages$killSwitch$releaseFailed$id releaseFailed = Translations$pages$killSwitch$releaseFailed$id._(_root);
 }
 
 // Path: components.stats
@@ -450,6 +769,20 @@ class Translations$components$subscriptionInfo$id extends Translations$component
 		other: 'Sisa ${days} hari',
 	);
 	@override String get remainingUnlimited => 'Tanpa batas';
+	@override String get updatedJustNow => 'Baru saja diperbarui';
+	@override String updatedMinutesAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n,
+		one: 'Diperbarui ${n} menit lalu',
+		other: 'Diperbarui ${n} menit lalu',
+	);
+	@override String updatedHoursAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n,
+		one: 'Diperbarui ${n} jam lalu',
+		other: 'Diperbarui ${n} jam lalu',
+	);
+	@override String updatedDaysAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n,
+		one: 'Diperbarui ${n} hari lalu',
+		other: 'Diperbarui ${n} hari lalu',
+	);
+	@override late final Translations$components$subscriptionInfo$updatedShort$id updatedShort = Translations$components$subscriptionInfo$updatedShort$id._(_root);
 	@override String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} dari ${total} lalu lintas terpakai';
 	@override String get remainingTraffic => 'Sisa lalu lintas';
 	@override String get openWebPage => 'Buka halaman web';
@@ -520,12 +853,12 @@ class Translations$dialogs$newVersion$id extends Translations$dialogs$newVersion
 	@override String get downloading => 'Mengunduh…';
 	@override String get installing => 'Memulai pemasang…';
 	@override String get allowInstall => 'Izinkan TipPro memasang aplikasi di pengaturan yang terbuka, lalu coba lagi.';
+	@override String get ready => 'Pembaruan sudah diunduh dan siap dipasang.';
+	@override String get install => 'Pasang';
 	@override String get failed => 'Pembaruan tidak dapat dipasang.';
 	@override String get openPage => 'Buka halaman rilis';
 	@override String get tryAgain => 'Coba lagi';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
-	@override String get ready => 'Pembaruan sudah diunduh dan siap dipasang.';
-	@override String get install => 'Pasang';
 }
 
 // Path: dialogs.confirmation
@@ -540,6 +873,7 @@ class Translations$dialogs$confirmation$id extends Translations$dialogs$confirma
 	@override late final Translations$dialogs$confirmation$appList$id appList = Translations$dialogs$confirmation$appList$id._(_root);
 	@override late final Translations$dialogs$confirmation$routeRule$id routeRule = Translations$dialogs$confirmation$routeRule$id._(_root);
 	@override late final Translations$dialogs$confirmation$addProfileByDeepLinkWarning$id addProfileByDeepLinkWarning = Translations$dialogs$confirmation$addProfileByDeepLinkWarning$id._(_root);
+	@override late final Translations$dialogs$confirmation$addProfileFromFilesWarning$id addProfileFromFilesWarning = Translations$dialogs$confirmation$addProfileFromFilesWarning$id._(_root);
 	@override late final Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$id importRouteRuleByDeepLinkWarning = Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$id._(_root);
 }
 
@@ -626,8 +960,35 @@ class Translations$dialogs$proxyInfo$id extends Translations$dialogs$proxyInfo$e
 	@override String get country => 'Negara';
 	@override String get tapToTest => 'Ketuk untuk menguji';
 	@override String get error => 'Penyebab kegagalan';
+	@override String get errors => 'Kesalahan';
+	@override String get fieldNotRead => 'Tidak dapat dibaca, jadi tidak digunakan';
+	@override String get realityRejected => 'Server tidak menerima aplikasi ini: tautannya kemungkinan sudah usang (kunci, short id, atau nama servernya berubah). Dapatkan lagi tautannya dari penyedia Anda, dan pastikan tanggal serta waktu perangkat sudah benar.';
 	@override String get keepLoaded => 'Sematkan proxy';
 	@override String get keepLoadedBody => 'Proxy tetap dimuat dan diuji bersama yang tercepat, berapa pun pingnya.';
+	@override String get changeCountry => 'Ganti negara';
+	@override String get services => 'Layanan';
+}
+
+// Path: dialogs.serviceCheck
+class Translations$dialogs$serviceCheck$id extends Translations$dialogs$serviceCheck$en {
+	Translations$dialogs$serviceCheck$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pemeriksaan layanan';
+	@override String get subtitle => 'Apakah layanan ini berfungsi melalui proxy ini, dan di mana layanan menempatkannya';
+	@override String get checkAgain => 'Periksa lagi';
+	@override String get request => 'Minta layanan lain';
+	@override String failed({required Object error}) => 'Pemeriksaan tidak dapat dijalankan: ${error}';
+	@override String seenAs({required Object ip}) => 'Terlihat sebagai ${ip}';
+	@override late final Translations$dialogs$serviceCheck$categories$id categories = Translations$dialogs$serviceCheck$categories$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$status$id status = Translations$dialogs$serviceCheck$status$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$services$id services = Translations$dialogs$serviceCheck$services$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$details$id details = Translations$dialogs$serviceCheck$details$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$sheet$id sheet = Translations$dialogs$serviceCheck$sheet$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$about$id about = Translations$dialogs$serviceCheck$about$id._(_root);
+	@override late final Translations$dialogs$serviceCheck$address$id address = Translations$dialogs$serviceCheck$address$id._(_root);
 }
 
 // Path: dialogs.windowClosing
@@ -669,6 +1030,7 @@ class Translations$dialogs$qrScanner$id extends Translations$dialogs$qrScanner$e
 
 	// Translations
 	@override String get notFound => 'Tidak ada kode QR di gambar ini';
+	@override String get cameraFailed => 'Kamera tidak menyala. Anda dapat memilih gambar kodenya.';
 }
 
 // Path: dialogs.crashReport
@@ -683,11 +1045,17 @@ class Translations$dialogs$crashReport$id extends Translations$dialogs$crashRepo
 	@override String get localOnly => 'Hanya lokal';
 	@override String get localOnlyMsg => 'Tidak ada yang dikirim: simpan, lihat isinya, atau kirim sendiri nanti.';
 	@override String get scrubSecrets => 'Menghapus IP, domain, dan kunci';
+	@override String get encryptingLogs => 'Mengenkripsi log';
 	@override String get notEncrypted => 'Log tidak terenkripsi';
 	@override String get title => 'TipPro mengalami crash terakhir kali';
 	@override String get msg => 'Kirim laporan agar kami bisa memperbaikinya. Log ikut terkirim.';
 	@override String get sendTipPro => 'Kirim ke TipPro';
 	@override String get sendTipProMsg => 'Aplikasi mengunggah laporan sendiri';
+	@override String get outOfMemoryTitle => 'iOS menutup VPN';
+	@override String get outOfMemoryMsg => 'VPN memerlukan memori lebih banyak daripada yang diizinkan iOS. Kirim laporan agar kami dapat memperbaikinya. Log ikut dikirim.';
+	@override String get closedByDeviceTitle => 'Perangkat Anda menutup TipPro';
+	@override String get closedByDeviceMsg => 'VPN berhenti, tetapi ini bukan crash. Agar tetap aktif, matikan penghemat baterai untuk TipPro, dan izinkan mulai otomatis jika ponsel Anda memiliki setelan itu.';
+	@override late final Translations$dialogs$crashReport$closedByDeviceSteps$id closedByDeviceSteps = Translations$dialogs$crashReport$closedByDeviceSteps$id._(_root);
 	@override String get sent => 'Laporan terkirim. Terima kasih!';
 	@override String get sendFailed => 'Laporan tidak bisa dikirim. Coba lewat email atau Telegram.';
 	@override String get subject => 'Laporan crash TipPro';
@@ -701,7 +1069,6 @@ class Translations$dialogs$crashReport$id extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$id steps = Translations$dialogs$crashReport$steps$id._(_root);
 	@override late final Translations$dialogs$crashReport$trace$id trace = Translations$dialogs$crashReport$trace$id._(_root);
 	@override String get send => 'Kirim laporan';
-	@override String get encryptingLogs => 'Mengenkripsi log';
 }
 
 // Path: dialogs.keepTop
@@ -722,16 +1089,28 @@ class Translations$dialogs$keepTop$id extends Translations$dialogs$keepTop$en {
 	@override String get pickByHand => 'Pilih proksi sendiri';
 	@override String get region => 'Wilayah';
 	@override String get anyRegion => 'Wilayah apa pun';
+	@override String get sameCountry => 'Keluar di negara server';
+	@override String get sameCountryHint => 'Mengecualikan proksi yang server dan titik keluarnya berada di negara berbeda, dan sebagian proksi di belakang CDN';
+	@override String get kind => 'Protokol';
+	@override String get anyKind => 'Protokol apa saja';
+	@override String get protocols => 'Protokol';
+	@override String get transports => 'Transportasi';
 	@override String get keepAnswering => 'Pertahankan yang merespons';
 	@override String get keepingAnswering => 'Hanya yang merespons berjalan';
 	@override String get answering => 'Merespons';
 	@override String get everyOne => 'Semua';
+	@override String keepingFirst({required Object n}) => '${n} pertama yang berfungsi berjalan, sisanya dijeda';
 	@override String get quick => 'Tes cepat';
 	@override String get quickHint => 'Berhenti setelah yang tercepat ditemukan';
 	@override String get quickHelp => 'Apa fungsinya?';
 	@override String get quickFirst => 'Yang tercepat sebelumnya diuji lebih dulu';
 	@override String get quickStop => 'Tes berhenti setelah sisanya sebelumnya lebih lambat';
 	@override String get quickNew => 'Proxy baru, dan yang belum dites selama sehari, selalu diuji';
+	@override String get firstFound => 'Berhenti di yang pertama berfungsi';
+	@override String firstFoundHint({required Object found, required Object keep}) => 'Berhenti setelah ${found} proxy berfungsi, mempertahankan ${keep} tercepat';
+	@override String firstFoundStop({required Object found, required Object keep}) => 'Pengujian berhenti begitu ${found} proxy menjawab; ${keep} tercepat di antaranya dipertahankan, sisanya tidak diuji';
+	@override String get firstFoundSaves => 'Menghemat data, baterai, dan memori pada langganan besar yang hanya sedikit proxy-nya berfungsi';
+	@override String get firstFoundLater => 'Setiap jam yang lain diuji lagi, dan yang lebih cepat mengambil tempat';
 }
 
 // Path: dialogs.keepTags
@@ -760,6 +1139,9 @@ class Translations$dialogs$keepTags$id extends Translations$dialogs$keepTags$en 
 	@override String get wake => 'Jalankan semua untuk dites';
 	@override String get offline => 'Sambungkan untuk melihat ping dan mengetesnya.';
 	@override String get offlineTitle => 'Tidak tersambung';
+	@override String get otherProfileTitle => 'Bukan profil aktif';
+	@override String get otherProfile => 'Profil lain sedang aktif. Beralihlah ke profil ini dan sambungkan untuk melihat ping.';
+	@override String get switchProfile => 'Beralih';
 	@override String shown({required Object n}) => '${n} ditampilkan';
 	@override String get noMatch => 'Tidak ada proksi yang cocok';
 	@override String get chosenHint => 'Ketuk proksi di atas untuk memilihnya';
@@ -768,6 +1150,8 @@ class Translations$dialogs$keepTags$id extends Translations$dialogs$keepTags$en 
 	@override String get protocol => 'Protokol';
 	@override String get country => 'Negara';
 	@override String get anyProtocol => 'Protokol apa pun';
+	@override String get transport => 'Transportasi';
+	@override String get anyTransport => 'Transportasi apa saja';
 	@override String get anyCountry => 'Negara apa pun';
 	@override String get otherCountries => 'Lainnya';
 }
@@ -843,6 +1227,19 @@ class Translations$dialogs$telegramChannel$id extends Translations$dialogs$teleg
 	@override String get join => 'Gabung kanal';
 }
 
+// Path: connection.forwarding
+class Translations$connection$forwarding$id extends Translations$connection$forwarding$en {
+	Translations$connection$forwarding$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Penerusan IP di Windows memblokir VPN';
+	@override String message({required Object adapter}) => 'Fitur ini aktif untuk “${adapter}”. Mematikannya akan menghentikan hotspot seluler dan berbagi internet di adaptor itu. TipPro menyalakannya lagi saat Anda memutuskan koneksi.';
+	@override String get turnOff => 'Matikan';
+	@override String get failed => 'Tidak dapat mematikan penerusan IP. Matikan hotspot seluler di Pengaturan Windows, lalu coba lagi.';
+}
+
 // Path: connection.health
 class Translations$connection$health$id extends Translations$connection$health$en {
 	Translations$connection$health$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -898,6 +1295,7 @@ class Translations$errors$profiles$id extends Translations$errors$profiles$en {
 	@override String get invalidConfig => 'Konfigurasi tidak valid';
 	@override String get invalidUrl => 'URL tidak valid';
 	@override String get canceledByUser => 'Dibatalkan oleh pengguna';
+	@override late final Translations$errors$profiles$content$id content = Translations$errors$profiles$content$id._(_root);
 }
 
 // Path: errors.download
@@ -916,6 +1314,7 @@ class Translations$errors$download$id extends Translations$errors$download$en {
 	@override late final Translations$errors$download$path$id path = Translations$errors$download$path$id._(_root);
 	@override late final Translations$errors$download$serverError$id serverError = Translations$errors$download$serverError$id._(_root);
 	@override late final Translations$errors$download$notFound$id notFound = Translations$errors$download$notFound$id._(_root);
+	@override late final Translations$errors$download$authRequired$id authRequired = Translations$errors$download$authRequired$id._(_root);
 	@override late final Translations$errors$download$denied$id denied = Translations$errors$download$denied$id._(_root);
 	@override late final Translations$errors$download$tooManyRequests$id tooManyRequests = Translations$errors$download$tooManyRequests$id._(_root);
 	@override late final Translations$errors$download$badStatus$id badStatus = Translations$errors$download$badStatus$id._(_root);
@@ -941,6 +1340,7 @@ class Translations$errors$connectivity$id extends Translations$errors$connectivi
 	@override String get missingVpnPermission => 'Izin VPN hilang';
 	@override String get missingNotificationPermission => 'Izin notifikasi hilang';
 	@override String get core => 'Kesalahan inti';
+	@override String get serviceLost => 'Layanan VPN berhenti';
 }
 
 // Path: errors.singbox
@@ -955,6 +1355,11 @@ class Translations$errors$singbox$id extends Translations$errors$singbox$en {
 	@override String get missingPrivilegeMsg => 'Mode VPN tidak dapat dimulai. Mulai ulang aplikasi sebagai administrator atau ubah mode layanan.';
 	@override String get tunAddressInUse => 'VPN lain sedang aktif';
 	@override String get tunAddressInUseMsg => 'Mode VPN tidak dapat dimulai. Matikan VPN lain atau ubah mode layanan.';
+	@override String ruleDns({required Object rule}) => 'Tidak bisa terhubung karena aturan “${rule}”';
+	@override String portUnavailable({required Object port}) => 'Port ${port} tidak tersedia';
+	@override String get portUnavailableMsg => 'Sistem atau aplikasi lain sedang menggunakannya. Pilih port lain di pengaturan.';
+	@override String portUnavailableOffer({required Object newPort, required Object port}) => 'Sistem atau aplikasi lain sedang menggunakannya. TipPro dapat menggunakan port ${newPort} sebagai gantinya. Aplikasi dan perangkat yang Anda atur dengan port ${port} memerlukan port yang baru.';
+	@override String usePort({required Object port}) => 'Gunakan port ${port}';
 	@override String get invalidConfigOptions => 'Opsi konfigurasi tidak valid';
 	@override String get invalidConfig => 'Konfigurasi tidak valid';
 	@override String get missingConfig => 'Konfigurasi profil ini tidak ditemukan. Perbarui profil, atau tambahkan lagi.';
@@ -1025,6 +1430,77 @@ class Translations$common$msg$autoSave$id extends Translations$common$msg$autoSa
 	@override String get success => 'Perubahan disimpan secara otomatis';
 }
 
+// Path: pages.homeWidget.actions
+class Translations$pages$homeWidget$actions$id extends Translations$pages$homeWidget$actions$en {
+	Translations$pages$homeWidget$actions$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get update => 'Perbarui langganan';
+	@override String get profile => 'Pilih profil';
+	@override String get extra => 'Keamanan tambahan';
+	@override String get unblocker => 'Pembuka blokir';
+	@override String get ipv6 => 'IPv6';
+	@override String get apps => 'Perutean per aplikasi';
+	@override String get lan => 'Berbagi koneksi';
+	@override String get killswitch => 'Kill switch';
+	@override String get mode => 'Mode proxy';
+}
+
+// Path: pages.homeWidget.config
+class Translations$pages$homeWidget$config$id extends Translations$pages$homeWidget$config$en {
+	Translations$pages$homeWidget$config$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pengaturan widget';
+	@override String get buttons => 'Tombol';
+	@override String get buttonsHint => 'Ditampilkan dalam satu baris di bawah widget';
+	@override String get save => 'Simpan';
+	@override String get noProfiles => 'Buka TipPro sekali untuk menampilkan daftar profil Anda di sini.';
+}
+
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$id extends Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Filter proxy';
+	@override String hopNote({required Object hop, required Object profile}) => 'Hanya dipakai saat ${hop} mengambil proxy dari “${profile}”.';
+	@override String get subtitle => 'Hanya proxy yang cocok yang berjalan. Yang lebih lambat beristirahat.';
+	@override String get maxPing => 'Ping tertinggi (ms)';
+	@override String currentPing({required Object ping}) => 'Proxy saat ini: ${ping} ms';
+	@override String get more => 'Opsi lainnya';
+	@override String get protocol => 'Protokol';
+	@override String get any => 'Apa saja';
+	@override String get clear => 'Bersihkan';
+	@override String get noMatch => 'Tidak ada proxy yang cocok dengan filter';
+	@override String get hide => 'Sembunyikan';
+	@override String get insecure => 'Tidak aman';
+	@override String get invalid => 'Tidak valid';
+}
+
+// Path: pages.proxies.deepSearch
+class Translations$pages$proxies$deepSearch$id extends Translations$pages$proxies$deepSearch$en {
+	Translations$pages$proxies$deepSearch$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lanjutkan pencarian?';
+	@override String message({required Object name}) => '${name} mencari jalur untuk menembus (endpoint WARP atau rute Psiphon) selama satu menit dan tidak menemukan apa pun. Pencarian mendalam terus mencari tanpa batas waktu. Ini bisa memakan waktu berjam-jam dan banyak baterai serta CPU.';
+	@override String get start => 'Pencarian mendalam';
+	@override String get notNow => 'Jangan sekarang';
+	@override String get failed => 'Tidak dapat memulai pencarian mendalam.';
+	@override String regionTitle({required Object region}) => 'Tidak ada server di ${region}?';
+	@override String regionMessage({required Object name, required Object region}) => '${name} mencari server Psiphon di ${region} selama satu menit dan tidak menemukan satu pun: jaringan ini mungkin memblokir semua server di sana. Dengan negara mana saja, Psiphon dapat memakai lebih banyak server, dan rute melalui CDN. Pencarian mendalam terus mencari hanya di ${region}, tanpa batas waktu; ini bisa memakan waktu berjam-jam dan banyak baterai serta CPU.';
+	@override String get anyRegion => 'Gunakan negara mana saja';
+}
+
 // Path: pages.proxies.sortOptions
 class Translations$pages$proxies$sortOptions$id extends Translations$pages$proxies$sortOptions$en {
 	Translations$pages$proxies$sortOptions$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1038,6 +1514,7 @@ class Translations$pages$proxies$sortOptions$id extends Translations$pages$proxi
 	@override String get usage => 'Berdasarkan penggunaan';
 	@override String get upload => 'Menurut kecepatan unggah';
 	@override String get download => 'Menurut kecepatan unduh';
+	@override String get lastUse => 'Berdasarkan penggunaan terakhir';
 }
 
 // Path: pages.proxies.ipInfo
@@ -1050,6 +1527,8 @@ class Translations$pages$proxies$ipInfo$id extends Translations$pages$proxies$ip
 	@override String get address => 'Alamat IP';
 	@override String get country => 'Negara';
 	@override String get organization => 'Organisasi';
+	@override String get serverCountry => 'Negara server';
+	@override String get exitCountry => 'Negara keluar';
 }
 
 // Path: pages.proxies.delay
@@ -1060,6 +1539,7 @@ class Translations$pages$proxies$delay$id extends Translations$pages$proxies$del
 
 	// Translations
 	@override String result({required Object delay}) => 'Latensi: ${delay}ms';
+	@override String ping({required Object ms}) => '${ms} ms';
 	@override String get timeout => 'Waktu tes latensi habis';
 	@override String get unavailable => 'Tidak tersedia';
 	@override String get testing => 'Latensi: sedang menguji…';
@@ -1079,6 +1559,20 @@ class Translations$pages$proxies$status$id extends Translations$pages$proxies$st
 	@override String get searching => 'Mencari';
 	@override String get reconnecting => 'Menghubungkan ulang';
 	@override String get resting => 'Tidur';
+}
+
+// Path: pages.proxies.flag
+class Translations$pages$proxies$flag$id extends Translations$pages$proxies$flag$en {
+	Translations$pages$proxies$flag$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bendera menampilkan';
+	@override String get bubble => 'Negara keluar, server dalam gelembung';
+	@override String get both => 'Server dan keluar, terbagi';
+	@override String get server => 'Negara server';
+	@override String get exit => 'Negara keluar';
 }
 
 // Path: pages.proxies.keepTop
@@ -1111,6 +1605,8 @@ class Translations$pages$proxies$keepTop$id extends Translations$pages$proxies$k
 	@override String get restingHint => 'Proxy yang tidur tidak dimuat. Ketuk satu untuk membangunkannya: proxy dimuat dan diuji. Tekan lama untuk menyematkannya.';
 	@override String restingTitle({required Object n}) => '${n} proxy sedang tidur sebentar';
 	@override String get restingWhy => 'Hanya yang tercepat yang tetap aktif, agar perangkat Anda tetap cepat serta hemat baterai dan data. Ketuk salah satunya untuk membangunkannya.';
+	@override String get retest => 'Uji lagi';
+	@override String retesting({required Object n}) => 'Menguji… ${n} tersisa';
 	@override String fasterElsewhere({required Object n}) => '${n} proxy di wilayah lain lebih cepat';
 	@override String get anyRegion => 'Tampilkan semua wilayah';
 	@override String get running => 'berjalan';
@@ -1118,6 +1614,7 @@ class Translations$pages$proxies$keepTop$id extends Translations$pages$proxies$k
 	@override String get untested => 'belum diuji…';
 	@override String modeTop({required Object keep}) => '${keep} teratas';
 	@override String get modeWorking => 'Hanya yang berfungsi';
+	@override String modeWorkingMax({required Object n}) => 'Berfungsi · maksimal ${n}';
 	@override String get modeChosen => 'Pilihan Anda';
 	@override String onlyAnswer({required Object keep, required Object n}) => '${keep} teratas · hanya ${n} yang merespons';
 	@override String get working => 'berfungsi';
@@ -1135,6 +1632,19 @@ class Translations$pages$proxies$upload$id extends Translations$pages$proxies$up
 	@override String get failed => 'Uji kecepatan tidak dapat dimulai';
 	@override String get hint => 'Ketuk: kecepatan unggah · Tahan: kecepatan unduh';
 	@override String get hintBoth => 'Ketuk: kedua kecepatan · Tahan: kecepatan unduh';
+	@override String get queued => 'Menunggu giliran untuk diuji';
+}
+
+// Path: pages.proxies.speedCheck
+class Translations$pages$proxies$speedCheck$id extends Translations$pages$proxies$speedCheck$en {
+	Translations$pages$proxies$speedCheck$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pemeriksaan kecepatan otomatis';
+	@override String passed({required Object seconds}) => 'Lulus dalam ${seconds} dtk';
+	@override String get failed => 'Gagal';
 }
 
 // Path: pages.proxies.speedTest
@@ -1167,6 +1677,9 @@ class Translations$pages$proxies$speedTest$id extends Translations$pages$proxies
 	@override String get which => 'Proksi mana';
 	@override String shown({required Object n}) => 'Ditampilkan (${n})';
 	@override String chosen({required Object n}) => 'Dipilih (${n})';
+	@override String untested({required Object n}) => 'Belum diuji (${n})';
+	@override String get parallel => 'Proksi sekaligus';
+	@override String get parallelNote => 'Menguji beberapa sekaligus lebih cepat, tetapi semuanya berbagi internet Anda, sehingga kecepatan masing-masing tampak lebih rendah. Satu per satu paling akurat.';
 }
 
 // Path: pages.proxies.single
@@ -1187,6 +1700,38 @@ class Translations$pages$proxies$single$id extends Translations$pages$proxies$si
 	@override String get failed => 'Tidak dapat membaca konfigurasi proxy ini';
 }
 
+// Path: pages.proxies.insecure
+class Translations$pages$proxies$insecure$id extends Translations$pages$proxies$insecure$en {
+	Translations$pages$proxies$insecure$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get badge => 'Tidak aman';
+	@override String get title => 'Proxy ini tidak aman';
+	@override String get plaintext => 'Tidak ada yang mengenkripsi lalu lintas antara perangkat ini dan server proxy: tidak memakai TLS dan tidak punya enkripsi sendiri. Jaringan Anda, ISP Anda, atau siapa pun yang memfilternya dapat membaca dan mengubah apa yang Anda kirim dan terima.';
+	@override String get noCipher => 'Enkripsi proxy ini dimatikan (metode "none") dan tidak ada TLS yang menggantikannya. Jaringan Anda, ISP Anda, atau siapa pun yang memfilternya dapat membaca dan mengubah apa yang Anda kirim dan terima.';
+	@override String get weakCipher => 'Proxy ini hanya mengacak lalu lintas dengan metode yang lemah (seperti table, rc4, atau xor) yang dapat dibongkar siapa pun di tengah jalan, sehingga lalu lintas dapat dibaca dan diubah.';
+	@override String get tlsInsecure => 'Proxy ini memakai TLS dalam mode tidak aman tanpa sertifikat yang disematkan: proxy menerima sertifikat apa pun, sehingga siapa pun di tengah jalan dapat menyamar sebagai server dan membaca atau mengubah lalu lintas Anda.';
+	@override String unknown({required Object reason}) => 'Inti menandai proxy ini sebagai tidak aman (${reason}).';
+	@override String get advice => 'Situs dengan HTTPS tetap terlindungi, tetapi semua yang lain, termasuk DNS dan situs yang Anda kunjungi, dapat terlihat. Pilih proxy dengan TLS, REALITY, atau enkripsi sendiri, atau minta penyedia Anda untuk konfigurasi yang aman.';
+}
+
+// Path: pages.proxies.serverUpgrade
+class Translations$pages$proxies$serverUpgrade$id extends Translations$pages$proxies$serverUpgrade$en {
+	Translations$pages$proxies$serverUpgrade$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get badge => 'Server perlu diperbarui';
+	@override String get title => 'Server ini perlu diperbarui';
+	@override String realityClassicalKeyShare({required Object date}) => 'Server REALITY ini tidak menjawab handshake versi TipPro saat ini, sehingga TipPro terhubung dengan handshake yang lebih lama dan lebih kecil. Cara cadangan itu bersifat sementara dan akan dihapus pada ${date}: setelah itu, server berhenti berfungsi dengan TipPro kecuali diperbarui.';
+	@override String unknown({required Object id, required Object date}) => 'Server ini bergantung pada mode kompatibilitas (${id}) yang akan dihapus pada ${date}.';
+	@override String get advice => 'Jika Anda mengelola server ini, perbarui inti Xray-nya ke versi terbaru (di 3x-ui, Marzban, atau panel Anda). Jika bukan, kirim pesan ini ke penyedia Anda.';
+	@override String get profile => 'Server dari profil ini perlu diperbarui';
+}
+
 // Path: pages.profiles.fromPhone
 class Translations$pages$profiles$fromPhone$id extends Translations$pages$profiles$fromPhone$en {
 	Translations$pages$profiles$fromPhone$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1204,6 +1749,24 @@ class Translations$pages$profiles$fromPhone$id extends Translations$pages$profil
 	@override late final Translations$pages$profiles$fromPhone$page$id page = Translations$pages$profiles$fromPhone$page$id._(_root);
 }
 
+// Path: pages.profiles.fromDevice
+class Translations$pages$profiles$fromDevice$id extends Translations$pages$profiles$fromDevice$en {
+	Translations$pages$profiles$fromDevice$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Perangkat lain';
+	@override String get title => 'Tambah dari perangkat lain';
+	@override String get scan => 'Di ponsel dengan TipPro, pindai kode ini dari Bagikan › Kirim ke perangkat lain. Atau pindai dengan kamera ponsel apa pun, atau ketik alamat di bawah di TipPro atau browser pada perangkat lain.';
+	@override String get sameNetwork => 'Kedua perangkat harus berada di jaringan lokal yang sama. Jika firewall bertanya, izinkan TipPro di jaringan pribadi.';
+	@override String get noNetwork => 'Komputer ini tidak terhubung ke jaringan lokal. Hubungkan ke Wi-Fi atau kabel untuk menambahkan tautan dari perangkat lain.';
+	@override String get locked => 'Terlalu banyak kode salah dicoba, jadi ini dikunci. Tutup lalu buka lagi untuk mendapatkan kode baru.';
+	@override String get received => 'Diterima dari perangkat lain';
+	@override String from({required Object address}) => 'Dari ${address}';
+	@override late final Translations$pages$profiles$fromDevice$page$id page = Translations$pages$profiles$fromDevice$page$id._(_root);
+}
+
 // Path: pages.profiles.qrImage
 class Translations$pages$profiles$qrImage$id extends Translations$pages$profiles$qrImage$en {
 	Translations$pages$profiles$qrImage$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1213,14 +1776,17 @@ class Translations$pages$profiles$qrImage$id extends Translations$pages$profiles
 	// Translations
 	@override String get button => 'QR di layar';
 	@override String found({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n,
+		one: '${n} kode QR ditemukan',
 		other: '${n} kode QR ditemukan',
 	);
 	@override String add({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n,
+		one: 'Tambah ${n} profil',
 		other: 'Tambah ${n} profil',
 	);
 	@override String get noCode => 'Kode QR tidak ditemukan';
 	@override String get unreadable => 'Tidak dapat membaca gambar';
 	@override String get failed => 'Tidak dapat menangkap layar';
+	@override String get unsupported => 'Desktop ini tidak mengizinkan aplikasi menangkap layar. Simpan kode QR sebagai gambar lalu tambahkan dengan File.';
 	@override late final Translations$pages$profiles$qrImage$permission$id permission = Translations$pages$profiles$qrImage$permission$id._(_root);
 }
 
@@ -1234,8 +1800,99 @@ class Translations$pages$profiles$addFrom$id extends Translations$pages$profiles
 	@override String clipboardTip({required Object shortcut}) => 'Tautan, konfigurasi, atau gambar kode QR · ${shortcut}';
 	@override String get fileTip => 'File profil atau gambar kode QR';
 	@override String get screenTip => 'Pilih kode QR di layar';
+	@override String get clipboardNoText => 'Salin dulu tautan atau konfigurasi';
 	@override String get clipboardEmpty => 'Salin dulu tautan, konfigurasi, atau gambar kode QR';
 	@override String get fileEmpty => 'Tidak ada profil atau kode QR di file ini';
+}
+
+// Path: pages.profiles.severalLinks
+class Translations$pages$profiles$severalLinks$id extends Translations$pages$profiles$severalLinks$en {
+	Translations$pages$profiles$severalLinks$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object n}) => 'Tambah ${n} profil?';
+	@override String message({required Object hosts}) => 'Teks ini berisi tautan ke:\n${hosts}';
+	@override String get all => 'Tambah semua';
+	@override String get one => 'Hanya yang pertama';
+}
+
+// Path: pages.profiles.duplicate
+class Translations$pages$profiles$duplicate$id extends Translations$pages$profiles$duplicate$en {
+	Translations$pages$profiles$duplicate$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Profil sudah ditambahkan';
+	@override String message({required Object name}) => '“${name}” sudah ada di profil Anda. Gunakan profil itu, atau tambahkan salinannya sebagai profil baru?';
+	@override String get useExisting => 'Gunakan yang ada';
+	@override String get addCopy => 'Tambah salinan';
+}
+
+// Path: pages.profiles.credentials
+class Translations$pages$profiles$credentials$id extends Translations$pages$profiles$credentials$en {
+	Translations$pages$profiles$credentials$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get subscriptionTitle => 'Masuk ke langganan';
+	@override String get subscriptionMsg => 'Server tautan ini meminta nama pengguna dan kata sandi. Keduanya disimpan di tautan profil.';
+	@override String get openvpnTitle => 'Masuk ke server OpenVPN';
+	@override String openvpnMsg({required Object name}) => '“${name}” meminta nama pengguna dan kata sandi. Keduanya disimpan di profil.';
+	@override String get sstpTitle => 'Masuk ke server SSTP';
+	@override String get openconnectTitle => 'Masuk ke server OpenConnect';
+	@override String get wrong => 'Nama pengguna atau kata sandi salah. Coba lagi.';
+	@override String get username => 'Nama pengguna';
+	@override String get trustTitle => 'Percayai server ini?';
+	@override String trustMsg({required Object name}) => 'Sertifikat “${name}” tidak ditandatangani oleh otoritas yang ada di profilnya. Percayai hanya jika Anda mengenal server ini, misalnya saat penyedia Anda memberi sidik jari ini. Profil kemudian hanya menerima sertifikat ini.';
+	@override String trustChangedMsg({required Object name}) => 'Sertifikat “${name}” bukan yang Anda percayai sebelumnya. Mungkin ada pihak yang mencegat koneksi. Percayai yang baru hanya jika penyedia Anda memberi tahu bahwa sertifikatnya berubah.';
+	@override String get fingerprint => 'Sidik jari SHA-256';
+	@override String get publicKeyFingerprint => 'Sidik jari SHA-256 dari kunci publik';
+	@override String get trust => 'Percayai';
+	@override String get saved => 'Disimpan, menyambung ulang';
+	@override String get saveFailed => 'Tidak dapat menyimpannya di profil';
+	@override String challengeMsg({required Object name}) => '“${name}” memerlukan satu langkah lagi untuk masuk. Jawaban Anda tidak disimpan.';
+	@override String get challengeAnswer => 'Kode';
+	@override String get challengeFailed => 'Server tidak lagi menunggu jawaban ini. Sambungkan ulang untuk mencoba lagi.';
+	@override String browserMsg({required Object name}) => 'Masuk ke “${name}” di jendela browser yang terbuka.';
+	@override String get browserMissing => 'Untuk masuk, instal Chrome, Edge, atau Chromium, lalu sambungkan ulang.';
+	@override String get browserFailed => 'Halaman masuk tidak terbuka. Sambungkan ulang untuk mencoba lagi.';
+	@override String browserOldSystem({required Object system}) => 'Jika halaman ini tidak termuat, perbarui sistem Anda: dalam mode VPN, proses masuk memerlukan ${system} atau yang lebih baru.';
+}
+
+// Path: pages.profiles.protection
+class Translations$pages$profiles$protection$id extends Translations$pages$profiles$protection$en {
+	Translations$pages$profiles$protection$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get fullMsg => 'Profil ini dienkripsi oleh penyedianya. Anda dapat terhubung dengannya, tetapi konfigurasinya tidak dapat dilihat, diedit, atau dibagikan.';
+	@override String get fieldsMsg => 'Server, alamat, dan rahasia di profil ini dienkripsi. Anda dapat mengubah pengaturan lainnya.';
+	@override String get cannotUnderstand => 'Saya tidak mengerti tautan ini. Jika ini konten terenkripsi, masukkan kata sandinya.';
+	@override String get subscriptionLocked => 'Langganan ini tampaknya terkunci. Jika ya, masukkan kata sandinya. Aplikasi menyimpan kata sandi bersama profil untuk pembaruan berikutnya.';
+	@override String get wrongPassword => 'Kata sandi salah. Coba lagi.';
+	@override String get password => 'Kata sandi';
+	@override String get showPassword => 'Tampilkan kata sandi';
+	@override String get hidePassword => 'Sembunyikan kata sandi';
+	@override String get encryptedValue => 'Terenkripsi';
+	@override String get replace => 'Ganti';
+	@override String get unlock => 'Buka kunci dengan kata sandi';
+	@override String get unlockMsg => 'Masukkan kata sandi dekripsi yang diberikan penyedia untuk mengubah profil ini menjadi profil biasa.';
+	@override String get unlocked => 'Profil ini sekarang menjadi profil biasa';
+	@override String get cannotOpen => 'Build TipPro ini tidak dapat membuka konfigurasi yang dienkripsi untuk aplikasi. Gunakan build resmi.';
+	@override String notALinkOrConfig({required Object reason}) => 'Konten terenkripsi tidak dapat dibuka: ${reason}';
+	@override String get persian => 'Persia';
+	@override String get english => 'Inggris';
+	@override String get lockPassword => 'Kata sandi (opsional)';
+	@override String length({required Object chars, required Object sms}) => '${chars} karakter, ${sms} SMS';
+	@override String get decryptionPassword => 'Kata sandi dekripsi (opsional)';
+	@override String get decryptionPasswordHint => 'Dengan kata sandi ini, dan hanya dengannya, konfigurasi dapat dikembalikan menjadi konfigurasi biasa';
+	@override String get publicKey => 'Kunci publik enkripsi konfigurasi';
+	@override String get publicKeyMsg => 'Penyedia mengenkripsi konfigurasi untuk TipPro dengan kunci ini (TipProCli config encrypt).';
 }
 
 // Path: pages.profiles.share
@@ -1255,6 +1912,8 @@ class Translations$pages$profiles$share$id extends Translations$pages$profiles$s
 	@override String get shareFile => 'Bagikan';
 	@override String get saveFile => 'Simpan';
 	@override String get tooLargeToCopy => 'Terlalu besar untuk papan klip: bagikan atau simpan sebagai berkas';
+	@override late final Translations$pages$profiles$share$toDevice$id toDevice = Translations$pages$profiles$share$toDevice$id._(_root);
+	@override late final Translations$pages$profiles$share$mode$id mode = Translations$pages$profiles$share$mode$id._(_root);
 }
 
 // Path: pages.profiles.msg
@@ -1266,6 +1925,7 @@ class Translations$pages$profiles$msg$id extends Translations$pages$profiles$msg
 	// Translations
 	@override late final Translations$pages$profiles$msg$save$id save = Translations$pages$profiles$msg$save$id._(_root);
 	@override String get invalidUrl => 'URL tidak valid';
+	@override String skippedLinks({required Object count, required Object reason}) => 'Konfigurasi yang tidak dapat dibaca: ${count}\n${reason}';
 	@override late final Translations$pages$profiles$msg$add$id add = Translations$pages$profiles$msg$add$id._(_root);
 	@override late final Translations$pages$profiles$msg$update$id update = Translations$pages$profiles$msg$update$id._(_root);
 	@override late final Translations$pages$profiles$msg$delete$id delete = Translations$pages$profiles$msg$delete$id._(_root);
@@ -1289,6 +1949,34 @@ class Translations$pages$profiles$removeInactive$id extends Translations$pages$p
 	@override late final Translations$pages$profiles$removeInactive$reason$id reason = Translations$pages$profiles$removeInactive$reason$id._(_root);
 }
 
+// Path: pages.profiles.updateAll
+class Translations$pages$profiles$updateAll$id extends Translations$pages$profiles$updateAll$en {
+	Translations$pages$profiles$updateAll$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Memperbarui langganan';
+	@override String get doneTitle => 'Pembaruan selesai';
+	@override String get preparing => 'Bersiap…';
+	@override String progress({required Object done, required Object total}) => '${done} dari ${total}';
+	@override String get background => 'Lanjutkan di latar belakang';
+	@override String pill({required Object done, required Object total}) => 'Memperbarui ${done}/${total}';
+	@override String get pillDone => 'Pembaruan selesai';
+	@override String get waiting => 'Menunggu';
+	@override String get updating => 'Memperbarui…';
+	@override String get updated => 'Diperbarui';
+	@override String local({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(count,
+		one: '${count} profil dari file tidak memiliki tautan untuk diperbarui',
+		other: '${count} profil dari file tidak memiliki tautan untuk diperbarui',
+	);
+	@override late final Translations$pages$profiles$updateAll$stat$id stat = Translations$pages$profiles$updateAll$stat$id._(_root);
+	@override String get allGood => 'Semua langganan sudah terbaru';
+	@override String get none => 'Tidak ada langganan untuk diperbarui';
+	@override late final Translations$pages$profiles$updateAll$gone$id gone = Translations$pages$profiles$updateAll$gone$id._(_root);
+	@override late final Translations$pages$profiles$updateAll$stale$id stale = Translations$pages$profiles$updateAll$stale$id._(_root);
+}
+
 // Path: pages.profileDetails.form
 class Translations$pages$profileDetails$form$id extends Translations$pages$profileDetails$form$en {
 	Translations$pages$profileDetails$form$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1297,6 +1985,7 @@ class Translations$pages$profileDetails$form$id extends Translations$pages$profi
 
 	// Translations
 	@override String get nameHint => 'Nama profil';
+	@override String get nameOptionalHint => 'Opsional. Diambil dari langganan jika kosong';
 	@override String get emptyName => 'Nama wajib diisi';
 	@override String get invalidUrl => 'URL tidak valid';
 	@override String get urlHint => 'URL konfigurasi lengkap';
@@ -1310,6 +1999,8 @@ class Translations$pages$profileDetails$form$id extends Translations$pages$profi
 	@override String get adminPreferencePreferAdmin => 'Selalu gunakan izin administrator';
 	@override String get adminPreferencePreferNoAdmin => 'Selalu lanjutkan tanpa izin administrator';
 	@override String get adminPreferenceReset => 'Tanya setiap kali soal izin administrator';
+	@override String chainAppSetting({required Object value}) => 'Setelan aplikasi (${value})';
+	@override String chainProfileDefault({required Object value}) => 'Bawaan profil (${value})';
 }
 
 // Path: pages.profileDetails.filter
@@ -1331,7 +2022,193 @@ class Translations$pages$profileDetails$filter$id extends Translations$pages$pro
 	@override String get dropInsecure => 'Hapus proxy yang tidak aman';
 	@override String get dropDuplicates => 'Hapus duplikat';
 	@override String get dropDuplicatesHint => 'Proxy yang sama dengan nama lain';
+	@override String get onlyTheseHint => 'Hanya yang dicentang yang dipertahankan. Semua yang lain dihapus.';
+	@override String get removeTheseHint => 'Yang dicentang dihapus. Semua yang lain dipertahankan.';
 	@override String get noneLeft => 'Jika filter tidak menyisakan proxy, semuanya dipakai.';
+	@override String get noneLeftNow => 'Filter tidak menyisakan proxy, jadi semuanya dipakai.';
+	@override String get filteredOut => 'Tersaring';
+	@override String filteredOutCount({required Object count, required Object total}) => 'Tersaring: ${count} dari ${total}. Tetap ada di profil, tetapi tidak dipakai.';
+}
+
+// Path: pages.configEditor.aether
+class Translations$pages$configEditor$aether$id extends Translations$pages$configEditor$aether$en {
+	Translations$pages$configEditor$aether$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aether';
+	@override String get hint => 'Cloudflare WARP gratis, diatur sesuai keinginan Anda';
+	@override String get protocol => 'Protokol';
+	@override String get protocolHint => 'Cara proxy ini menjangkau Cloudflare. Jika memilih dua, yang kedua berjalan di dalam yang pertama, sehingga lebih tersembunyi tetapi lebih lambat.';
+	@override String get wireGuardHint => 'Cepat. Beberapa jaringan mengenali dan memblokirnya.';
+	@override String get masqueHint => 'Tampak seperti lalu lintas web biasa.';
+	@override String get transportSubtitle => 'Cara lalu lintas dikirim ke Cloudflare.';
+	@override String get http3Hint => 'Lebih cepat, jika jaringan mengizinkan UDP.';
+	@override String get http2Hint => 'Untuk jaringan yang memperlambat atau memblokir UDP.';
+	@override String get exitCountry => 'Negara keluar';
+	@override String get exitCountryPsiphonHint => 'Psiphon melakukan kontak pertama dari negara ini, lalu lalu lintas berjalan langsung.';
+	@override String get exitCountryNat64Hint => 'Lalu lintas melewati gateway publik di negara ini. Gateway tidak dapat membaca lalu lintas Anda.';
+	@override String get obfuscation => 'Obfuskasi';
+	@override String get obfuscationHint => 'Paket tambahan yang menyembunyikan awal koneksi. Otomatis mencari yang bisa lolos.';
+	@override String get off => 'Nonaktif';
+	@override String get endpointSubtitle => 'Alamat Cloudflare yang dituju proxy ini.';
+	@override String get endpointHint => 'Kosongkan untuk memindai satu alamat, atau masukkan alamat seperti `162.159.198.2:443`.';
+	@override String get scan => 'Kedalaman pemindaian';
+	@override String get scanHint => 'Berapa banyak alamat yang dicoba. Siluman mencoba beberapa saja, perlahan, agar tidak menarik perhatian.';
+	@override String get scanFast => 'Cepat';
+	@override String get scanBalanced => 'Seimbang';
+	@override String get scanThorough => 'Menyeluruh';
+	@override String get scanStealth => 'Siluman';
+	@override String get ipVersion => 'Versi IP';
+	@override String get reviewTwoSubtitle => 'Ini menambahkan dua endpoint, satu di dalam yang lain. Ketuk salah satu di daftar untuk mengubah opsinya.';
+	@override String get serverNameHint => 'Nama situs yang dilihat filter. Pisahkan beberapa dengan koma.';
+}
+
+// Path: pages.configEditor.cleanUp
+class Translations$pages$configEditor$cleanUp$id extends Translations$pages$configEditor$cleanUp$en {
+	Translations$pages$configEditor$cleanUp$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get duplicates => 'Duplikat';
+	@override String duplicateOf({required Object name}) => 'Sama dengan “${name}”';
+	@override String get unreadableHint => 'Tanpa protokol, atau protokol yang tidak dikenal aplikasi ini';
+}
+
+// Path: pages.configEditor.category
+class Translations$pages$configEditor$category$id extends Translations$pages$configEditor$category$en {
+	Translations$pages$configEditor$category$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get popular => 'Populer';
+	@override String get wireguard => 'WireGuard, WARP, dan MASQUE';
+	@override String get unblock => 'Untuk jaringan sulit';
+	@override String get dnsTunnel => 'Tunnel DNS';
+	@override String get other => 'Lainnya';
+}
+
+// Path: pages.configEditor.wizard
+class Translations$pages$configEditor$wizard$id extends Translations$pages$configEditor$wizard$en {
+	Translations$pages$configEditor$wizard$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get next => 'Berikutnya';
+	@override String get back => 'Kembali';
+	@override String get skip => 'Lewati';
+	@override String get createDraft => 'Buat draf';
+	@override String step({required Object n, required Object total}) => 'Langkah ${n} dari ${total}';
+	@override String get missing => 'Isi dulu kolom yang bertanda *.';
+	@override String get basicsTitle => 'Server';
+	@override String get basicsSubtitle => 'Beri nama proxy ini dan tentukan lokasi servernya.';
+	@override String get nameLabel => 'Nama';
+	@override String get nameHint => 'Ditampilkan di daftar proxy.';
+	@override String get credentialsTitle => 'Akun';
+	@override String get credentialsSubtitle => 'Yang diperlukan server agar Anda dapat masuk. Penyedia Anda memberikannya.';
+	@override String get transportTitle => 'Transportasi';
+	@override String get transportSubtitle => 'Cara lalu lintas dikirim ke server. Pilih sesuai pengaturan server.';
+	@override String get transportNone => 'TCP';
+	@override String get transportNoneHint => 'Langsung lewat TCP, tanpa lapisan tambahan. Tercepat, jika jaringan mengizinkan.';
+	@override String get transportWs => 'Tampak seperti WebSocket situs web. Berfungsi melalui CDN seperti Cloudflare.';
+	@override String get transportGrpc => 'Tampak seperti gRPC melalui HTTP/2. Berfungsi melalui CDN yang meneruskan gRPC.';
+	@override String get transportHttpupgrade => 'Upgrade HTTP biasa, lebih ringan daripada WebSocket. Berfungsi melalui sebagian besar CDN.';
+	@override String get transportXhttp => 'XHTTP dari Xray: memecah lalu lintas menjadi permintaan HTTP biasa. Sulit dibedakan dari penjelajahan web.';
+	@override String get transportHttp => 'Aliran HTTP/2, tanpa CDN di antaranya.';
+	@override String get transportQuic => 'QUIC melalui UDP. Cepat, tetapi sebagian jaringan memblokir UDP.';
+	@override String get securityTitle => 'Keamanan';
+	@override String get securitySubtitle => 'Cara koneksi dienkripsi, dan tampilannya di jaringan.';
+	@override String get securityNone => 'Tidak ada';
+	@override String get securityNoneHint => 'Tanpa TLS. Siapa pun di tengah jalan dapat membaca lalu lintas kecuali protokolnya mengenkripsi sendiri.';
+	@override String get securityTls => 'TLS';
+	@override String get securityTlsHint => 'Dienkripsi seperti situs HTTPS mana pun, dan sertifikat server diperiksa.';
+	@override String get securityReality => 'REALITY';
+	@override String get securityRealityHint => 'TLS yang meminjam identitas situs sungguhan. Tidak memerlukan domain atau sertifikat di server.';
+	@override String get reviewTitle => 'Tinjau';
+	@override String get reviewSubtitle => 'Draf dibuka di editor, tempat Anda dapat mengubah setiap opsi sebelum menambahkannya.';
+}
+
+// Path: pages.configEditor.manual
+class Translations$pages$configEditor$manual$id extends Translations$pages$configEditor$manual$en {
+	Translations$pages$configEditor$manual$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Profil baru';
+	@override String get entry => 'Buat profil dari proxy';
+	@override String get entryHint => 'Tambahkan VLESS, WireGuard, WARP, dan proxy lain satu per satu, dengan panduan dan formulir.';
+	@override String get subscriptionTitle => 'Tautan langganan';
+	@override String get nameHint => 'Contoh: Server saya';
+	@override String get empty => 'Tambahkan setidaknya satu proxy dulu.';
+}
+
+// Path: pages.configEditor.jsonEditor
+class Translations$pages$configEditor$jsonEditor$id extends Translations$pages$configEditor$jsonEditor$en {
+	Translations$pages$configEditor$jsonEditor$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Editor konfigurasi:';
+	@override String results({required Object n}) => '${n} hasil';
+	@override String get changeEditor => 'Ganti editor';
+	@override String get tree => 'Pohon';
+	@override String get text => 'Teks';
+	@override String get expandAll => 'Bentangkan semua';
+	@override String get collapseAll => 'Ciutkan semua';
+	@override String get format => 'Format';
+	@override String get copy => 'Salin';
+	@override String select({required Object path}) => 'Pilih ${path}';
+	@override String get addObject => 'Tambah objek baru';
+	@override String get insert => 'Sisipkan';
+	@override String get append => 'Tambahkan di akhir';
+	@override String get string => 'String';
+	@override String get number => 'Angka';
+	@override String get boolean => 'Boolean';
+	@override String get object => 'Objek';
+	@override String get list => 'Daftar';
+	@override String get delete => 'Hapus';
+	@override String get search => 'Cari';
+	@override String get next => 'Berikutnya';
+	@override String get previous => 'Sebelumnya';
+}
+
+// Path: pages.logs.toPhone
+class Translations$pages$logs$toPhone$id extends Translations$pages$logs$toPhone$en {
+	Translations$pages$logs$toPhone$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Unduh di ponsel Anda';
+	@override String scan({required Object name}) => 'Pindai kode ini dengan kamera ponsel untuk mengunduh ${name}.';
+	@override String get sameNetwork => 'Ponsel dan TV ini harus terhubung ke jaringan Wi-Fi yang sama.';
+	@override String get noNetwork => 'TV ini tidak terhubung ke jaringan lokal. Hubungkan ke Wi-Fi untuk mengunduh file di ponsel Anda.';
+	@override String get downloaded => 'Diunduh ke ponsel Anda';
+}
+
+// Path: pages.settings.hotkeys
+class Translations$pages$settings$hotkeys$id extends Translations$pages$settings$hotkeys$en {
+	Translations$pages$settings$hotkeys$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pintasan keyboard';
+	@override String get toggleConnection => 'Hubungkan atau putuskan';
+	@override String get cycleServiceMode => 'Beralih ke mode layanan berikutnya';
+	@override String get off => 'Nonaktif';
+	@override String get failed => 'Tidak dapat didaftarkan: dipakai aplikasi lain atau tidak didukung di sini';
+	@override String get failedLinux => 'Tidak dapat didaftarkan: dipakai aplikasi lain atau tidak didukung di sini (Wayland). Sebagai gantinya, Anda dapat mengikat “TipProCli app toggle” ke sebuah pintasan di pengaturan keyboard desktop Anda.';
+	@override String recordMsg({required Object meta}) => 'Tahan Ctrl, Alt, Shift, atau ${meta} lalu tekan huruf, angka, F1 sampai F12, atau Spasi. Esc untuk membatalkan.';
+	@override String needModifier({required Object meta}) => 'Tahan Ctrl, Alt, Shift, atau ${meta} bersama tombolnya';
+	@override String get unsupportedKey => 'Tombol ini tidak dapat dipakai: pilih huruf, angka, F1 sampai F12, atau Spasi';
+	@override String get inUse => 'Pintasan ini sudah dipakai untuk tindakan lainnya';
 }
 
 // Path: pages.settings.options
@@ -1344,6 +2221,17 @@ class Translations$pages$settings$options$id extends Translations$pages$settings
 	@override late final Translations$pages$settings$options$import$id import = Translations$pages$settings$options$import$id._(_root);
 	@override late final Translations$pages$settings$options$export$id export = Translations$pages$settings$options$export$id._(_root);
 	@override String get reset => 'Setel ulang opsi';
+}
+
+// Path: pages.settings.subscription
+class Translations$pages$settings$subscription$id extends Translations$pages$settings$subscription$en {
+	Translations$pages$settings$subscription$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Info perangkat';
+	@override String get subtitle => 'User agent, ID perangkat, dan kunci enkripsi konfigurasi';
 }
 
 // Path: pages.settings.general
@@ -1362,11 +2250,19 @@ class Translations$pages$settings$general$id extends Translations$pages$settings
 	@override String get reduceAnimations => 'Kurangi animasi';
 	@override String get reduceAnimationsMsg => 'Cahaya di sekitar tombol sambung tetap diam saat tersambung untuk menghemat baterai';
 	@override String get dynamicNotification => 'Tampilkan kecepatan di notifikasi';
+	@override String get externalControl => 'Kontrol dari aplikasi lain';
+	@override String get externalControlMsg => 'Pintasan, Tasker, dan aplikasi lain dapat menghubungkan dan memutuskan VPN. Jika dimatikan, semuanya hanya membuka TipPro.';
 	@override String get hapticFeedback => 'Umpan balik haptik';
 	@override String get alwaysOnVpn => 'VPN selalu aktif';
 	@override String get actionAtClosing => 'Saat menutup jendela';
 	@override String get autoStart => 'Mulai saat masuk';
+	@override String get autoStartMsg => 'Tersambung lagi jika tersambung saat Anda keluar dari aplikasi';
 	@override String get silentStart => 'Mulai diminimalkan';
+	@override String get keepInDock => 'Pertahankan di Dock';
+	@override String get keepInTaskbar => 'Pertahankan di taskbar';
+	@override String get keepInDockMsg => 'Ikon tetap ada saat jendela disembunyikan; klik ikon untuk membuka jendela';
+	@override String get trayModeLetter => 'Tampilkan mode di ikon baki sistem';
+	@override String get trayModeLetterMsg => 'Saat terhubung, huruf kecil menunjukkan mode: V untuk VPN, P untuk proxy, S untuk proxy sistem, R untuk router';
 	@override String get ignoreBatteryOptimizations => 'Nonaktifkan optimasi baterai';
 	@override String get ignoreBatteryOptimizationsMsg => 'Hapus batasan untuk kinerja VPN yang optimal';
 	@override String get memoryLimit => 'Batas memori';
@@ -1375,9 +2271,64 @@ class Translations$pages$settings$general$id extends Translations$pages$settings
 	@override String get clashApiPort => 'Port API Clash';
 	@override String get useSystemTlsEngine => 'Gunakan TLS sistem jika tersedia';
 	@override String get useSystemTlsEngineMsg => 'Koneksi tanpa sidik jari TLS menggunakan TLS macOS, iOS, atau Windows setelah lolos pemeriksaan di perangkat ini; jika tidak, koneksi akan terlihat seperti Chrome.';
+	@override late final Translations$pages$settings$general$certificateStore$id certificateStore = Translations$pages$settings$general$certificateStore$id._(_root);
 	@override String get uploadTestSize => 'Ukuran uji unggah';
 	@override String megabytes({required Object n}) => '${n} MB';
 	@override String get speedTest => 'Tes kecepatan';
+	@override String get subscriptionUserAgent => 'User agent langganan';
+	@override String subscriptionUserAgentDefault({required Object userAgent}) => 'Default: ${userAgent}';
+	@override String get sendHwid => 'Kirim ID perangkat (HWID)';
+	@override String get sendHwidMsg => 'Memungkinkan penyedia Anda menghitung perangkat Anda, untuk langganan yang dibatasi jumlah perangkat';
+	@override String get hwid => 'ID perangkat (HWID)';
+	@override String get hwidMsg => 'Setiap domain langganan mendapat ID sendiri yang dibuat dari ID ini. Atur ke nilai apa pun, atau setel ulang untuk membuat ID acak yang baru.';
+	@override String get hwidAsIsMsg => 'Dikirim apa adanya ke setiap langganan. Atur ke nilai apa pun, seperti HWID aplikasi lain, atau setel ulang untuk membuat ID acak yang baru.';
+	@override String get uniqueHwid => 'ID perangkat berbeda untuk tiap penyedia';
+	@override String get uniqueHwidMsg => 'Dua penyedia tidak dapat mengetahui bahwa mereka melihat perangkat yang sama. Nonaktifkan untuk mengirim ID perangkat di bawah apa adanya.';
+}
+
+// Path: pages.settings.autoSelect
+class Translations$pages$settings$autoSelect$id extends Translations$pages$settings$autoSelect$en {
+	Translations$pages$settings$autoSelect$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pilih otomatis';
+	@override String get subtitle => 'Cara server dipilihkan untuk Anda';
+	@override String get goal => 'Tujuan';
+	@override String get lowest => 'Tercepat';
+	@override String get lowestDescription => 'Server dengan ping terendah; berpindah ke server yang jelas lebih cepat';
+	@override String get stable => 'Paling stabil';
+	@override String get stableDescription => 'Mulai di server yang cepat dan bertahan di sana sampai berhenti berfungsi';
+	@override String get spread => 'Sebar';
+	@override String get spreadDescription => 'Menyebarkan aplikasi dan situs ke tiga server yang bagus; setiap situs tetap di servernya sendiri';
+	@override String get firstAlive => 'Pertama yang berfungsi';
+	@override String get firstAliveDescription => 'Server pertama profil yang berfungsi, sesuai urutan profil';
+	@override String get gaming => 'Gaming';
+	@override String get gamingDescription => 'Ping rendah dan stabil: server juga diuji jitter-nya, setiap menit';
+	@override String get streaming => 'Streaming';
+	@override String get streamingDescription => 'Cepat dan stabil, jarang berganti server: server juga diuji jitter-nya';
+	@override String get speed => 'Kecepatan tertinggi';
+	@override String get speedDescription => 'Server dengan unduhan tercepat, bukan yang ping-nya terendah: setelah setiap tes, server tercepat mengunduh 512 KB atau lebih, satu per satu. Memakai lebih banyak data';
+	@override String get checkInterval => 'Uji server setiap';
+	@override String checkIntervalDefault({required Object interval}) => '${interval}, default untuk tujuan ini';
+	@override String checkIntervalMinutes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n,
+		one: '${n} menit',
+		other: '${n} menit',
+	);
+	@override String get jitterNote => 'Gaming dan streaming juga mengukur jitter setiap server, yaitu seberapa besar ping-nya naik turun: beberapa permintaan lebih banyak per tes.';
+	@override String get realSpeedTest => 'Periksa server dengan transfer nyata';
+	@override String get realSpeedTestDescription => 'Server tercepat juga harus mampu mengunggah dan mengunduh; server yang gagal dipakai hanya jika tidak ada yang lain yang berfungsi';
+	@override String get realSpeedTestWarning => 'Ini memakai banyak bandwidth internet: setelah setiap tes server, ukuran yang Anda pilih dikirim dan diterima melalui beberapa server. Hindari pada paket data terbatas.';
+	@override String get realSpeedTestNoSize => 'Pilih ukuran unggah atau unduh: jika keduanya Tidak ada, tidak ada yang diuji.';
+	@override String get realSpeedTestUpload => 'Ukuran unggah';
+	@override String get realSpeedTestDownload => 'Ukuran unduh';
+	@override String get realSpeedTestMark => 'Setelah setiap tes, server yang diperiksa dengan cara ini mendapat tanda speedometer di halaman proxy: hijau jika lolos, merah jika gagal.';
+	@override String get realSpeedTestNone => 'Tidak ada';
+	@override String realSpeedTestKb({required Object size}) => '${size} KB';
+	@override String get manualNote => 'Server yang Anda pilih manual di halaman proxy dipertahankan sampai Anda memilih tujuan di sini lagi.';
+	@override String get balanceGroup => 'Otomatis';
+	@override String get spreadNow => 'beberapa server';
 }
 
 // Path: pages.settings.routing
@@ -1393,13 +2344,29 @@ class Translations$pages$settings$routing$id extends Translations$pages$settings
 	@override late final Translations$pages$settings$routing$appBasedRouting$id appBasedRouting = Translations$pages$settings$routing$appBasedRouting$id._(_root);
 	@override String get region => 'Wilayah';
 	@override late final Translations$pages$settings$routing$regions$id regions = Translations$pages$settings$routing$regions$id._(_root);
+	@override String get githubProxy => 'Proxy GitHub';
+	@override String get githubProxyNone => 'Tidak ada: jika GitHub diblokir, daftar dan pembaruan aplikasi berasal dari jsDelivr';
 	@override String get resolveDestination => 'Resolusi tujuan';
+	@override String get resolveDestinationHint => 'Mencari domain lebih dulu agar aturan IP (wilayah, LAN) juga berlaku untuknya; sedikit lebih lambat';
 	@override String get ipv6Route => 'IPv6';
+	@override String get combineNetworks => 'Gabungkan koneksi internet';
+	@override String get combineNetworksHint => 'Memakai Wi-Fi, data seluler, dan Ethernet secara bersamaan untuk menjangkau proxy Anda. Data seluler tetap terpakai meski ada Wi-Fi.';
 	@override String get ipv6RouteHelpTitle => 'Mengapa IPv6 nonaktif?';
 	@override String get ipv6RouteTurnOnTitle => 'Aktifkan IPv6?';
 	@override String get ipv6RouteTurnOn => 'Aktifkan';
+	@override String get defaultOutbound => 'Lalu lintas lain';
+	@override String get defaultOutboundHelp => 'Ke mana lalu lintas pergi saat tidak ada aturan di atas yang cocok.\n\nProxy mengirimnya lewat server Anda. Langsung mengirimnya tanpa proxy, jadi hanya lalu lintas yang dikirim aturan Anda ke proxy yang memakainya. Blokir menolaknya, jadi hanya lalu lintas yang dikirim aturan Anda ke proxy atau langsung yang dapat terhubung.\n\nUntuk memakai proxy hanya bagi beberapa aplikasi, tambahkan aturan dengan "Keluar jika cocok" diatur ke Proxy dan nama proses aplikasinya, lalu atur opsi ini ke Langsung. Nama tetap dicari lewat server Anda.';
+	@override late final Translations$pages$settings$routing$defaultOutboundModes$id defaultOutboundModes = Translations$pages$settings$routing$defaultOutboundModes$id._(_root);
 	@override String get ipv6RouteHelp => 'Sebagian besar proxy tidak punya IPv6 di sisi keluarnya.\n\nKoneksi yang tidak bisa dibawa proxy akan putus tepat setelah terbuka, dan peramban tidak pernah mencobanya lagi lewat IPv4, sehingga Google dan YouTube gagal dimuat.\n\nSaat aktif, setiap proxy diperiksa sekali saat tes koneksinya. IPv6 hanya dipakai lewat proxy yang mendukungnya; yang lain berjalan lewat IPv4 tanpa terasa.\n\nIPv6 selalu lewat di dalam VPN, tidak pernah di luarnya.';
 	@override late final Translations$pages$settings$routing$ipv6Modes$id ipv6Modes = Translations$pages$settings$routing$ipv6Modes$id._(_root);
+	@override String get blockQuic => 'Blokir QUIC';
+	@override String get blockQuicHelp => 'QUIC (HTTP/3) berjalan melalui UDP. Saat koneksi ke server Anda berjalan melalui TCP (misalnya XHTTP, WebSocket, atau gRPC), QUIC di dalamnya lambat, dan aplikasi menunggu sebelum beralih ke TCP.\n\nMemblokir QUIC menolaknya seketika, sehingga aplikasi langsung memakai TCP. Lalu lintas yang berjalan langsung tetap memakai QUIC.\n\nAktif secara default. Langganan yang memerlukan QUIC dapat menonaktifkannya untuk servernya sendiri dengan header "block-quic: false".';
+	@override String get blockQuicHint => 'Aplikasi langsung memakai TCP; langganan dapat menonaktifkannya untuk servernya';
+	@override String get strictProxyFilter => 'Blokir aturan tanpa proxy yang cocok';
+	@override String get strictProxyFilterHint => 'Jika tidak ada proxy yang cocok dengan filter aturan, atau keamanan tambahan aktif, lalu lintasnya diblokir alih-alih memakai proxy utama';
+	@override String get unownedTun => 'Koneksi tanpa aplikasi';
+	@override String get unownedTunHelp => 'Aplikasi yang dikecualikan dari VPN tetap dapat dengan sengaja mengikat koneksinya ke jaringan VPN. Android lalu melaporkan tidak ada aplikasi untuk koneksi itu, dan koneksi keluar melalui server Anda, yang menunjukkan alamat server ke aplikasi tersebut.\n\nBlokir menolak koneksi semacam itu. Lewati mengirimnya langsung, di luar proxy. Hanya untuk Android 10 atau lebih baru; jika ada lalu lintas yang berhenti berfungsi, nonaktifkan.';
+	@override late final Translations$pages$settings$routing$unownedTunModes$id unownedTunModes = Translations$pages$settings$routing$unownedTunModes$id._(_root);
 }
 
 // Path: pages.settings.dns
@@ -1411,10 +2378,13 @@ class Translations$pages$settings$dns$id extends Translations$pages$settings$dns
 	// Translations
 	@override String get title => 'DNS';
 	@override String get remoteDns => 'DNS jarak jauh';
+	@override String get remoteDnsOnly => 'Gunakan hanya DNS jarak jauh Anda';
+	@override String get remoteDnsOnlySubtitle => 'Tidak ada server DNS cadangan untuk situs yang melalui proxy. Jika DNS Anda berhenti merespons, situs tersebut tidak akan terbuka.';
 	@override String get remoteDnsDomainStrategy => 'Strategi domain DNS jarak jauh';
 	@override String get directDns => 'Penyelesai server keluar (langsung)';
 	@override String get directDnsDomainStrategy => 'Strategi domain keluar';
 	@override String get enableFakeDns => 'Aktifkan DNS palsu';
+	@override String fakeDnsRule({required Object rule}) => 'Tidak bisa diaktifkan: aturan “${rule}” punya server DNS sendiri';
 	@override late final Translations$pages$settings$dns$domainStrategy$id domainStrategy = Translations$pages$settings$dns$domainStrategy$id._(_root);
 }
 
@@ -1430,18 +2400,29 @@ class Translations$pages$settings$inbound$id extends Translations$pages$settings
 	@override late final Translations$pages$settings$inbound$serviceModes$id serviceModes = Translations$pages$settings$inbound$serviceModes$id._(_root);
 	@override late final Translations$pages$settings$inbound$shortServiceModes$id shortServiceModes = Translations$pages$settings$inbound$shortServiceModes$id._(_root);
 	@override String get strictRoute => 'Rute ketat';
+	@override String get autoRedirect => 'Alihkan otomatis (nftables)';
+	@override String get autoRedirectHint => 'Perutean lebih cepat di Linux. Nonaktifkan jika VPN lain di perangkat ini (OpenVPN, WireGuard) tidak dapat menjangkau jaringannya.';
+	@override late final Translations$pages$settings$inbound$excludedRanges$id excludedRanges = Translations$pages$settings$inbound$excludedRanges$id._(_root);
 	@override String get tunImplementation => 'Implementasi TUN';
 	@override late final Translations$pages$settings$inbound$tunImplementations$id tunImplementations = Translations$pages$settings$inbound$tunImplementations$id._(_root);
+	@override String get tunNotWithKillSwitch => 'Sistem dan Campuran tidak berfungsi dengan kill switch';
 	@override String get mixedPort => 'Port proksi (SOCKS5/4, HTTP)';
 	@override String get tproxyPort => 'Port proxy transparan';
 	@override String get directPort => 'Port langsung';
 	@override String get redirectPort => 'Port pengalihan';
 	@override String get lanSharing => 'Berbagi VPN yang aman';
+	@override String get lanAllowedIps => 'Perangkat yang diizinkan';
+	@override String get lanAllowedIpsAll => 'Setiap perangkat di jaringan. Batasi dengan alamat IP atau rentang, misalnya 192.168.1.20, 192.168.1.0/24';
+	@override String get lanTrustedWifi => 'Bagikan hanya di jaringan Wi-Fi ini';
+	@override String get lanTrustedWifiAll => 'Setiap jaringan. Tulis nama Wi-Fi, dipisahkan dengan ;, untuk berhenti berbagi di tempat lain, seperti Wi-Fi publik';
+	@override String get lanTrustWired => 'Bagikan juga di jaringan kabel';
 	@override String get connectionSharing => 'Berbagi koneksi';
 	@override String get qrCode => 'Kode QR';
 	@override String get closedInVpn => 'tertutup di mode VPN, kecuali dibagikan';
 	@override String get proxySecret => 'Rahasia proksi';
 	@override String get noSecret => 'Tanpa rahasia: aplikasi atau perangkat apa pun yang mencapai port dapat memakainya';
+	@override String get vpnNeedsSecret => 'Atur rahasia proksi untuk berbagi di mode VPN';
+	@override String get killSwitchBlocksLan => 'Kill switch memblokir jaringan lokal. Izinkan di sana untuk berbagi';
 	@override String get generateSecret => 'Buat baru';
 	@override String get removeSecret => 'Hapus rahasia?';
 	@override String get removeSecretMsg => 'Tanpa rahasia, aplikasi apa pun di perangkat ini, dan perangkat apa pun di jaringan saat berbagi, dapat memakai proksi tanpa pengguna atau kata sandi. Risiko ditanggung sendiri.';
@@ -1457,6 +2438,17 @@ class Translations$pages$settings$inbound$id extends Translations$pages$settings
 	@override String get closedInVpnLocal => 'tertutup dalam mode VPN';
 }
 
+// Path: pages.settings.advanced
+class Translations$pages$settings$advanced$id extends Translations$pages$settings$advanced$en {
+	Translations$pages$settings$advanced$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lanjutan';
+	@override String get subtitle => 'Alat untuk menganalisis jaringan Anda';
+}
+
 // Path: pages.settings.tlsTricks
 class Translations$pages$settings$tlsTricks$id extends Translations$pages$settings$tlsTricks$en {
 	Translations$pages$settings$tlsTricks$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1468,6 +2460,7 @@ class Translations$pages$settings$tlsTricks$id extends Translations$pages$settin
 	@override String get enable => 'Aktifkan Fragment';
 	@override String get packets => 'Paket Fragment';
 	@override String get packetsTlsHello => 'TLS Hello';
+	@override String get packetsSni => 'TLS Hello, hanya sampai nama server (SNI)';
 	@override String get packets1_1 => '1-1';
 	@override String get packets1_2 => '1-2';
 	@override String get packets1_3 => '1-3';
@@ -1477,6 +2470,7 @@ class Translations$pages$settings$tlsTricks$id extends Translations$pages$settin
 	@override String get sleep => 'Jeda Fragment';
 	@override late final Translations$pages$settings$tlsTricks$mixedSniCase$id mixedSniCase = Translations$pages$settings$tlsTricks$mixedSniCase$id._(_root);
 	@override late final Translations$pages$settings$tlsTricks$padding$id padding = Translations$pages$settings$tlsTricks$padding$id._(_root);
+	@override late final Translations$pages$settings$tlsTricks$spoof$id spoof = Translations$pages$settings$tlsTricks$spoof$id._(_root);
 }
 
 // Path: pages.settings.chain
@@ -1497,6 +2491,449 @@ class Translations$pages$settings$chain$id extends Translations$pages$settings$c
 	@override late final Translations$pages$settings$chain$profile$id profile = Translations$pages$settings$chain$profile$id._(_root);
 }
 
+// Path: pages.filternet.stages
+class Translations$pages$filternet$stages$id extends Translations$pages$filternet$stages$en {
+	Translations$pages$filternet$stages$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get region => 'Bersiap';
+	@override String get probes => 'Menguji DNS, TLS, QUIC, dan situs yang diblokir';
+	@override String get speedtest => 'Membandingkan kecepatan domestik dan internasional';
+	@override String get analyze => 'Menulis laporan';
+}
+
+// Path: pages.networkCheck.checks
+class Translations$pages$networkCheck$checks$id extends Translations$pages$networkCheck$checks$en {
+	Translations$pages$networkCheck$checks$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$networkCheck$checks$http$id http = Translations$pages$networkCheck$checks$http$id._(_root);
+	@override late final Translations$pages$networkCheck$checks$systemDns$id systemDns = Translations$pages$networkCheck$checks$systemDns$id._(_root);
+	@override late final Translations$pages$networkCheck$checks$udpDns$id udpDns = Translations$pages$networkCheck$checks$udpDns$id._(_root);
+	@override late final Translations$pages$networkCheck$checks$tls$id tls = Translations$pages$networkCheck$checks$tls$id._(_root);
+	@override late final Translations$pages$networkCheck$checks$quic$id quic = Translations$pages$networkCheck$checks$quic$id._(_root);
+	@override late final Translations$pages$networkCheck$checks$ipv6$id ipv6 = Translations$pages$networkCheck$checks$ipv6$id._(_root);
+}
+
+// Path: pages.networkCheck.status
+class Translations$pages$networkCheck$status$id extends Translations$pages$networkCheck$status$en {
+	Translations$pages$networkCheck$status$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get checking => 'Memeriksa';
+	@override String get ok => 'Berfungsi';
+	@override String get partial => 'Sebagian';
+	@override String get failed => 'Diblokir';
+}
+
+// Path: pages.networkCheck.suggestion
+class Translations$pages$networkCheck$suggestion$id extends Translations$pages$networkCheck$suggestion$en {
+	Translations$pages$networkCheck$suggestion$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$networkCheck$suggestion$open$id open = Translations$pages$networkCheck$suggestion$open$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$openNoUdp$id openNoUdp = Translations$pages$networkCheck$suggestion$openNoUdp$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$tls$id tls = Translations$pages$networkCheck$suggestion$tls$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$udp$id udp = Translations$pages$networkCheck$suggestion$udp$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$plain$id plain = Translations$pages$networkCheck$suggestion$plain$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$dnsTunnel$id dnsTunnel = Translations$pages$networkCheck$suggestion$dnsTunnel$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$captive$id captive = Translations$pages$networkCheck$suggestion$captive$id._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$offline$id offline = Translations$pages$networkCheck$suggestion$offline$id._(_root);
+}
+
+// Path: pages.leakTest.hero
+class Translations$pages$leakTest$hero$id extends Translations$pages$leakTest$hero$en {
+	Translations$pages$leakTest$hero$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get running => 'Memeriksa koneksi Anda…';
+	@override String progress({required Object done, required Object total}) => '${done} dari ${total} pemeriksaan selesai';
+	@override String get safe => 'Tidak ada kebocoran';
+	@override String get safeMsg => 'Situs melihat proxy Anda, bukan Anda.';
+	@override String get unsure => 'Periksa satu hal';
+	@override String get unsureMsg => 'Ada server di luar proxy Anda yang muncul. Lihat di bawah apakah itu milik Anda.';
+	@override String get leak => 'Koneksi Anda bocor';
+	@override String get leakMsg => 'Situs dapat melihat jaringan Anda sendiri. Lihat di bawah cara memperbaikinya.';
+	@override String get routing => 'Beberapa situs melewati proxy Anda';
+	@override String get routingMsg => 'Tidak ada kebocoran, tetapi pengaturan perutean Anda mengirim beberapa situs secara langsung. Situs itu melihat alamat Anda sendiri.';
+	@override String get unknown => 'Tes tidak selesai';
+	@override String get unknownMsg => 'Server tes tidak menjawab. Coba lagi sebentar lagi.';
+	@override String get disconnected => 'Sambungkan untuk menjalankan tes';
+	@override String get disconnectedMsg => 'Tes ini memeriksa apa yang dapat diketahui situs tentang Anda saat Anda tersambung.';
+	@override String get waiting => 'Menunggu koneksi…';
+	@override String get noTestPort => 'Tes tidak dapat menjangkau koneksi';
+	@override String get noTestPortMsg => 'Android menjaga TipPro sendiri tetap di luar VPN, jadi tes berjalan melalui port privat koneksi, dan port itu tidak terbuka. Sambungkan ulang, lalu uji lagi.';
+}
+
+// Path: pages.leakTest.route
+class Translations$pages$leakTest$route$id extends Translations$pages$leakTest$route$en {
+	Translations$pages$leakTest$route$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get you => 'Anda';
+	@override String get proxy => 'Proxy';
+	@override String get sites => 'Situs';
+}
+
+// Path: pages.leakTest.identity
+class Translations$pages$leakTest$identity$id extends Translations$pages$leakTest$identity$en {
+	Translations$pages$leakTest$identity$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yang dilihat situs';
+	@override String get throughProxy => 'Alamat Anda melalui proxy';
+	@override String get withoutProxy => 'Alamat Anda sendiri';
+	@override String get notFound => 'Tidak dapat diketahui';
+	@override String get hint => 'Ketuk alamat untuk menampilkannya, tahan untuk menyalinnya.';
+	@override String get region => 'Wilayah Anda';
+	@override String regionFrom({required Object sources}) => 'Dari ${sources} Anda';
+}
+
+// Path: pages.leakTest.kind
+class Translations$pages$leakTest$kind$id extends Translations$pages$leakTest$kind$en {
+	Translations$pages$leakTest$kind$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get proxy => 'Proxy Anda';
+	@override String get publicDns => 'DNS publik';
+	@override String get yours => 'Jaringan Anda';
+	@override String get other => 'Bukan proxy Anda';
+	@override String get yourCountry => 'Negara Anda';
+	@override String get configuredDns => 'DNS Anda';
+}
+
+// Path: pages.leakTest.source
+class Translations$pages$leakTest$source$id extends Translations$pages$leakTest$source$en {
+	Translations$pages$leakTest$source$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get network => 'jaringan seluler';
+	@override String get sim => 'kartu SIM';
+	@override String get timeZone => 'zona waktu';
+	@override String get setting => 'pengaturan wilayah';
+	@override String get language => 'bahasa';
+}
+
+// Path: pages.leakTest.dns
+class Translations$pages$leakTest$dns$id extends Translations$pages$leakTest$dns$en {
+	Translations$pages$leakTest$dns$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS';
+	@override String get about => 'DNS mengubah nama situs menjadi alamat. Siapa pun yang menjawab dapat melihat setiap situs yang Anda kunjungi.';
+	@override String get checking => 'Memeriksa server mana yang menjawab…';
+	@override String get safe => 'Nama situs dicari melalui proxy Anda';
+	@override String get unsure => 'Server DNS di luar proxy Anda yang menjawab';
+	@override String get leak => 'Jaringan Anda sendiri melihat situs yang Anda kunjungi';
+	@override String get leakCountry => 'Server DNS di negara Anda melihat situs yang Anda kunjungi';
+	@override String get unknown => 'Server tes DNS tidak menjawab';
+	@override String get servers => 'Server yang menjawab';
+	@override String unsureTip({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, DNS Anda bocor. Jika bukan, proxy Anda yang memilih server ini, dan server ini tidak mengungkap Anda.';
+	@override String get leakTipProxy => 'Dalam mode proxy, aplikasi yang tidak diatur memakai proxy mencari nama sendiri. Mode VPN mengirim DNS setiap aplikasi melalui proxy.';
+	@override String get leakTipVpn => 'Nama dicari di luar proxy. Atur DNS jarak jauh ke server publik, seperti 1.1.1.1.';
+	@override String get notAnswered => 'Server DNS Anda bukan yang menjawab';
+	@override String notAnsweredTip({required Object server}) => '${server} tidak menjawab melalui proxy Anda, jadi TipPro menanyakan server DNS cadangan. Pencarian Anda tetap melalui proxy. Periksa alamatnya, atau pilih server DNS lain.';
+	@override String get yourServer => 'Server DNS Anda';
+	@override String get answered => 'Menjawab pencarian Anda, melalui proxy Anda';
+	@override String get notAnsweredShort => 'Tidak menjawab: server cadangan yang menjawab';
+	@override String get notFound => 'Tidak dapat menemukan alamatnya';
+}
+
+// Path: pages.leakTest.webrtc
+class Translations$pages$leakTest$webrtc$id extends Translations$pages$leakTest$webrtc$en {
+	Translations$pages$leakTest$webrtc$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'WebRTC';
+	@override String get about => 'Browser memakai WebRTC untuk panggilan. Situs mana pun dapat menanyakan alamat Anda melaluinya, bahkan lewat proxy.';
+	@override String get checking => 'Menanyakan alamat Anda ke server STUN…';
+	@override String get safe => 'WebRTC hanya menampilkan alamat proxy Anda';
+	@override String get blocked => 'Tidak ada UDP yang keluar, jadi WebRTC tidak menampilkan alamat';
+	@override String get blockedTip => 'Panggilan di browser mungkin tidak berfungsi saat UDP diblokir.';
+	@override String get unsure => 'WebRTC menampilkan alamat yang bukan milik proxy Anda';
+	@override String get leak => 'WebRTC menampilkan alamat Anda sendiri';
+	@override String get leakCountry => 'WebRTC menampilkan alamat di negara Anda';
+	@override String get noAnswer => 'Tidak ada jawaban';
+	@override String unsureTip({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, WebRTC mengungkap Anda.';
+	@override String get leakTipProxy => 'Dalam mode proxy, UDP tidak melalui proxy. Gunakan mode VPN, atau nonaktifkan WebRTC di browser Anda.';
+	@override String get leakTipV6 => 'Lalu lintas IPv6 Anda melewati proxy. Aktifkan IPv6 di pengaturan perutean, atau nonaktifkan IPv6 di perangkat ini.';
+	@override String get leakTipVpn => 'UDP melewati proxy. Nonaktifkan WebRTC di browser Anda, atau gunakan ekstensi yang memblokirnya.';
+}
+
+// Path: pages.leakTest.routing
+class Translations$pages$leakTest$routing$id extends Translations$pages$leakTest$routing$en {
+	Translations$pages$leakTest$routing$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Perutean';
+	@override String get about => 'Aturan perutean dapat mengirim beberapa situs atau aplikasi secara langsung, melewati proxy. Situs itu melihat alamat Anda sendiri, dan penyedia internet Anda melihat situs mana yang Anda kunjungi.';
+	@override String get safe => 'Semuanya melalui proxy Anda';
+	@override String region({required Object region}) => 'Situs di ${region} melewati proxy Anda';
+	@override String get rules => 'Aturan Anda sendiri mengirim sebagian lalu lintas melewati proxy';
+	@override String both({required Object region}) => 'Situs di ${region} dan aturan Anda sendiri melewati proxy';
+	@override String regionTip({required Object region}) => 'Situs di ${region} dijangkau secara langsung: situs itu melihat alamat Anda sendiri, dan penyedia internet Anda melihatnya. Nonaktifkan aturan wilayah di pengaturan perutean jika situs itu juga harus melalui proxy. Kill switch juga mengirimnya melalui proxy.';
+	@override String get rulesTip => 'Apa pun yang cocok dengan aturan ini dijangkau secara langsung, dengan alamat Anda sendiri. Pastikan ini yang Anda inginkan.';
+	@override String get yourRules => 'Aturan Anda yang berjalan langsung';
+}
+
+// Path: pages.leakTest.browser
+class Translations$pages$leakTest$browser$id extends Translations$pages$leakTest$browser$en {
+	Translations$pages$leakTest$browser$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cookie dan sidik jari';
+	@override String get verdict => 'Tergantung browser Anda, bukan proxy';
+	@override String get about => 'Situs dapat mengenali Anda lewat cookie dan detail browser Anda, apa pun alamat Anda. Proxy tidak dapat mengubahnya, tetapi browser Anda bisa.';
+	@override String get tipPrivate => 'Gunakan jendela privat untuk situs yang tidak ingin Anda kaitkan dengan diri Anda.';
+	@override String get tipCookies => 'Blokir cookie pihak ketiga dan aktifkan perlindungan pelacakan.';
+	@override String get browsers => 'Browser yang tahan terhadap fingerprinting';
+	@override String get browsersAbout => 'Situs dapat membedakan browser Anda dari ukuran jendela, zona waktu, sistem operasi, versi, font, serta cara menggambar canvas dan memutar audio. Browser ini menyembunyikan hal itu, dengan salah satu dari dua cara.';
+	@override String get randomOrder => 'Diurutkan secara acak, berbeda setiap kali: tidak ada yang diunggulkan di atas yang lain.';
+	@override String get uniform => 'Tampak seperti semua orang';
+	@override String get randomized => 'Berubah untuk setiap situs';
+	@override String get mullvad => 'Mullvad Browser: setiap pengguna tampak sama, dengan ukuran jendela standar (letterboxing), zona waktu UTC, satu string OS dan versi, serta tanpa jejak canvas, audio, atau font. Dibuat bersama Tor Project, tanpa jaringan Tor; gunakan bersama proxy Anda.';
+	@override String get tor => 'Tor Browser: kerumunan seragam yang sama seperti Mullvad Browser, melalui jaringan Tor.';
+	@override String get librewolf => 'LibreWolf: Firefox dengan resistensi fingerprinting diaktifkan, letterboxing, zona waktu UTC, dan uBlock Origin bawaan.';
+	@override String get brave => 'Brave: memblokir pelacak dan mengubah nilai canvas, audio, dan font yang dilaporkannya untuk setiap situs, sehingga sidik jari tidak mengikuti Anda. Brave melaporkan ukuran jendela Anda yang sebenarnya.';
+	@override String get extensions => 'Ekstensi berbahaya. Setiap ekstensi dapat membaca halaman yang Anda buka, cookie, dan apa yang Anda ketik, lalu mengirimkannya; dan setiap ekstensi yang Anda tambahkan membuat browser Anda lebih mudah dikenali. Pertahankan yang disertakan browser (uBlock Origin di Mullvad Browser dan LibreWolf), dan jangan pasang yang lain kecuali Anda sepenuhnya memercayainya.';
+	@override String get tipTest => 'Lihat seberapa unik browser Anda tampak bagi situs.';
+	@override String get test => 'Uji browser Anda';
+}
+
+// Path: pages.leakTest.action
+class Translations$pages$leakTest$action$id extends Translations$pages$leakTest$action$en {
+	Translations$pages$leakTest$action$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get useVpn => 'Gunakan mode VPN';
+	@override String get dnsSettings => 'Pengaturan DNS';
+	@override String get routingSettings => 'Pengaturan perutean';
+}
+
+// Path: pages.leakTest.details
+class Translations$pages$leakTest$details$id extends Translations$pages$leakTest$details$en {
+	Translations$pages$leakTest$details$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get network => 'Jaringan';
+	@override String get range => 'Rentang';
+	@override String get place => 'Tempat';
+	@override String get timeZone => 'Zona waktu';
+	@override String registered({required Object country}) => 'Terdaftar di ${country}';
+}
+
+// Path: pages.leakTest.ipv6
+class Translations$pages$leakTest$ipv6$id extends Translations$pages$leakTest$ipv6$en {
+	Translations$pages$leakTest$ipv6$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'IPv4 dan IPv6';
+	@override String get about => 'Banyak jaringan membawa IPv6 di samping IPv4. Jika proxy hanya membawa IPv4, lalu lintas IPv6 dapat melewatinya dan menampilkan alamat Anda sendiri.';
+	@override String get checking => 'Memeriksa alamat Anda melalui IPv4 dan IPv6…';
+	@override String get safe => 'IPv6 melalui proxy Anda';
+	@override String get none => 'Tidak ada IPv6 yang keluar, jadi tidak bisa bocor';
+	@override String get unsure => 'IPv6 keluar dari jaringan yang bukan milik proxy Anda';
+	@override String get leak => 'IPv6 melewati proxy Anda';
+	@override String get leakCountry => 'IPv6 menampilkan alamat di negara Anda';
+	@override String get unknown => 'Server tes IPv4 dan IPv6 tidak menjawab';
+	@override String unsureTip({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, lalu lintas IPv6 Anda melewati proxy. Aktifkan IPv6 di pengaturan perutean, atau nonaktifkan IPv6 di perangkat ini.';
+	@override String get leakTip => 'Lalu lintas IPv6 Anda melewati proxy. Aktifkan IPv6 di pengaturan perutean, atau nonaktifkan IPv6 di perangkat ini.';
+	@override String get noAnswer => 'Tidak bisa keluar';
+	@override String get preferred => 'Dicoba pertama';
+	@override String get fallback => 'Cadangan';
+}
+
+// Path: pages.leakTest.torrent
+class Translations$pages$leakTest$torrent$id extends Translations$pages$leakTest$torrent$en {
+	Translations$pages$leakTest$torrent$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Torrent';
+	@override String get about => 'Klien torrent memberi tahu tracker dan peer alamat yang dapat dihubungi. Alamat ini dapat melewati proxy meskipun browser Anda tidak.';
+	@override String get idle => 'Opsional: uji klien torrent Anda';
+	@override String get waiting => 'Menunggu klien torrent Anda…';
+	@override String get safe => 'Klien torrent Anda menampilkan alamat proxy Anda';
+	@override String get unsure => 'Klien torrent Anda menampilkan alamat yang bukan milik proxy Anda';
+	@override String get leak => 'Klien torrent Anda menampilkan alamat Anda sendiri';
+	@override String get leakCountry => 'Klien torrent Anda menampilkan alamat di negara Anda';
+	@override String get howTo => 'Tambahkan tautan magnet ini ke klien torrent Anda. Tidak ada yang diunduh: satu-satunya tracker-nya, di ipleak.net, mencatat alamat yang diumumkan klien Anda. Hasil muncul di sini dalam beberapa detik.';
+	@override String get start => 'Dapatkan tautan magnet';
+	@override String get copy => 'Salin tautan';
+	@override String get open => 'Buka di aplikasi torrent';
+	@override String port({required Object port}) => 'Port ${port}';
+	@override String unsureTip({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, klien torrent Anda melewati proxy.';
+	@override String get leakTip => 'Klien torrent Anda melewati proxy. Gunakan mode VPN, atau atur proxy klien ke proxy lokal TipPro.';
+	@override String get noAnswer => 'ipleak.net tidak menjawab. Mencoba lagi…';
+}
+
+// Path: pages.leakTest.services
+class Translations$pages$leakTest$services$id extends Translations$pages$leakTest$services$en {
+	Translations$pages$leakTest$services$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Layanan';
+	@override String get about => 'Menanyakan setiap layanan melalui proxy yang dipakai, seperti yang dilakukan browser, apakah layanan itu berfungsi di sana dan di negara mana layanan menempatkan Anda. Ketuk layanan untuk melihat cara pemeriksaannya.';
+	@override String running({required Object done, required Object total}) => '${done} dari ${total} menjawab';
+	@override String summary({required Object available, required Object total}) => '${available} dari ${total} berfungsi';
+}
+
+// Path: pages.leakTest.more
+class Translations$pages$leakTest$more$id extends Translations$pages$leakTest$more$en {
+	Translations$pages$leakTest$more$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yang juga dilihat situs';
+	@override String get verdict => 'Tergantung browser dan perangkat Anda';
+	@override String get about => 'Selain alamat Anda, browser memberi tahu situs zona waktu dan bahasa Anda, dan dapat meminta lokasi Anda. Proxy tidak mengubah satu pun dari ini.';
+	@override String get timeZone => 'Zona waktu';
+	@override String get languages => 'Bahasa';
+	@override String get unknown => 'Tidak diketahui';
+	@override String mismatch({required Object country}) => 'Zona waktu Anda ada di ${country}, tetapi alamat Anda di tempat lain: situs dapat mengetahui bahwa Anda memakai proxy.';
+	@override String suggestZone({required Object zone}) => 'Alamat Anda tampaknya berada di zona waktu ${zone}. Ini perkiraan dari IP Anda. Agar cocok, atur perangkat ini ke zona waktu tersebut, lalu kembalikan saat Anda memutuskan koneksi.';
+	@override String get dateSettings => 'Pengaturan tanggal dan waktu';
+	@override String get tipLocation => 'Jangan izinkan browser memakai lokasi Anda, atau biarkan mereka bertanya setiap kali.';
+	@override String get test => 'Pemeriksaan lengkap di ipleak.net';
+}
+
+// Path: pages.connections.routeTest
+class Translations$pages$connections$routeTest$id extends Translations$pages$connections$routeTest$en {
+	Translations$pages$connections$routeTest$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Uji rute';
+	@override String get subtitle => 'Ke mana sebuah situs akan diarahkan? Tidak ada yang dibuka.';
+	@override String get hint => 'Domain, alamat IP, atau tautan';
+	@override String get site => 'Situs';
+	@override String get address => 'Alamat IP (opsional)';
+	@override String get addressHelp => 'Dipakai sebagai ganti menanyakan DNS';
+	@override String get app => 'Aplikasi (opsional)';
+	@override String get chooseApp => 'Pilih aplikasi';
+	@override String get port => 'Port';
+	@override String get offlineNote => 'Tidak tersambung, jadi DNS tidak ditanyakan. Untuk memeriksa aturan berdasarkan alamat IP juga, masukkan alamat IP situs.';
+	@override String missingRuleSets({required Object names}) => 'Tidak dapat mengunduh daftar aturan ini, jadi tidak diperiksa: ${names}';
+	@override String get test => 'Uji';
+	@override String get dnsAnswer => 'Jawaban DNS';
+	@override String get dnsServers => 'Server DNS';
+	@override String get dnsRules => 'Aturan DNS';
+	@override String get noDnsRule => 'Tidak ada aturan DNS yang cocok: server default';
+	@override String get rule => 'Aturan rute';
+	@override String get noRule => 'Tidak ada aturan yang cocok: keluar akhir';
+	@override String get outbound => 'Melalui';
+	@override String get blocked => 'Diblokir';
+	@override String get dnsHijack => 'Dijawab oleh DNS bawaan aplikasi';
+	@override String error({required Object message}) => 'Tidak dapat menguji: ${message}';
+	@override String get note => 'Mengasumsikan nama situs terlihat dalam permintaan. Koneksi sebenarnya dapat berbeda, misalnya yang tidak dapat dibaca aplikasi.';
+}
+
+// Path: pages.killSwitch.how
+class Translations$pages$killSwitch$how$id extends Translations$pages$killSwitch$how$en {
+	Translations$pages$killSwitch$how$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cara kerjanya melindungi Anda';
+	@override String get vpn => 'Berjalan dalam mode VPN dengan rute ketat, sehingga setiap aplikasi melalui tunnel.';
+	@override String get region => 'Situs di wilayah Anda juga melalui proxy, tidak melewatinya.';
+	@override String get customRouting => 'Perutean kustom aktif: situs di wilayah Anda dan situs yang dikirim langsung oleh aturan perutean Anda melewati proxy dan melihat IP Anda sendiri.';
+	@override String get drop => 'Saat VPN menyambung, dan jika terputus atau TipPro berhenti sendiri, lalu lintas diblokir dan tidak keluar secara langsung.';
+}
+
+// Path: pages.killSwitch.customRoutingWarning
+class Translations$pages$killSwitch$customRoutingWarning$id extends Translations$pages$killSwitch$customRoutingWarning$en {
+	Translations$pages$killSwitch$customRoutingWarning$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aktifkan perutean kustom?';
+	@override String get msg => 'Situs di wilayah Anda dan situs yang dikirim langsung oleh aturan perutean Anda akan melewati proxy. IP Anda mungkin bocor: situs melihat IP dan jaringan Anda sendiri, bukan milik VPN.';
+	@override String get confirm => 'Aktifkan';
+}
+
+// Path: pages.killSwitch.warning
+class Translations$pages$killSwitch$warning$id extends Translations$pages$killSwitch$warning$en {
+	Translations$pages$killSwitch$warning$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aktifkan kill switch?';
+	@override String get intro => 'TipPro akan menjaga setiap byte tetap di dalam VPN. Itu juga berarti:';
+	@override String get noInternet => 'Jika VPN terputus atau tidak dapat tersambung, Anda tidak punya internet sampai tersambung lagi atau Anda menonaktifkan kill switch.';
+	@override String get vpnMode => 'Mode VPN diperlukan dan tidak dapat diubah selama kill switch aktif.';
+	@override String get admin => 'Di komputer ini, kill switch berjalan dengan hak administrator, untuk mempertahankan aturan firewall.';
+	@override String get region => 'Situs di wilayah Anda juga melalui proxy: bisa lebih lambat, dan situs yang hanya terbuka dari dalam negeri Anda mungkin tidak terbuka. Perutean kustom di opsi kill switch mengirimnya langsung.';
+	@override String get hold => 'Untuk memutuskan koneksi, tahan tombol sambung.';
+	@override String get confirm => 'Aktifkan';
+	@override String get system => 'VPN Apple mengirim semua lalu lintas ke tunnel dan memblokirnya saat tunnel mati. Tidak perlu aturan firewall atau hak administrator.';
+}
+
+// Path: pages.killSwitch.releaseFailed
+class Translations$pages$killSwitch$releaseFailed$id extends Translations$pages$killSwitch$releaseFailed$en {
+	Translations$pages$killSwitch$releaseFailed$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Firewall masih aktif';
+	@override String get msg => 'TipPro tidak dapat menghapus firewall kill switch, jadi internet Anda mungkin masih diblokir. TipPro terus mencoba di latar belakang. Coba lagi sekarang?';
+	@override String get retry => 'Coba lagi';
+}
+
+// Path: components.subscriptionInfo.updatedShort
+class Translations$components$subscriptionInfo$updatedShort$id extends Translations$components$subscriptionInfo$updatedShort$en {
+	Translations$components$subscriptionInfo$updatedShort$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get now => 'baru saja';
+	@override String minutes({required Object n}) => '${n} mnt';
+	@override String hours({required Object n}) => '${n} jam';
+	@override String days({required Object n}) => '${n} hr';
+}
+
 // Path: dialogs.sortProfiles.sort
 class Translations$dialogs$sortProfiles$sort$id extends Translations$dialogs$sortProfiles$sort$en {
 	Translations$dialogs$sortProfiles$sort$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1506,6 +2943,7 @@ class Translations$dialogs$sortProfiles$sort$id extends Translations$dialogs$sor
 	// Translations
 	@override String get name => 'Menurut abjad';
 	@override String get lastUpdate => 'Terakhir diperbarui';
+	@override String get manual => 'Urutan saya';
 }
 
 // Path: dialogs.sortProfiles.direction
@@ -1570,6 +3008,17 @@ class Translations$dialogs$confirmation$addProfileByDeepLinkWarning$id extends T
 	@override String message({required Object host}) => 'Tautan eksternal dari “${host}” ingin menambahkan profil baru. Impor?';
 }
 
+// Path: dialogs.confirmation.addProfileFromFilesWarning
+class Translations$dialogs$confirmation$addProfileFromFilesWarning$id extends Translations$dialogs$confirmation$addProfileFromFilesWarning$en {
+	Translations$dialogs$confirmation$addProfileFromFilesWarning$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tambah profil dari file?';
+	@override String message({required Object names}) => 'File ini dibuka dengan TipPro:\n${names}\nTambahkan sebagai profil?';
+}
+
 // Path: dialogs.confirmation.importRouteRuleByDeepLinkWarning
 class Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$id extends Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$en {
 	Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1614,6 +3063,10 @@ class Translations$dialogs$adminBgService$vpnNeedsAdmin$id extends Translations$
 	@override String get helpConsTitle => 'Perlu diingat';
 	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpVpn$id helpVpn = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpVpn$id._(_root);
 	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$id helpSystemProxy = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$id._(_root);
+	@override String get routerMode => 'Mode router';
+	@override String get routerCovers => 'Komputer ini dan perangkat yang menjadikannya gateway';
+	@override String get useRouter => 'Gunakan mode router';
+	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$id helpRouter = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$id._(_root);
 }
 
 // Path: dialogs.adminBgService.proxyNeedsAdmin
@@ -1646,6 +3099,167 @@ class Translations$dialogs$noActiveProfile$helpBtn$id extends Translations$dialo
 	@override String get url => 'https://tipstopnetwork.ir/';
 }
 
+// Path: dialogs.serviceCheck.categories
+class Translations$dialogs$serviceCheck$categories$id extends Translations$dialogs$serviceCheck$categories$en {
+	Translations$dialogs$serviceCheck$categories$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get ai => 'AI';
+	@override String get streaming => 'Streaming';
+	@override String get social => 'Sosial';
+	@override String get ipReputation => 'Reputasi IP';
+}
+
+// Path: dialogs.serviceCheck.status
+class Translations$dialogs$serviceCheck$status$id extends Translations$dialogs$serviceCheck$status$en {
+	Translations$dialogs$serviceCheck$status$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get checking => 'Memeriksa…';
+	@override String get available => 'Tersedia';
+	@override String get partial => 'Sebagian';
+	@override String get blocked => 'Diblokir';
+	@override String get unknown => 'Tidak diketahui';
+	@override String get failed => 'Tidak ada jawaban';
+}
+
+// Path: dialogs.serviceCheck.services
+class Translations$dialogs$serviceCheck$services$id extends Translations$dialogs$serviceCheck$services$en {
+	Translations$dialogs$serviceCheck$services$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get googleSearch => 'Google Search';
+	@override String get wikipediaEditing => 'Pengeditan Wikipedia';
+	@override String get steam => 'Toko Steam';
+	@override String get ipType => 'Jenis alamat';
+}
+
+// Path: dialogs.serviceCheck.details
+class Translations$dialogs$serviceCheck$details$id extends Translations$dialogs$serviceCheck$details$en {
+	Translations$dialogs$serviceCheck$details$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get originalsOnly => 'Hanya Netflix original';
+	@override String get captcha => 'Google meminta CAPTCHA';
+	@override String get editingBlocked => 'Suntingan dari alamat ini diblokir';
+	@override String get notOffered => 'Tidak ditawarkan di wilayah ini';
+	@override String get challenge => 'Situs meminta browser membuktikan bahwa penggunanya manusia';
+	@override String googlePlaces({required Object country}) => 'Google mengira alamat ini berasal dari ${country} dan mungkin mengikuti negara itu';
+	@override String offeredFrom({required Object price}) => 'Dijual mulai ${price}';
+	@override String get noPlan => 'Halaman tidak menawarkan paket dan tidak memberi alasan';
+	@override String get addressCountry => 'Halaman tidak menyebut wilayah; negara alamat yang menentukan';
+	@override String get telegramAppsOnly => 'Aplikasi tersambung, tetapi t.me tidak terbuka';
+	@override String get telegramSiteOnly => 't.me terbuka, tetapi server Telegram tidak menjawab aplikasi';
+	@override String get awsSiteOnly => 'aws.amazon.com terbuka, tetapi halaman masuk konsol tidak';
+	@override String get awsConsoleOnly => 'Halaman masuk konsol terbuka, tetapi aws.amazon.com tidak';
+}
+
+// Path: dialogs.serviceCheck.sheet
+class Translations$dialogs$serviceCheck$sheet$id extends Translations$dialogs$serviceCheck$sheet$en {
+	Translations$dialogs$serviceCheck$sheet$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get howChecked => 'Cara pemeriksaannya';
+	@override String get requests => 'Permintaan melalui proxy';
+	@override String get noRequests => 'Pemeriksaan tidak membuat permintaan';
+	@override String get noAnswer => 'Tidak ada jawaban';
+	@override String time({required Object ms}) => '${ms} ms';
+	@override String error({required Object error}) => 'Tidak ada jawaban: ${error}';
+	@override String get redirects => 'Dialihkan melalui';
+	@override String get location => 'Dialihkan ke';
+	@override String get found => 'Dasar dari hasil ini';
+	@override String get answer => 'Jawabannya';
+	@override String get copy => 'Salin detail';
+	@override String get copied => 'Disalin';
+	@override String get report => 'Laporkan hasil yang salah';
+}
+
+// Path: dialogs.serviceCheck.about
+class Translations$dialogs$serviceCheck$about$id extends Translations$dialogs$serviceCheck$about$en {
+	Translations$dialogs$serviceCheck$about$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get chatgpt => 'Menanyakan API OpenAI apakah negaranya didukung: API menjawab "unsupported_country" di tempat ChatGPT tidak ditawarkan. Negaranya adalah tempat Cloudflare, di depan chatgpt.com, menempatkan alamat.';
+	@override String get claude => 'Membuka claude.ai tanpa mengikuti pengalihannya: di tempat Claude tidak ditawarkan, pengunjung dikirim ke halaman "tidak tersedia di wilayah ini". Negaranya adalah tempat Cloudflare, di depan claude.ai, menempatkan alamat.';
+	@override String get gemini => 'Membuka gemini.google.com, yang harus menjawab tanpa CAPTCHA, mencari negara dari alamat yang dilihat layanan, dan mencarinya di daftar negara Google tempat Gemini ditawarkan. Halaman Google sendiri kadang menganggap alamat keluar VPN sebagai negara asal penggunanya. Jika Gemini tidak ditawarkan di negara itu, hasilnya Tidak diketahui.';
+	@override String get grok => 'Membuka grok.com dan membaca negara tempat xAI menempatkan alamat, serta apakah halaman menyebut Grok tidak tersedia di sana.';
+	@override String get copilot => 'Membuka copilot.microsoft.com, yang harus menjawab, dan membaca wilayah tempat Bing, yang layanannya dipakai bersama Copilot, menempatkan alamat.';
+	@override String get antigravity => 'Membuka antigravity.google, yang harus menjawab, mencari negara dari alamat yang dilihat layanan, dan mencarinya di daftar negara Google tempat Antigravity ditawarkan. Jika Google mengira alamat berasal dari negara yang tidak ada di daftar, hasilnya Tidak diketahui. Antigravity juga mengikuti negara akun Google Anda, yang tidak dapat dilihat pemeriksaan mana pun.';
+	@override String get netflix => 'Membuka sebuah Netflix original, yang ditawarkan di mana pun Netflix ada, dan sebuah judul berlisensi, yang hanya ditawarkan di tempat Netflix menganggap alamat sebagai alamat rumah. Negaranya ada di alamat tujuan pengalihan Netflix. Hanya original: hanya Netflix original.';
+	@override String get youtubePremium => 'Membuka youtube.com/premium dan mencari paket yang dijual (harganya, tombol uji coba). YouTube menjual Premium hanya di tempat ia menempatkan alamat, dan menyatakan "Premium tidak tersedia di negara Anda" di tempat lain; teks "bebas iklan" dan negaranya ada di halaman di mana pun, jadi keduanya saja tidak menentukan apa-apa.';
+	@override String get spotify => 'Membuka spotify.com/premium tanpa mengikuti pengalihannya, dan membaca negara tujuan pengunjung dialihkan.';
+	@override String get primeVideo => 'Membuka primevideo.com dan membaca teritori halaman, serta apakah halaman menyebut layanan dibatasi di sana.';
+	@override String get tiktok => 'Membuka tiktok.com dan membaca wilayah halaman. Jika halaman tidak menyebutnya, seperti halaman pendek yang pertama disajikan TikTok untuk beberapa alamat, negara alamat yang menentukan: TikTok tidak ditawarkan di Tiongkok, Hong Kong, dan India.';
+	@override String get discord => 'Menanyakan API Discord ke mana aplikasinya terhubung: API menjawab tanpa akun. Panggilan suara dan video tidak diperiksa.';
+	@override String get telegram => 'Mengirim pesan pertama sebuah koneksi, yang tidak memerlukan akun, ke salah satu server tempat aplikasi Telegram terhubung, lalu membuka t.me. Jika hanya satu yang menjawab, hasilnya Sebagian. Panggilan suara dan video tidak diperiksa.';
+	@override String get linkedin => 'Membuka linkedin.com, yang harus menjawab dengan halaman LinkedIn sendiri. LinkedIn menolak alamat yang tidak dipercayainya (HTTP 999). Negara yang ditampilkan adalah negara alamat itu dan tidak menentukan apa pun. LinkedIn tetap bisa meminta verifikasi saat Anda masuk, dan itu tidak dapat dilihat oleh pemeriksaan apa pun.';
+	@override String get googleSearch => 'Mencari di Google: Google mengirim alamat yang dianggapnya bot ke halaman CAPTCHA, atau menolak dengan "terlalu banyak permintaan".';
+	@override String get wikipediaEditing => 'Membuka halaman edit sandbox Wikipedia, yang menyatakan jika suntingan dari alamat itu diblokir, karena Wikipedia memblokir proxy terbuka dan jaringan hosting.';
+	@override String get steam => 'Membuka toko Steam dan membaca negara tempat harga ditampilkan.';
+	@override String get notebooklm => 'Membuka notebooklm.google.com, yang harus menjawab tanpa CAPTCHA, mencari negara dari alamat yang dilihat layanan, dan mencarinya di daftar negara Google tempat NotebookLM ditawarkan, yaitu negara aplikasi web Gemini. Jika Google mengira alamat berasal dari negara yang tidak ada di daftar, hasilnya Tidak diketahui. NotebookLM juga mengikuti negara akun Google Anda, yang tidak dapat dilihat pemeriksaan mana pun.';
+	@override String get qwen => 'Membuka chat.qwen.ai, yang harus menjawab tanpa menolak alamat atau menyebut Qwen tidak tersedia di wilayah ini. Qwen tidak menerbitkan daftar negara, jadi tidak ada hal lain yang menentukan; negara yang ditampilkan adalah negara alamat.';
+	@override String get metaAi => 'Membuka meta.ai, situs aplikasi Meta AI dan model Muse-nya, yang harus menjawab tanpa menolak alamat atau menyebut Meta AI tidak tersedia di wilayah ini. Meta tidak menawarkannya di negara-negara yang terkena sanksi, Rusia, dan Tiongkok: di sana negara alamat yang menentukan.';
+	@override String get perplexity => 'Membuka perplexity.ai. Jika situs lebih dulu meminta browser membuktikan bahwa penggunanya manusia, seperti yang dilakukan untuk banyak proxy, pemeriksaan menanyakan API Perplexity, yang menjawab tanpa akun. Negara yang ditampilkan adalah tempat situs menempatkan alamat.';
+	@override String get youtubeMusic => 'Membuka youtube.com/musicpremium dan mencari paket yang dijual (harganya, tombol uji coba), seperti pada YouTube Premium. YouTube menjual Music Premium hanya di tempat ia menempatkan alamat, dan menyatakan "Premium tidak tersedia di negara Anda" di tempat lain.';
+	@override String get playstation => 'Membuka playstation.com tanpa mengikuti pengalihannya. Jaringan Sony menolak alamat yang tidak dipercayainya ("Access Denied") dan mengirim yang lain ke situs negara masing-masing. PlayStation Network tidak ditawarkan di Rusia, Belarus, dan negara-negara yang terkena sanksi.';
+	@override String get aws => 'Membuka aws.amazon.com dan halaman masuk konsol AWS. Jika hanya satu yang terbuka, hasilnya Sebagian. AWS juga mengikuti negara dan kartu pembayaran akun Anda, yang tidak dapat dilihat pemeriksaan mana pun.';
+	@override String get ipType => 'Menanyakan ke ipquery.io di mana alamat yang dilihat layanan berada, dan apakah alamat itu milik datacenter, VPN, proxy, atau Tor, yang membuat situs menolaknya, beserta skor risiko dan jaringannya. Cloudflare menyebutkan negaranya jika ipquery.io tidak menjawab.';
+}
+
+// Path: dialogs.serviceCheck.address
+class Translations$dialogs$serviceCheck$address$id extends Translations$dialogs$serviceCheck$address$en {
+	Translations$dialogs$serviceCheck$address$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alamat yang dilihat layanan';
+	@override String get network => 'Jaringan';
+	@override String get isp => 'Penyedia';
+	@override String get timeZone => 'Zona waktu';
+	@override String get coordinates => 'Koordinat';
+	@override String get risk => 'Skor risiko';
+	@override String get riskLow => 'rendah';
+	@override String get riskMedium => 'sedang';
+	@override String get riskHigh => 'tinggi';
+	@override late final Translations$dialogs$serviceCheck$address$kinds$id kinds = Translations$dialogs$serviceCheck$address$kinds$id._(_root);
+	@override String source({required Object source}) => 'Menurut ${source}';
+	@override String get copy => 'Salin alamat';
+	@override String get copied => 'Alamat disalin';
+}
+
+// Path: dialogs.crashReport.closedByDeviceSteps
+class Translations$dialogs$crashReport$closedByDeviceSteps$id extends Translations$dialogs$crashReport$closedByDeviceSteps$en {
+	Translations$dialogs$crashReport$closedByDeviceSteps$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get msg => 'VPN juga berhenti. Ini bukan crash. Untuk membantunya tetap aktif:';
+	@override String get recents => 'Biarkan di aplikasi terbaru';
+	@override String get recentsMsg => 'Jangan geser TipPro hingga tertutup, atau kunci di sana.';
+	@override String get battery => 'Baterai';
+	@override String get batteryMsg => 'Biarkan TipPro berjalan tanpa batasan.';
+	@override String get batteryButton => 'Nonaktifkan optimasi';
+	@override String get autostart => 'Mulai otomatis';
+	@override String get autostartMsg => 'Izinkan, jika ponsel Anda memiliki setelan itu.';
+	@override String get appSettings => 'Buka setelan aplikasi';
+	@override String get sendReport => 'Kirim laporan';
+	@override String get dontShowAgain => 'Jangan tampilkan lagi';
+}
+
 // Path: dialogs.crashReport.steps
 class Translations$dialogs$crashReport$steps$id extends Translations$dialogs$crashReport$steps$en {
 	Translations$dialogs$crashReport$steps$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1659,8 +3273,13 @@ class Translations$dialogs$crashReport$steps$id extends Translations$dialogs$cra
 	@override String get save => 'Simpan laporan';
 	@override String get saveDesktopMsg => 'Pilih tempat menyimpannya';
 	@override String get saveMobileMsg => 'Di menu, pilih Save to Files atau Downloads';
+	@override String get saveMsg => 'Pilih tempat menyimpannya';
 	@override String get openBot => 'Buka bot dukungan dan ketuk Start';
 	@override String get openBotButton => 'Buka bot';
+	@override String get sendToBot => 'Kirim laporan ke bot';
+	@override String get sendToBotMsg => 'Di menu, pilih Telegram, lalu bot';
+	@override String get sendTelegram => 'Kirim ke Telegram';
+	@override String get download => 'Unduh';
 	@override String get openMail => 'Buka aplikasi email Anda';
 	@override String openMailMsg({required Object address}) => 'Pesan baru ke ${address} dengan subjek yang sudah terisi';
 	@override String get openMailButton => 'Buka email';
@@ -1705,6 +3324,30 @@ class Translations$dialogs$crashReport$trace$id extends Translations$dialogs$cra
 	@override String get bannerMsg => 'Jelaskan apa yang terjadi lalu tekan Lanjutkan';
 	@override String get stop => 'Hentikan';
 	@override String get ended => 'Log terperinci selesai. Kirim laporan lewat “Laporkan masalah”.';
+}
+
+// Path: errors.profiles.content
+class Translations$errors$profiles$content$id extends Translations$errors$profiles$content$en {
+	Translations$errors$profiles$content$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$errors$profiles$content$empty$id empty = Translations$errors$profiles$content$empty$id._(_root);
+	@override late final Translations$errors$profiles$content$html$id html = Translations$errors$profiles$content$html$id._(_root);
+	@override late final Translations$errors$profiles$content$text$id text = Translations$errors$profiles$content$text$id._(_root);
+	@override late final Translations$errors$profiles$content$unreadable$id unreadable = Translations$errors$profiles$content$unreadable$id._(_root);
+	@override List<String> get tips => [
+		'Dapatkan lagi tautan dari penyedia VPN Anda dan salin secara utuh',
+		'Tautan mungkin dibuat untuk aplikasi lain: minta penyedia VPN Anda tautan yang berfungsi di TipPro',
+	];
+	@override String get received => 'Yang diterima';
+	@override String get headers => 'Header';
+	@override String get body => 'Konten';
+	@override String get noHeaders => 'Tanpa header: konten ditempel atau dibuka';
+	@override String truncated({required Object shown, required Object total}) => '${shown} byte pertama dari ${total}';
+	@override String get copy => 'Salin yang diterima';
+	@override String get reason => 'Alasan';
 }
 
 // Path: errors.download.side
@@ -1760,6 +3403,21 @@ class Translations$errors$download$notFound$id extends Translations$errors$downl
 	@override List<String> get tips => [
 		'Pastikan Anda menyalin seluruh tautan',
 		'Minta tautan baru ke penyedia VPN Anda: langganan mungkin sudah dihapus',
+	];
+}
+
+// Path: errors.download.authRequired
+class Translations$errors$download$authRequired$id extends Translations$errors$download$authRequired$en {
+	Translations$errors$download$authRequired$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tautan ini memerlukan nama pengguna dan kata sandi';
+	@override String get why => 'Server langganan ini meminta Anda masuk.';
+	@override List<String> get tips => [
+		'Tambahkan lagi tautannya dan masukkan nama pengguna serta kata sandi yang diberikan penyedia VPN Anda',
+		'Hubungi penyedia VPN Anda jika Anda tidak memilikinya',
 	];
 }
 
@@ -1988,6 +3646,25 @@ class Translations$pages$profiles$fromPhone$page$id extends Translations$pages$p
 	@override String get footer => 'Halaman ini hanya berfungsi saat “Tambah profil” terbuka di TV, dan hanya di jaringan lokal Anda.';
 }
 
+// Path: pages.profiles.fromDevice.page
+class Translations$pages$profiles$fromDevice$page$id extends Translations$pages$profiles$fromDevice$page$en {
+	Translations$pages$profiles$fromDevice$page$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kirim ke TipPro di komputer Anda';
+	@override String get intro => 'Tambahkan langganan ke komputer Anda dalam empat langkah cepat.';
+	@override late final Translations$pages$profiles$fromDevice$page$steps$id steps = Translations$pages$profiles$fromDevice$page$steps$id._(_root);
+	@override String get label => 'Tautan langganan';
+	@override String get hint => 'Tempel tautan langganan atau konfigurasi';
+	@override String get send => 'Kirim';
+	@override String get sentTitle => 'Terkirim ke komputer Anda';
+	@override String get sent => 'Sekarang klik Impor di komputer untuk menambahkannya. Anda bisa mengirim tautan lain di bawah.';
+	@override String get empty => 'Tempel tautan terlebih dahulu.';
+	@override String get footer => 'Halaman ini hanya berfungsi saat “Perangkat lain” terbuka di TipPro pada komputer, dan hanya di jaringan lokal Anda.';
+}
+
 // Path: pages.profiles.qrImage.permission
 class Translations$pages$profiles$qrImage$permission$id extends Translations$pages$profiles$qrImage$permission$en {
 	Translations$pages$profiles$qrImage$permission$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -1998,6 +3675,88 @@ class Translations$pages$profiles$qrImage$permission$id extends Translations$pag
 	@override String get title => 'Izinkan perekaman layar';
 	@override String get message => 'Aktifkan TipPro di Pengaturan Sistem.';
 	@override String get openSettings => 'Buka Pengaturan';
+}
+
+// Path: pages.profiles.share.toDevice
+class Translations$pages$profiles$share$toDevice$id extends Translations$pages$profiles$share$toDevice$en {
+	Translations$pages$profiles$share$toDevice$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Kirim ke perangkat lain';
+	@override String get scanHint => 'Di perangkat lain, buka TipPro dan ketuk + untuk menambah profil: TV menampilkan kodenya di sana, komputer menampilkannya di bawah “Perangkat lain”. Lalu pindai. Kedua perangkat harus berada di jaringan yang sama.';
+	@override String get typeHint => 'Di perangkat lain, buka TipPro, ketuk + untuk menambah profil, lalu pilih “Perangkat lain” (TV menampilkannya sendiri). Ketik alamat yang ditampilkan. Kedua perangkat harus berada di jaringan yang sama.';
+	@override String get typeLabel => 'Alamat';
+	@override String get send => 'Kirim';
+	@override String get sent => 'Terkirim. Tekan Impor di perangkat lain untuk menambahkannya.';
+	@override String get notCode => 'Itu bukan alamat yang ditampilkan TipPro untuk ini. Di perangkat lain, ketuk + untuk menambah profil agar alamatnya muncul.';
+	@override String get expired => 'Perangkat lain tidak menerima tautan di alamat ini. Periksa alamatnya, atau buka lagi di sana dan gunakan alamat yang baru.';
+	@override String get busy => 'Terlalu banyak tautan yang menunggu di perangkat lain. Impor atau buang tautan itu di sana, lalu coba lagi.';
+	@override String get unreachable => 'Tidak dapat menjangkau perangkat lain. Pastikan kedua perangkat berada di jaringan yang sama dan firewall-nya mengizinkan TipPro.';
+}
+
+// Path: pages.profiles.share.mode
+class Translations$pages$profiles$share$mode$id extends Translations$pages$profiles$share$mode$en {
+	Translations$pages$profiles$share$mode$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get lockStep => 'Kunci';
+	@override String get lockStepHint => 'Enkripsi untuk aplikasi TipPro';
+	@override String get lockNone => 'Tidak ada';
+	@override String get lockNoneHint => 'Siapa pun dapat membacanya';
+	@override String get lockFields => 'Bagian penting';
+	@override String get lockFieldsHint => 'Server, alamat, dan kunci dienkripsi; sisanya tetap dapat diedit';
+	@override String get lockWhole => 'Semua';
+	@override String get lockWholeHint => 'Semuanya dienkripsi; hanya TipPro yang dapat menjalankannya';
+	@override String get linkOnly => 'Hanya tautannya yang disamarkan: isi langganan datang apa adanya dari servernya';
+	@override String get noLockEncrypted => 'Sudah terenkripsi: hanya dapat disamarkan';
+	@override String get disguiseStep => 'Samarkan';
+	@override String get disguiseStepHint => 'Buat tampak seperti teks biasa';
+	@override String get disguiseNone => 'Normal';
+	@override String get disguiseNoneHint => 'Teks apa adanya';
+	@override late final Translations$pages$profiles$share$mode$methodNames$id methodNames = Translations$pages$profiles$share$mode$methodNames$id._(_root);
+	@override late final Translations$pages$profiles$share$mode$methodHints$id methodHints = Translations$pages$profiles$share$mode$methodHints$id._(_root);
+	@override String get addDecryptionPassword => 'Tambah kata sandi dekripsi';
+	@override String get openStep => 'Kata sandi pembuka';
+	@override String get openStepHint => 'Diperlukan untuk membuka teks';
+	@override String get openNone => 'Tidak ada';
+	@override String get openDevice => 'ID perangkat';
+	@override String get openPassword => 'Kata sandi';
+	@override String get openNoneHint => 'Siapa pun dengan TipPro dapat membukanya';
+	@override String get openNoneReadableHint => 'Siapa pun dengan TipPro dapat membukanya, dan teksnya sendiri dapat dibaca';
+	@override String get openNoneDisguisedHint => 'Teks yang disamarkan selalu dienkripsi untuk aplikasi TipPro: TipPro mana pun dapat membukanya';
+	@override String get openDeviceHint => 'TipPro membukanya sendiri hanya di perangkat dengan ID ini; di tempat lain ID ini menjadi kata sandinya. Tempel ID penerima agar menjadi miliknya. Jika dikosongkan, cukup aplikasi TipPro.';
+	@override String get openPasswordHint => 'TipPro membukanya hanya dengan kata sandi ini. Jika dikosongkan, cukup aplikasi TipPro.';
+	@override String get deviceId => 'ID perangkat (HWID)';
+	@override String get shareText => 'Kirim teks';
+	@override String get shareTextHint => 'Teksnya sendiri, ke aplikasi pesan atau SMS';
+	@override String get shareFile => 'Kirim file';
+	@override String shareFileHint({required Object ext}) => 'File .${ext}, sebagai lampiran';
+	@override String get saveDevice => 'Simpan';
+	@override String saveDeviceHint({required Object ext}) => 'Simpan di perangkat ini sebagai file .${ext}';
+	@override String get tooLongForMethod => 'Teks ini terlalu panjang untuk metode ini';
+	@override String get qrShortest => 'Terlalu panjang untuk kode QR apa adanya: kodenya memuat isi yang sama dalam bentuk terpendek';
+	@override String get miniBefore => 'Teks sebelum kode';
+	@override String get miniAfter => 'Teks setelah kode';
+	@override String get miniHint => 'Kode ditempatkan di antara keduanya. Kosongkan untuk kalimat siap pakai.';
+	@override String get carrierTitle => 'Teks pembawa';
+	@override String get carrierZwcHint => 'Pesan yang terlihat; datanya tersembunyi tak terlihat di dalamnya. Kosongkan untuk yang siap pakai.';
+	@override String get carrierStealthHint => 'Teks biasa yang huruf-huruf miripnya membawa data; makin panjang, makin banyak muatannya. Kosongkan untuk yang siap pakai.';
+	@override String get langTitle => 'Bahasa teks';
+	@override String get langRu => 'Rusia';
+	@override String get langZh => 'Tionghoa';
+	@override String get noGain => 'Tidak ada penghematan';
+	@override String get result => 'Siap dibagikan';
+	@override String chars({required Object n}) => '${n} karakter';
+	@override String sms({required Object n}) => '${n} SMS';
+	@override String get smsUnsupported => 'Tidak didukung di SMS: operator menghapus karakter tak terlihat. Kirim lewat aplikasi pesan.';
+	@override String get showAll => 'Ketuk untuk melihat seluruh teks';
+	@override String get fullText => 'Seluruh teks';
+	@override String get viewQr => 'Kode QR';
+	@override String get tooLongForQr => 'Terlalu panjang untuk kode QR: salin, kirim, atau simpan';
 }
 
 // Path: pages.profiles.msg.save
@@ -2018,6 +3777,8 @@ class Translations$pages$profiles$msg$add$id extends Translations$pages$profiles
 
 	// Translations
 	@override String get failure => 'Gagal menambahkan profil';
+	@override String filesPartial({required Object added, required Object failed, required Object names}) => '${added} ditambahkan\n${failed} gagal: ${names}';
+	@override String tooManyLinks({required Object count, required Object max}) => 'Terlalu banyak tautan: ${count}\nTambahkan maksimal ${max} sekaligus.';
 }
 
 // Path: pages.profiles.msg.update
@@ -2066,6 +3827,45 @@ class Translations$pages$profiles$removeInactive$reason$id extends Translations$
 	@override String updateFailingSince({required Object date}) => 'Pembaruan gagal sejak ${date}';
 }
 
+// Path: pages.profiles.updateAll.stat
+class Translations$pages$profiles$updateAll$stat$id extends Translations$pages$profiles$updateAll$stat$en {
+	Translations$pages$profiles$updateAll$stat$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get updated => 'Diperbarui';
+	@override String get files => 'File';
+	@override String get failed => 'Gagal';
+}
+
+// Path: pages.profiles.updateAll.gone
+class Translations$pages$profiles$updateAll$gone$id extends Translations$pages$profiles$updateAll$gone$en {
+	Translations$pages$profiles$updateAll$gone$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sudah tidak ada';
+	@override String get hint => 'Server penyedia menyatakan langganan ini tidak ada. Hapus?';
+}
+
+// Path: pages.profiles.updateAll.stale
+class Translations$pages$profiles$updateAll$stale$id extends Translations$pages$profiles$updateAll$stale$en {
+	Translations$pages$profiles$updateAll$stale$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gagal selama lebih dari 3 hari';
+	@override String get hint => 'Langganan ini tidak diperbarui selama lebih dari 3 hari. Hapus?';
+	@override String since({required Object date}) => 'Gagal sejak ${date}';
+	@override String delete({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(count,
+		one: 'Hapus ${count}',
+		other: 'Hapus ${count}',
+	);
+}
+
 // Path: pages.settings.options.import
 class Translations$pages$settings$options$import$id extends Translations$pages$settings$options$import$en {
 	Translations$pages$settings$options$import$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -2101,6 +3901,19 @@ class Translations$pages$settings$general$themeModes$id extends Translations$pag
 	@override String get dark => 'Mode gelap';
 	@override String get light => 'Mode terang';
 	@override String get black => 'Mode hitam';
+}
+
+// Path: pages.settings.general.certificateStore
+class Translations$pages$settings$general$certificateStore$id extends Translations$pages$settings$general$certificateStore$en {
+	Translations$pages$settings$general$certificateStore$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sertifikat root tepercaya';
+	@override String get chrome => 'Daftar Chrome (disarankan)';
+	@override String get mozilla => 'Daftar Mozilla';
+	@override String get system => 'Daftar perangkat ini';
 }
 
 // Path: pages.settings.routing.routeRule
@@ -2180,6 +3993,21 @@ class Translations$pages$settings$routing$regions$id extends Translations$pages$
 	@override String get other => 'Lainnya';
 }
 
+// Path: pages.settings.routing.defaultOutboundModes
+class Translations$pages$settings$routing$defaultOutboundModes$id extends Translations$pages$settings$routing$defaultOutboundModes$en {
+	Translations$pages$settings$routing$defaultOutboundModes$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get proxy => 'Proxy';
+	@override String get direct => 'Langsung';
+	@override String get block => 'Blokir';
+	@override String get proxyDescription => 'Lalu lintas yang tidak cocok dengan aturan mana pun lewat proxy';
+	@override String get directDescription => 'Hanya lalu lintas yang dikirim aturan Anda ke proxy yang memakainya';
+	@override String get blockDescription => 'Lalu lintas yang tidak cocok dengan aturan mana pun diblokir';
+}
+
 // Path: pages.settings.routing.ipv6Modes
 class Translations$pages$settings$routing$ipv6Modes$id extends Translations$pages$settings$routing$ipv6Modes$en {
 	Translations$pages$settings$routing$ipv6Modes$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -2193,6 +4021,21 @@ class Translations$pages$settings$routing$ipv6Modes$id extends Translations$page
 	@override String get ipv4OnlyDescription => 'Aplikasi hanya memakai IPv4. IPv6 langsung ditolak.';
 	@override String get preferIpv4Description => 'IPv4 dulu. IPv6 hanya lewat proxy yang terbukti mendukungnya.';
 	@override String get preferIpv6Description => 'IPv6 dulu, hanya lewat proxy yang terbukti mendukungnya.';
+}
+
+// Path: pages.settings.routing.unownedTunModes
+class Translations$pages$settings$routing$unownedTunModes$id extends Translations$pages$settings$routing$unownedTunModes$en {
+	Translations$pages$settings$routing$unownedTunModes$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get off => 'Nonaktif';
+	@override String get block => 'Blokir';
+	@override String get bypass => 'Lewati';
+	@override String get offDescription => 'Ikuti aturan yang biasa.';
+	@override String get blockDescription => 'Tolak koneksi yang tidak dapat dilacak Android ke suatu aplikasi.';
+	@override String get bypassDescription => 'Kirim langsung koneksi yang tidak dapat dilacak Android ke suatu aplikasi, tidak melalui proxy.';
 }
 
 // Path: pages.settings.dns.domainStrategy
@@ -2235,6 +4078,22 @@ class Translations$pages$settings$inbound$shortServiceModes$id extends Translati
 	@override String get router => 'Router';
 }
 
+// Path: pages.settings.inbound.excludedRanges
+class Translations$pages$settings$inbound$excludedRanges$id extends Translations$pages$settings$inbound$excludedRanges$en {
+	Translations$pages$settings$inbound$excludedRanges$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Rentang yang dikecualikan';
+	@override String get none => 'Tidak ada: semuanya melalui VPN';
+	@override String get offByKillSwitch => 'Nonaktif saat kill switch aktif';
+	@override String get hint => 'Alamat-alamat ini tidak melalui VPN, seolah-olah VPN mati: server VPN lain, perangkat Tailscale, jaringan milik Anda. Proxy, situs, atau server DNS di dalamnya juga berada di luar VPN.';
+	@override String get tailscale => 'Tailscale';
+	@override String get addHint => 'IP atau rentang, misalnya 10.8.0.0/24';
+	@override String get invalid => 'Bukan alamat IP atau rentang';
+}
+
 // Path: pages.settings.inbound.tunImplementations
 class Translations$pages$settings$inbound$tunImplementations$id extends Translations$pages$settings$inbound$tunImplementations$en {
 	Translations$pages$settings$inbound$tunImplementations$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -2267,6 +4126,26 @@ class Translations$pages$settings$tlsTricks$padding$id extends Translations$page
 	// Translations
 	@override String get enable => 'Aktifkan padding';
 	@override String get size => 'Ukuran padding';
+}
+
+// Path: pages.settings.tlsTricks.spoof
+class Translations$pages$settings$tlsTricks$spoof$id extends Translations$pages$settings$tlsTricks$spoof$en {
+	Translations$pages$settings$tlsTricks$spoof$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get sni => 'Spoof SNI (eksperimental)';
+	@override String get off => 'Nonaktif';
+	@override String get method => 'Metode spoof SNI';
+	@override String get needsAdmin => 'Memerlukan izin administrator (root). TipPro memintanya saat Anda menyambung, kecuali Anda memilih menyambung tanpa izin itu; tanpa izin itu spoof SNI tetap nonaktif.';
+	@override String get needsRoot => 'Memerlukan izin root, yang tidak dimiliki TipPro di perangkat ini: spoof SNI tetap nonaktif.';
+	@override String get needsVpnMode => 'Memerlukan izin root, yang dimiliki TipPro hanya dalam mode VPN: dalam mode proxy spoof SNI tetap nonaktif.';
+	@override String get ttl => 'TTL spoof SNI';
+	@override String get ttlDefault => 'Default (8)';
+	@override String get fakeTtlInfo => 'fake-ttl tidak memerlukan izin root. Paket palsu dikirim dengan TTL kecil agar tidak pernah sampai ke server: atur TTL lebih rendah daripada jumlah hop ke server. Jika koneksi gagal, turunkan nilainya.';
+	@override String get embedInfo => 'embed tidak memerlukan izin root. Jika koneksi gagal, matikan pemalsuan SNI.';
+	@override String get useFakeTtl => 'Pilih metode fake-ttl: berfungsi di sini tanpa izin root. Metode lain memerlukan root, sehingga dengan metode itu spoof SNI tetap nonaktif.';
 }
 
 // Path: pages.settings.chain.quick
@@ -2326,6 +4205,13 @@ class Translations$pages$settings$chain$psiphon$id extends Translations$pages$se
 
 	// Translations
 	@override String get selectServerRegion => 'Pilih wilayah server';
+	@override String get protocolMode => 'Protokol';
+	@override late final Translations$pages$settings$chain$psiphon$protocolModes$id protocolModes = Translations$pages$settings$chain$psiphon$protocolModes$id._(_root);
+	@override String get oslRootUrl => 'URL daftar server tersamar (OSL)';
+	@override String get beastMode => 'Mode Beast';
+	@override String get beastModeMsg => 'Cari dengan gigih sejak awal: semua protokol dan lebih banyak server sekaligus. Memakai lebih banyak baterai dan data.';
+	@override String get keepServer => 'Pertahankan IP keluar Psiphon yang sama';
+	@override String get keepServerMsg => 'Setelah menyambung ulang, tunggu lebih lama untuk server Psiphon terakhir agar IP keluar tetap sama. Berlaku juga untuk Psiphon di langganan Anda. Menyambung ulang lebih lambat jika server itu tidak lagi berfungsi.';
 	@override late final Translations$pages$settings$chain$psiphon$regions$id regions = Translations$pages$settings$chain$psiphon$regions$id._(_root);
 }
 
@@ -2338,6 +4224,160 @@ class Translations$pages$settings$chain$profile$id extends Translations$pages$se
 	// Translations
 	@override String get selectProfile => 'Pilih profil';
 	@override String get conduitPairingId => 'ID pemasangan Conduit';
+}
+
+// Path: pages.networkCheck.checks.http
+class Translations$pages$networkCheck$checks$http$id extends Translations$pages$networkCheck$checks$http$en {
+	Translations$pages$networkCheck$checks$http$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'HTTP biasa';
+	@override String get about => 'Permintaan ke server pemeriksa konektivitas. Halaman login atau filter mungkin yang menjawab.';
+}
+
+// Path: pages.networkCheck.checks.systemDns
+class Translations$pages$networkCheck$checks$systemDns$id extends Translations$pages$networkCheck$checks$systemDns$en {
+	Translations$pages$networkCheck$checks$systemDns$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS Anda';
+	@override String get about => 'Nama dicari dengan server DNS milik perangkat sendiri, seperti cara tunnel DNS menjangkau servernya.';
+}
+
+// Path: pages.networkCheck.checks.udpDns
+class Translations$pages$networkCheck$checks$udpDns$id extends Translations$pages$networkCheck$checks$udpDns$en {
+	Translations$pages$networkCheck$checks$udpDns$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS publik melalui UDP';
+	@override String get about => 'Sebuah nama dicari di resolver publik. Jawaban di 10.10.34.x disisipkan oleh filter.';
+}
+
+// Path: pages.networkCheck.checks.tls
+class Translations$pages$networkCheck$checks$tls$id extends Translations$pages$networkCheck$checks$tls$en {
+	Translations$pages$networkCheck$checks$tls$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TLS (HTTPS)';
+	@override String get about => 'Handshake seperti yang dibuat Chrome, dengan situs-situs terkenal. Sebagian besar proxy memerlukannya.';
+}
+
+// Path: pages.networkCheck.checks.quic
+class Translations$pages$networkCheck$checks$quic$id extends Translations$pages$networkCheck$checks$quic$en {
+	Translations$pages$networkCheck$checks$quic$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'QUIC (UDP)';
+	@override String get about => 'Handshake QUIC dengan situs-situs terkenal. Protokol berbasis UDP memerlukannya.';
+}
+
+// Path: pages.networkCheck.checks.ipv6
+class Translations$pages$networkCheck$checks$ipv6$id extends Translations$pages$networkCheck$checks$ipv6$en {
+	Translations$pages$networkCheck$checks$ipv6$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'IPv6';
+	@override String get about => 'Koneksi ke alamat IPv6 publik.';
+}
+
+// Path: pages.networkCheck.suggestion.open
+class Translations$pages$networkCheck$suggestion$open$id extends Translations$pages$networkCheck$suggestion$open$en {
+	Translations$pages$networkCheck$suggestion$open$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Jaringan tampak terbuka';
+	@override String get text => 'TLS menjangkau semua situs yang diuji. Protokol apa pun seharusnya berfungsi.';
+}
+
+// Path: pages.networkCheck.suggestion.openNoUdp
+class Translations$pages$networkCheck$suggestion$openNoUdp$id extends Translations$pages$networkCheck$suggestion$openNoUdp$en {
+	Translations$pages$networkCheck$suggestion$openNoUdp$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Terbuka, tetapi UDP tampaknya diblokir';
+	@override String get text => 'TLS menjangkau semua situs yang diuji, tetapi QUIC tidak mendapat jawaban. Gunakan proxy melalui TLS: Hysteria2, TUIC, WireGuard, dan protokol UDP lainnya mungkin tidak berfungsi.';
+}
+
+// Path: pages.networkCheck.suggestion.tls
+class Translations$pages$networkCheck$suggestion$tls$id extends Translations$pages$networkCheck$suggestion$tls$en {
+	Translations$pages$networkCheck$suggestion$tls$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gunakan proxy melalui TLS';
+	@override String get text => 'TLS hanya menjangkau beberapa situs. Proxy dengan REALITY, di belakang CDN, atau dengan TLS fragment seharusnya berfungsi.';
+}
+
+// Path: pages.networkCheck.suggestion.udp
+class Translations$pages$networkCheck$suggestion$udp$id extends Translations$pages$networkCheck$suggestion$udp$en {
+	Translations$pages$networkCheck$suggestion$udp$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Coba protokol melalui UDP';
+	@override String get text => 'TLS diblokir tetapi QUIC lolos. Hysteria2, TUIC, WireGuard, atau WARP mungkin berfungsi.';
+}
+
+// Path: pages.networkCheck.suggestion.plain
+class Translations$pages$networkCheck$suggestion$plain$id extends Translations$pages$networkCheck$suggestion$plain$en {
+	Translations$pages$networkCheck$suggestion$plain$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Coba proxy tanpa TLS';
+	@override String get text => 'Hanya HTTP biasa yang bisa keluar. VMess atau VLESS melalui WebSocket atau HTTP di port 80, mungkin di belakang CDN, mungkin berfungsi.';
+}
+
+// Path: pages.networkCheck.suggestion.dnsTunnel
+class Translations$pages$networkCheck$suggestion$dnsTunnel$id extends Translations$pages$networkCheck$suggestion$dnsTunnel$en {
+	Translations$pages$networkCheck$suggestion$dnsTunnel$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gunakan tunnel DNS';
+	@override String get text => 'Hanya DNS yang bisa keluar. Tunnel DNS (DNSTT, MasterDNS, Soar) adalah satu-satunya yang tersisa: lambat, tetapi mungkin berfungsi.';
+}
+
+// Path: pages.networkCheck.suggestion.captive
+class Translations$pages$networkCheck$suggestion$captive$id extends Translations$pages$networkCheck$suggestion$captive$en {
+	Translations$pages$networkCheck$suggestion$captive$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Masuk ke jaringan';
+	@override String get text => 'Halaman milik jaringan menjawab sebagai ganti situs. Buka browser, masuk, lalu periksa lagi.';
+}
+
+// Path: pages.networkCheck.suggestion.offline
+class Translations$pages$networkCheck$suggestion$offline$id extends Translations$pages$networkCheck$suggestion$offline$en {
+	Translations$pages$networkCheck$suggestion$offline$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tidak ada yang bisa keluar';
+	@override String get text => 'Tidak ada pemeriksaan yang mendapat jawaban. Pastikan perangkat daring: jaringan mungkin memblokir semuanya saat ini.';
 }
 
 // Path: dialogs.confirmation.settings.import
@@ -2420,6 +4460,83 @@ class Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$id exten
 	];
 }
 
+// Path: dialogs.adminBgService.vpnNeedsAdmin.helpRouter
+class Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$id extends Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$en {
+	Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get what => 'Mode VPN untuk seluruh jaringan: TipPro juga membawa lalu lintas ponsel, TV, dan komputer yang gateway-nya adalah komputer ini, tanpa perlu pengaturan apa pun di perangkat tersebut.';
+	@override List<String> get pros => [
+		'Setiap perangkat di belakang komputer ini melalui TipPro.',
+		'Memakai nftables, jadi cepat dan tetap berfungsi untuk aplikasi yang mengabaikan proxy.',
+	];
+	@override List<String> get cons => [
+		'Memerlukan izin administrator, seperti mode VPN.',
+		'Perangkat lain harus memakai komputer ini sebagai gateway.',
+	];
+}
+
+// Path: dialogs.serviceCheck.address.kinds
+class Translations$dialogs$serviceCheck$address$kinds$id extends Translations$dialogs$serviceCheck$address$kinds$en {
+	Translations$dialogs$serviceCheck$address$kinds$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get residential => 'Rumahan';
+	@override String get datacenter => 'Datacenter';
+	@override String get vpn => 'VPN';
+	@override String get proxy => 'Proxy';
+	@override String get tor => 'Tor';
+	@override String get mobile => 'Seluler';
+}
+
+// Path: errors.profiles.content.empty
+class Translations$errors$profiles$content$empty$id extends Translations$errors$profiles$content$empty$en {
+	Translations$errors$profiles$content$empty$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Langganan kosong';
+	@override String get why => 'Server penyedia VPN tidak mengirim apa pun di tautan ini.';
+}
+
+// Path: errors.profiles.content.html
+class Translations$errors$profiles$content$html$id extends Translations$errors$profiles$content$html$en {
+	Translations$errors$profiles$content$html$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tautan membuka halaman web';
+	@override String get why => 'Server penyedia VPN mengirim halaman web, bukan langganan. Tautannya mungkin salah, atau halaman meminta Anda masuk.';
+}
+
+// Path: errors.profiles.content.text
+class Translations$errors$profiles$content$text$id extends Translations$errors$profiles$content$text$en {
+	Translations$errors$profiles$content$text$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ini teks biasa';
+	@override String get why => 'Tidak ada tautan atau konfigurasi di dalamnya. Salin seluruh tautan atau konfigurasi lalu coba lagi.';
+}
+
+// Path: errors.profiles.content.unreadable
+class Translations$errors$profiles$content$unreadable$id extends Translations$errors$profiles$content$unreadable$en {
+	Translations$errors$profiles$content$unreadable$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tidak ada server di langganan';
+	@override String get why => 'TipPro tidak dapat membaca satu pun server dari yang diterimanya.';
+}
+
 // Path: pages.profiles.fromPhone.page.steps
 class Translations$pages$profiles$fromPhone$page$steps$id extends Translations$pages$profiles$fromPhone$page$steps$en {
 	Translations$pages$profiles$fromPhone$page$steps$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -2431,6 +4548,51 @@ class Translations$pages$profiles$fromPhone$page$steps$id extends Translations$p
 	@override late final Translations$pages$profiles$fromPhone$page$steps$copy$id copy = Translations$pages$profiles$fromPhone$page$steps$copy$id._(_root);
 	@override late final Translations$pages$profiles$fromPhone$page$steps$paste$id paste = Translations$pages$profiles$fromPhone$page$steps$paste$id._(_root);
 	@override late final Translations$pages$profiles$fromPhone$page$steps$confirm$id confirm = Translations$pages$profiles$fromPhone$page$steps$confirm$id._(_root);
+}
+
+// Path: pages.profiles.fromDevice.page.steps
+class Translations$pages$profiles$fromDevice$page$steps$id extends Translations$pages$profiles$fromDevice$page$steps$en {
+	Translations$pages$profiles$fromDevice$page$steps$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$profiles$fromDevice$page$steps$network$id network = Translations$pages$profiles$fromDevice$page$steps$network$id._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$copy$id copy = Translations$pages$profiles$fromDevice$page$steps$copy$id._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$paste$id paste = Translations$pages$profiles$fromDevice$page$steps$paste$id._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$confirm$id confirm = Translations$pages$profiles$fromDevice$page$steps$confirm$id._(_root);
+}
+
+// Path: pages.profiles.share.mode.methodNames
+class Translations$pages$profiles$share$mode$methodNames$id extends Translations$pages$profiles$share$mode$methodNames$en {
+	Translations$pages$profiles$share$mode$methodNames$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get letters => 'Huruf';
+	@override String get mini => 'Mini';
+	@override String get compact => 'Kata';
+	@override String get sentence => 'Kalimat';
+	@override String get stealth => 'Tersembunyi';
+	@override String get zwc => 'Tak terlihat';
+	@override String get compressed => 'Terkompresi';
+}
+
+// Path: pages.profiles.share.mode.methodHints
+class Translations$pages$profiles$share$mode$methodHints$id extends Translations$pages$profiles$share$mode$methodHints$en {
+	Translations$pages$profiles$share$mode$methodHints$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get letters => 'Huruf dan angka bahasa tersebut, yang terpendek';
+	@override String get mini => 'Kode pendek di dalam kalimat';
+	@override String get compact => 'Daftar kata, mudah dibacakan';
+	@override String get sentence => 'Kalimat yang tampak alami';
+	@override String get stealth => 'Huruf mirip di dalam teks biasa, hanya untuk beberapa byte';
+	@override String get zwc => 'Karakter tak terlihat di dalam teks biasa: hanya untuk aplikasi pesan, SMS dapat menghapusnya';
+	@override String get compressed => 'Kompresi gz:// atau zstd:// standar; lebih pendek hanya untuk teks panjang, tidak disamarkan';
 }
 
 // Path: pages.settings.routing.routeRule.options
@@ -2471,6 +4633,30 @@ class Translations$pages$settings$routing$routeRule$rule$id extends Translations
 	@override String get validDomainSuffixEx => '.com atau .ir';
 	@override String get validDomainSuffix => '“Sufiks domain” yang valid seperti\n${_root.pages.settings.routing.routeRule.rule.validDomainSuffixEx}';
 	@override String get builtinReadOnly => 'Aturan bawaan tidak dapat diubah. Gandakan aturan itu lalu edit salinannya.';
+	@override String get proxyFilterTitle => 'Proxy mana';
+	@override late final Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$id proxyFilterModes = Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$id._(_root);
+	@override late final Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$id proxyFilterExample = Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$id._(_root);
+	@override String get proxyFilterAll => 'Lalu lintas aturan ini dapat memakai setiap proxy di profil.';
+	@override String proxyFilterContains({required Object text}) => 'Lalu lintas aturan ini hanya melewati proxy yang namanya mengandung “${text}”.';
+	@override String proxyFilterExact({required Object text}) => 'Lalu lintas aturan ini hanya melewati proxy bernama “${text}”.';
+	@override String proxyFilterRegex({required Object text}) => 'Lalu lintas aturan ini hanya melewati proxy yang namanya cocok dengan ${text}.';
+	@override String get proxyFilterGroup => 'Huruf besar dan kecil dianggap sama. Proxy yang cocok mendapat grup sendiri di halaman proxy, atau, jika hanya satu yang cocok, aturan memakainya langsung; jika tidak ada yang cocok, proxy utama dipakai.';
+	@override String get proxyFilterHint => 'Semua proxy. Atau hanya yang namanya cocok, misalnya 🇩🇪|germany: proxy tersebut mendapat grup sendiri di halaman proxy, atau, jika hanya satu yang cocok, aturan memakainya langsung';
+	@override String get proxyFilterContainsAny => 'Lalu lintas aturan ini hanya melewati proxy yang namanya mengandung salah satu dari ini.';
+	@override String get proxyFilterExactAny => 'Lalu lintas aturan ini hanya melewati proxy dengan nama-nama ini.';
+	@override String get proxyFilterChoose => 'Pilih proxy';
+	@override String proxyFilterMissing({required Object names}) => 'Tidak ada proxy di profil aktif yang cocok: ${names}';
+	@override String get proxyFilterMissingAll => 'Tidak ada proxy di profil aktif yang cocok, jadi aturan ini memakai proxy utama.';
+	@override String get proxyDnsTitle => 'Server DNS aturan ini';
+	@override String get proxyDnsHint => 'Opsional. Hanya server ini yang mencari domain aturan ini, melalui proxy yang dipilih di atas. Jika tidak ada yang tersedia, atau keamanan tambahan aktif, aturan ini diblokir.';
+	@override String get proxyDnsInvalid => 'Masukkan alamat dengan IP, seperti https://1.1.1.1/dns-query atau tls://8.8.8.8';
+	@override String get proxyDnsNeedsFilter => 'Pilih dulu proxy aturan ini berdasarkan nama.';
+	@override String get proxyDnsNeedsDomain => 'Tambahkan domain ke aturan ini: server DNS-nya hanya mencari domain milik aturan ini.';
+	@override String proxyDnsOnlyDomains({required Object conditions}) => 'Aturan dengan server DNS sendiri hanya boleh berisi domain. Hapus: ${conditions}';
+	@override String get proxyDnsFakeDns => 'Aturan tidak bisa punya server DNS sendiri selama DNS palsu aktif. Matikan DNS palsu di pengaturan DNS.';
+	@override String get proxyFilterGroupBlocked => 'Huruf besar dan kecil dianggap sama. Jika tidak ada yang cocok, aturan ini diblokir.';
+	@override String get proxyFilterMissingAllBlocked => 'Tidak ada proxy di profil aktif yang cocok, jadi aturan ini diblokir.';
+	@override String get validProxyFilter => 'Ekspresi reguler yang valid, seperti 🇩🇪|germany';
 	@override Map<String, String> get tileTitle => {
 		'name': 'Nama',
 		'outbound': 'Keluar jika cocok',
@@ -2488,6 +4674,8 @@ class Translations$pages$settings$routing$routeRule$rule$id extends Translations
 		'domain_suffixe': 'Sufiks domain',
 		'domain_keyword': 'Kata kunci domain',
 		'domain_regex': 'Regex domain',
+		'proxy_filter': 'Filter proxy',
+		'proxy_dns': 'Server DNS',
 	};
 	@override Map<String, String> get outbound => {
 		'proxy': 'Proxy',
@@ -2565,6 +4753,7 @@ class Translations$pages$settings$routing$appBasedRouting$share$id extends Trans
 		other: '${n} ditambahkan',
 	);
 	@override String get title => 'Bagikan perubahan Anda';
+	@override late final Translations$pages$settings$routing$appBasedRouting$share$bot$id bot = Translations$pages$settings$routing$appBasedRouting$share$bot$id._(_root);
 	@override String get action => 'Lanjutkan di GitHub';
 }
 
@@ -2677,6 +4866,7 @@ class Translations$pages$settings$chain$levels$mainProfile$id extends Translatio
 
 	// Translations
 	@override String get title => 'Profil utama';
+	@override String get ownChain => 'Profil ini punya setelan sendiri';
 }
 
 // Path: pages.settings.chain.levels.unblocker
@@ -2743,6 +4933,9 @@ class Translations$pages$settings$chain$warp$scanner$id extends Translations$pag
 	@override String get concurrency => 'Uji paralel';
 	@override String get ports => 'Port';
 	@override String get cidrs => 'Rentang';
+	@override String get colos => 'Hanya pusat data ini';
+	@override String get excludeColos => 'Pusat data yang dikecualikan';
+	@override String get colosHint => 'Kode bandara, seperti FRA, AMS';
 }
 
 // Path: pages.settings.chain.warp.masque
@@ -2760,6 +4953,7 @@ class Translations$pages$settings$chain$warp$masque$id extends Translations$page
 	@override String get keepalive => 'Keepalive UDP (dtk)';
 	@override String get packetSize => 'Ukuran paket awal';
 	@override String get reconnectDelay => 'Jeda sambung ulang (dtk)';
+	@override String get disableConnectionId => 'Nonaktifkan ID koneksi QUIC';
 	@override String get tlsInsecure => 'Lewati verifikasi TLS';
 	@override String get fragment => 'Fragment TLS';
 	@override String get fragmentDelay => 'Jeda cadangan Fragment (ms)';
@@ -2780,6 +4974,19 @@ class Translations$pages$settings$chain$warp$awg$id extends Translations$pages$s
 	@override String get jc => 'Paket sampah';
 	@override String get jmin => 'Ukuran sampah min';
 	@override String get jmax => 'Ukuran sampah maks';
+}
+
+// Path: pages.settings.chain.psiphon.protocolModes
+class Translations$pages$settings$chain$psiphon$protocolModes$id extends Translations$pages$settings$chain$psiphon$protocolModes$en {
+	Translations$pages$settings$chain$psiphon$protocolModes$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get auto => _root.common.auto;
+	@override String get direct => 'Langsung ke server Psiphon';
+	@override String get cdn => 'CDN fronting';
+	@override String get inproxy => 'Conduit (in-proxy)';
 }
 
 // Path: pages.settings.chain.psiphon.regions
@@ -2867,6 +5074,50 @@ class Translations$pages$profiles$fromPhone$page$steps$confirm$id extends Transl
 	@override String get body => 'Tautan muncul di TV. Tekan Impor dengan remote. Tidak ada yang ditambahkan sebelum Anda melakukannya.';
 }
 
+// Path: pages.profiles.fromDevice.page.steps.network
+class Translations$pages$profiles$fromDevice$page$steps$network$id extends Translations$pages$profiles$fromDevice$page$steps$network$en {
+	Translations$pages$profiles$fromDevice$page$steps$network$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gunakan jaringan yang sama';
+	@override String get body => 'Perangkat ini dan komputer harus berada di jaringan lokal yang sama, jika tidak halaman ini tidak bisa menjangkau komputer.';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.copy
+class Translations$pages$profiles$fromDevice$page$steps$copy$id extends Translations$pages$profiles$fromDevice$page$steps$copy$en {
+	Translations$pages$profiles$fromDevice$page$steps$copy$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Salin tautan Anda';
+	@override String get body => 'Salin tautan langganan dari penyedia, atau tautan proxy atau konfigurasi apa pun.';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.paste
+class Translations$pages$profiles$fromDevice$page$steps$paste$id extends Translations$pages$profiles$fromDevice$page$steps$paste$en {
+	Translations$pages$profiles$fromDevice$page$steps$paste$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tempel di sini';
+	@override String get body => 'Ketuk kotak di bawah, tempel tautan, lalu ketuk “Kirim”.';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.confirm
+class Translations$pages$profiles$fromDevice$page$steps$confirm$id extends Translations$pages$profiles$fromDevice$page$steps$confirm$en {
+	Translations$pages$profiles$fromDevice$page$steps$confirm$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Konfirmasi di komputer';
+	@override String get body => 'Tautan muncul di TipPro pada komputer. Klik Impor di sana. Tidak ada yang ditambahkan sebelum Anda melakukannya.';
+}
+
 // Path: pages.settings.routing.routeRule.options.import
 class Translations$pages$settings$routing$routeRule$options$import$id extends Translations$pages$settings$routing$routeRule$options$import$en {
 	Translations$pages$settings$routing$routeRule$options$import$id._(TranslationsId root) : this._root = root, super.internal(root);
@@ -2887,6 +5138,43 @@ class Translations$pages$settings$routing$routeRule$options$export$id extends Tr
 	// Translations
 	@override String get clipboard => 'Salin aturan ke papan klip';
 	@override String get file => 'Simpan aturan ke file';
+}
+
+// Path: pages.settings.routing.routeRule.rule.proxyFilterModes
+class Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$id extends Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$en {
+	Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Semua proxy';
+	@override String get contains => 'Nama mengandung';
+	@override String get exact => 'Nama adalah';
+	@override String get regex => 'Regex';
+}
+
+// Path: pages.settings.routing.routeRule.rule.proxyFilterExample
+class Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$id extends Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$en {
+	Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get contains => 'germany';
+	@override String get exact => 'Germany 1';
+	@override String get regex => '🇩🇪|germany';
+}
+
+// Path: pages.settings.routing.appBasedRouting.share.bot
+class Translations$pages$settings$routing$appBasedRouting$share$bot$id extends Translations$pages$settings$routing$appBasedRouting$share$bot$en {
+	Translations$pages$settings$routing$appBasedRouting$share$bot$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String where({required Object bot}) => 'Mengirim nama-nama aplikasi ini sebagai satu file ke bot Telegram kami, ${bot}. Tidak perlu akun GitHub. Buka bot terlebih dahulu, lalu kirim file dan pilih bot di Telegram.';
+	@override String get open => 'Buka bot';
+	@override String get send => 'Kirim file';
 }
 
 // Path: pages.settings.routing.appBasedRouting.options.import
@@ -2981,6 +5269,7 @@ extension on TranslationsId {
 			'common.hide' => 'Sembunyikan',
 			'common.exit' => 'Keluar',
 			'common.reset' => 'Setel ulang',
+			'common.invalidValue' => 'Nilai tidak valid',
 			'common.done' => 'Selesai',
 			'common.decline' => 'Tolak',
 			'common.agree' => 'Setuju',
@@ -3012,8 +5301,42 @@ extension on TranslationsId {
 			'intro.info' => ({required InlineSpanBuilder tap_source, required InlineSpanBuilder tap_license}) => TextSpan(children: [ const TextSpan(text: 'Dibuat dengan ❤️ oleh TipPro. '), tap_source('Sumber terbuka'), const TextSpan(text: ' dan '), tap_license('Lisensi'), ]), 
 			'pages.home.title' => 'Beranda',
 			'pages.home.quickSettings' => 'Pengaturan cepat',
+			'pages.home.quickSettingsEdit' => 'Pilih pengaturan yang ditampilkan di lembar ini',
+			'pages.home.quickSettingsCustomize' => 'Kustomisasi',
+			'pages.home.quickSettingsEditDone' => 'Selesai',
+			'pages.home.tapProfileToSwitch' => 'Ketuk profil untuk berganti profil',
+			'pages.homeWidget.openApp' => 'Buka TipPro',
+			'pages.homeWidget.tapAgainToStop' => 'Ketuk lagi untuk menghentikan',
+			'pages.homeWidget.actions.update' => 'Perbarui langganan',
+			'pages.homeWidget.actions.profile' => 'Pilih profil',
+			'pages.homeWidget.actions.extra' => 'Keamanan tambahan',
+			'pages.homeWidget.actions.unblocker' => 'Pembuka blokir',
+			'pages.homeWidget.actions.ipv6' => 'IPv6',
+			'pages.homeWidget.actions.apps' => 'Perutean per aplikasi',
+			'pages.homeWidget.actions.lan' => 'Berbagi koneksi',
+			'pages.homeWidget.actions.killswitch' => 'Kill switch',
+			'pages.homeWidget.actions.mode' => 'Mode proxy',
+			'pages.homeWidget.config.title' => 'Pengaturan widget',
+			'pages.homeWidget.config.buttons' => 'Tombol',
+			'pages.homeWidget.config.buttonsHint' => 'Ditampilkan dalam satu baris di bawah widget',
+			'pages.homeWidget.config.save' => 'Simpan',
+			'pages.homeWidget.config.noProfiles' => 'Buka TipPro sekali untuk menampilkan daftar profil Anda di sini.',
 			'pages.proxies.title' => 'Proxy',
 			'pages.proxies.sort' => 'Urutkan proxy',
+			'pages.proxies.filter.title' => 'Filter proxy',
+			'pages.proxies.filter.hopNote' => ({required Object hop, required Object profile}) => 'Hanya dipakai saat ${hop} mengambil proxy dari “${profile}”.',
+			'pages.proxies.filter.subtitle' => 'Hanya proxy yang cocok yang berjalan. Yang lebih lambat beristirahat.',
+			'pages.proxies.filter.maxPing' => 'Ping tertinggi (ms)',
+			'pages.proxies.filter.currentPing' => ({required Object ping}) => 'Proxy saat ini: ${ping} ms',
+			'pages.proxies.filter.more' => 'Opsi lainnya',
+			'pages.proxies.filter.protocol' => 'Protokol',
+			'pages.proxies.filter.any' => 'Apa saja',
+			'pages.proxies.filter.clear' => 'Bersihkan',
+			'pages.proxies.filter.noMatch' => 'Tidak ada proxy yang cocok dengan filter',
+			'pages.proxies.filter.hide' => 'Sembunyikan',
+			'pages.proxies.filter.insecure' => 'Tidak aman',
+			'pages.proxies.filter.invalid' => 'Tidak valid',
+			'pages.proxies.invalidConfig' => 'Konfigurasi ini memiliki kesalahan, sehingga tidak dapat tersambung',
 			'pages.proxies.testDelay' => 'Uji latensi',
 			'pages.proxies.empty' => 'Tidak ada proxy yang tersedia',
 			'pages.proxies.connectToSeeProxies' => 'Sambungkan untuk melihat proksi',
@@ -3022,18 +5345,33 @@ extension on TranslationsId {
 			'pages.proxies.unknownIp' => 'IP tidak dikenal',
 			'pages.proxies.checkingIp' => 'Memeriksa IP…',
 			'pages.proxies.switchFailed' => 'Tidak dapat beralih ke proxy ini. Coba lagi.',
+			'pages.proxies.testFailed' => 'Tidak dapat menguji proxy. Coba lagi.',
 			'pages.proxies.notResponding' => 'Tidak merespons',
 			'pages.proxies.noneResponding' => 'Tidak ada proxy yang merespons',
+			'pages.proxies.mainGroup' => 'Utama',
+			'pages.proxies.ruleGroupNote' => ({required Object filter}) => 'Aturan perutean mengirim situs-situsnya melalui grup ini: proxy yang namanya cocok dengan “${filter}”. Pilih salah satunya, atau biarkan “Tercepat” yang memilih.',
+			'pages.proxies.deepSearch.title' => 'Lanjutkan pencarian?',
+			'pages.proxies.deepSearch.message' => ({required Object name}) => '${name} mencari jalur untuk menembus (endpoint WARP atau rute Psiphon) selama satu menit dan tidak menemukan apa pun. Pencarian mendalam terus mencari tanpa batas waktu. Ini bisa memakan waktu berjam-jam dan banyak baterai serta CPU.',
+			'pages.proxies.deepSearch.start' => 'Pencarian mendalam',
+			'pages.proxies.deepSearch.notNow' => 'Jangan sekarang',
+			'pages.proxies.deepSearch.failed' => 'Tidak dapat memulai pencarian mendalam.',
+			'pages.proxies.deepSearch.regionTitle' => ({required Object region}) => 'Tidak ada server di ${region}?',
+			'pages.proxies.deepSearch.regionMessage' => ({required Object name, required Object region}) => '${name} mencari server Psiphon di ${region} selama satu menit dan tidak menemukan satu pun: jaringan ini mungkin memblokir semua server di sana. Dengan negara mana saja, Psiphon dapat memakai lebih banyak server, dan rute melalui CDN. Pencarian mendalam terus mencari hanya di ${region}, tanpa batas waktu; ini bisa memakan waktu berjam-jam dan banyak baterai serta CPU.',
+			'pages.proxies.deepSearch.anyRegion' => 'Gunakan negara mana saja',
 			'pages.proxies.sortOptions.unsorted' => 'Default',
 			'pages.proxies.sortOptions.name' => 'Berdasarkan abjad',
 			'pages.proxies.sortOptions.delay' => 'Berdasarkan latensi',
 			'pages.proxies.sortOptions.usage' => 'Berdasarkan penggunaan',
 			'pages.proxies.sortOptions.upload' => 'Menurut kecepatan unggah',
 			'pages.proxies.sortOptions.download' => 'Menurut kecepatan unduh',
+			'pages.proxies.sortOptions.lastUse' => 'Berdasarkan penggunaan terakhir',
 			'pages.proxies.ipInfo.address' => 'Alamat IP',
 			'pages.proxies.ipInfo.country' => 'Negara',
 			'pages.proxies.ipInfo.organization' => 'Organisasi',
+			'pages.proxies.ipInfo.serverCountry' => 'Negara server',
+			'pages.proxies.ipInfo.exitCountry' => 'Negara keluar',
 			'pages.proxies.delay.result' => ({required Object delay}) => 'Latensi: ${delay}ms',
+			'pages.proxies.delay.ping' => ({required Object ms}) => '${ms} ms',
 			'pages.proxies.delay.timeout' => 'Waktu tes latensi habis',
 			'pages.proxies.delay.unavailable' => 'Tidak tersedia',
 			'pages.proxies.delay.testing' => 'Latensi: sedang menguji…',
@@ -3045,6 +5383,14 @@ extension on TranslationsId {
 			'pages.proxies.status.reconnecting' => 'Menghubungkan ulang',
 			'pages.proxies.status.resting' => 'Tidur',
 			'pages.proxies.signalStyle' => 'Gaya sinyal',
+			'pages.proxies.usedBefore' => 'Pernah dipakai',
+			'pages.proxies.clearUsedMarks' => 'Hapus tanda pernah dipakai',
+			'pages.proxies.clearUsedMarksFailed' => 'Tidak dapat menghapus tanda pernah dipakai. Coba lagi.',
+			'pages.proxies.flag.title' => 'Bendera menampilkan',
+			'pages.proxies.flag.bubble' => 'Negara keluar, server dalam gelembung',
+			'pages.proxies.flag.both' => 'Server dan keluar, terbagi',
+			'pages.proxies.flag.server' => 'Negara server',
+			'pages.proxies.flag.exit' => 'Negara keluar',
 			'pages.proxies.keepTop.picking' => ({required Object keep, required Object count}) => 'Mencari ${keep} tercepat dari ${count}…',
 			'pages.proxies.keepTop.pickingBody' => 'Semua proxy diuji sekali; lalu hanya yang tercepat tetap berjalan.',
 			'pages.proxies.keepTop.thenFastest' => ({required Object keep, required Object where}) => 'Setelah tes, hanya ${keep} tercepat${where} yang tetap berjalan.',
@@ -3068,6 +5414,8 @@ extension on TranslationsId {
 			'pages.proxies.keepTop.restingHint' => 'Proxy yang tidur tidak dimuat. Ketuk satu untuk membangunkannya: proxy dimuat dan diuji. Tekan lama untuk menyematkannya.',
 			'pages.proxies.keepTop.restingTitle' => ({required Object n}) => '${n} proxy sedang tidur sebentar',
 			'pages.proxies.keepTop.restingWhy' => 'Hanya yang tercepat yang tetap aktif, agar perangkat Anda tetap cepat serta hemat baterai dan data. Ketuk salah satunya untuk membangunkannya.',
+			'pages.proxies.keepTop.retest' => 'Uji lagi',
+			'pages.proxies.keepTop.retesting' => ({required Object n}) => 'Menguji… ${n} tersisa',
 			'pages.proxies.keepTop.fasterElsewhere' => ({required Object n}) => '${n} proxy di wilayah lain lebih cepat',
 			'pages.proxies.keepTop.anyRegion' => 'Tampilkan semua wilayah',
 			'pages.proxies.keepTop.running' => 'berjalan',
@@ -3075,6 +5423,7 @@ extension on TranslationsId {
 			'pages.proxies.keepTop.untested' => 'belum diuji…',
 			'pages.proxies.keepTop.modeTop' => ({required Object keep}) => '${keep} teratas',
 			'pages.proxies.keepTop.modeWorking' => 'Hanya yang berfungsi',
+			'pages.proxies.keepTop.modeWorkingMax' => ({required Object n}) => 'Berfungsi · maksimal ${n}',
 			'pages.proxies.keepTop.modeChosen' => 'Pilihan Anda',
 			'pages.proxies.keepTop.onlyAnswer' => ({required Object keep, required Object n}) => '${keep} teratas · hanya ${n} yang merespons',
 			'pages.proxies.keepTop.working' => 'berfungsi',
@@ -3083,6 +5432,10 @@ extension on TranslationsId {
 			'pages.proxies.upload.failed' => 'Uji kecepatan tidak dapat dimulai',
 			'pages.proxies.upload.hint' => 'Ketuk: kecepatan unggah · Tahan: kecepatan unduh',
 			'pages.proxies.upload.hintBoth' => 'Ketuk: kedua kecepatan · Tahan: kecepatan unduh',
+			'pages.proxies.upload.queued' => 'Menunggu giliran untuk diuji',
+			'pages.proxies.speedCheck.title' => 'Pemeriksaan kecepatan otomatis',
+			'pages.proxies.speedCheck.passed' => ({required Object seconds}) => 'Lulus dalam ${seconds} dtk',
+			'pages.proxies.speedCheck.failed' => 'Gagal',
 			'pages.proxies.speedTest.title' => 'Tes kecepatan',
 			'pages.proxies.speedTest.what' => 'Yang dites',
 			'pages.proxies.speedTest.download' => 'Unduh',
@@ -3106,6 +5459,9 @@ extension on TranslationsId {
 			'pages.proxies.speedTest.which' => 'Proksi mana',
 			'pages.proxies.speedTest.shown' => ({required Object n}) => 'Ditampilkan (${n})',
 			'pages.proxies.speedTest.chosen' => ({required Object n}) => 'Dipilih (${n})',
+			'pages.proxies.speedTest.untested' => ({required Object n}) => 'Belum diuji (${n})',
+			'pages.proxies.speedTest.parallel' => 'Proksi sekaligus',
+			'pages.proxies.speedTest.parallelNote' => 'Menguji beberapa sekaligus lebih cepat, tetapi semuanya berbagi internet Anda, sehingga kecepatan masing-masing tampak lebih rendah. Satu per satu paling akurat.',
 			'pages.proxies.single.share' => 'Bagikan',
 			'pages.proxies.single.edit' => 'Edit',
 			'pages.proxies.single.shareTitle' => 'Bagikan proxy',
@@ -3115,6 +5471,20 @@ extension on TranslationsId {
 			'pages.proxies.single.editConfirm' => 'Salin dan edit',
 			'pages.proxies.single.savedAsProfile' => ({required Object name}) => 'Disalin ke profil baru “${name}”',
 			'pages.proxies.single.failed' => 'Tidak dapat membaca konfigurasi proxy ini',
+			'pages.proxies.insecure.badge' => 'Tidak aman',
+			'pages.proxies.insecure.title' => 'Proxy ini tidak aman',
+			'pages.proxies.insecure.plaintext' => 'Tidak ada yang mengenkripsi lalu lintas antara perangkat ini dan server proxy: tidak memakai TLS dan tidak punya enkripsi sendiri. Jaringan Anda, ISP Anda, atau siapa pun yang memfilternya dapat membaca dan mengubah apa yang Anda kirim dan terima.',
+			'pages.proxies.insecure.noCipher' => 'Enkripsi proxy ini dimatikan (metode "none") dan tidak ada TLS yang menggantikannya. Jaringan Anda, ISP Anda, atau siapa pun yang memfilternya dapat membaca dan mengubah apa yang Anda kirim dan terima.',
+			'pages.proxies.insecure.weakCipher' => 'Proxy ini hanya mengacak lalu lintas dengan metode yang lemah (seperti table, rc4, atau xor) yang dapat dibongkar siapa pun di tengah jalan, sehingga lalu lintas dapat dibaca dan diubah.',
+			'pages.proxies.insecure.tlsInsecure' => 'Proxy ini memakai TLS dalam mode tidak aman tanpa sertifikat yang disematkan: proxy menerima sertifikat apa pun, sehingga siapa pun di tengah jalan dapat menyamar sebagai server dan membaca atau mengubah lalu lintas Anda.',
+			'pages.proxies.insecure.unknown' => ({required Object reason}) => 'Inti menandai proxy ini sebagai tidak aman (${reason}).',
+			'pages.proxies.insecure.advice' => 'Situs dengan HTTPS tetap terlindungi, tetapi semua yang lain, termasuk DNS dan situs yang Anda kunjungi, dapat terlihat. Pilih proxy dengan TLS, REALITY, atau enkripsi sendiri, atau minta penyedia Anda untuk konfigurasi yang aman.',
+			'pages.proxies.serverUpgrade.badge' => 'Server perlu diperbarui',
+			'pages.proxies.serverUpgrade.title' => 'Server ini perlu diperbarui',
+			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'Server REALITY ini tidak menjawab handshake versi TipPro saat ini, sehingga TipPro terhubung dengan handshake yang lebih lama dan lebih kecil. Cara cadangan itu bersifat sementara dan akan dihapus pada ${date}: setelah itu, server berhenti berfungsi dengan TipPro kecuali diperbarui.',
+			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'Server ini bergantung pada mode kompatibilitas (${id}) yang akan dihapus pada ${date}.',
+			'pages.proxies.serverUpgrade.advice' => 'Jika Anda mengelola server ini, perbarui inti Xray-nya ke versi terbaru (di 3x-ui, Marzban, atau panel Anda). Jika bukan, kirim pesan ini ke penyedia Anda.',
+			'pages.proxies.serverUpgrade.profile' => 'Server dari profil ini perlu diperbarui',
 			'pages.profiles.title' => 'Profil',
 			'pages.profiles.add' => 'Tambah profil',
 			'pages.profiles.fromPhone.title' => 'Tambah dari ponsel',
@@ -3141,28 +5511,112 @@ extension on TranslationsId {
 			'pages.profiles.fromPhone.page.sent' => 'Sekarang tekan Impor di TV untuk menambahkannya. Anda bisa mengirim tautan lain di bawah.',
 			'pages.profiles.fromPhone.page.empty' => 'Tempel tautan terlebih dahulu.',
 			'pages.profiles.fromPhone.page.footer' => 'Halaman ini hanya berfungsi saat “Tambah profil” terbuka di TV, dan hanya di jaringan lokal Anda.',
+			'pages.profiles.fromDevice.button' => 'Perangkat lain',
+			'pages.profiles.fromDevice.title' => 'Tambah dari perangkat lain',
+			'pages.profiles.fromDevice.scan' => 'Di ponsel dengan TipPro, pindai kode ini dari Bagikan › Kirim ke perangkat lain. Atau pindai dengan kamera ponsel apa pun, atau ketik alamat di bawah di TipPro atau browser pada perangkat lain.',
+			'pages.profiles.fromDevice.sameNetwork' => 'Kedua perangkat harus berada di jaringan lokal yang sama. Jika firewall bertanya, izinkan TipPro di jaringan pribadi.',
+			'pages.profiles.fromDevice.noNetwork' => 'Komputer ini tidak terhubung ke jaringan lokal. Hubungkan ke Wi-Fi atau kabel untuk menambahkan tautan dari perangkat lain.',
+			'pages.profiles.fromDevice.locked' => 'Terlalu banyak kode salah dicoba, jadi ini dikunci. Tutup lalu buka lagi untuk mendapatkan kode baru.',
+			'pages.profiles.fromDevice.received' => 'Diterima dari perangkat lain',
+			'pages.profiles.fromDevice.from' => ({required Object address}) => 'Dari ${address}',
+			'pages.profiles.fromDevice.page.title' => 'Kirim ke TipPro di komputer Anda',
+			'pages.profiles.fromDevice.page.intro' => 'Tambahkan langganan ke komputer Anda dalam empat langkah cepat.',
+			'pages.profiles.fromDevice.page.steps.network.title' => 'Gunakan jaringan yang sama',
+			'pages.profiles.fromDevice.page.steps.network.body' => 'Perangkat ini dan komputer harus berada di jaringan lokal yang sama, jika tidak halaman ini tidak bisa menjangkau komputer.',
+			'pages.profiles.fromDevice.page.steps.copy.title' => 'Salin tautan Anda',
+			'pages.profiles.fromDevice.page.steps.copy.body' => 'Salin tautan langganan dari penyedia, atau tautan proxy atau konfigurasi apa pun.',
+			'pages.profiles.fromDevice.page.steps.paste.title' => 'Tempel di sini',
+			'pages.profiles.fromDevice.page.steps.paste.body' => 'Ketuk kotak di bawah, tempel tautan, lalu ketuk “Kirim”.',
+			'pages.profiles.fromDevice.page.steps.confirm.title' => 'Konfirmasi di komputer',
+			'pages.profiles.fromDevice.page.steps.confirm.body' => 'Tautan muncul di TipPro pada komputer. Klik Impor di sana. Tidak ada yang ditambahkan sebelum Anda melakukannya.',
+			'pages.profiles.fromDevice.page.label' => 'Tautan langganan',
+			'pages.profiles.fromDevice.page.hint' => 'Tempel tautan langganan atau konfigurasi',
+			'pages.profiles.fromDevice.page.send' => 'Kirim',
+			'pages.profiles.fromDevice.page.sentTitle' => 'Terkirim ke komputer Anda',
+			'pages.profiles.fromDevice.page.sent' => 'Sekarang klik Impor di komputer untuk menambahkannya. Anda bisa mengirim tautan lain di bawah.',
+			'pages.profiles.fromDevice.page.empty' => 'Tempel tautan terlebih dahulu.',
+			'pages.profiles.fromDevice.page.footer' => 'Halaman ini hanya berfungsi saat “Perangkat lain” terbuka di TipPro pada komputer, dan hanya di jaringan lokal Anda.',
 			'pages.profiles.qrImage.button' => 'QR di layar',
-			'pages.profiles.qrImage.found' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, other: '${n} kode QR ditemukan', ), 
-			'pages.profiles.qrImage.add' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, other: 'Tambah ${n} profil', ), 
+			'pages.profiles.qrImage.found' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: '${n} kode QR ditemukan', other: '${n} kode QR ditemukan', ), 
+			'pages.profiles.qrImage.add' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: 'Tambah ${n} profil', other: 'Tambah ${n} profil', ), 
 			'pages.profiles.qrImage.noCode' => 'Kode QR tidak ditemukan',
 			'pages.profiles.qrImage.unreadable' => 'Tidak dapat membaca gambar',
 			'pages.profiles.qrImage.failed' => 'Tidak dapat menangkap layar',
+			'pages.profiles.qrImage.unsupported' => 'Desktop ini tidak mengizinkan aplikasi menangkap layar. Simpan kode QR sebagai gambar lalu tambahkan dengan File.',
 			'pages.profiles.qrImage.permission.title' => 'Izinkan perekaman layar',
 			'pages.profiles.qrImage.permission.message' => 'Aktifkan TipPro di Pengaturan Sistem.',
 			'pages.profiles.qrImage.permission.openSettings' => 'Buka Pengaturan',
 			'pages.profiles.addFrom.clipboardTip' => ({required Object shortcut}) => 'Tautan, konfigurasi, atau gambar kode QR · ${shortcut}',
 			'pages.profiles.addFrom.fileTip' => 'File profil atau gambar kode QR',
 			'pages.profiles.addFrom.screenTip' => 'Pilih kode QR di layar',
+			'pages.profiles.addFrom.clipboardNoText' => 'Salin dulu tautan atau konfigurasi',
 			'pages.profiles.addFrom.clipboardEmpty' => 'Salin dulu tautan, konfigurasi, atau gambar kode QR',
 			'pages.profiles.addFrom.fileEmpty' => 'Tidak ada profil atau kode QR di file ini',
+			'pages.profiles.severalLinks.title' => ({required Object n}) => 'Tambah ${n} profil?',
+			'pages.profiles.severalLinks.message' => ({required Object hosts}) => 'Teks ini berisi tautan ke:\n${hosts}',
+			'pages.profiles.severalLinks.all' => 'Tambah semua',
+			'pages.profiles.severalLinks.one' => 'Hanya yang pertama',
+			'pages.profiles.duplicate.title' => 'Profil sudah ditambahkan',
+			'pages.profiles.duplicate.message' => ({required Object name}) => '“${name}” sudah ada di profil Anda. Gunakan profil itu, atau tambahkan salinannya sebagai profil baru?',
+			'pages.profiles.duplicate.useExisting' => 'Gunakan yang ada',
+			'pages.profiles.duplicate.addCopy' => 'Tambah salinan',
 			'pages.profiles.update' => 'Perbarui profil',
 			'pages.profiles.viewAllProfiles' => 'Lihat semua profil',
 			'pages.profiles.activeProfileName' => ({required Object name}) => 'Nama profil aktif: “${name}”',
 			'pages.profiles.nonActiveProfileName' => ({required Object name}) => 'Pilih “${name}” sebagai profil aktif',
+			'pages.profiles.serverless' => 'Tanpa server',
+			'pages.profiles.serverlessHint' => 'Hanya tanpa server: proxy-nya terhubung langsung ke situs, tanpa server di antaranya. Situs yang diblokir berdasarkan IP tetap tidak dapat dijangkau.',
 			'pages.profiles.freeSubNotFound' => 'Tidak ada langganan gratis yang ditemukan',
 			'pages.profiles.freeSubNotFoundForRegion' => ({required Object region}) => 'Tidak ada langganan gratis yang ditemukan untuk wilayah “${region}”',
 			'pages.profiles.failedToLoad' => 'Gagal memuat',
 			'pages.profiles.updateSubscriptions' => 'Perbarui langganan',
+			'pages.profiles.credentials.subscriptionTitle' => 'Masuk ke langganan',
+			'pages.profiles.credentials.subscriptionMsg' => 'Server tautan ini meminta nama pengguna dan kata sandi. Keduanya disimpan di tautan profil.',
+			'pages.profiles.credentials.openvpnTitle' => 'Masuk ke server OpenVPN',
+			'pages.profiles.credentials.openvpnMsg' => ({required Object name}) => '“${name}” meminta nama pengguna dan kata sandi. Keduanya disimpan di profil.',
+			'pages.profiles.credentials.sstpTitle' => 'Masuk ke server SSTP',
+			'pages.profiles.credentials.openconnectTitle' => 'Masuk ke server OpenConnect',
+			'pages.profiles.credentials.wrong' => 'Nama pengguna atau kata sandi salah. Coba lagi.',
+			'pages.profiles.credentials.username' => 'Nama pengguna',
+			'pages.profiles.credentials.trustTitle' => 'Percayai server ini?',
+			'pages.profiles.credentials.trustMsg' => ({required Object name}) => 'Sertifikat “${name}” tidak ditandatangani oleh otoritas yang ada di profilnya. Percayai hanya jika Anda mengenal server ini, misalnya saat penyedia Anda memberi sidik jari ini. Profil kemudian hanya menerima sertifikat ini.',
+			'pages.profiles.credentials.trustChangedMsg' => ({required Object name}) => 'Sertifikat “${name}” bukan yang Anda percayai sebelumnya. Mungkin ada pihak yang mencegat koneksi. Percayai yang baru hanya jika penyedia Anda memberi tahu bahwa sertifikatnya berubah.',
+			'pages.profiles.credentials.fingerprint' => 'Sidik jari SHA-256',
+			'pages.profiles.credentials.publicKeyFingerprint' => 'Sidik jari SHA-256 dari kunci publik',
+			'pages.profiles.credentials.trust' => 'Percayai',
+			'pages.profiles.credentials.saved' => 'Disimpan, menyambung ulang',
+			'pages.profiles.credentials.saveFailed' => 'Tidak dapat menyimpannya di profil',
+			'pages.profiles.credentials.challengeMsg' => ({required Object name}) => '“${name}” memerlukan satu langkah lagi untuk masuk. Jawaban Anda tidak disimpan.',
+			'pages.profiles.credentials.challengeAnswer' => 'Kode',
+			'pages.profiles.credentials.challengeFailed' => 'Server tidak lagi menunggu jawaban ini. Sambungkan ulang untuk mencoba lagi.',
+			'pages.profiles.credentials.browserMsg' => ({required Object name}) => 'Masuk ke “${name}” di jendela browser yang terbuka.',
+			'pages.profiles.credentials.browserMissing' => 'Untuk masuk, instal Chrome, Edge, atau Chromium, lalu sambungkan ulang.',
+			'pages.profiles.credentials.browserFailed' => 'Halaman masuk tidak terbuka. Sambungkan ulang untuk mencoba lagi.',
+			'pages.profiles.credentials.browserOldSystem' => ({required Object system}) => 'Jika halaman ini tidak termuat, perbarui sistem Anda: dalam mode VPN, proses masuk memerlukan ${system} atau yang lebih baru.',
+			'pages.profiles.protection.fullMsg' => 'Profil ini dienkripsi oleh penyedianya. Anda dapat terhubung dengannya, tetapi konfigurasinya tidak dapat dilihat, diedit, atau dibagikan.',
+			'pages.profiles.protection.fieldsMsg' => 'Server, alamat, dan rahasia di profil ini dienkripsi. Anda dapat mengubah pengaturan lainnya.',
+			'pages.profiles.protection.cannotUnderstand' => 'Saya tidak mengerti tautan ini. Jika ini konten terenkripsi, masukkan kata sandinya.',
+			'pages.profiles.protection.subscriptionLocked' => 'Langganan ini tampaknya terkunci. Jika ya, masukkan kata sandinya. Aplikasi menyimpan kata sandi bersama profil untuk pembaruan berikutnya.',
+			'pages.profiles.protection.wrongPassword' => 'Kata sandi salah. Coba lagi.',
+			'pages.profiles.protection.password' => 'Kata sandi',
+			'pages.profiles.protection.showPassword' => 'Tampilkan kata sandi',
+			'pages.profiles.protection.hidePassword' => 'Sembunyikan kata sandi',
+			'pages.profiles.protection.encryptedValue' => 'Terenkripsi',
+			'pages.profiles.protection.replace' => 'Ganti',
+			'pages.profiles.protection.unlock' => 'Buka kunci dengan kata sandi',
+			'pages.profiles.protection.unlockMsg' => 'Masukkan kata sandi dekripsi yang diberikan penyedia untuk mengubah profil ini menjadi profil biasa.',
+			'pages.profiles.protection.unlocked' => 'Profil ini sekarang menjadi profil biasa',
+			'pages.profiles.protection.cannotOpen' => 'Build TipPro ini tidak dapat membuka konfigurasi yang dienkripsi untuk aplikasi. Gunakan build resmi.',
+			'pages.profiles.protection.notALinkOrConfig' => ({required Object reason}) => 'Konten terenkripsi tidak dapat dibuka: ${reason}',
+			'pages.profiles.protection.persian' => 'Persia',
+			'pages.profiles.protection.english' => 'Inggris',
+			'pages.profiles.protection.lockPassword' => 'Kata sandi (opsional)',
+			'pages.profiles.protection.length' => ({required Object chars, required Object sms}) => '${chars} karakter, ${sms} SMS',
+			'pages.profiles.protection.decryptionPassword' => 'Kata sandi dekripsi (opsional)',
+			'pages.profiles.protection.decryptionPasswordHint' => 'Dengan kata sandi ini, dan hanya dengannya, konfigurasi dapat dikembalikan menjadi konfigurasi biasa',
+			'pages.profiles.protection.publicKey' => 'Kunci publik enkripsi konfigurasi',
+			'pages.profiles.protection.publicKeyMsg' => 'Penyedia mengenkripsi konfigurasi untuk TipPro dengan kunci ini (TipProCli config encrypt).',
+			'pages.profiles.reorder' => 'Seret untuk mengurutkan ulang',
 			'pages.profiles.share.title' => 'Bagikan profil',
 			'pages.profiles.share.scanHint' => 'Pindai dengan TipPro di perangkat lain untuk menambahkan profil ini',
 			'pages.profiles.share.link' => 'Tautan langganan',
@@ -3173,9 +5627,88 @@ extension on TranslationsId {
 			'pages.profiles.share.shareFile' => 'Bagikan',
 			'pages.profiles.share.saveFile' => 'Simpan',
 			'pages.profiles.share.tooLargeToCopy' => 'Terlalu besar untuk papan klip: bagikan atau simpan sebagai berkas',
+			'pages.profiles.share.toDevice.button' => 'Kirim ke perangkat lain',
+			'pages.profiles.share.toDevice.scanHint' => 'Di perangkat lain, buka TipPro dan ketuk + untuk menambah profil: TV menampilkan kodenya di sana, komputer menampilkannya di bawah “Perangkat lain”. Lalu pindai. Kedua perangkat harus berada di jaringan yang sama.',
+			'pages.profiles.share.toDevice.typeHint' => 'Di perangkat lain, buka TipPro, ketuk + untuk menambah profil, lalu pilih “Perangkat lain” (TV menampilkannya sendiri). Ketik alamat yang ditampilkan. Kedua perangkat harus berada di jaringan yang sama.',
+			'pages.profiles.share.toDevice.typeLabel' => 'Alamat',
+			'pages.profiles.share.toDevice.send' => 'Kirim',
+			'pages.profiles.share.toDevice.sent' => 'Terkirim. Tekan Impor di perangkat lain untuk menambahkannya.',
+			'pages.profiles.share.toDevice.notCode' => 'Itu bukan alamat yang ditampilkan TipPro untuk ini. Di perangkat lain, ketuk + untuk menambah profil agar alamatnya muncul.',
+			'pages.profiles.share.toDevice.expired' => 'Perangkat lain tidak menerima tautan di alamat ini. Periksa alamatnya, atau buka lagi di sana dan gunakan alamat yang baru.',
+			'pages.profiles.share.toDevice.busy' => 'Terlalu banyak tautan yang menunggu di perangkat lain. Impor atau buang tautan itu di sana, lalu coba lagi.',
+			'pages.profiles.share.toDevice.unreachable' => 'Tidak dapat menjangkau perangkat lain. Pastikan kedua perangkat berada di jaringan yang sama dan firewall-nya mengizinkan TipPro.',
+			'pages.profiles.share.mode.lockStep' => 'Kunci',
+			'pages.profiles.share.mode.lockStepHint' => 'Enkripsi untuk aplikasi TipPro',
+			'pages.profiles.share.mode.lockNone' => 'Tidak ada',
+			'pages.profiles.share.mode.lockNoneHint' => 'Siapa pun dapat membacanya',
+			'pages.profiles.share.mode.lockFields' => 'Bagian penting',
+			'pages.profiles.share.mode.lockFieldsHint' => 'Server, alamat, dan kunci dienkripsi; sisanya tetap dapat diedit',
+			'pages.profiles.share.mode.lockWhole' => 'Semua',
+			'pages.profiles.share.mode.lockWholeHint' => 'Semuanya dienkripsi; hanya TipPro yang dapat menjalankannya',
+			'pages.profiles.share.mode.linkOnly' => 'Hanya tautannya yang disamarkan: isi langganan datang apa adanya dari servernya',
+			'pages.profiles.share.mode.noLockEncrypted' => 'Sudah terenkripsi: hanya dapat disamarkan',
+			'pages.profiles.share.mode.disguiseStep' => 'Samarkan',
+			'pages.profiles.share.mode.disguiseStepHint' => 'Buat tampak seperti teks biasa',
+			'pages.profiles.share.mode.disguiseNone' => 'Normal',
+			'pages.profiles.share.mode.disguiseNoneHint' => 'Teks apa adanya',
+			'pages.profiles.share.mode.methodNames.letters' => 'Huruf',
+			'pages.profiles.share.mode.methodNames.mini' => 'Mini',
+			'pages.profiles.share.mode.methodNames.compact' => 'Kata',
+			'pages.profiles.share.mode.methodNames.sentence' => 'Kalimat',
+			'pages.profiles.share.mode.methodNames.stealth' => 'Tersembunyi',
+			'pages.profiles.share.mode.methodNames.zwc' => 'Tak terlihat',
+			'pages.profiles.share.mode.methodNames.compressed' => 'Terkompresi',
+			'pages.profiles.share.mode.methodHints.letters' => 'Huruf dan angka bahasa tersebut, yang terpendek',
+			'pages.profiles.share.mode.methodHints.mini' => 'Kode pendek di dalam kalimat',
+			'pages.profiles.share.mode.methodHints.compact' => 'Daftar kata, mudah dibacakan',
+			'pages.profiles.share.mode.methodHints.sentence' => 'Kalimat yang tampak alami',
+			'pages.profiles.share.mode.methodHints.stealth' => 'Huruf mirip di dalam teks biasa, hanya untuk beberapa byte',
+			'pages.profiles.share.mode.methodHints.zwc' => 'Karakter tak terlihat di dalam teks biasa: hanya untuk aplikasi pesan, SMS dapat menghapusnya',
+			'pages.profiles.share.mode.methodHints.compressed' => 'Kompresi gz:// atau zstd:// standar; lebih pendek hanya untuk teks panjang, tidak disamarkan',
+			'pages.profiles.share.mode.addDecryptionPassword' => 'Tambah kata sandi dekripsi',
+			'pages.profiles.share.mode.openStep' => 'Kata sandi pembuka',
+			'pages.profiles.share.mode.openStepHint' => 'Diperlukan untuk membuka teks',
+			'pages.profiles.share.mode.openNone' => 'Tidak ada',
+			'pages.profiles.share.mode.openDevice' => 'ID perangkat',
+			'pages.profiles.share.mode.openPassword' => 'Kata sandi',
+			'pages.profiles.share.mode.openNoneHint' => 'Siapa pun dengan TipPro dapat membukanya',
+			'pages.profiles.share.mode.openNoneReadableHint' => 'Siapa pun dengan TipPro dapat membukanya, dan teksnya sendiri dapat dibaca',
+			'pages.profiles.share.mode.openNoneDisguisedHint' => 'Teks yang disamarkan selalu dienkripsi untuk aplikasi TipPro: TipPro mana pun dapat membukanya',
+			'pages.profiles.share.mode.openDeviceHint' => 'TipPro membukanya sendiri hanya di perangkat dengan ID ini; di tempat lain ID ini menjadi kata sandinya. Tempel ID penerima agar menjadi miliknya. Jika dikosongkan, cukup aplikasi TipPro.',
+			'pages.profiles.share.mode.openPasswordHint' => 'TipPro membukanya hanya dengan kata sandi ini. Jika dikosongkan, cukup aplikasi TipPro.',
+			'pages.profiles.share.mode.deviceId' => 'ID perangkat (HWID)',
+			'pages.profiles.share.mode.shareText' => 'Kirim teks',
+			'pages.profiles.share.mode.shareTextHint' => 'Teksnya sendiri, ke aplikasi pesan atau SMS',
+			'pages.profiles.share.mode.shareFile' => 'Kirim file',
+			'pages.profiles.share.mode.shareFileHint' => ({required Object ext}) => 'File .${ext}, sebagai lampiran',
+			'pages.profiles.share.mode.saveDevice' => 'Simpan',
+			'pages.profiles.share.mode.saveDeviceHint' => ({required Object ext}) => 'Simpan di perangkat ini sebagai file .${ext}',
+			'pages.profiles.share.mode.tooLongForMethod' => 'Teks ini terlalu panjang untuk metode ini',
+			'pages.profiles.share.mode.qrShortest' => 'Terlalu panjang untuk kode QR apa adanya: kodenya memuat isi yang sama dalam bentuk terpendek',
+			'pages.profiles.share.mode.miniBefore' => 'Teks sebelum kode',
+			'pages.profiles.share.mode.miniAfter' => 'Teks setelah kode',
+			'pages.profiles.share.mode.miniHint' => 'Kode ditempatkan di antara keduanya. Kosongkan untuk kalimat siap pakai.',
+			'pages.profiles.share.mode.carrierTitle' => 'Teks pembawa',
+			'pages.profiles.share.mode.carrierZwcHint' => 'Pesan yang terlihat; datanya tersembunyi tak terlihat di dalamnya. Kosongkan untuk yang siap pakai.',
+			'pages.profiles.share.mode.carrierStealthHint' => 'Teks biasa yang huruf-huruf miripnya membawa data; makin panjang, makin banyak muatannya. Kosongkan untuk yang siap pakai.',
+			'pages.profiles.share.mode.langTitle' => 'Bahasa teks',
+			'pages.profiles.share.mode.langRu' => 'Rusia',
+			'pages.profiles.share.mode.langZh' => 'Tionghoa',
+			'pages.profiles.share.mode.noGain' => 'Tidak ada penghematan',
+			'pages.profiles.share.mode.result' => 'Siap dibagikan',
+			'pages.profiles.share.mode.chars' => ({required Object n}) => '${n} karakter',
+			'pages.profiles.share.mode.sms' => ({required Object n}) => '${n} SMS',
+			'pages.profiles.share.mode.smsUnsupported' => 'Tidak didukung di SMS: operator menghapus karakter tak terlihat. Kirim lewat aplikasi pesan.',
+			'pages.profiles.share.mode.showAll' => 'Ketuk untuk melihat seluruh teks',
+			'pages.profiles.share.mode.fullText' => 'Seluruh teks',
+			'pages.profiles.share.mode.viewQr' => 'Kode QR',
+			'pages.profiles.share.mode.tooLongForQr' => 'Terlalu panjang untuk kode QR: salin, kirim, atau simpan',
 			'pages.profiles.msg.save.success' => 'Profil disimpan',
 			'pages.profiles.msg.invalidUrl' => 'URL tidak valid',
+			'pages.profiles.msg.skippedLinks' => ({required Object count, required Object reason}) => 'Konfigurasi yang tidak dapat dibaca: ${count}\n${reason}',
 			'pages.profiles.msg.add.failure' => 'Gagal menambahkan profil',
+			'pages.profiles.msg.add.filesPartial' => ({required Object added, required Object failed, required Object names}) => '${added} ditambahkan\n${failed} gagal: ${names}',
+			'pages.profiles.msg.add.tooManyLinks' => ({required Object count, required Object max}) => 'Terlalu banyak tautan: ${count}\nTambahkan maksimal ${max} sekaligus.',
 			'pages.profiles.msg.update.success' => 'Profil diperbarui',
 			'pages.profiles.msg.update.failure' => 'Gagal memperbarui profil',
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => 'Gagal memperbarui “${name}”',
@@ -3194,9 +5727,34 @@ extension on TranslationsId {
 			'pages.profiles.removeInactive.reason.noTraffic' => 'Kuota habis',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'Pembaruan terus gagal',
 			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Pembaruan gagal sejak ${date}',
+			'pages.profiles.updateAll.title' => 'Memperbarui langganan',
+			'pages.profiles.updateAll.doneTitle' => 'Pembaruan selesai',
+			'pages.profiles.updateAll.preparing' => 'Bersiap…',
+			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} dari ${total}',
+			'pages.profiles.updateAll.background' => 'Lanjutkan di latar belakang',
+			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Memperbarui ${done}/${total}',
+			'pages.profiles.updateAll.pillDone' => 'Pembaruan selesai',
+			'pages.profiles.updateAll.waiting' => 'Menunggu',
+			'pages.profiles.updateAll.updating' => 'Memperbarui…',
+			'pages.profiles.updateAll.updated' => 'Diperbarui',
+			_ => null,
+		} ?? switch (path) {
+			'pages.profiles.updateAll.local' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(count, one: '${count} profil dari file tidak memiliki tautan untuk diperbarui', other: '${count} profil dari file tidak memiliki tautan untuk diperbarui', ), 
+			'pages.profiles.updateAll.stat.updated' => 'Diperbarui',
+			'pages.profiles.updateAll.stat.files' => 'File',
+			'pages.profiles.updateAll.stat.failed' => 'Gagal',
+			'pages.profiles.updateAll.allGood' => 'Semua langganan sudah terbaru',
+			'pages.profiles.updateAll.none' => 'Tidak ada langganan untuk diperbarui',
+			'pages.profiles.updateAll.gone.title' => 'Sudah tidak ada',
+			'pages.profiles.updateAll.gone.hint' => 'Server penyedia menyatakan langganan ini tidak ada. Hapus?',
+			'pages.profiles.updateAll.stale.title' => 'Gagal selama lebih dari 3 hari',
+			'pages.profiles.updateAll.stale.hint' => 'Langganan ini tidak diperbarui selama lebih dari 3 hari. Hapus?',
+			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Gagal sejak ${date}',
+			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(count, one: 'Hapus ${count}', other: 'Hapus ${count}', ), 
 			'pages.profileDetails.title' => 'Profil',
 			'pages.profileDetails.lastUpdate' => 'Terakhir diperbarui',
 			'pages.profileDetails.form.nameHint' => 'Nama profil',
+			'pages.profileDetails.form.nameOptionalHint' => 'Opsional. Diambil dari langganan jika kosong',
 			'pages.profileDetails.form.emptyName' => 'Nama wajib diisi',
 			'pages.profileDetails.form.invalidUrl' => 'URL tidak valid',
 			'pages.profileDetails.form.urlHint' => 'URL konfigurasi lengkap',
@@ -3210,6 +5768,8 @@ extension on TranslationsId {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Selalu gunakan izin administrator',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Selalu lanjutkan tanpa izin administrator',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Tanya setiap kali soal izin administrator',
+			'pages.profileDetails.form.chainAppSetting' => ({required Object value}) => 'Setelan aplikasi (${value})',
+			'pages.profileDetails.form.chainProfileDefault' => ({required Object value}) => 'Bawaan profil (${value})',
 			'pages.profileDetails.filter.title' => 'Filter',
 			'pages.profileDetails.filter.subtitle' => 'Diterapkan setelah setiap pembaruan langganan',
 			'pages.profileDetails.filter.keepNames' => 'Hanya nama yang cocok',
@@ -3222,7 +5782,168 @@ extension on TranslationsId {
 			'pages.profileDetails.filter.dropInsecure' => 'Hapus proxy yang tidak aman',
 			'pages.profileDetails.filter.dropDuplicates' => 'Hapus duplikat',
 			'pages.profileDetails.filter.dropDuplicatesHint' => 'Proxy yang sama dengan nama lain',
+			'pages.profileDetails.filter.onlyTheseHint' => 'Hanya yang dicentang yang dipertahankan. Semua yang lain dihapus.',
+			'pages.profileDetails.filter.removeTheseHint' => 'Yang dicentang dihapus. Semua yang lain dipertahankan.',
 			'pages.profileDetails.filter.noneLeft' => 'Jika filter tidak menyisakan proxy, semuanya dipakai.',
+			'pages.profileDetails.filter.noneLeftNow' => 'Filter tidak menyisakan proxy, jadi semuanya dipakai.',
+			'pages.profileDetails.filter.filteredOut' => 'Tersaring',
+			'pages.profileDetails.filter.filteredOutCount' => ({required Object count, required Object total}) => 'Tersaring: ${count} dari ${total}. Tetap ada di profil, tetapi tidak dipakai.',
+			'pages.configEditor.aether.title' => 'Aether',
+			'pages.configEditor.aether.hint' => 'Cloudflare WARP gratis, diatur sesuai keinginan Anda',
+			'pages.configEditor.aether.protocol' => 'Protokol',
+			'pages.configEditor.aether.protocolHint' => 'Cara proxy ini menjangkau Cloudflare. Jika memilih dua, yang kedua berjalan di dalam yang pertama, sehingga lebih tersembunyi tetapi lebih lambat.',
+			'pages.configEditor.aether.wireGuardHint' => 'Cepat. Beberapa jaringan mengenali dan memblokirnya.',
+			'pages.configEditor.aether.masqueHint' => 'Tampak seperti lalu lintas web biasa.',
+			'pages.configEditor.aether.transportSubtitle' => 'Cara lalu lintas dikirim ke Cloudflare.',
+			'pages.configEditor.aether.http3Hint' => 'Lebih cepat, jika jaringan mengizinkan UDP.',
+			'pages.configEditor.aether.http2Hint' => 'Untuk jaringan yang memperlambat atau memblokir UDP.',
+			'pages.configEditor.aether.exitCountry' => 'Negara keluar',
+			'pages.configEditor.aether.exitCountryPsiphonHint' => 'Psiphon melakukan kontak pertama dari negara ini, lalu lalu lintas berjalan langsung.',
+			'pages.configEditor.aether.exitCountryNat64Hint' => 'Lalu lintas melewati gateway publik di negara ini. Gateway tidak dapat membaca lalu lintas Anda.',
+			'pages.configEditor.aether.obfuscation' => 'Obfuskasi',
+			'pages.configEditor.aether.obfuscationHint' => 'Paket tambahan yang menyembunyikan awal koneksi. Otomatis mencari yang bisa lolos.',
+			'pages.configEditor.aether.off' => 'Nonaktif',
+			'pages.configEditor.aether.endpointSubtitle' => 'Alamat Cloudflare yang dituju proxy ini.',
+			'pages.configEditor.aether.endpointHint' => 'Kosongkan untuk memindai satu alamat, atau masukkan alamat seperti `162.159.198.2:443`.',
+			'pages.configEditor.aether.scan' => 'Kedalaman pemindaian',
+			'pages.configEditor.aether.scanHint' => 'Berapa banyak alamat yang dicoba. Siluman mencoba beberapa saja, perlahan, agar tidak menarik perhatian.',
+			'pages.configEditor.aether.scanFast' => 'Cepat',
+			'pages.configEditor.aether.scanBalanced' => 'Seimbang',
+			'pages.configEditor.aether.scanThorough' => 'Menyeluruh',
+			'pages.configEditor.aether.scanStealth' => 'Siluman',
+			'pages.configEditor.aether.ipVersion' => 'Versi IP',
+			'pages.configEditor.aether.reviewTwoSubtitle' => 'Ini menambahkan dua endpoint, satu di dalam yang lain. Ketuk salah satu di daftar untuk mengubah opsinya.',
+			'pages.configEditor.aether.serverNameHint' => 'Nama situs yang dilihat filter. Pisahkan beberapa dengan koma.',
+			'pages.configEditor.proxies' => 'Proxy',
+			'pages.configEditor.endpoints' => 'Endpoint',
+			'pages.configEditor.addProxy' => 'Tambah proxy',
+			'pages.configEditor.search' => 'Cari proxy',
+			'pages.configEditor.editAsJson' => 'Edit sebagai JSON',
+			'pages.configEditor.jsonTitle' => 'Konfigurasi sebagai JSON',
+			'pages.configEditor.emptyTitle' => 'Belum ada proxy',
+			'pages.configEditor.emptyBody' => 'Pilih protokol dan panduan singkat akan mengatur server, transportasi, dan keamanan. Anda dapat mengubah setiap opsi setelahnya.',
+			'pages.configEditor.noMatch' => ({required Object query}) => 'Tidak ada proxy yang cocok dengan “${query}”.',
+			'pages.configEditor.duplicate' => 'Gandakan',
+			'pages.configEditor.remove' => 'Hapus',
+			'pages.configEditor.removed' => ({required Object name}) => '${name} dihapus',
+			'pages.configEditor.removedDetour' => ({required Object name}) => '${name} dihapus. Proxy yang terhubung melaluinya kini terhubung langsung.',
+			'pages.configEditor.invalidJson' => ({required Object error}) => 'JSON tidak valid: ${error}',
+			'pages.configEditor.notAnObject' => 'Konfigurasi harus berupa objek JSON.',
+			'pages.configEditor.unparsable' => 'Konfigurasi ini bukan JSON, jadi ditampilkan sebagai teks.',
+			'pages.configEditor.learnMore' => 'Pelajari selengkapnya',
+			'pages.configEditor.docs' => 'Dokumentasi',
+			'pages.configEditor.newItem' => ({required Object protocol}) => '${protocol} baru',
+			'pages.configEditor.editItem' => 'Edit proxy',
+			'pages.configEditor.discardTitle' => 'Buang perubahan?',
+			'pages.configEditor.discardBody' => 'Perubahan Anda pada proxy ini akan hilang.',
+			'pages.configEditor.general' => 'Umum',
+			'pages.configEditor.security' => 'Keamanan',
+			'pages.configEditor.transport' => 'Transportasi',
+			'pages.configEditor.multiplex' => 'Multipleks',
+			'pages.configEditor.otherOptions' => 'Opsi lainnya',
+			'pages.configEditor.connectionOptions' => 'Opsi koneksi',
+			'pages.configEditor.connectionOptionsHint' => 'Cara inti menjangkau server: melalui proxy lain, antarmuka jaringan, batas waktu, dan trik paket.',
+			'pages.configEditor.addOption' => 'Tambah opsi',
+			'pages.configEditor.searchOptions' => 'Cari opsi',
+			'pages.configEditor.required' => 'Wajib diisi',
+			'pages.configEditor.invalidNumber' => 'Masukkan angka',
+			'pages.configEditor.outOfRange' => ({required Object min, required Object max}) => 'Antara ${min} dan ${max}',
+			'pages.configEditor.invalidFormat' => 'Nilai tidak valid.',
+			'pages.configEditor.durationHint' => 'Contoh: 30s, 5m, atau 1h',
+			'pages.configEditor.defaultValue' => 'Default',
+			'pages.configEditor.none' => 'Tidak ada',
+			'pages.configEditor.kind' => 'Jenis',
+			'pages.configEditor.addItem' => 'Tambah',
+			'pages.configEditor.addEntry' => 'Tambah entri',
+			'pages.configEditor.addValueHint' => 'Tambah nilai',
+			'pages.configEditor.entryName' => 'Nama',
+			'pages.configEditor.entryValue' => 'Nilai',
+			'pages.configEditor.unknownProtocol' => ({required Object type}) => 'Inti tidak mengenal protokol “${type}”, jadi diedit sebagai JSON.',
+			'pages.configEditor.formView' => 'Formulir',
+			'pages.configEditor.jsonView' => 'JSON',
+			'pages.configEditor.tagTaken' => 'Proxy lain sudah memakai nama ini.',
+			'pages.configEditor.loadFailed' => ({required Object error}) => 'Editor konfigurasi tidak dapat dimuat: ${error}',
+			'pages.configEditor.pickTitle' => 'Tambah proxy',
+			'pages.configEditor.pickSubtitle' => 'Pilih protokol yang dipakai server Anda.',
+			'pages.configEditor.pickSearch' => 'Cari protokol',
+			'pages.configEditor.endpointBadge' => 'Endpoint',
+			'pages.configEditor.addFromQr' => 'Pindai kode QR',
+			'pages.configEditor.addFromClipboard' => 'Tempel tautan dari papan klip',
+			'pages.configEditor.addManually' => 'Atur manual',
+			'pages.configEditor.addManuallyHint' => 'Pilih protokol lalu isi data server',
+			'pages.configEditor.importEmpty' => 'Tautan proxy tidak ditemukan.',
+			'pages.configEditor.importFailed' => ({required Object error}) => 'Tidak dapat membaca tautan: ${error}',
+			'pages.configEditor.deviceFields' => ({required Object fields}) => 'File dan antarmuka jaringan di perangkat ini tidak dipakai: ${fields}. Letakkan sertifikat dan kunci di dalam konfigurasi itu sendiri.',
+			'pages.configEditor.importProtected' => 'Profil yang dilindungi tidak dapat ditambahkan ke profil lain.',
+			'pages.configEditor.imported' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(count, one: '${count} proxy ditambahkan', other: '${count} proxy ditambahkan', ), 
+			'pages.configEditor.cleanUp.duplicates' => 'Duplikat',
+			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => 'Sama dengan “${name}”',
+			'pages.configEditor.cleanUp.unreadableHint' => 'Tanpa protokol, atau protokol yang tidak dikenal aplikasi ini',
+			'pages.configEditor.category.popular' => 'Populer',
+			'pages.configEditor.category.wireguard' => 'WireGuard, WARP, dan MASQUE',
+			'pages.configEditor.category.unblock' => 'Untuk jaringan sulit',
+			'pages.configEditor.category.dnsTunnel' => 'Tunnel DNS',
+			'pages.configEditor.category.other' => 'Lainnya',
+			'pages.configEditor.wizard.next' => 'Berikutnya',
+			'pages.configEditor.wizard.back' => 'Kembali',
+			'pages.configEditor.wizard.skip' => 'Lewati',
+			'pages.configEditor.wizard.createDraft' => 'Buat draf',
+			'pages.configEditor.wizard.step' => ({required Object n, required Object total}) => 'Langkah ${n} dari ${total}',
+			'pages.configEditor.wizard.missing' => 'Isi dulu kolom yang bertanda *.',
+			'pages.configEditor.wizard.basicsTitle' => 'Server',
+			'pages.configEditor.wizard.basicsSubtitle' => 'Beri nama proxy ini dan tentukan lokasi servernya.',
+			'pages.configEditor.wizard.nameLabel' => 'Nama',
+			'pages.configEditor.wizard.nameHint' => 'Ditampilkan di daftar proxy.',
+			'pages.configEditor.wizard.credentialsTitle' => 'Akun',
+			'pages.configEditor.wizard.credentialsSubtitle' => 'Yang diperlukan server agar Anda dapat masuk. Penyedia Anda memberikannya.',
+			'pages.configEditor.wizard.transportTitle' => 'Transportasi',
+			'pages.configEditor.wizard.transportSubtitle' => 'Cara lalu lintas dikirim ke server. Pilih sesuai pengaturan server.',
+			'pages.configEditor.wizard.transportNone' => 'TCP',
+			'pages.configEditor.wizard.transportNoneHint' => 'Langsung lewat TCP, tanpa lapisan tambahan. Tercepat, jika jaringan mengizinkan.',
+			'pages.configEditor.wizard.transportWs' => 'Tampak seperti WebSocket situs web. Berfungsi melalui CDN seperti Cloudflare.',
+			'pages.configEditor.wizard.transportGrpc' => 'Tampak seperti gRPC melalui HTTP/2. Berfungsi melalui CDN yang meneruskan gRPC.',
+			'pages.configEditor.wizard.transportHttpupgrade' => 'Upgrade HTTP biasa, lebih ringan daripada WebSocket. Berfungsi melalui sebagian besar CDN.',
+			'pages.configEditor.wizard.transportXhttp' => 'XHTTP dari Xray: memecah lalu lintas menjadi permintaan HTTP biasa. Sulit dibedakan dari penjelajahan web.',
+			'pages.configEditor.wizard.transportHttp' => 'Aliran HTTP/2, tanpa CDN di antaranya.',
+			'pages.configEditor.wizard.transportQuic' => 'QUIC melalui UDP. Cepat, tetapi sebagian jaringan memblokir UDP.',
+			'pages.configEditor.wizard.securityTitle' => 'Keamanan',
+			'pages.configEditor.wizard.securitySubtitle' => 'Cara koneksi dienkripsi, dan tampilannya di jaringan.',
+			'pages.configEditor.wizard.securityNone' => 'Tidak ada',
+			'pages.configEditor.wizard.securityNoneHint' => 'Tanpa TLS. Siapa pun di tengah jalan dapat membaca lalu lintas kecuali protokolnya mengenkripsi sendiri.',
+			'pages.configEditor.wizard.securityTls' => 'TLS',
+			'pages.configEditor.wizard.securityTlsHint' => 'Dienkripsi seperti situs HTTPS mana pun, dan sertifikat server diperiksa.',
+			'pages.configEditor.wizard.securityReality' => 'REALITY',
+			'pages.configEditor.wizard.securityRealityHint' => 'TLS yang meminjam identitas situs sungguhan. Tidak memerlukan domain atau sertifikat di server.',
+			'pages.configEditor.wizard.reviewTitle' => 'Tinjau',
+			'pages.configEditor.wizard.reviewSubtitle' => 'Draf dibuka di editor, tempat Anda dapat mengubah setiap opsi sebelum menambahkannya.',
+			'pages.configEditor.manual.title' => 'Profil baru',
+			'pages.configEditor.manual.entry' => 'Buat profil dari proxy',
+			'pages.configEditor.manual.entryHint' => 'Tambahkan VLESS, WireGuard, WARP, dan proxy lain satu per satu, dengan panduan dan formulir.',
+			'pages.configEditor.manual.subscriptionTitle' => 'Tautan langganan',
+			'pages.configEditor.manual.nameHint' => 'Contoh: Server saya',
+			'pages.configEditor.manual.empty' => 'Tambahkan setidaknya satu proxy dulu.',
+			'pages.configEditor.jsonEditor.title' => 'Editor konfigurasi:',
+			'pages.configEditor.jsonEditor.results' => ({required Object n}) => '${n} hasil',
+			'pages.configEditor.jsonEditor.changeEditor' => 'Ganti editor',
+			'pages.configEditor.jsonEditor.tree' => 'Pohon',
+			'pages.configEditor.jsonEditor.text' => 'Teks',
+			'pages.configEditor.jsonEditor.expandAll' => 'Bentangkan semua',
+			'pages.configEditor.jsonEditor.collapseAll' => 'Ciutkan semua',
+			'pages.configEditor.jsonEditor.format' => 'Format',
+			'pages.configEditor.jsonEditor.copy' => 'Salin',
+			'pages.configEditor.jsonEditor.select' => ({required Object path}) => 'Pilih ${path}',
+			'pages.configEditor.jsonEditor.addObject' => 'Tambah objek baru',
+			'pages.configEditor.jsonEditor.insert' => 'Sisipkan',
+			'pages.configEditor.jsonEditor.append' => 'Tambahkan di akhir',
+			'pages.configEditor.jsonEditor.string' => 'String',
+			'pages.configEditor.jsonEditor.number' => 'Angka',
+			'pages.configEditor.jsonEditor.boolean' => 'Boolean',
+			'pages.configEditor.jsonEditor.object' => 'Objek',
+			'pages.configEditor.jsonEditor.list' => 'Daftar',
+			'pages.configEditor.jsonEditor.delete' => 'Hapus',
+			'pages.configEditor.jsonEditor.search' => 'Cari',
+			'pages.configEditor.jsonEditor.next' => 'Berikutnya',
+			'pages.configEditor.jsonEditor.previous' => 'Sebelumnya',
 			'pages.logs.title' => 'Log',
 			'pages.logs.category' => 'Kategori',
 			'pages.logs.level' => 'Level',
@@ -3244,11 +5965,18 @@ extension on TranslationsId {
 			'pages.logs.diagnostics' => 'Laporan diagnostik',
 			'pages.logs.diagnosticsMsg' => 'Laporan kerusakan, log, dan pengaturan Anda tanpa server atau kata sandi, dalam satu file zip',
 			'pages.logs.fullReport' => 'Laporan lengkap',
+			'pages.logs.toPhone.title' => 'Unduh di ponsel Anda',
+			'pages.logs.toPhone.scan' => ({required Object name}) => 'Pindai kode ini dengan kamera ponsel untuk mengunduh ${name}.',
+			'pages.logs.toPhone.sameNetwork' => 'Ponsel dan TV ini harus terhubung ke jaringan Wi-Fi yang sama.',
+			'pages.logs.toPhone.noNetwork' => 'TV ini tidak terhubung ke jaringan lokal. Hubungkan ke Wi-Fi untuk mengunduh file di ponsel Anda.',
+			'pages.logs.toPhone.downloaded' => 'Diunduh ke ponsel Anda',
 			'pages.about.title' => 'Tentang',
 			'pages.about.notAvailableMsg' => 'Anda menggunakan versi terbaru',
 			'pages.about.checkForUpdate' => 'Periksa pembaruan',
 			'pages.about.betaUpdates' => 'Pembaruan beta',
 			'pages.about.betaUpdatesMsg' => 'Dapatkan versi baru sebelum dirilis untuk semua orang',
+			'pages.about.autoCheckUpdates' => 'Periksa pembaruan',
+			'pages.about.autoCheckUpdatesMsg' => 'Cari versi baru saat aplikasi dimulai dan selama berjalan: sekali sehari, atau setiap 6 jam dengan pembaruan beta. Versi baru sering lolos dari pemblokiran baru',
 			'pages.about.openWorkingDir' => 'Buka direktori kerja',
 			'pages.about.sourceCode' => 'Kode sumber',
 			'pages.about.telegramChannel' => 'Saluran Telegram',
@@ -3256,8 +5984,20 @@ extension on TranslationsId {
 			'pages.about.privacyPolicy' => 'Kebijakan privasi',
 			'pages.about.reportProblem' => 'Laporkan masalah',
 			'pages.about.reportProblemMsg' => 'Kirim log dan status aplikasi ke pengembang',
+			'pages.about.appCommit' => 'Commit aplikasi',
+			'pages.about.coreVersion' => 'Inti',
 			'pages.settings.title' => 'Pengaturan',
 			'pages.settings.resetTunnel' => 'Setel ulang profil VPN',
+			'pages.settings.hotkeys.title' => 'Pintasan keyboard',
+			'pages.settings.hotkeys.toggleConnection' => 'Hubungkan atau putuskan',
+			'pages.settings.hotkeys.cycleServiceMode' => 'Beralih ke mode layanan berikutnya',
+			'pages.settings.hotkeys.off' => 'Nonaktif',
+			'pages.settings.hotkeys.failed' => 'Tidak dapat didaftarkan: dipakai aplikasi lain atau tidak didukung di sini',
+			'pages.settings.hotkeys.failedLinux' => 'Tidak dapat didaftarkan: dipakai aplikasi lain atau tidak didukung di sini (Wayland). Sebagai gantinya, Anda dapat mengikat “TipProCli app toggle” ke sebuah pintasan di pengaturan keyboard desktop Anda.',
+			'pages.settings.hotkeys.recordMsg' => ({required Object meta}) => 'Tahan Ctrl, Alt, Shift, atau ${meta} lalu tekan huruf, angka, F1 sampai F12, atau Spasi. Esc untuk membatalkan.',
+			'pages.settings.hotkeys.needModifier' => ({required Object meta}) => 'Tahan Ctrl, Alt, Shift, atau ${meta} bersama tombolnya',
+			'pages.settings.hotkeys.unsupportedKey' => 'Tombol ini tidak dapat dipakai: pilih huruf, angka, F1 sampai F12, atau Spasi',
+			'pages.settings.hotkeys.inUse' => 'Pintasan ini sudah dipakai untuk tindakan lainnya',
 			'pages.settings.options.import.clipboard' => 'Impor opsi dari papan klip',
 			'pages.settings.options.import.file' => 'Impor opsi dari file',
 			'pages.settings.options.export.anonymousToClipboard' => 'Salin opsi anonim ke papan klip',
@@ -3265,6 +6005,8 @@ extension on TranslationsId {
 			'pages.settings.options.export.allToClipboard' => 'Salin semua opsi ke papan klip',
 			'pages.settings.options.export.allToFile' => 'Ekspor semua opsi ke file',
 			'pages.settings.options.reset' => 'Setel ulang opsi',
+			'pages.settings.subscription.title' => 'Info perangkat',
+			'pages.settings.subscription.subtitle' => 'User agent, ID perangkat, dan kunci enkripsi konfigurasi',
 			'pages.settings.general.title' => 'Umum',
 			'pages.settings.general.locale' => 'Bahasa',
 			'pages.settings.general.themeMode' => 'Tema',
@@ -3277,11 +6019,19 @@ extension on TranslationsId {
 			'pages.settings.general.reduceAnimations' => 'Kurangi animasi',
 			'pages.settings.general.reduceAnimationsMsg' => 'Cahaya di sekitar tombol sambung tetap diam saat tersambung untuk menghemat baterai',
 			'pages.settings.general.dynamicNotification' => 'Tampilkan kecepatan di notifikasi',
+			'pages.settings.general.externalControl' => 'Kontrol dari aplikasi lain',
+			'pages.settings.general.externalControlMsg' => 'Pintasan, Tasker, dan aplikasi lain dapat menghubungkan dan memutuskan VPN. Jika dimatikan, semuanya hanya membuka TipPro.',
 			'pages.settings.general.hapticFeedback' => 'Umpan balik haptik',
 			'pages.settings.general.alwaysOnVpn' => 'VPN selalu aktif',
 			'pages.settings.general.actionAtClosing' => 'Saat menutup jendela',
 			'pages.settings.general.autoStart' => 'Mulai saat masuk',
+			'pages.settings.general.autoStartMsg' => 'Tersambung lagi jika tersambung saat Anda keluar dari aplikasi',
 			'pages.settings.general.silentStart' => 'Mulai diminimalkan',
+			'pages.settings.general.keepInDock' => 'Pertahankan di Dock',
+			'pages.settings.general.keepInTaskbar' => 'Pertahankan di taskbar',
+			'pages.settings.general.keepInDockMsg' => 'Ikon tetap ada saat jendela disembunyikan; klik ikon untuk membuka jendela',
+			'pages.settings.general.trayModeLetter' => 'Tampilkan mode di ikon baki sistem',
+			'pages.settings.general.trayModeLetterMsg' => 'Saat terhubung, huruf kecil menunjukkan mode: V untuk VPN, P untuk proxy, S untuk proxy sistem, R untuk router',
 			'pages.settings.general.ignoreBatteryOptimizations' => 'Nonaktifkan optimasi baterai',
 			'pages.settings.general.ignoreBatteryOptimizationsMsg' => 'Hapus batasan untuk kinerja VPN yang optimal',
 			'pages.settings.general.memoryLimit' => 'Batas memori',
@@ -3290,9 +6040,55 @@ extension on TranslationsId {
 			'pages.settings.general.clashApiPort' => 'Port API Clash',
 			'pages.settings.general.useSystemTlsEngine' => 'Gunakan TLS sistem jika tersedia',
 			'pages.settings.general.useSystemTlsEngineMsg' => 'Koneksi tanpa sidik jari TLS menggunakan TLS macOS, iOS, atau Windows setelah lolos pemeriksaan di perangkat ini; jika tidak, koneksi akan terlihat seperti Chrome.',
+			'pages.settings.general.certificateStore.title' => 'Sertifikat root tepercaya',
+			'pages.settings.general.certificateStore.chrome' => 'Daftar Chrome (disarankan)',
+			'pages.settings.general.certificateStore.mozilla' => 'Daftar Mozilla',
+			'pages.settings.general.certificateStore.system' => 'Daftar perangkat ini',
 			'pages.settings.general.uploadTestSize' => 'Ukuran uji unggah',
 			'pages.settings.general.megabytes' => ({required Object n}) => '${n} MB',
 			'pages.settings.general.speedTest' => 'Tes kecepatan',
+			'pages.settings.general.subscriptionUserAgent' => 'User agent langganan',
+			'pages.settings.general.subscriptionUserAgentDefault' => ({required Object userAgent}) => 'Default: ${userAgent}',
+			'pages.settings.general.sendHwid' => 'Kirim ID perangkat (HWID)',
+			'pages.settings.general.sendHwidMsg' => 'Memungkinkan penyedia Anda menghitung perangkat Anda, untuk langganan yang dibatasi jumlah perangkat',
+			'pages.settings.general.hwid' => 'ID perangkat (HWID)',
+			'pages.settings.general.hwidMsg' => 'Setiap domain langganan mendapat ID sendiri yang dibuat dari ID ini. Atur ke nilai apa pun, atau setel ulang untuk membuat ID acak yang baru.',
+			'pages.settings.general.hwidAsIsMsg' => 'Dikirim apa adanya ke setiap langganan. Atur ke nilai apa pun, seperti HWID aplikasi lain, atau setel ulang untuk membuat ID acak yang baru.',
+			'pages.settings.general.uniqueHwid' => 'ID perangkat berbeda untuk tiap penyedia',
+			'pages.settings.general.uniqueHwidMsg' => 'Dua penyedia tidak dapat mengetahui bahwa mereka melihat perangkat yang sama. Nonaktifkan untuk mengirim ID perangkat di bawah apa adanya.',
+			'pages.settings.autoSelect.title' => 'Pilih otomatis',
+			'pages.settings.autoSelect.subtitle' => 'Cara server dipilihkan untuk Anda',
+			'pages.settings.autoSelect.goal' => 'Tujuan',
+			'pages.settings.autoSelect.lowest' => 'Tercepat',
+			'pages.settings.autoSelect.lowestDescription' => 'Server dengan ping terendah; berpindah ke server yang jelas lebih cepat',
+			'pages.settings.autoSelect.stable' => 'Paling stabil',
+			'pages.settings.autoSelect.stableDescription' => 'Mulai di server yang cepat dan bertahan di sana sampai berhenti berfungsi',
+			'pages.settings.autoSelect.spread' => 'Sebar',
+			'pages.settings.autoSelect.spreadDescription' => 'Menyebarkan aplikasi dan situs ke tiga server yang bagus; setiap situs tetap di servernya sendiri',
+			'pages.settings.autoSelect.firstAlive' => 'Pertama yang berfungsi',
+			'pages.settings.autoSelect.firstAliveDescription' => 'Server pertama profil yang berfungsi, sesuai urutan profil',
+			'pages.settings.autoSelect.gaming' => 'Gaming',
+			'pages.settings.autoSelect.gamingDescription' => 'Ping rendah dan stabil: server juga diuji jitter-nya, setiap menit',
+			'pages.settings.autoSelect.streaming' => 'Streaming',
+			'pages.settings.autoSelect.streamingDescription' => 'Cepat dan stabil, jarang berganti server: server juga diuji jitter-nya',
+			'pages.settings.autoSelect.speed' => 'Kecepatan tertinggi',
+			'pages.settings.autoSelect.speedDescription' => 'Server dengan unduhan tercepat, bukan yang ping-nya terendah: setelah setiap tes, server tercepat mengunduh 512 KB atau lebih, satu per satu. Memakai lebih banyak data',
+			'pages.settings.autoSelect.checkInterval' => 'Uji server setiap',
+			'pages.settings.autoSelect.checkIntervalDefault' => ({required Object interval}) => '${interval}, default untuk tujuan ini',
+			'pages.settings.autoSelect.checkIntervalMinutes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: '${n} menit', other: '${n} menit', ), 
+			'pages.settings.autoSelect.jitterNote' => 'Gaming dan streaming juga mengukur jitter setiap server, yaitu seberapa besar ping-nya naik turun: beberapa permintaan lebih banyak per tes.',
+			'pages.settings.autoSelect.realSpeedTest' => 'Periksa server dengan transfer nyata',
+			'pages.settings.autoSelect.realSpeedTestDescription' => 'Server tercepat juga harus mampu mengunggah dan mengunduh; server yang gagal dipakai hanya jika tidak ada yang lain yang berfungsi',
+			'pages.settings.autoSelect.realSpeedTestWarning' => 'Ini memakai banyak bandwidth internet: setelah setiap tes server, ukuran yang Anda pilih dikirim dan diterima melalui beberapa server. Hindari pada paket data terbatas.',
+			'pages.settings.autoSelect.realSpeedTestNoSize' => 'Pilih ukuran unggah atau unduh: jika keduanya Tidak ada, tidak ada yang diuji.',
+			'pages.settings.autoSelect.realSpeedTestUpload' => 'Ukuran unggah',
+			'pages.settings.autoSelect.realSpeedTestDownload' => 'Ukuran unduh',
+			'pages.settings.autoSelect.realSpeedTestMark' => 'Setelah setiap tes, server yang diperiksa dengan cara ini mendapat tanda speedometer di halaman proxy: hijau jika lolos, merah jika gagal.',
+			'pages.settings.autoSelect.realSpeedTestNone' => 'Tidak ada',
+			'pages.settings.autoSelect.realSpeedTestKb' => ({required Object size}) => '${size} KB',
+			'pages.settings.autoSelect.manualNote' => 'Server yang Anda pilih manual di halaman proxy dipertahankan sampai Anda memilih tujuan di sini lagi.',
+			'pages.settings.autoSelect.balanceGroup' => 'Otomatis',
+			'pages.settings.autoSelect.spreadNow' => 'beberapa server',
 			'pages.settings.routing.title' => 'Perutean',
 			'pages.settings.routing.routeRule.add' => 'Tambah aturan',
 			'pages.settings.routing.routeRule.delete' => 'Hapus aturan',
@@ -3323,6 +6119,35 @@ extension on TranslationsId {
 			'pages.settings.routing.routeRule.rule.validDomainSuffixEx' => '.com atau .ir',
 			'pages.settings.routing.routeRule.rule.validDomainSuffix' => '“Sufiks domain” yang valid seperti\n${_root.pages.settings.routing.routeRule.rule.validDomainSuffixEx}',
 			'pages.settings.routing.routeRule.rule.builtinReadOnly' => 'Aturan bawaan tidak dapat diubah. Gandakan aturan itu lalu edit salinannya.',
+			'pages.settings.routing.routeRule.rule.proxyFilterTitle' => 'Proxy mana',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.all' => 'Semua proxy',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.contains' => 'Nama mengandung',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.exact' => 'Nama adalah',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.regex' => 'Regex',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.contains' => 'germany',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.exact' => 'Germany 1',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.regex' => '🇩🇪|germany',
+			'pages.settings.routing.routeRule.rule.proxyFilterAll' => 'Lalu lintas aturan ini dapat memakai setiap proxy di profil.',
+			'pages.settings.routing.routeRule.rule.proxyFilterContains' => ({required Object text}) => 'Lalu lintas aturan ini hanya melewati proxy yang namanya mengandung “${text}”.',
+			'pages.settings.routing.routeRule.rule.proxyFilterExact' => ({required Object text}) => 'Lalu lintas aturan ini hanya melewati proxy bernama “${text}”.',
+			'pages.settings.routing.routeRule.rule.proxyFilterRegex' => ({required Object text}) => 'Lalu lintas aturan ini hanya melewati proxy yang namanya cocok dengan ${text}.',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroup' => 'Huruf besar dan kecil dianggap sama. Proxy yang cocok mendapat grup sendiri di halaman proxy, atau, jika hanya satu yang cocok, aturan memakainya langsung; jika tidak ada yang cocok, proxy utama dipakai.',
+			'pages.settings.routing.routeRule.rule.proxyFilterHint' => 'Semua proxy. Atau hanya yang namanya cocok, misalnya 🇩🇪|germany: proxy tersebut mendapat grup sendiri di halaman proxy, atau, jika hanya satu yang cocok, aturan memakainya langsung',
+			'pages.settings.routing.routeRule.rule.proxyFilterContainsAny' => 'Lalu lintas aturan ini hanya melewati proxy yang namanya mengandung salah satu dari ini.',
+			'pages.settings.routing.routeRule.rule.proxyFilterExactAny' => 'Lalu lintas aturan ini hanya melewati proxy dengan nama-nama ini.',
+			'pages.settings.routing.routeRule.rule.proxyFilterChoose' => 'Pilih proxy',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissing' => ({required Object names}) => 'Tidak ada proxy di profil aktif yang cocok: ${names}',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAll' => 'Tidak ada proxy di profil aktif yang cocok, jadi aturan ini memakai proxy utama.',
+			'pages.settings.routing.routeRule.rule.proxyDnsTitle' => 'Server DNS aturan ini',
+			'pages.settings.routing.routeRule.rule.proxyDnsHint' => 'Opsional. Hanya server ini yang mencari domain aturan ini, melalui proxy yang dipilih di atas. Jika tidak ada yang tersedia, atau keamanan tambahan aktif, aturan ini diblokir.',
+			'pages.settings.routing.routeRule.rule.proxyDnsInvalid' => 'Masukkan alamat dengan IP, seperti https://1.1.1.1/dns-query atau tls://8.8.8.8',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsFilter' => 'Pilih dulu proxy aturan ini berdasarkan nama.',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsDomain' => 'Tambahkan domain ke aturan ini: server DNS-nya hanya mencari domain milik aturan ini.',
+			'pages.settings.routing.routeRule.rule.proxyDnsOnlyDomains' => ({required Object conditions}) => 'Aturan dengan server DNS sendiri hanya boleh berisi domain. Hapus: ${conditions}',
+			'pages.settings.routing.routeRule.rule.proxyDnsFakeDns' => 'Aturan tidak bisa punya server DNS sendiri selama DNS palsu aktif. Matikan DNS palsu di pengaturan DNS.',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroupBlocked' => 'Huruf besar dan kecil dianggap sama. Jika tidak ada yang cocok, aturan ini diblokir.',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAllBlocked' => 'Tidak ada proxy di profil aktif yang cocok, jadi aturan ini diblokir.',
+			'pages.settings.routing.routeRule.rule.validProxyFilter' => 'Ekspresi reguler yang valid, seperti 🇩🇪|germany',
 			'pages.settings.routing.routeRule.rule.tileTitle.name' => 'Nama',
 			'pages.settings.routing.routeRule.rule.tileTitle.outbound' => 'Keluar jika cocok',
 			'pages.settings.routing.routeRule.rule.tileTitle.rule_set' => 'URL set aturan',
@@ -3339,6 +6164,8 @@ extension on TranslationsId {
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_suffixe' => 'Sufiks domain',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_keyword' => 'Kata kunci domain',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_regex' => 'Regex domain',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_filter' => 'Filter proxy',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_dns' => 'Server DNS',
 			'pages.settings.routing.routeRule.rule.outbound.proxy' => 'Proxy',
 			'pages.settings.routing.routeRule.rule.outbound.direct' => 'Langsung',
 			'pages.settings.routing.routeRule.rule.outbound.direct_with_fragment' => 'Langsung dengan Fragment',
@@ -3380,6 +6207,9 @@ extension on TranslationsId {
 			'pages.settings.routing.appBasedRouting.share.removed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: '${n} dihapus', other: '${n} dihapus', ), 
 			'pages.settings.routing.appBasedRouting.share.added' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: '${n} ditambahkan', other: '${n} ditambahkan', ), 
 			'pages.settings.routing.appBasedRouting.share.title' => 'Bagikan perubahan Anda',
+			'pages.settings.routing.appBasedRouting.share.bot.where' => ({required Object bot}) => 'Mengirim nama-nama aplikasi ini sebagai satu file ke bot Telegram kami, ${bot}. Tidak perlu akun GitHub. Buka bot terlebih dahulu, lalu kirim file dan pilih bot di Telegram.',
+			'pages.settings.routing.appBasedRouting.share.bot.open' => 'Buka bot',
+			'pages.settings.routing.appBasedRouting.share.bot.send' => 'Kirim file',
 			'pages.settings.routing.appBasedRouting.share.action' => 'Lanjutkan di GitHub',
 			'pages.settings.routing.appBasedRouting.options.import.clipboard' => 'Impor pilihan dari papan klip',
 			'pages.settings.routing.appBasedRouting.options.import.file' => 'Impor pilihan dari file',
@@ -3405,11 +6235,26 @@ extension on TranslationsId {
 			'pages.settings.routing.regions.tr' => 'Turki (tr)',
 			'pages.settings.routing.regions.br' => 'Brasil (br)',
 			'pages.settings.routing.regions.other' => 'Lainnya',
+			'pages.settings.routing.githubProxy' => 'Proxy GitHub',
+			'pages.settings.routing.githubProxyNone' => 'Tidak ada: jika GitHub diblokir, daftar dan pembaruan aplikasi berasal dari jsDelivr',
 			'pages.settings.routing.resolveDestination' => 'Resolusi tujuan',
+			'pages.settings.routing.resolveDestinationHint' => 'Mencari domain lebih dulu agar aturan IP (wilayah, LAN) juga berlaku untuknya; sedikit lebih lambat',
 			'pages.settings.routing.ipv6Route' => 'IPv6',
+			'pages.settings.routing.combineNetworks' => 'Gabungkan koneksi internet',
+			'pages.settings.routing.combineNetworksHint' => 'Memakai Wi-Fi, data seluler, dan Ethernet secara bersamaan untuk menjangkau proxy Anda. Data seluler tetap terpakai meski ada Wi-Fi.',
 			'pages.settings.routing.ipv6RouteHelpTitle' => 'Mengapa IPv6 nonaktif?',
 			'pages.settings.routing.ipv6RouteTurnOnTitle' => 'Aktifkan IPv6?',
 			'pages.settings.routing.ipv6RouteTurnOn' => 'Aktifkan',
+			'pages.settings.routing.defaultOutbound' => 'Lalu lintas lain',
+			'pages.settings.routing.defaultOutboundHelp' => 'Ke mana lalu lintas pergi saat tidak ada aturan di atas yang cocok.\n\nProxy mengirimnya lewat server Anda. Langsung mengirimnya tanpa proxy, jadi hanya lalu lintas yang dikirim aturan Anda ke proxy yang memakainya. Blokir menolaknya, jadi hanya lalu lintas yang dikirim aturan Anda ke proxy atau langsung yang dapat terhubung.\n\nUntuk memakai proxy hanya bagi beberapa aplikasi, tambahkan aturan dengan "Keluar jika cocok" diatur ke Proxy dan nama proses aplikasinya, lalu atur opsi ini ke Langsung. Nama tetap dicari lewat server Anda.',
+			'pages.settings.routing.defaultOutboundModes.proxy' => 'Proxy',
+			'pages.settings.routing.defaultOutboundModes.direct' => 'Langsung',
+			'pages.settings.routing.defaultOutboundModes.block' => 'Blokir',
+			'pages.settings.routing.defaultOutboundModes.proxyDescription' => 'Lalu lintas yang tidak cocok dengan aturan mana pun lewat proxy',
+			_ => null,
+		} ?? switch (path) {
+			'pages.settings.routing.defaultOutboundModes.directDescription' => 'Hanya lalu lintas yang dikirim aturan Anda ke proxy yang memakainya',
+			'pages.settings.routing.defaultOutboundModes.blockDescription' => 'Lalu lintas yang tidak cocok dengan aturan mana pun diblokir',
 			'pages.settings.routing.ipv6RouteHelp' => 'Sebagian besar proxy tidak punya IPv6 di sisi keluarnya.\n\nKoneksi yang tidak bisa dibawa proxy akan putus tepat setelah terbuka, dan peramban tidak pernah mencobanya lagi lewat IPv4, sehingga Google dan YouTube gagal dimuat.\n\nSaat aktif, setiap proxy diperiksa sekali saat tes koneksinya. IPv6 hanya dipakai lewat proxy yang mendukungnya; yang lain berjalan lewat IPv4 tanpa terasa.\n\nIPv6 selalu lewat di dalam VPN, tidak pernah di luarnya.',
 			'pages.settings.routing.ipv6Modes.ipv4Only' => 'Nonaktif (hanya IPv4)',
 			'pages.settings.routing.ipv6Modes.preferIpv4' => 'IPv4 dulu',
@@ -3417,12 +6262,28 @@ extension on TranslationsId {
 			'pages.settings.routing.ipv6Modes.ipv4OnlyDescription' => 'Aplikasi hanya memakai IPv4. IPv6 langsung ditolak.',
 			'pages.settings.routing.ipv6Modes.preferIpv4Description' => 'IPv4 dulu. IPv6 hanya lewat proxy yang terbukti mendukungnya.',
 			'pages.settings.routing.ipv6Modes.preferIpv6Description' => 'IPv6 dulu, hanya lewat proxy yang terbukti mendukungnya.',
+			'pages.settings.routing.blockQuic' => 'Blokir QUIC',
+			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) berjalan melalui UDP. Saat koneksi ke server Anda berjalan melalui TCP (misalnya XHTTP, WebSocket, atau gRPC), QUIC di dalamnya lambat, dan aplikasi menunggu sebelum beralih ke TCP.\n\nMemblokir QUIC menolaknya seketika, sehingga aplikasi langsung memakai TCP. Lalu lintas yang berjalan langsung tetap memakai QUIC.\n\nAktif secara default. Langganan yang memerlukan QUIC dapat menonaktifkannya untuk servernya sendiri dengan header "block-quic: false".',
+			'pages.settings.routing.blockQuicHint' => 'Aplikasi langsung memakai TCP; langganan dapat menonaktifkannya untuk servernya',
+			'pages.settings.routing.strictProxyFilter' => 'Blokir aturan tanpa proxy yang cocok',
+			'pages.settings.routing.strictProxyFilterHint' => 'Jika tidak ada proxy yang cocok dengan filter aturan, atau keamanan tambahan aktif, lalu lintasnya diblokir alih-alih memakai proxy utama',
+			'pages.settings.routing.unownedTun' => 'Koneksi tanpa aplikasi',
+			'pages.settings.routing.unownedTunHelp' => 'Aplikasi yang dikecualikan dari VPN tetap dapat dengan sengaja mengikat koneksinya ke jaringan VPN. Android lalu melaporkan tidak ada aplikasi untuk koneksi itu, dan koneksi keluar melalui server Anda, yang menunjukkan alamat server ke aplikasi tersebut.\n\nBlokir menolak koneksi semacam itu. Lewati mengirimnya langsung, di luar proxy. Hanya untuk Android 10 atau lebih baru; jika ada lalu lintas yang berhenti berfungsi, nonaktifkan.',
+			'pages.settings.routing.unownedTunModes.off' => 'Nonaktif',
+			'pages.settings.routing.unownedTunModes.block' => 'Blokir',
+			'pages.settings.routing.unownedTunModes.bypass' => 'Lewati',
+			'pages.settings.routing.unownedTunModes.offDescription' => 'Ikuti aturan yang biasa.',
+			'pages.settings.routing.unownedTunModes.blockDescription' => 'Tolak koneksi yang tidak dapat dilacak Android ke suatu aplikasi.',
+			'pages.settings.routing.unownedTunModes.bypassDescription' => 'Kirim langsung koneksi yang tidak dapat dilacak Android ke suatu aplikasi, tidak melalui proxy.',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'DNS jarak jauh',
+			'pages.settings.dns.remoteDnsOnly' => 'Gunakan hanya DNS jarak jauh Anda',
+			'pages.settings.dns.remoteDnsOnlySubtitle' => 'Tidak ada server DNS cadangan untuk situs yang melalui proxy. Jika DNS Anda berhenti merespons, situs tersebut tidak akan terbuka.',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Strategi domain DNS jarak jauh',
 			'pages.settings.dns.directDns' => 'Penyelesai server keluar (langsung)',
 			'pages.settings.dns.directDnsDomainStrategy' => 'Strategi domain keluar',
 			'pages.settings.dns.enableFakeDns' => 'Aktifkan DNS palsu',
+			'pages.settings.dns.fakeDnsRule' => ({required Object rule}) => 'Tidak bisa diaktifkan: aturan “${rule}” punya server DNS sendiri',
 			'pages.settings.dns.domainStrategy.auto' => 'Otomatis',
 			'pages.settings.dns.domainStrategy.preferIpv6' => 'Pilih IPv6',
 			'pages.settings.dns.domainStrategy.preferIpv4' => 'Pilih IPv4',
@@ -3439,23 +6300,38 @@ extension on TranslationsId {
 			'pages.settings.inbound.shortServiceModes.tun' => 'VPN',
 			'pages.settings.inbound.shortServiceModes.router' => 'Router',
 			'pages.settings.inbound.strictRoute' => 'Rute ketat',
+			'pages.settings.inbound.autoRedirect' => 'Alihkan otomatis (nftables)',
+			'pages.settings.inbound.autoRedirectHint' => 'Perutean lebih cepat di Linux. Nonaktifkan jika VPN lain di perangkat ini (OpenVPN, WireGuard) tidak dapat menjangkau jaringannya.',
+			'pages.settings.inbound.excludedRanges.title' => 'Rentang yang dikecualikan',
+			'pages.settings.inbound.excludedRanges.none' => 'Tidak ada: semuanya melalui VPN',
+			'pages.settings.inbound.excludedRanges.offByKillSwitch' => 'Nonaktif saat kill switch aktif',
+			'pages.settings.inbound.excludedRanges.hint' => 'Alamat-alamat ini tidak melalui VPN, seolah-olah VPN mati: server VPN lain, perangkat Tailscale, jaringan milik Anda. Proxy, situs, atau server DNS di dalamnya juga berada di luar VPN.',
+			'pages.settings.inbound.excludedRanges.tailscale' => 'Tailscale',
+			'pages.settings.inbound.excludedRanges.addHint' => 'IP atau rentang, misalnya 10.8.0.0/24',
+			'pages.settings.inbound.excludedRanges.invalid' => 'Bukan alamat IP atau rentang',
 			'pages.settings.inbound.tunImplementation' => 'Implementasi TUN',
 			'pages.settings.inbound.tunImplementations.sing15' => 'Sing 15',
 			'pages.settings.inbound.tunImplementations.mixed' => 'Campuran',
 			'pages.settings.inbound.tunImplementations.system' => 'Sistem',
 			'pages.settings.inbound.tunImplementations.gvisor' => 'gVisor',
+			'pages.settings.inbound.tunNotWithKillSwitch' => 'Sistem dan Campuran tidak berfungsi dengan kill switch',
 			'pages.settings.inbound.mixedPort' => 'Port proksi (SOCKS5/4, HTTP)',
 			'pages.settings.inbound.tproxyPort' => 'Port proxy transparan',
 			'pages.settings.inbound.directPort' => 'Port langsung',
 			'pages.settings.inbound.redirectPort' => 'Port pengalihan',
 			'pages.settings.inbound.lanSharing' => 'Berbagi VPN yang aman',
-			_ => null,
-		} ?? switch (path) {
+			'pages.settings.inbound.lanAllowedIps' => 'Perangkat yang diizinkan',
+			'pages.settings.inbound.lanAllowedIpsAll' => 'Setiap perangkat di jaringan. Batasi dengan alamat IP atau rentang, misalnya 192.168.1.20, 192.168.1.0/24',
+			'pages.settings.inbound.lanTrustedWifi' => 'Bagikan hanya di jaringan Wi-Fi ini',
+			'pages.settings.inbound.lanTrustedWifiAll' => 'Setiap jaringan. Tulis nama Wi-Fi, dipisahkan dengan ;, untuk berhenti berbagi di tempat lain, seperti Wi-Fi publik',
+			'pages.settings.inbound.lanTrustWired' => 'Bagikan juga di jaringan kabel',
 			'pages.settings.inbound.connectionSharing' => 'Berbagi koneksi',
 			'pages.settings.inbound.qrCode' => 'Kode QR',
 			'pages.settings.inbound.closedInVpn' => 'tertutup di mode VPN, kecuali dibagikan',
 			'pages.settings.inbound.proxySecret' => 'Rahasia proksi',
 			'pages.settings.inbound.noSecret' => 'Tanpa rahasia: aplikasi atau perangkat apa pun yang mencapai port dapat memakainya',
+			'pages.settings.inbound.vpnNeedsSecret' => 'Atur rahasia proksi untuk berbagi di mode VPN',
+			'pages.settings.inbound.killSwitchBlocksLan' => 'Kill switch memblokir jaringan lokal. Izinkan di sana untuk berbagi',
 			'pages.settings.inbound.generateSecret' => 'Buat baru',
 			'pages.settings.inbound.removeSecret' => 'Hapus rahasia?',
 			'pages.settings.inbound.removeSecretMsg' => 'Tanpa rahasia, aplikasi apa pun di perangkat ini, dan perangkat apa pun di jaringan saat berbagi, dapat memakai proksi tanpa pengguna atau kata sandi. Risiko ditanggung sendiri.',
@@ -3469,10 +6345,13 @@ extension on TranslationsId {
 			'pages.settings.inbound.lanSharingPort' => 'Port berbagi',
 			'pages.settings.inbound.otherPorts' => 'Port lain',
 			'pages.settings.inbound.closedInVpnLocal' => 'tertutup dalam mode VPN',
+			'pages.settings.advanced.title' => 'Lanjutan',
+			'pages.settings.advanced.subtitle' => 'Alat untuk menganalisis jaringan Anda',
 			'pages.settings.tlsTricks.title' => 'Trik TLS',
 			'pages.settings.tlsTricks.enable' => 'Aktifkan Fragment',
 			'pages.settings.tlsTricks.packets' => 'Paket Fragment',
 			'pages.settings.tlsTricks.packetsTlsHello' => 'TLS Hello',
+			'pages.settings.tlsTricks.packetsSni' => 'TLS Hello, hanya sampai nama server (SNI)',
 			'pages.settings.tlsTricks.packets1_1' => '1-1',
 			'pages.settings.tlsTricks.packets1_2' => '1-2',
 			'pages.settings.tlsTricks.packets1_3' => '1-3',
@@ -3483,6 +6362,17 @@ extension on TranslationsId {
 			'pages.settings.tlsTricks.mixedSniCase.enable' => 'Aktifkan huruf campuran SNI',
 			'pages.settings.tlsTricks.padding.enable' => 'Aktifkan padding',
 			'pages.settings.tlsTricks.padding.size' => 'Ukuran padding',
+			'pages.settings.tlsTricks.spoof.sni' => 'Spoof SNI (eksperimental)',
+			'pages.settings.tlsTricks.spoof.off' => 'Nonaktif',
+			'pages.settings.tlsTricks.spoof.method' => 'Metode spoof SNI',
+			'pages.settings.tlsTricks.spoof.needsAdmin' => 'Memerlukan izin administrator (root). TipPro memintanya saat Anda menyambung, kecuali Anda memilih menyambung tanpa izin itu; tanpa izin itu spoof SNI tetap nonaktif.',
+			'pages.settings.tlsTricks.spoof.needsRoot' => 'Memerlukan izin root, yang tidak dimiliki TipPro di perangkat ini: spoof SNI tetap nonaktif.',
+			'pages.settings.tlsTricks.spoof.needsVpnMode' => 'Memerlukan izin root, yang dimiliki TipPro hanya dalam mode VPN: dalam mode proxy spoof SNI tetap nonaktif.',
+			'pages.settings.tlsTricks.spoof.ttl' => 'TTL spoof SNI',
+			'pages.settings.tlsTricks.spoof.ttlDefault' => 'Default (8)',
+			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'fake-ttl tidak memerlukan izin root. Paket palsu dikirim dengan TTL kecil agar tidak pernah sampai ke server: atur TTL lebih rendah daripada jumlah hop ke server. Jika koneksi gagal, turunkan nilainya.',
+			'pages.settings.tlsTricks.spoof.embedInfo' => 'embed tidak memerlukan izin root. Jika koneksi gagal, matikan pemalsuan SNI.',
+			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'Pilih metode fake-ttl: berfungsi di sini tanpa izin root. Metode lain memerlukan root, sehingga dengan metode itu spoof SNI tetap nonaktif.',
 			'pages.settings.chain.quick.off' => 'Mati',
 			'pages.settings.chain.quick.extraSecurity.title' => 'Keamanan tambahan',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'Saat Anda tidak memercayai proxy',
@@ -3505,6 +6395,7 @@ extension on TranslationsId {
 			'pages.settings.chain.levels.extraSecurity.title' => 'Keamanan tambahan',
 			'pages.settings.chain.levels.extraSecurity.msg' => 'Menambahkan pelindung ekstra untuk menjaga privasi data Anda, bahkan jika profil utama Anda tidak dipercaya',
 			'pages.settings.chain.levels.mainProfile.title' => 'Profil utama',
+			'pages.settings.chain.levels.mainProfile.ownChain' => 'Profil ini punya setelan sendiri',
 			'pages.settings.chain.levels.unblocker.title' => 'Pembuka blokir',
 			'pages.settings.chain.levels.unblocker.msg' => 'Membantu melewati batasan jaringan. Jika pembantu terhubung, profil utama Anda tetap dapat bekerja meskipun saat ini sedang diblokir.',
 			'pages.settings.chain.levels.filtering.title' => 'Pemfilteran',
@@ -3542,6 +6433,9 @@ extension on TranslationsId {
 			'pages.settings.chain.warp.scanner.concurrency' => 'Uji paralel',
 			'pages.settings.chain.warp.scanner.ports' => 'Port',
 			'pages.settings.chain.warp.scanner.cidrs' => 'Rentang',
+			'pages.settings.chain.warp.scanner.colos' => 'Hanya pusat data ini',
+			'pages.settings.chain.warp.scanner.excludeColos' => 'Pusat data yang dikecualikan',
+			'pages.settings.chain.warp.scanner.colosHint' => 'Kode bandara, seperti FRA, AMS',
 			'pages.settings.chain.warp.masque.title' => 'MASQUE',
 			'pages.settings.chain.warp.masque.vhttp' => 'Versi HTTP',
 			'pages.settings.chain.warp.masque.serverName' => 'Nama server',
@@ -3550,6 +6444,7 @@ extension on TranslationsId {
 			'pages.settings.chain.warp.masque.keepalive' => 'Keepalive UDP (dtk)',
 			'pages.settings.chain.warp.masque.packetSize' => 'Ukuran paket awal',
 			'pages.settings.chain.warp.masque.reconnectDelay' => 'Jeda sambung ulang (dtk)',
+			'pages.settings.chain.warp.masque.disableConnectionId' => 'Nonaktifkan ID koneksi QUIC',
 			'pages.settings.chain.warp.masque.tlsInsecure' => 'Lewati verifikasi TLS',
 			'pages.settings.chain.warp.masque.fragment' => 'Fragment TLS',
 			'pages.settings.chain.warp.masque.fragmentDelay' => 'Jeda cadangan Fragment (ms)',
@@ -3562,6 +6457,16 @@ extension on TranslationsId {
 			'pages.settings.chain.warp.awg.jmin' => 'Ukuran sampah min',
 			'pages.settings.chain.warp.awg.jmax' => 'Ukuran sampah maks',
 			'pages.settings.chain.psiphon.selectServerRegion' => 'Pilih wilayah server',
+			'pages.settings.chain.psiphon.protocolMode' => 'Protokol',
+			'pages.settings.chain.psiphon.protocolModes.auto' => _root.common.auto,
+			'pages.settings.chain.psiphon.protocolModes.direct' => 'Langsung ke server Psiphon',
+			'pages.settings.chain.psiphon.protocolModes.cdn' => 'CDN fronting',
+			'pages.settings.chain.psiphon.protocolModes.inproxy' => 'Conduit (in-proxy)',
+			'pages.settings.chain.psiphon.oslRootUrl' => 'URL daftar server tersamar (OSL)',
+			'pages.settings.chain.psiphon.beastMode' => 'Mode Beast',
+			'pages.settings.chain.psiphon.beastModeMsg' => 'Cari dengan gigih sejak awal: semua protokol dan lebih banyak server sekaligus. Memakai lebih banyak baterai dan data.',
+			'pages.settings.chain.psiphon.keepServer' => 'Pertahankan IP keluar Psiphon yang sama',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'Setelah menyambung ulang, tunggu lebih lama untuk server Psiphon terakhir agar IP keluar tetap sama. Berlaku juga untuk Psiphon di langganan Anda. Menyambung ulang lebih lambat jika server itu tidak lagi berfungsi.',
 			'pages.settings.chain.psiphon.regions.auto' => _root.common.auto,
 			'pages.settings.chain.psiphon.regions.at' => 'Austria (at)',
 			'pages.settings.chain.psiphon.regions.au' => 'Australia (au)',
@@ -3596,6 +6501,323 @@ extension on TranslationsId {
 			'pages.settings.chain.psiphon.regions.us' => 'Amerika Serikat (us)',
 			'pages.settings.chain.profile.selectProfile' => 'Pilih profil',
 			'pages.settings.chain.profile.conduitPairingId' => 'ID pemasangan Conduit',
+			'pages.filternet.title' => 'Analisis filternet',
+			'pages.filternet.entrySubtitle' => 'Laporan lengkap tentang internet Anda dan pemfilterannya, untuk disimpan atau diajukan sebagai keluhan',
+			'pages.filternet.intro' => 'Menguji internet Anda dari perangkat ini, tanpa VPN, dan menulis laporan yang dapat dibuka di browser, disimpan sebagai PDF, atau dikirim bersama keluhan. Prosesnya memakan waktu satu atau dua menit dan mengunduh beberapa file uji untuk tes kecepatan.',
+			'pages.filternet.checks' => 'Memeriksa DNS (dan apakah jawabannya dipalsukan), DNS over HTTPS, TLS, QUIC dan DoQ, situs mana yang diblokir berdasarkan nama (SNI), Fastly dan penyedia cloud, serta membandingkan kecepatan ke server di dalam negeri Anda dengan server di luar negeri. Dari situ dapat dibedakan antena, modem, atau Wi-Fi yang lemah dari pemfilteran oleh operator Anda, dan disarankan apa yang bisa lolos.',
+			'pages.filternet.privacy' => 'Alamat IP Anda disembunyikan dalam laporan. Tidak ada yang dikirim ke mana pun: laporan tetap di perangkat ini sampai Anda membagikannya.',
+			'pages.filternet.credit' => 'Dibuat dengan FilterNet',
+			'pages.filternet.creditSubtitle' => 'Oleh Aiden Azad (V7lthronyx), sumber terbuka dengan lisensi MIT. Ketuk untuk melihat proyeknya.',
+			'pages.filternet.disconnectFirst' => 'Putuskan koneksi dulu: saat VPN aktif, tes melewatinya dan tidak menunjukkan apa pun tentang internet Anda.',
+			'pages.filternet.start' => 'Analisis',
+			'pages.filternet.again' => 'Analisis lagi',
+			'pages.filternet.stop' => 'Berhenti',
+			'pages.filternet.running' => ({required Object percent}) => 'Menganalisis: ${percent}%',
+			'pages.filternet.stages.region' => 'Bersiap',
+			'pages.filternet.stages.probes' => 'Menguji DNS, TLS, QUIC, dan situs yang diblokir',
+			'pages.filternet.stages.speedtest' => 'Membandingkan kecepatan domestik dan internasional',
+			'pages.filternet.stages.analyze' => 'Menulis laporan',
+			'pages.filternet.done' => 'Laporan sudah siap.',
+			'pages.filternet.open' => 'Buka laporan',
+			'pages.filternet.save' => 'Simpan',
+			'pages.filternet.failed' => ({required Object error}) => 'Analisis tidak selesai: ${error}',
+			'pages.filternet.noReport' => 'inti berhenti tanpa laporan',
+			'pages.networkCheck.title' => 'Pemeriksaan jaringan',
+			'pages.networkCheck.entry' => 'Periksa jaringan',
+			'pages.networkCheck.entryMsg' => 'Lihat apa yang diizinkan jaringan Anda tanpa VPN',
+			'pages.networkCheck.intro' => 'Menguji dari perangkat ini, tanpa VPN, apa yang diizinkan jaringan Anda, dan menyarankan jenis proxy yang bisa lolos. Prosesnya hanya beberapa detik dan membuat sekitar selusin koneksi.',
+			'pages.networkCheck.disconnectFirst' => 'Putuskan koneksi dulu: saat VPN aktif, pemeriksaan melewatinya dan tidak menunjukkan apa pun tentang jaringan Anda.',
+			'pages.networkCheck.start' => 'Periksa',
+			'pages.networkCheck.again' => 'Periksa lagi',
+			'pages.networkCheck.failed' => ({required Object error}) => 'Pemeriksaan tidak berjalan: ${error}',
+			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => '${ok} dari ${total} menjawab',
+			'pages.networkCheck.time' => ({required Object ms}) => '${ms} ms',
+			'pages.networkCheck.checks.http.title' => 'HTTP biasa',
+			'pages.networkCheck.checks.http.about' => 'Permintaan ke server pemeriksa konektivitas. Halaman login atau filter mungkin yang menjawab.',
+			'pages.networkCheck.checks.systemDns.title' => 'DNS Anda',
+			'pages.networkCheck.checks.systemDns.about' => 'Nama dicari dengan server DNS milik perangkat sendiri, seperti cara tunnel DNS menjangkau servernya.',
+			'pages.networkCheck.checks.udpDns.title' => 'DNS publik melalui UDP',
+			'pages.networkCheck.checks.udpDns.about' => 'Sebuah nama dicari di resolver publik. Jawaban di 10.10.34.x disisipkan oleh filter.',
+			'pages.networkCheck.checks.tls.title' => 'TLS (HTTPS)',
+			'pages.networkCheck.checks.tls.about' => 'Handshake seperti yang dibuat Chrome, dengan situs-situs terkenal. Sebagian besar proxy memerlukannya.',
+			'pages.networkCheck.checks.quic.title' => 'QUIC (UDP)',
+			'pages.networkCheck.checks.quic.about' => 'Handshake QUIC dengan situs-situs terkenal. Protokol berbasis UDP memerlukannya.',
+			'pages.networkCheck.checks.ipv6.title' => 'IPv6',
+			'pages.networkCheck.checks.ipv6.about' => 'Koneksi ke alamat IPv6 publik.',
+			'pages.networkCheck.status.checking' => 'Memeriksa',
+			'pages.networkCheck.status.ok' => 'Berfungsi',
+			'pages.networkCheck.status.partial' => 'Sebagian',
+			'pages.networkCheck.status.failed' => 'Diblokir',
+			'pages.networkCheck.suggestion.open.title' => 'Jaringan tampak terbuka',
+			'pages.networkCheck.suggestion.open.text' => 'TLS menjangkau semua situs yang diuji. Protokol apa pun seharusnya berfungsi.',
+			'pages.networkCheck.suggestion.openNoUdp.title' => 'Terbuka, tetapi UDP tampaknya diblokir',
+			'pages.networkCheck.suggestion.openNoUdp.text' => 'TLS menjangkau semua situs yang diuji, tetapi QUIC tidak mendapat jawaban. Gunakan proxy melalui TLS: Hysteria2, TUIC, WireGuard, dan protokol UDP lainnya mungkin tidak berfungsi.',
+			'pages.networkCheck.suggestion.tls.title' => 'Gunakan proxy melalui TLS',
+			'pages.networkCheck.suggestion.tls.text' => 'TLS hanya menjangkau beberapa situs. Proxy dengan REALITY, di belakang CDN, atau dengan TLS fragment seharusnya berfungsi.',
+			'pages.networkCheck.suggestion.udp.title' => 'Coba protokol melalui UDP',
+			'pages.networkCheck.suggestion.udp.text' => 'TLS diblokir tetapi QUIC lolos. Hysteria2, TUIC, WireGuard, atau WARP mungkin berfungsi.',
+			'pages.networkCheck.suggestion.plain.title' => 'Coba proxy tanpa TLS',
+			'pages.networkCheck.suggestion.plain.text' => 'Hanya HTTP biasa yang bisa keluar. VMess atau VLESS melalui WebSocket atau HTTP di port 80, mungkin di belakang CDN, mungkin berfungsi.',
+			'pages.networkCheck.suggestion.dnsTunnel.title' => 'Gunakan tunnel DNS',
+			'pages.networkCheck.suggestion.dnsTunnel.text' => 'Hanya DNS yang bisa keluar. Tunnel DNS (DNSTT, MasterDNS, Soar) adalah satu-satunya yang tersisa: lambat, tetapi mungkin berfungsi.',
+			'pages.networkCheck.suggestion.captive.title' => 'Masuk ke jaringan',
+			'pages.networkCheck.suggestion.captive.text' => 'Halaman milik jaringan menjawab sebagai ganti situs. Buka browser, masuk, lalu periksa lagi.',
+			'pages.networkCheck.suggestion.offline.title' => 'Tidak ada yang bisa keluar',
+			'pages.networkCheck.suggestion.offline.text' => 'Tidak ada pemeriksaan yang mendapat jawaban. Pastikan perangkat daring: jaringan mungkin memblokir semuanya saat ini.',
+			'pages.leakTest.title' => 'Tes kebocoran',
+			'pages.leakTest.entry' => 'Periksa kebocoran',
+			'pages.leakTest.again' => 'Uji lagi',
+			'pages.leakTest.hero.running' => 'Memeriksa koneksi Anda…',
+			'pages.leakTest.hero.progress' => ({required Object done, required Object total}) => '${done} dari ${total} pemeriksaan selesai',
+			'pages.leakTest.hero.safe' => 'Tidak ada kebocoran',
+			'pages.leakTest.hero.safeMsg' => 'Situs melihat proxy Anda, bukan Anda.',
+			'pages.leakTest.hero.unsure' => 'Periksa satu hal',
+			'pages.leakTest.hero.unsureMsg' => 'Ada server di luar proxy Anda yang muncul. Lihat di bawah apakah itu milik Anda.',
+			'pages.leakTest.hero.leak' => 'Koneksi Anda bocor',
+			'pages.leakTest.hero.leakMsg' => 'Situs dapat melihat jaringan Anda sendiri. Lihat di bawah cara memperbaikinya.',
+			'pages.leakTest.hero.routing' => 'Beberapa situs melewati proxy Anda',
+			'pages.leakTest.hero.routingMsg' => 'Tidak ada kebocoran, tetapi pengaturan perutean Anda mengirim beberapa situs secara langsung. Situs itu melihat alamat Anda sendiri.',
+			'pages.leakTest.hero.unknown' => 'Tes tidak selesai',
+			'pages.leakTest.hero.unknownMsg' => 'Server tes tidak menjawab. Coba lagi sebentar lagi.',
+			'pages.leakTest.hero.disconnected' => 'Sambungkan untuk menjalankan tes',
+			'pages.leakTest.hero.disconnectedMsg' => 'Tes ini memeriksa apa yang dapat diketahui situs tentang Anda saat Anda tersambung.',
+			'pages.leakTest.hero.waiting' => 'Menunggu koneksi…',
+			'pages.leakTest.hero.noTestPort' => 'Tes tidak dapat menjangkau koneksi',
+			'pages.leakTest.hero.noTestPortMsg' => 'Android menjaga TipPro sendiri tetap di luar VPN, jadi tes berjalan melalui port privat koneksi, dan port itu tidak terbuka. Sambungkan ulang, lalu uji lagi.',
+			'pages.leakTest.route.you' => 'Anda',
+			'pages.leakTest.route.proxy' => 'Proxy',
+			'pages.leakTest.route.sites' => 'Situs',
+			'pages.leakTest.identity.title' => 'Yang dilihat situs',
+			'pages.leakTest.identity.throughProxy' => 'Alamat Anda melalui proxy',
+			'pages.leakTest.identity.withoutProxy' => 'Alamat Anda sendiri',
+			'pages.leakTest.identity.notFound' => 'Tidak dapat diketahui',
+			'pages.leakTest.identity.hint' => 'Ketuk alamat untuk menampilkannya, tahan untuk menyalinnya.',
+			'pages.leakTest.identity.region' => 'Wilayah Anda',
+			'pages.leakTest.identity.regionFrom' => ({required Object sources}) => 'Dari ${sources} Anda',
+			'pages.leakTest.kind.proxy' => 'Proxy Anda',
+			'pages.leakTest.kind.publicDns' => 'DNS publik',
+			'pages.leakTest.kind.yours' => 'Jaringan Anda',
+			'pages.leakTest.kind.other' => 'Bukan proxy Anda',
+			'pages.leakTest.kind.yourCountry' => 'Negara Anda',
+			'pages.leakTest.kind.configuredDns' => 'DNS Anda',
+			'pages.leakTest.source.network' => 'jaringan seluler',
+			'pages.leakTest.source.sim' => 'kartu SIM',
+			'pages.leakTest.source.timeZone' => 'zona waktu',
+			'pages.leakTest.source.setting' => 'pengaturan wilayah',
+			'pages.leakTest.source.language' => 'bahasa',
+			'pages.leakTest.dns.title' => 'DNS',
+			'pages.leakTest.dns.about' => 'DNS mengubah nama situs menjadi alamat. Siapa pun yang menjawab dapat melihat setiap situs yang Anda kunjungi.',
+			'pages.leakTest.dns.checking' => 'Memeriksa server mana yang menjawab…',
+			'pages.leakTest.dns.safe' => 'Nama situs dicari melalui proxy Anda',
+			'pages.leakTest.dns.unsure' => 'Server DNS di luar proxy Anda yang menjawab',
+			'pages.leakTest.dns.leak' => 'Jaringan Anda sendiri melihat situs yang Anda kunjungi',
+			'pages.leakTest.dns.leakCountry' => 'Server DNS di negara Anda melihat situs yang Anda kunjungi',
+			'pages.leakTest.dns.unknown' => 'Server tes DNS tidak menjawab',
+			'pages.leakTest.dns.servers' => 'Server yang menjawab',
+			'pages.leakTest.dns.unsureTip' => ({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, DNS Anda bocor. Jika bukan, proxy Anda yang memilih server ini, dan server ini tidak mengungkap Anda.',
+			'pages.leakTest.dns.leakTipProxy' => 'Dalam mode proxy, aplikasi yang tidak diatur memakai proxy mencari nama sendiri. Mode VPN mengirim DNS setiap aplikasi melalui proxy.',
+			'pages.leakTest.dns.leakTipVpn' => 'Nama dicari di luar proxy. Atur DNS jarak jauh ke server publik, seperti 1.1.1.1.',
+			'pages.leakTest.dns.notAnswered' => 'Server DNS Anda bukan yang menjawab',
+			'pages.leakTest.dns.notAnsweredTip' => ({required Object server}) => '${server} tidak menjawab melalui proxy Anda, jadi TipPro menanyakan server DNS cadangan. Pencarian Anda tetap melalui proxy. Periksa alamatnya, atau pilih server DNS lain.',
+			'pages.leakTest.dns.yourServer' => 'Server DNS Anda',
+			'pages.leakTest.dns.answered' => 'Menjawab pencarian Anda, melalui proxy Anda',
+			'pages.leakTest.dns.notAnsweredShort' => 'Tidak menjawab: server cadangan yang menjawab',
+			'pages.leakTest.dns.notFound' => 'Tidak dapat menemukan alamatnya',
+			'pages.leakTest.webrtc.title' => 'WebRTC',
+			'pages.leakTest.webrtc.about' => 'Browser memakai WebRTC untuk panggilan. Situs mana pun dapat menanyakan alamat Anda melaluinya, bahkan lewat proxy.',
+			'pages.leakTest.webrtc.checking' => 'Menanyakan alamat Anda ke server STUN…',
+			'pages.leakTest.webrtc.safe' => 'WebRTC hanya menampilkan alamat proxy Anda',
+			'pages.leakTest.webrtc.blocked' => 'Tidak ada UDP yang keluar, jadi WebRTC tidak menampilkan alamat',
+			'pages.leakTest.webrtc.blockedTip' => 'Panggilan di browser mungkin tidak berfungsi saat UDP diblokir.',
+			'pages.leakTest.webrtc.unsure' => 'WebRTC menampilkan alamat yang bukan milik proxy Anda',
+			'pages.leakTest.webrtc.leak' => 'WebRTC menampilkan alamat Anda sendiri',
+			'pages.leakTest.webrtc.leakCountry' => 'WebRTC menampilkan alamat di negara Anda',
+			'pages.leakTest.webrtc.noAnswer' => 'Tidak ada jawaban',
+			'pages.leakTest.webrtc.unsureTip' => ({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, WebRTC mengungkap Anda.',
+			'pages.leakTest.webrtc.leakTipProxy' => 'Dalam mode proxy, UDP tidak melalui proxy. Gunakan mode VPN, atau nonaktifkan WebRTC di browser Anda.',
+			'pages.leakTest.webrtc.leakTipV6' => 'Lalu lintas IPv6 Anda melewati proxy. Aktifkan IPv6 di pengaturan perutean, atau nonaktifkan IPv6 di perangkat ini.',
+			'pages.leakTest.webrtc.leakTipVpn' => 'UDP melewati proxy. Nonaktifkan WebRTC di browser Anda, atau gunakan ekstensi yang memblokirnya.',
+			'pages.leakTest.routing.title' => 'Perutean',
+			'pages.leakTest.routing.about' => 'Aturan perutean dapat mengirim beberapa situs atau aplikasi secara langsung, melewati proxy. Situs itu melihat alamat Anda sendiri, dan penyedia internet Anda melihat situs mana yang Anda kunjungi.',
+			'pages.leakTest.routing.safe' => 'Semuanya melalui proxy Anda',
+			'pages.leakTest.routing.region' => ({required Object region}) => 'Situs di ${region} melewati proxy Anda',
+			'pages.leakTest.routing.rules' => 'Aturan Anda sendiri mengirim sebagian lalu lintas melewati proxy',
+			'pages.leakTest.routing.both' => ({required Object region}) => 'Situs di ${region} dan aturan Anda sendiri melewati proxy',
+			'pages.leakTest.routing.regionTip' => ({required Object region}) => 'Situs di ${region} dijangkau secara langsung: situs itu melihat alamat Anda sendiri, dan penyedia internet Anda melihatnya. Nonaktifkan aturan wilayah di pengaturan perutean jika situs itu juga harus melalui proxy. Kill switch juga mengirimnya melalui proxy.',
+			'pages.leakTest.routing.rulesTip' => 'Apa pun yang cocok dengan aturan ini dijangkau secara langsung, dengan alamat Anda sendiri. Pastikan ini yang Anda inginkan.',
+			'pages.leakTest.routing.yourRules' => 'Aturan Anda yang berjalan langsung',
+			'pages.leakTest.browser.title' => 'Cookie dan sidik jari',
+			'pages.leakTest.browser.verdict' => 'Tergantung browser Anda, bukan proxy',
+			'pages.leakTest.browser.about' => 'Situs dapat mengenali Anda lewat cookie dan detail browser Anda, apa pun alamat Anda. Proxy tidak dapat mengubahnya, tetapi browser Anda bisa.',
+			'pages.leakTest.browser.tipPrivate' => 'Gunakan jendela privat untuk situs yang tidak ingin Anda kaitkan dengan diri Anda.',
+			'pages.leakTest.browser.tipCookies' => 'Blokir cookie pihak ketiga dan aktifkan perlindungan pelacakan.',
+			'pages.leakTest.browser.browsers' => 'Browser yang tahan terhadap fingerprinting',
+			'pages.leakTest.browser.browsersAbout' => 'Situs dapat membedakan browser Anda dari ukuran jendela, zona waktu, sistem operasi, versi, font, serta cara menggambar canvas dan memutar audio. Browser ini menyembunyikan hal itu, dengan salah satu dari dua cara.',
+			'pages.leakTest.browser.randomOrder' => 'Diurutkan secara acak, berbeda setiap kali: tidak ada yang diunggulkan di atas yang lain.',
+			'pages.leakTest.browser.uniform' => 'Tampak seperti semua orang',
+			'pages.leakTest.browser.randomized' => 'Berubah untuk setiap situs',
+			'pages.leakTest.browser.mullvad' => 'Mullvad Browser: setiap pengguna tampak sama, dengan ukuran jendela standar (letterboxing), zona waktu UTC, satu string OS dan versi, serta tanpa jejak canvas, audio, atau font. Dibuat bersama Tor Project, tanpa jaringan Tor; gunakan bersama proxy Anda.',
+			'pages.leakTest.browser.tor' => 'Tor Browser: kerumunan seragam yang sama seperti Mullvad Browser, melalui jaringan Tor.',
+			'pages.leakTest.browser.librewolf' => 'LibreWolf: Firefox dengan resistensi fingerprinting diaktifkan, letterboxing, zona waktu UTC, dan uBlock Origin bawaan.',
+			'pages.leakTest.browser.brave' => 'Brave: memblokir pelacak dan mengubah nilai canvas, audio, dan font yang dilaporkannya untuk setiap situs, sehingga sidik jari tidak mengikuti Anda. Brave melaporkan ukuran jendela Anda yang sebenarnya.',
+			'pages.leakTest.browser.extensions' => 'Ekstensi berbahaya. Setiap ekstensi dapat membaca halaman yang Anda buka, cookie, dan apa yang Anda ketik, lalu mengirimkannya; dan setiap ekstensi yang Anda tambahkan membuat browser Anda lebih mudah dikenali. Pertahankan yang disertakan browser (uBlock Origin di Mullvad Browser dan LibreWolf), dan jangan pasang yang lain kecuali Anda sepenuhnya memercayainya.',
+			'pages.leakTest.browser.tipTest' => 'Lihat seberapa unik browser Anda tampak bagi situs.',
+			'pages.leakTest.browser.test' => 'Uji browser Anda',
+			'pages.leakTest.action.useVpn' => 'Gunakan mode VPN',
+			'pages.leakTest.action.dnsSettings' => 'Pengaturan DNS',
+			'pages.leakTest.action.routingSettings' => 'Pengaturan perutean',
+			'pages.leakTest.details.network' => 'Jaringan',
+			'pages.leakTest.details.range' => 'Rentang',
+			'pages.leakTest.details.place' => 'Tempat',
+			'pages.leakTest.details.timeZone' => 'Zona waktu',
+			'pages.leakTest.details.registered' => ({required Object country}) => 'Terdaftar di ${country}',
+			'pages.leakTest.ipv6.title' => 'IPv4 dan IPv6',
+			'pages.leakTest.ipv6.about' => 'Banyak jaringan membawa IPv6 di samping IPv4. Jika proxy hanya membawa IPv4, lalu lintas IPv6 dapat melewatinya dan menampilkan alamat Anda sendiri.',
+			'pages.leakTest.ipv6.checking' => 'Memeriksa alamat Anda melalui IPv4 dan IPv6…',
+			'pages.leakTest.ipv6.safe' => 'IPv6 melalui proxy Anda',
+			'pages.leakTest.ipv6.none' => 'Tidak ada IPv6 yang keluar, jadi tidak bisa bocor',
+			'pages.leakTest.ipv6.unsure' => 'IPv6 keluar dari jaringan yang bukan milik proxy Anda',
+			'pages.leakTest.ipv6.leak' => 'IPv6 melewati proxy Anda',
+			'pages.leakTest.ipv6.leakCountry' => 'IPv6 menampilkan alamat di negara Anda',
+			'pages.leakTest.ipv6.unknown' => 'Server tes IPv4 dan IPv6 tidak menjawab',
+			'pages.leakTest.ipv6.unsureTip' => ({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, lalu lintas IPv6 Anda melewati proxy. Aktifkan IPv6 di pengaturan perutean, atau nonaktifkan IPv6 di perangkat ini.',
+			'pages.leakTest.ipv6.leakTip' => 'Lalu lintas IPv6 Anda melewati proxy. Aktifkan IPv6 di pengaturan perutean, atau nonaktifkan IPv6 di perangkat ini.',
+			'pages.leakTest.ipv6.noAnswer' => 'Tidak bisa keluar',
+			'pages.leakTest.ipv6.preferred' => 'Dicoba pertama',
+			'pages.leakTest.ipv6.fallback' => 'Cadangan',
+			'pages.leakTest.torrent.title' => 'Torrent',
+			'pages.leakTest.torrent.about' => 'Klien torrent memberi tahu tracker dan peer alamat yang dapat dihubungi. Alamat ini dapat melewati proxy meskipun browser Anda tidak.',
+			'pages.leakTest.torrent.idle' => 'Opsional: uji klien torrent Anda',
+			'pages.leakTest.torrent.waiting' => 'Menunggu klien torrent Anda…',
+			'pages.leakTest.torrent.safe' => 'Klien torrent Anda menampilkan alamat proxy Anda',
+			'pages.leakTest.torrent.unsure' => 'Klien torrent Anda menampilkan alamat yang bukan milik proxy Anda',
+			'pages.leakTest.torrent.leak' => 'Klien torrent Anda menampilkan alamat Anda sendiri',
+			'pages.leakTest.torrent.leakCountry' => 'Klien torrent Anda menampilkan alamat di negara Anda',
+			'pages.leakTest.torrent.howTo' => 'Tambahkan tautan magnet ini ke klien torrent Anda. Tidak ada yang diunduh: satu-satunya tracker-nya, di ipleak.net, mencatat alamat yang diumumkan klien Anda. Hasil muncul di sini dalam beberapa detik.',
+			'pages.leakTest.torrent.start' => 'Dapatkan tautan magnet',
+			'pages.leakTest.torrent.copy' => 'Salin tautan',
+			'pages.leakTest.torrent.open' => 'Buka di aplikasi torrent',
+			'pages.leakTest.torrent.port' => ({required Object port}) => 'Port ${port}',
+			'pages.leakTest.torrent.unsureTip' => ({required Object org}) => 'Jika ${org} adalah penyedia internet Anda, klien torrent Anda melewati proxy.',
+			'pages.leakTest.torrent.leakTip' => 'Klien torrent Anda melewati proxy. Gunakan mode VPN, atau atur proxy klien ke proxy lokal TipPro.',
+			'pages.leakTest.torrent.noAnswer' => 'ipleak.net tidak menjawab. Mencoba lagi…',
+			'pages.leakTest.services.title' => 'Layanan',
+			'pages.leakTest.services.about' => 'Menanyakan setiap layanan melalui proxy yang dipakai, seperti yang dilakukan browser, apakah layanan itu berfungsi di sana dan di negara mana layanan menempatkan Anda. Ketuk layanan untuk melihat cara pemeriksaannya.',
+			'pages.leakTest.services.running' => ({required Object done, required Object total}) => '${done} dari ${total} menjawab',
+			'pages.leakTest.services.summary' => ({required Object available, required Object total}) => '${available} dari ${total} berfungsi',
+			'pages.leakTest.more.title' => 'Yang juga dilihat situs',
+			'pages.leakTest.more.verdict' => 'Tergantung browser dan perangkat Anda',
+			'pages.leakTest.more.about' => 'Selain alamat Anda, browser memberi tahu situs zona waktu dan bahasa Anda, dan dapat meminta lokasi Anda. Proxy tidak mengubah satu pun dari ini.',
+			'pages.leakTest.more.timeZone' => 'Zona waktu',
+			'pages.leakTest.more.languages' => 'Bahasa',
+			'pages.leakTest.more.unknown' => 'Tidak diketahui',
+			'pages.leakTest.more.mismatch' => ({required Object country}) => 'Zona waktu Anda ada di ${country}, tetapi alamat Anda di tempat lain: situs dapat mengetahui bahwa Anda memakai proxy.',
+			'pages.leakTest.more.suggestZone' => ({required Object zone}) => 'Alamat Anda tampaknya berada di zona waktu ${zone}. Ini perkiraan dari IP Anda. Agar cocok, atur perangkat ini ke zona waktu tersebut, lalu kembalikan saat Anda memutuskan koneksi.',
+			'pages.leakTest.more.dateSettings' => 'Pengaturan tanggal dan waktu',
+			'pages.leakTest.more.tipLocation' => 'Jangan izinkan browser memakai lokasi Anda, atau biarkan mereka bertanya setiap kali.',
+			'pages.leakTest.more.test' => 'Pemeriksaan lengkap di ipleak.net',
+			'pages.leakTest.copied' => 'Disalin',
+			'pages.leakTest.privacy' => 'Tes ini menanyakan ipleak.net, bash.ws, ip.sb, dan server STUN milik Google dan Cloudflare. Tidak ada yang dikirim ke TipPro.',
+			'pages.connections.title' => 'Koneksi',
+			'pages.connections.notRunning' => 'Sambungkan untuk melihat apa yang melewati VPN.',
+			'pages.connections.empty' => 'Tidak ada koneksi saat ini.',
+			'pages.connections.error' => ({required Object message}) => 'Tidak dapat membaca koneksi: ${message}',
+			'pages.connections.filter' => 'Cari, atau ketik situs untuk diuji',
+			'pages.connections.noMatch' => ({required Object query}) => 'Tidak ada koneksi ke ${query} saat ini. Uji ke mana koneksi akan diarahkan:',
+			'pages.connections.testRoute' => 'Uji rute',
+			'pages.connections.routeOf' => ({required Object query}) => 'Rute ${query}',
+			'pages.connections.count' => ({required Object n}) => '${n} koneksi',
+			'pages.connections.close' => 'Tutup koneksi',
+			'pages.connections.closeAll' => 'Tutup semua koneksi',
+			'pages.connections.closeFailed' => ({required Object message}) => 'Tidak dapat menutup: ${message}',
+			'pages.connections.finalRule' => 'Tanpa aturan: keluar akhir',
+			'pages.connections.showPrograms' => 'Tampilkan nama program',
+			'pages.connections.showProgramsMsg' => 'Menanyakan ke sistem program mana yang membuka setiap koneksi. Memakai sedikit lebih banyak CPU, dan menyambung ulang.',
+			'pages.connections.routeTest.title' => 'Uji rute',
+			'pages.connections.routeTest.subtitle' => 'Ke mana sebuah situs akan diarahkan? Tidak ada yang dibuka.',
+			'pages.connections.routeTest.hint' => 'Domain, alamat IP, atau tautan',
+			'pages.connections.routeTest.site' => 'Situs',
+			'pages.connections.routeTest.address' => 'Alamat IP (opsional)',
+			'pages.connections.routeTest.addressHelp' => 'Dipakai sebagai ganti menanyakan DNS',
+			'pages.connections.routeTest.app' => 'Aplikasi (opsional)',
+			'pages.connections.routeTest.chooseApp' => 'Pilih aplikasi',
+			'pages.connections.routeTest.port' => 'Port',
+			'pages.connections.routeTest.offlineNote' => 'Tidak tersambung, jadi DNS tidak ditanyakan. Untuk memeriksa aturan berdasarkan alamat IP juga, masukkan alamat IP situs.',
+			'pages.connections.routeTest.missingRuleSets' => ({required Object names}) => 'Tidak dapat mengunduh daftar aturan ini, jadi tidak diperiksa: ${names}',
+			'pages.connections.routeTest.test' => 'Uji',
+			'pages.connections.routeTest.dnsAnswer' => 'Jawaban DNS',
+			'pages.connections.routeTest.dnsServers' => 'Server DNS',
+			'pages.connections.routeTest.dnsRules' => 'Aturan DNS',
+			'pages.connections.routeTest.noDnsRule' => 'Tidak ada aturan DNS yang cocok: server default',
+			'pages.connections.routeTest.rule' => 'Aturan rute',
+			'pages.connections.routeTest.noRule' => 'Tidak ada aturan yang cocok: keluar akhir',
+			'pages.connections.routeTest.outbound' => 'Melalui',
+			'pages.connections.routeTest.blocked' => 'Diblokir',
+			'pages.connections.routeTest.dnsHijack' => 'Dijawab oleh DNS bawaan aplikasi',
+			'pages.connections.routeTest.error' => ({required Object message}) => 'Tidak dapat menguji: ${message}',
+			'pages.connections.routeTest.note' => 'Mengasumsikan nama situs terlihat dalam permintaan. Koneksi sebenarnya dapat berbeda, misalnya yang tidak dapat dibaca aplikasi.',
+			'pages.killSwitch.title' => 'Kill switch',
+			'pages.killSwitch.subtitle' => 'Tanpa kebocoran, bahkan jika VPN terputus',
+			'pages.killSwitch.on' => 'Aktif',
+			'pages.killSwitch.off' => 'Nonaktif',
+			'pages.killSwitch.modeLocked' => 'Kill switch menjaga mode VPN tetap aktif',
+			'pages.killSwitch.stopHint' => 'Kill switch aktif. Tahan tombol untuk berhenti, atau nonaktifkan kill switch di pengaturannya.',
+			'pages.killSwitch.holdToStop' => 'Tahan untuk berhenti',
+			'pages.killSwitch.tipBlocks' => 'Tidak ada yang keluar melewati VPN',
+			'pages.killSwitch.tipHold' => 'Tahan tombol sambung untuk berhenti',
+			_ => null,
+		} ?? switch (path) {
+			'pages.killSwitch.tipStrict' => 'Mode VPN, rute ketat, tanpa bypass wilayah',
+			'pages.killSwitch.tipCustomRouting' => 'Mode VPN, rute ketat, aturan perutean Anda',
+			'pages.killSwitch.heroOn' => 'Lalu lintas Anda hanya dapat keluar melalui VPN',
+			'pages.killSwitch.heroOff' => 'Aktifkan agar tidak ada yang keluar di luar VPN',
+			'pages.killSwitch.how.title' => 'Cara kerjanya melindungi Anda',
+			'pages.killSwitch.how.vpn' => 'Berjalan dalam mode VPN dengan rute ketat, sehingga setiap aplikasi melalui tunnel.',
+			'pages.killSwitch.how.region' => 'Situs di wilayah Anda juga melalui proxy, tidak melewatinya.',
+			'pages.killSwitch.how.customRouting' => 'Perutean kustom aktif: situs di wilayah Anda dan situs yang dikirim langsung oleh aturan perutean Anda melewati proxy dan melihat IP Anda sendiri.',
+			'pages.killSwitch.how.drop' => 'Saat VPN menyambung, dan jika terputus atau TipPro berhenti sendiri, lalu lintas diblokir dan tidak keluar secara langsung.',
+			'pages.killSwitch.options' => 'Opsi',
+			'pages.killSwitch.firewall' => 'Blokir firewall',
+			'pages.killSwitch.firewallSubtitle' => 'Aturan firewall sistem memblokir semua yang berada di luar tunnel, juga jika inti mengalami crash.',
+			'pages.killSwitch.firewallStatus' => 'Firewall',
+			'pages.killSwitch.firewallActive' => 'Aktif: lalu lintas di luar tunnel diblokir',
+			'pages.killSwitch.firewallInactive' => 'Tidak aktif',
+			'pages.killSwitch.firewallUnknown' => 'Tidak dapat diketahui: sambungkan sekali untuk memeriksa',
+			'pages.killSwitch.firewallCheck' => 'Periksa',
+			'pages.killSwitch.allowLan' => 'Izinkan jaringan lokal',
+			'pages.killSwitch.allowLanSubtitle' => 'Printer, NAS, dan router Anda tetap berfungsi saat lalu lintas diblokir.',
+			'pages.killSwitch.applePush' => 'Notifikasi push melalui VPN',
+			'pages.killSwitch.applePushSubtitle' => 'Notifikasi Apple memakai proxy dan berhenti jika proxy mati. iOS 16.4 atau lebih baru. Sambungkan ulang untuk menerapkan.',
+			'pages.killSwitch.applePushTurnsOn' => 'Mengaktifkan kill switch.',
+			'pages.killSwitch.customRouting' => 'Perutean kustom',
+			'pages.killSwitch.customRoutingSubtitle' => 'Wilayah dan aturan perutean Anda berlaku seperti tanpa kill switch. Situs yang dikirim langsung melihat IP Anda sendiri.',
+			'pages.killSwitch.customRoutingWarning.title' => 'Aktifkan perutean kustom?',
+			'pages.killSwitch.customRoutingWarning.msg' => 'Situs di wilayah Anda dan situs yang dikirim langsung oleh aturan perutean Anda akan melewati proxy. IP Anda mungkin bocor: situs melihat IP dan jaringan Anda sendiri, bukan milik VPN.',
+			'pages.killSwitch.customRoutingWarning.confirm' => 'Aktifkan',
+			'pages.killSwitch.hold' => 'Tahan untuk berhenti',
+			'pages.killSwitch.holdSubtitle' => 'Ketukan pada tombol sambung, baki sistem, notifikasi, atau ubin tidak menghentikan VPN.',
+			'pages.killSwitch.quick' => 'Tampilkan di pengaturan cepat',
+			'pages.killSwitch.quickSubtitle' => 'Selama kill switch aktif, selalu ditampilkan di sana.',
+			'pages.killSwitch.exitTimeZone' => 'Sarankan zona waktu yang cocok',
+			'pages.killSwitch.exitTimeZoneSubtitle' => 'Tes kebocoran membandingkan zona waktu perangkat ini dengan zona waktu server Anda, dan memeriksa lagi saat server berganti. Zona waktu tidak pernah diubah olehnya.',
+			'pages.killSwitch.alwaysOn' => 'VPN selalu aktif',
+			'pages.killSwitch.alwaysOnSubtitle' => 'Aktifkan juga Blokir koneksi tanpa VPN di pengaturan Android, agar lalu lintas tetap diblokir bahkan saat TipPro tidak berjalan.',
+			'pages.killSwitch.leakTest' => 'Periksa kebocoran',
+			'pages.killSwitch.leakTestSubtitle' => 'Lihat apa yang dapat diketahui situs tentang Anda',
+			'pages.killSwitch.warning.title' => 'Aktifkan kill switch?',
+			'pages.killSwitch.warning.intro' => 'TipPro akan menjaga setiap byte tetap di dalam VPN. Itu juga berarti:',
+			'pages.killSwitch.warning.noInternet' => 'Jika VPN terputus atau tidak dapat tersambung, Anda tidak punya internet sampai tersambung lagi atau Anda menonaktifkan kill switch.',
+			'pages.killSwitch.warning.vpnMode' => 'Mode VPN diperlukan dan tidak dapat diubah selama kill switch aktif.',
+			'pages.killSwitch.warning.admin' => 'Di komputer ini, kill switch berjalan dengan hak administrator, untuk mempertahankan aturan firewall.',
+			'pages.killSwitch.warning.region' => 'Situs di wilayah Anda juga melalui proxy: bisa lebih lambat, dan situs yang hanya terbuka dari dalam negeri Anda mungkin tidak terbuka. Perutean kustom di opsi kill switch mengirimnya langsung.',
+			'pages.killSwitch.warning.hold' => 'Untuk memutuskan koneksi, tahan tombol sambung.',
+			'pages.killSwitch.warning.confirm' => 'Aktifkan',
+			'pages.killSwitch.warning.system' => 'VPN Apple mengirim semua lalu lintas ke tunnel dan memblokirnya saat tunnel mati. Tidak perlu aturan firewall atau hak administrator.',
+			'pages.killSwitch.bySystem' => 'Dijaga oleh sistem',
+			'pages.killSwitch.bySystemSubtitle' => 'VPN Apple mengirim semua lalu lintas ke tunnel dan memblokirnya saat tunnel mati. Tidak perlu aturan firewall atau hak administrator.',
+			'pages.killSwitch.releaseFailed.title' => 'Firewall masih aktif',
+			'pages.killSwitch.releaseFailed.msg' => 'TipPro tidak dapat menghapus firewall kill switch, jadi internet Anda mungkin masih diblokir. TipPro terus mencoba di latar belakang. Coba lagi sekarang?',
+			'pages.killSwitch.releaseFailed.retry' => 'Coba lagi',
 			'components.stats.connection' => 'Koneksi',
 			'components.stats.traffic' => 'Lalu lintas',
 			'components.stats.trafficLive' => 'Lalu lintas langsung',
@@ -3612,6 +6834,14 @@ extension on TranslationsId {
 			'components.subscriptionInfo.noTraffic' => 'Kuota habis',
 			'components.subscriptionInfo.remainingDuration' => ({required num days}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(days, one: 'Sisa ${days} hari', other: 'Sisa ${days} hari', ), 
 			'components.subscriptionInfo.remainingUnlimited' => 'Tanpa batas',
+			'components.subscriptionInfo.updatedJustNow' => 'Baru saja diperbarui',
+			'components.subscriptionInfo.updatedMinutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: 'Diperbarui ${n} menit lalu', other: 'Diperbarui ${n} menit lalu', ), 
+			'components.subscriptionInfo.updatedHoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: 'Diperbarui ${n} jam lalu', other: 'Diperbarui ${n} jam lalu', ), 
+			'components.subscriptionInfo.updatedDaysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('id'))(n, one: 'Diperbarui ${n} hari lalu', other: 'Diperbarui ${n} hari lalu', ), 
+			'components.subscriptionInfo.updatedShort.now' => 'baru saja',
+			'components.subscriptionInfo.updatedShort.minutes' => ({required Object n}) => '${n} mnt',
+			'components.subscriptionInfo.updatedShort.hours' => ({required Object n}) => '${n} jam',
+			'components.subscriptionInfo.updatedShort.days' => ({required Object n}) => '${n} hr',
 			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} dari ${total} lalu lintas terpakai',
 			'components.subscriptionInfo.remainingTraffic' => 'Sisa lalu lintas',
 			'components.subscriptionInfo.openWebPage' => 'Buka halaman web',
@@ -3621,6 +6851,7 @@ extension on TranslationsId {
 			'dialogs.sortProfiles.title' => 'Urut berdasarkan',
 			'dialogs.sortProfiles.sort.name' => 'Menurut abjad',
 			'dialogs.sortProfiles.sort.lastUpdate' => 'Terakhir diperbarui',
+			'dialogs.sortProfiles.sort.manual' => 'Urutan saya',
 			'dialogs.sortProfiles.direction.newestFirst' => 'Terbaru dulu',
 			'dialogs.sortProfiles.direction.oldestFirst' => 'Terlama dulu',
 			'dialogs.warpLicense.title' => 'Persetujuan Cloudflare WARP',
@@ -3636,12 +6867,12 @@ extension on TranslationsId {
 			'dialogs.newVersion.downloading' => 'Mengunduh…',
 			'dialogs.newVersion.installing' => 'Memulai pemasang…',
 			'dialogs.newVersion.allowInstall' => 'Izinkan TipPro memasang aplikasi di pengaturan yang terbuka, lalu coba lagi.',
+			'dialogs.newVersion.ready' => 'Pembaruan sudah diunduh dan siap dipasang.',
+			'dialogs.newVersion.install' => 'Pasang',
 			'dialogs.newVersion.failed' => 'Pembaruan tidak dapat dipasang.',
 			'dialogs.newVersion.openPage' => 'Buka halaman rilis',
 			'dialogs.newVersion.tryAgain' => 'Coba lagi',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
-			'dialogs.newVersion.ready' => 'Pembaruan sudah diunduh dan siap dipasang.',
-			'dialogs.newVersion.install' => 'Pasang',
 			'dialogs.confirmation.settings.import.msg' => 'Ini menimpa semua opsi konfigurasi dengan nilai yang diimpor. Lanjutkan?',
 			'dialogs.confirmation.profile.delete.title' => 'Hapus profil',
 			'dialogs.confirmation.profile.delete.msg' => 'Hapus profil ini? Tindakan ini tidak dapat dibatalkan.',
@@ -3650,6 +6881,8 @@ extension on TranslationsId {
 			'dialogs.confirmation.routeRule.delete.msg' => ({required Object rulename}) => 'Hapus aturan “${rulename}”? Tindakan ini tidak dapat dibatalkan.',
 			'dialogs.confirmation.addProfileByDeepLinkWarning.title' => 'Tambah profil?',
 			'dialogs.confirmation.addProfileByDeepLinkWarning.message' => ({required Object host}) => 'Tautan eksternal dari “${host}” ingin menambahkan profil baru. Impor?',
+			'dialogs.confirmation.addProfileFromFilesWarning.title' => 'Tambah profil dari file?',
+			'dialogs.confirmation.addProfileFromFilesWarning.message' => ({required Object names}) => 'File ini dibuka dengan TipPro:\n${names}\nTambahkan sebagai profil?',
 			'dialogs.confirmation.importRouteRuleByDeepLinkWarning.title' => 'Impor aturan rute?',
 			'dialogs.confirmation.importRouteRuleByDeepLinkWarning.message' => 'Aturan rute menentukan ke mana lalu lintas Anda pergi.\nHanya impor dari sumber yang Anda percayai.',
 			'dialogs.adminBgService.vpnNeedsAdmin.title' => 'Izin administrator diperlukan',
@@ -3688,6 +6921,14 @@ extension on TranslationsId {
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.pros.2' => 'Berjalan berdampingan dengan alat jaringan lain di komputer Anda.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.0' => 'Aplikasi yang mengabaikan proxy sistem, seperti Telegram, banyak game, dan beberapa alat pembaruan, tidak terlindungi.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.1' => 'Jika tidak berfungsi, pilih mode VPN.',
+			'dialogs.adminBgService.vpnNeedsAdmin.routerMode' => 'Mode router',
+			'dialogs.adminBgService.vpnNeedsAdmin.routerCovers' => 'Komputer ini dan perangkat yang menjadikannya gateway',
+			'dialogs.adminBgService.vpnNeedsAdmin.useRouter' => 'Gunakan mode router',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.what' => 'Mode VPN untuk seluruh jaringan: TipPro juga membawa lalu lintas ponsel, TV, dan komputer yang gateway-nya adalah komputer ini, tanpa perlu pengaturan apa pun di perangkat tersebut.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.pros.0' => 'Setiap perangkat di belakang komputer ini melalui TipPro.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.pros.1' => 'Memakai nftables, jadi cepat dan tetap berfungsi untuk aplikasi yang mengabaikan proxy.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.0' => 'Memerlukan izin administrator, seperti mode VPN.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.1' => 'Perangkat lain harus memakai komputer ini sebagai gateway.',
 			'dialogs.adminBgService.proxyNeedsAdmin.title' => 'Izin administrator disarankan',
 			'dialogs.adminBgService.proxyNeedsAdmin.msg' => 'Beberapa pengaturan di profil ini bekerja lebih baik dengan izin administrator. Anda dapat menjalankan dengan izin administrator, atau melanjutkan tanpanya dan mematikan pengaturan tersebut untuk koneksi ini.',
 			'dialogs.adminBgService.proxyNeedsAdmin.seeConfigs' => 'Tampilkan konfigurasi',
@@ -3737,8 +6978,102 @@ extension on TranslationsId {
 			'dialogs.proxyInfo.country' => 'Negara',
 			'dialogs.proxyInfo.tapToTest' => 'Ketuk untuk menguji',
 			'dialogs.proxyInfo.error' => 'Penyebab kegagalan',
+			'dialogs.proxyInfo.errors' => 'Kesalahan',
+			'dialogs.proxyInfo.fieldNotRead' => 'Tidak dapat dibaca, jadi tidak digunakan',
+			'dialogs.proxyInfo.realityRejected' => 'Server tidak menerima aplikasi ini: tautannya kemungkinan sudah usang (kunci, short id, atau nama servernya berubah). Dapatkan lagi tautannya dari penyedia Anda, dan pastikan tanggal serta waktu perangkat sudah benar.',
 			'dialogs.proxyInfo.keepLoaded' => 'Sematkan proxy',
 			'dialogs.proxyInfo.keepLoadedBody' => 'Proxy tetap dimuat dan diuji bersama yang tercepat, berapa pun pingnya.',
+			'dialogs.proxyInfo.changeCountry' => 'Ganti negara',
+			'dialogs.proxyInfo.services' => 'Layanan',
+			'dialogs.serviceCheck.title' => 'Pemeriksaan layanan',
+			'dialogs.serviceCheck.subtitle' => 'Apakah layanan ini berfungsi melalui proxy ini, dan di mana layanan menempatkannya',
+			'dialogs.serviceCheck.checkAgain' => 'Periksa lagi',
+			'dialogs.serviceCheck.request' => 'Minta layanan lain',
+			'dialogs.serviceCheck.failed' => ({required Object error}) => 'Pemeriksaan tidak dapat dijalankan: ${error}',
+			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => 'Terlihat sebagai ${ip}',
+			'dialogs.serviceCheck.categories.ai' => 'AI',
+			'dialogs.serviceCheck.categories.streaming' => 'Streaming',
+			'dialogs.serviceCheck.categories.social' => 'Sosial',
+			'dialogs.serviceCheck.categories.ipReputation' => 'Reputasi IP',
+			'dialogs.serviceCheck.status.checking' => 'Memeriksa…',
+			'dialogs.serviceCheck.status.available' => 'Tersedia',
+			'dialogs.serviceCheck.status.partial' => 'Sebagian',
+			'dialogs.serviceCheck.status.blocked' => 'Diblokir',
+			'dialogs.serviceCheck.status.unknown' => 'Tidak diketahui',
+			'dialogs.serviceCheck.status.failed' => 'Tidak ada jawaban',
+			'dialogs.serviceCheck.services.googleSearch' => 'Google Search',
+			'dialogs.serviceCheck.services.wikipediaEditing' => 'Pengeditan Wikipedia',
+			'dialogs.serviceCheck.services.steam' => 'Toko Steam',
+			'dialogs.serviceCheck.services.ipType' => 'Jenis alamat',
+			'dialogs.serviceCheck.details.originalsOnly' => 'Hanya Netflix original',
+			'dialogs.serviceCheck.details.captcha' => 'Google meminta CAPTCHA',
+			'dialogs.serviceCheck.details.editingBlocked' => 'Suntingan dari alamat ini diblokir',
+			'dialogs.serviceCheck.details.notOffered' => 'Tidak ditawarkan di wilayah ini',
+			'dialogs.serviceCheck.details.challenge' => 'Situs meminta browser membuktikan bahwa penggunanya manusia',
+			'dialogs.serviceCheck.details.googlePlaces' => ({required Object country}) => 'Google mengira alamat ini berasal dari ${country} dan mungkin mengikuti negara itu',
+			'dialogs.serviceCheck.details.offeredFrom' => ({required Object price}) => 'Dijual mulai ${price}',
+			'dialogs.serviceCheck.details.noPlan' => 'Halaman tidak menawarkan paket dan tidak memberi alasan',
+			'dialogs.serviceCheck.details.addressCountry' => 'Halaman tidak menyebut wilayah; negara alamat yang menentukan',
+			'dialogs.serviceCheck.details.telegramAppsOnly' => 'Aplikasi tersambung, tetapi t.me tidak terbuka',
+			'dialogs.serviceCheck.details.telegramSiteOnly' => 't.me terbuka, tetapi server Telegram tidak menjawab aplikasi',
+			'dialogs.serviceCheck.details.awsSiteOnly' => 'aws.amazon.com terbuka, tetapi halaman masuk konsol tidak',
+			'dialogs.serviceCheck.details.awsConsoleOnly' => 'Halaman masuk konsol terbuka, tetapi aws.amazon.com tidak',
+			'dialogs.serviceCheck.sheet.howChecked' => 'Cara pemeriksaannya',
+			'dialogs.serviceCheck.sheet.requests' => 'Permintaan melalui proxy',
+			'dialogs.serviceCheck.sheet.noRequests' => 'Pemeriksaan tidak membuat permintaan',
+			'dialogs.serviceCheck.sheet.noAnswer' => 'Tidak ada jawaban',
+			'dialogs.serviceCheck.sheet.time' => ({required Object ms}) => '${ms} ms',
+			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'Tidak ada jawaban: ${error}',
+			'dialogs.serviceCheck.sheet.redirects' => 'Dialihkan melalui',
+			'dialogs.serviceCheck.sheet.location' => 'Dialihkan ke',
+			'dialogs.serviceCheck.sheet.found' => 'Dasar dari hasil ini',
+			'dialogs.serviceCheck.sheet.answer' => 'Jawabannya',
+			'dialogs.serviceCheck.sheet.copy' => 'Salin detail',
+			'dialogs.serviceCheck.sheet.copied' => 'Disalin',
+			'dialogs.serviceCheck.sheet.report' => 'Laporkan hasil yang salah',
+			'dialogs.serviceCheck.about.chatgpt' => 'Menanyakan API OpenAI apakah negaranya didukung: API menjawab "unsupported_country" di tempat ChatGPT tidak ditawarkan. Negaranya adalah tempat Cloudflare, di depan chatgpt.com, menempatkan alamat.',
+			'dialogs.serviceCheck.about.claude' => 'Membuka claude.ai tanpa mengikuti pengalihannya: di tempat Claude tidak ditawarkan, pengunjung dikirim ke halaman "tidak tersedia di wilayah ini". Negaranya adalah tempat Cloudflare, di depan claude.ai, menempatkan alamat.',
+			'dialogs.serviceCheck.about.gemini' => 'Membuka gemini.google.com, yang harus menjawab tanpa CAPTCHA, mencari negara dari alamat yang dilihat layanan, dan mencarinya di daftar negara Google tempat Gemini ditawarkan. Halaman Google sendiri kadang menganggap alamat keluar VPN sebagai negara asal penggunanya. Jika Gemini tidak ditawarkan di negara itu, hasilnya Tidak diketahui.',
+			'dialogs.serviceCheck.about.grok' => 'Membuka grok.com dan membaca negara tempat xAI menempatkan alamat, serta apakah halaman menyebut Grok tidak tersedia di sana.',
+			'dialogs.serviceCheck.about.copilot' => 'Membuka copilot.microsoft.com, yang harus menjawab, dan membaca wilayah tempat Bing, yang layanannya dipakai bersama Copilot, menempatkan alamat.',
+			'dialogs.serviceCheck.about.antigravity' => 'Membuka antigravity.google, yang harus menjawab, mencari negara dari alamat yang dilihat layanan, dan mencarinya di daftar negara Google tempat Antigravity ditawarkan. Jika Google mengira alamat berasal dari negara yang tidak ada di daftar, hasilnya Tidak diketahui. Antigravity juga mengikuti negara akun Google Anda, yang tidak dapat dilihat pemeriksaan mana pun.',
+			'dialogs.serviceCheck.about.netflix' => 'Membuka sebuah Netflix original, yang ditawarkan di mana pun Netflix ada, dan sebuah judul berlisensi, yang hanya ditawarkan di tempat Netflix menganggap alamat sebagai alamat rumah. Negaranya ada di alamat tujuan pengalihan Netflix. Hanya original: hanya Netflix original.',
+			'dialogs.serviceCheck.about.youtubePremium' => 'Membuka youtube.com/premium dan mencari paket yang dijual (harganya, tombol uji coba). YouTube menjual Premium hanya di tempat ia menempatkan alamat, dan menyatakan "Premium tidak tersedia di negara Anda" di tempat lain; teks "bebas iklan" dan negaranya ada di halaman di mana pun, jadi keduanya saja tidak menentukan apa-apa.',
+			'dialogs.serviceCheck.about.spotify' => 'Membuka spotify.com/premium tanpa mengikuti pengalihannya, dan membaca negara tujuan pengunjung dialihkan.',
+			'dialogs.serviceCheck.about.primeVideo' => 'Membuka primevideo.com dan membaca teritori halaman, serta apakah halaman menyebut layanan dibatasi di sana.',
+			'dialogs.serviceCheck.about.tiktok' => 'Membuka tiktok.com dan membaca wilayah halaman. Jika halaman tidak menyebutnya, seperti halaman pendek yang pertama disajikan TikTok untuk beberapa alamat, negara alamat yang menentukan: TikTok tidak ditawarkan di Tiongkok, Hong Kong, dan India.',
+			'dialogs.serviceCheck.about.discord' => 'Menanyakan API Discord ke mana aplikasinya terhubung: API menjawab tanpa akun. Panggilan suara dan video tidak diperiksa.',
+			'dialogs.serviceCheck.about.telegram' => 'Mengirim pesan pertama sebuah koneksi, yang tidak memerlukan akun, ke salah satu server tempat aplikasi Telegram terhubung, lalu membuka t.me. Jika hanya satu yang menjawab, hasilnya Sebagian. Panggilan suara dan video tidak diperiksa.',
+			'dialogs.serviceCheck.about.linkedin' => 'Membuka linkedin.com, yang harus menjawab dengan halaman LinkedIn sendiri. LinkedIn menolak alamat yang tidak dipercayainya (HTTP 999). Negara yang ditampilkan adalah negara alamat itu dan tidak menentukan apa pun. LinkedIn tetap bisa meminta verifikasi saat Anda masuk, dan itu tidak dapat dilihat oleh pemeriksaan apa pun.',
+			'dialogs.serviceCheck.about.googleSearch' => 'Mencari di Google: Google mengirim alamat yang dianggapnya bot ke halaman CAPTCHA, atau menolak dengan "terlalu banyak permintaan".',
+			'dialogs.serviceCheck.about.wikipediaEditing' => 'Membuka halaman edit sandbox Wikipedia, yang menyatakan jika suntingan dari alamat itu diblokir, karena Wikipedia memblokir proxy terbuka dan jaringan hosting.',
+			'dialogs.serviceCheck.about.steam' => 'Membuka toko Steam dan membaca negara tempat harga ditampilkan.',
+			'dialogs.serviceCheck.about.notebooklm' => 'Membuka notebooklm.google.com, yang harus menjawab tanpa CAPTCHA, mencari negara dari alamat yang dilihat layanan, dan mencarinya di daftar negara Google tempat NotebookLM ditawarkan, yaitu negara aplikasi web Gemini. Jika Google mengira alamat berasal dari negara yang tidak ada di daftar, hasilnya Tidak diketahui. NotebookLM juga mengikuti negara akun Google Anda, yang tidak dapat dilihat pemeriksaan mana pun.',
+			'dialogs.serviceCheck.about.qwen' => 'Membuka chat.qwen.ai, yang harus menjawab tanpa menolak alamat atau menyebut Qwen tidak tersedia di wilayah ini. Qwen tidak menerbitkan daftar negara, jadi tidak ada hal lain yang menentukan; negara yang ditampilkan adalah negara alamat.',
+			'dialogs.serviceCheck.about.metaAi' => 'Membuka meta.ai, situs aplikasi Meta AI dan model Muse-nya, yang harus menjawab tanpa menolak alamat atau menyebut Meta AI tidak tersedia di wilayah ini. Meta tidak menawarkannya di negara-negara yang terkena sanksi, Rusia, dan Tiongkok: di sana negara alamat yang menentukan.',
+			'dialogs.serviceCheck.about.perplexity' => 'Membuka perplexity.ai. Jika situs lebih dulu meminta browser membuktikan bahwa penggunanya manusia, seperti yang dilakukan untuk banyak proxy, pemeriksaan menanyakan API Perplexity, yang menjawab tanpa akun. Negara yang ditampilkan adalah tempat situs menempatkan alamat.',
+			'dialogs.serviceCheck.about.youtubeMusic' => 'Membuka youtube.com/musicpremium dan mencari paket yang dijual (harganya, tombol uji coba), seperti pada YouTube Premium. YouTube menjual Music Premium hanya di tempat ia menempatkan alamat, dan menyatakan "Premium tidak tersedia di negara Anda" di tempat lain.',
+			'dialogs.serviceCheck.about.playstation' => 'Membuka playstation.com tanpa mengikuti pengalihannya. Jaringan Sony menolak alamat yang tidak dipercayainya ("Access Denied") dan mengirim yang lain ke situs negara masing-masing. PlayStation Network tidak ditawarkan di Rusia, Belarus, dan negara-negara yang terkena sanksi.',
+			'dialogs.serviceCheck.about.aws' => 'Membuka aws.amazon.com dan halaman masuk konsol AWS. Jika hanya satu yang terbuka, hasilnya Sebagian. AWS juga mengikuti negara dan kartu pembayaran akun Anda, yang tidak dapat dilihat pemeriksaan mana pun.',
+			'dialogs.serviceCheck.about.ipType' => 'Menanyakan ke ipquery.io di mana alamat yang dilihat layanan berada, dan apakah alamat itu milik datacenter, VPN, proxy, atau Tor, yang membuat situs menolaknya, beserta skor risiko dan jaringannya. Cloudflare menyebutkan negaranya jika ipquery.io tidak menjawab.',
+			'dialogs.serviceCheck.address.title' => 'Alamat yang dilihat layanan',
+			'dialogs.serviceCheck.address.network' => 'Jaringan',
+			'dialogs.serviceCheck.address.isp' => 'Penyedia',
+			'dialogs.serviceCheck.address.timeZone' => 'Zona waktu',
+			'dialogs.serviceCheck.address.coordinates' => 'Koordinat',
+			'dialogs.serviceCheck.address.risk' => 'Skor risiko',
+			'dialogs.serviceCheck.address.riskLow' => 'rendah',
+			'dialogs.serviceCheck.address.riskMedium' => 'sedang',
+			'dialogs.serviceCheck.address.riskHigh' => 'tinggi',
+			'dialogs.serviceCheck.address.kinds.residential' => 'Rumahan',
+			'dialogs.serviceCheck.address.kinds.datacenter' => 'Datacenter',
+			'dialogs.serviceCheck.address.kinds.vpn' => 'VPN',
+			'dialogs.serviceCheck.address.kinds.proxy' => 'Proxy',
+			'dialogs.serviceCheck.address.kinds.tor' => 'Tor',
+			'dialogs.serviceCheck.address.kinds.mobile' => 'Seluler',
+			'dialogs.serviceCheck.address.source' => ({required Object source}) => 'Menurut ${source}',
+			'dialogs.serviceCheck.address.copy' => 'Salin alamat',
+			'dialogs.serviceCheck.address.copied' => 'Alamat disalin',
 			'dialogs.windowClosing.askEachTime' => 'Tanyakan setiap kali',
 			'dialogs.windowClosing.alertMessage' => 'Sembunyikan atau keluar dari aplikasi?',
 			'dialogs.windowClosing.remember' => 'Ingat pilihan saya',
@@ -3753,16 +7088,33 @@ extension on TranslationsId {
 			'dialogs.qrCode.showPassword' => 'Tampilkan kata sandi',
 			'dialogs.qrCode.hidePassword' => 'Sembunyikan kata sandi',
 			'dialogs.qrScanner.notFound' => 'Tidak ada kode QR di gambar ini',
+			'dialogs.qrScanner.cameraFailed' => 'Kamera tidak menyala. Anda dapat memilih gambar kodenya.',
 			'dialogs.crashReport.recommended' => 'Disarankan',
 			'dialogs.crashReport.email' => 'Email',
 			'dialogs.crashReport.localOnly' => 'Hanya lokal',
 			'dialogs.crashReport.localOnlyMsg' => 'Tidak ada yang dikirim: simpan, lihat isinya, atau kirim sendiri nanti.',
 			'dialogs.crashReport.scrubSecrets' => 'Menghapus IP, domain, dan kunci',
+			'dialogs.crashReport.encryptingLogs' => 'Mengenkripsi log',
 			'dialogs.crashReport.notEncrypted' => 'Log tidak terenkripsi',
 			'dialogs.crashReport.title' => 'TipPro mengalami crash terakhir kali',
 			'dialogs.crashReport.msg' => 'Kirim laporan agar kami bisa memperbaikinya. Log ikut terkirim.',
 			'dialogs.crashReport.sendTipPro' => 'Kirim ke TipPro',
 			'dialogs.crashReport.sendTipProMsg' => 'Aplikasi mengunggah laporan sendiri',
+			'dialogs.crashReport.outOfMemoryTitle' => 'iOS menutup VPN',
+			'dialogs.crashReport.outOfMemoryMsg' => 'VPN memerlukan memori lebih banyak daripada yang diizinkan iOS. Kirim laporan agar kami dapat memperbaikinya. Log ikut dikirim.',
+			'dialogs.crashReport.closedByDeviceTitle' => 'Perangkat Anda menutup TipPro',
+			'dialogs.crashReport.closedByDeviceMsg' => 'VPN berhenti, tetapi ini bukan crash. Agar tetap aktif, matikan penghemat baterai untuk TipPro, dan izinkan mulai otomatis jika ponsel Anda memiliki setelan itu.',
+			'dialogs.crashReport.closedByDeviceSteps.msg' => 'VPN juga berhenti. Ini bukan crash. Untuk membantunya tetap aktif:',
+			'dialogs.crashReport.closedByDeviceSteps.recents' => 'Biarkan di aplikasi terbaru',
+			'dialogs.crashReport.closedByDeviceSteps.recentsMsg' => 'Jangan geser TipPro hingga tertutup, atau kunci di sana.',
+			'dialogs.crashReport.closedByDeviceSteps.battery' => 'Baterai',
+			'dialogs.crashReport.closedByDeviceSteps.batteryMsg' => 'Biarkan TipPro berjalan tanpa batasan.',
+			'dialogs.crashReport.closedByDeviceSteps.batteryButton' => 'Nonaktifkan optimasi',
+			'dialogs.crashReport.closedByDeviceSteps.autostart' => 'Mulai otomatis',
+			'dialogs.crashReport.closedByDeviceSteps.autostartMsg' => 'Izinkan, jika ponsel Anda memiliki setelan itu.',
+			'dialogs.crashReport.closedByDeviceSteps.appSettings' => 'Buka setelan aplikasi',
+			'dialogs.crashReport.closedByDeviceSteps.sendReport' => 'Kirim laporan',
+			'dialogs.crashReport.closedByDeviceSteps.dontShowAgain' => 'Jangan tampilkan lagi',
 			'dialogs.crashReport.sent' => 'Laporan terkirim. Terima kasih!',
 			'dialogs.crashReport.sendFailed' => 'Laporan tidak bisa dikirim. Coba lewat email atau Telegram.',
 			'dialogs.crashReport.subject' => 'Laporan crash TipPro',
@@ -3779,8 +7131,13 @@ extension on TranslationsId {
 			'dialogs.crashReport.steps.save' => 'Simpan laporan',
 			'dialogs.crashReport.steps.saveDesktopMsg' => 'Pilih tempat menyimpannya',
 			'dialogs.crashReport.steps.saveMobileMsg' => 'Di menu, pilih Save to Files atau Downloads',
+			'dialogs.crashReport.steps.saveMsg' => 'Pilih tempat menyimpannya',
 			'dialogs.crashReport.steps.openBot' => 'Buka bot dukungan dan ketuk Start',
 			'dialogs.crashReport.steps.openBotButton' => 'Buka bot',
+			'dialogs.crashReport.steps.sendToBot' => 'Kirim laporan ke bot',
+			'dialogs.crashReport.steps.sendToBotMsg' => 'Di menu, pilih Telegram, lalu bot',
+			'dialogs.crashReport.steps.sendTelegram' => 'Kirim ke Telegram',
+			'dialogs.crashReport.steps.download' => 'Unduh',
 			'dialogs.crashReport.steps.openMail' => 'Buka aplikasi email Anda',
 			'dialogs.crashReport.steps.openMailMsg' => ({required Object address}) => 'Pesan baru ke ${address} dengan subjek yang sudah terisi',
 			'dialogs.crashReport.steps.openMailButton' => 'Buka email',
@@ -3817,7 +7174,6 @@ extension on TranslationsId {
 			'dialogs.crashReport.trace.stop' => 'Hentikan',
 			'dialogs.crashReport.trace.ended' => 'Log terperinci selesai. Kirim laporan lewat “Laporkan masalah”.',
 			'dialogs.crashReport.send' => 'Kirim laporan',
-			'dialogs.crashReport.encryptingLogs' => 'Mengenkripsi log',
 			'dialogs.keepTop.title' => 'Langganan besar',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxy · menjalankan semuanya menghabiskan baterai, data, dan memori',
 			'dialogs.keepTop.hint' => 'Anda bisa menjalankan semuanya lagi kapan saja dari akhir daftar proxy.',
@@ -3829,16 +7185,28 @@ extension on TranslationsId {
 			'dialogs.keepTop.pickByHand' => 'Pilih proksi sendiri',
 			'dialogs.keepTop.region' => 'Wilayah',
 			'dialogs.keepTop.anyRegion' => 'Wilayah apa pun',
+			'dialogs.keepTop.sameCountry' => 'Keluar di negara server',
+			'dialogs.keepTop.sameCountryHint' => 'Mengecualikan proksi yang server dan titik keluarnya berada di negara berbeda, dan sebagian proksi di belakang CDN',
+			'dialogs.keepTop.kind' => 'Protokol',
+			'dialogs.keepTop.anyKind' => 'Protokol apa saja',
+			'dialogs.keepTop.protocols' => 'Protokol',
+			'dialogs.keepTop.transports' => 'Transportasi',
 			'dialogs.keepTop.keepAnswering' => 'Pertahankan yang merespons',
 			'dialogs.keepTop.keepingAnswering' => 'Hanya yang merespons berjalan',
 			'dialogs.keepTop.answering' => 'Merespons',
 			'dialogs.keepTop.everyOne' => 'Semua',
+			'dialogs.keepTop.keepingFirst' => ({required Object n}) => '${n} pertama yang berfungsi berjalan, sisanya dijeda',
 			'dialogs.keepTop.quick' => 'Tes cepat',
 			'dialogs.keepTop.quickHint' => 'Berhenti setelah yang tercepat ditemukan',
 			'dialogs.keepTop.quickHelp' => 'Apa fungsinya?',
 			'dialogs.keepTop.quickFirst' => 'Yang tercepat sebelumnya diuji lebih dulu',
 			'dialogs.keepTop.quickStop' => 'Tes berhenti setelah sisanya sebelumnya lebih lambat',
 			'dialogs.keepTop.quickNew' => 'Proxy baru, dan yang belum dites selama sehari, selalu diuji',
+			'dialogs.keepTop.firstFound' => 'Berhenti di yang pertama berfungsi',
+			'dialogs.keepTop.firstFoundHint' => ({required Object found, required Object keep}) => 'Berhenti setelah ${found} proxy berfungsi, mempertahankan ${keep} tercepat',
+			'dialogs.keepTop.firstFoundStop' => ({required Object found, required Object keep}) => 'Pengujian berhenti begitu ${found} proxy menjawab; ${keep} tercepat di antaranya dipertahankan, sisanya tidak diuji',
+			'dialogs.keepTop.firstFoundSaves' => 'Menghemat data, baterai, dan memori pada langganan besar yang hanya sedikit proxy-nya berfungsi',
+			'dialogs.keepTop.firstFoundLater' => 'Setiap jam yang lain diuji lagi, dan yang lebih cepat mengambil tempat',
 			'dialogs.keepTags.title' => 'Pilih proksi',
 			'dialogs.keepTags.hint' => 'Hanya ini yang berjalan, setiap kali tersambung.',
 			'dialogs.keepTags.search' => 'Cari',
@@ -3858,6 +7226,9 @@ extension on TranslationsId {
 			'dialogs.keepTags.wake' => 'Jalankan semua untuk dites',
 			'dialogs.keepTags.offline' => 'Sambungkan untuk melihat ping dan mengetesnya.',
 			'dialogs.keepTags.offlineTitle' => 'Tidak tersambung',
+			'dialogs.keepTags.otherProfileTitle' => 'Bukan profil aktif',
+			'dialogs.keepTags.otherProfile' => 'Profil lain sedang aktif. Beralihlah ke profil ini dan sambungkan untuk melihat ping.',
+			'dialogs.keepTags.switchProfile' => 'Beralih',
 			'dialogs.keepTags.shown' => ({required Object n}) => '${n} ditampilkan',
 			'dialogs.keepTags.noMatch' => 'Tidak ada proksi yang cocok',
 			'dialogs.keepTags.chosenHint' => 'Ketuk proksi di atas untuk memilihnya',
@@ -3866,6 +7237,8 @@ extension on TranslationsId {
 			'dialogs.keepTags.protocol' => 'Protokol',
 			'dialogs.keepTags.country' => 'Negara',
 			'dialogs.keepTags.anyProtocol' => 'Protokol apa pun',
+			'dialogs.keepTags.transport' => 'Transportasi',
+			'dialogs.keepTags.anyTransport' => 'Transportasi apa saja',
 			'dialogs.keepTags.anyCountry' => 'Negara apa pun',
 			'dialogs.keepTags.otherCountries' => 'Lainnya',
 			'dialogs.localProxy.steps.0' => 'Buka pengaturan proksi aplikasi',
@@ -3901,6 +7274,19 @@ extension on TranslationsId {
 			'dialogs.telegramChannel.title' => 'Gabung dengan TipPro di Telegram',
 			'dialogs.telegramChannel.msg' => 'Ikuti kanal resmi TipPro untuk berita, rilis baru, dan tips agar tetap terhubung.',
 			'dialogs.telegramChannel.join' => 'Gabung kanal',
+			'desktopControl.profiles' => 'Profil',
+			'desktopControl.proxies' => 'Proxy',
+			'desktopControl.moreProxies' => 'Semua proxy…',
+			'desktopControl.copyProxyCommand' => 'Salin perintah proxy terminal',
+			'desktopControl.shellPosix' => 'Bash / Zsh',
+			_ => null,
+		} ?? switch (path) {
+			'desktopControl.shellPowershell' => 'PowerShell',
+			'desktopControl.shellCmd' => 'Command Prompt',
+			'desktopControl.proxyCommandCopied' => 'Perintah proxy disalin: tempel di terminal',
+			'desktopControl.localPortClosed' => 'Proxy lokal ditutup dalam mode VPN. Untuk memakainya dari terminal, aktifkan "Tetap terbuka dalam mode VPN" di bawah Proksi lokal.',
+			'desktopControl.killSwitchKeepsVpn' => 'Kill switch mempertahankan mode VPN',
+			'desktopControl.noOtherMode' => 'Tidak ada mode lain untuk dialihkan',
 			'connection.tapToConnect' => 'Ketuk untuk menyambungkan',
 			'connection.connect' => 'Sambungkan',
 			'connection.connecting' => 'Menyambungkan…',
@@ -3916,6 +7302,12 @@ extension on TranslationsId {
 			'connection.errorDetails' => 'Detail kesalahan',
 			'connection.reconnect' => 'Sambungkan kembali',
 			'connection.reconnectMsg' => 'Menyambungkan kembali untuk menerapkan perubahan…',
+			'connection.linkConnectAsk' => 'Sebuah tautan meminta TipPro untuk menyambung. Sambungkan sekarang?',
+			'connection.linkDisconnectAsk' => 'Sebuah tautan meminta TipPro untuk memutuskan koneksi. Putuskan sekarang?',
+			'connection.forwarding.title' => 'Penerusan IP di Windows memblokir VPN',
+			'connection.forwarding.message' => ({required Object adapter}) => 'Fitur ini aktif untuk “${adapter}”. Mematikannya akan menghentikan hotspot seluler dan berbagi internet di adaptor itu. TipPro menyalakannya lagi saat Anda memutuskan koneksi.',
+			'connection.forwarding.turnOff' => 'Matikan',
+			'connection.forwarding.failed' => 'Tidak dapat mematikan penerusan IP. Matikan hotspot seluler di Pengaturan Windows, lalu coba lagi.',
 			'connection.health.title' => 'Pemeriksaan koneksi',
 			'connection.health.allGood' => 'Lalu lintas Anda tersambung',
 			'connection.health.pickDead' => 'Proxy yang dipilih tidak merespons',
@@ -3936,6 +7328,8 @@ extension on TranslationsId {
 			'connection.health.retry' => 'Uji lagi',
 			'connection.health.change' => 'Ubah',
 			'connection.health.turnOff' => 'Matikan',
+			'errors.githubUnreachable' => 'Tidak dapat mengunduh dari GitHub, yang mungkin diblokir di jaringan ini. Sambungkan ke proxy lalu coba lagi, atau atur proxy GitHub di Pengaturan › Perutean.',
+			'errors.tryAgain' => 'Coba lagi',
 			'errors.unexpected' => 'Kesalahan tak terduga',
 			'errors.connection.unexpected' => 'Kesalahan koneksi tak terduga',
 			'errors.connection.timeout' => 'Waktu koneksi habis',
@@ -3947,6 +7341,23 @@ extension on TranslationsId {
 			'errors.profiles.invalidConfig' => 'Konfigurasi tidak valid',
 			'errors.profiles.invalidUrl' => 'URL tidak valid',
 			'errors.profiles.canceledByUser' => 'Dibatalkan oleh pengguna',
+			'errors.profiles.content.empty.title' => 'Langganan kosong',
+			'errors.profiles.content.empty.why' => 'Server penyedia VPN tidak mengirim apa pun di tautan ini.',
+			'errors.profiles.content.html.title' => 'Tautan membuka halaman web',
+			'errors.profiles.content.html.why' => 'Server penyedia VPN mengirim halaman web, bukan langganan. Tautannya mungkin salah, atau halaman meminta Anda masuk.',
+			'errors.profiles.content.text.title' => 'Ini teks biasa',
+			'errors.profiles.content.text.why' => 'Tidak ada tautan atau konfigurasi di dalamnya. Salin seluruh tautan atau konfigurasi lalu coba lagi.',
+			'errors.profiles.content.unreadable.title' => 'Tidak ada server di langganan',
+			'errors.profiles.content.unreadable.why' => 'TipPro tidak dapat membaca satu pun server dari yang diterimanya.',
+			'errors.profiles.content.tips.0' => 'Dapatkan lagi tautan dari penyedia VPN Anda dan salin secara utuh',
+			'errors.profiles.content.tips.1' => 'Tautan mungkin dibuat untuk aplikasi lain: minta penyedia VPN Anda tautan yang berfungsi di TipPro',
+			'errors.profiles.content.received' => 'Yang diterima',
+			'errors.profiles.content.headers' => 'Header',
+			'errors.profiles.content.body' => 'Konten',
+			'errors.profiles.content.noHeaders' => 'Tanpa header: konten ditempel atau dibuka',
+			'errors.profiles.content.truncated' => ({required Object shown, required Object total}) => '${shown} byte pertama dari ${total}',
+			'errors.profiles.content.copy' => 'Salin yang diterima',
+			'errors.profiles.content.reason' => 'Alasan',
 			'errors.download.details' => 'Detail',
 			'errors.download.errorCode' => 'Kode kesalahan',
 			'errors.download.technicalDetails' => 'Detail teknis',
@@ -3963,13 +7374,15 @@ extension on TranslationsId {
 			'errors.download.serverError.title' => 'Server penyedia VPN bermasalah',
 			'errors.download.serverError.why' => ({required Object code}) => 'Server penyedia VPN Anda menjawab dengan kesalahan (kode ${code}). Perangkat dan aplikasi Anda baik-baik saja.',
 			'errors.download.serverError.tips.0' => 'Coba lagi beberapa menit lagi',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.serverError.tips.1' => 'Jika terus terjadi, hubungi penyedia VPN Anda',
 			'errors.download.notFound.title' => 'Langganan tidak ditemukan',
 			'errors.download.notFound.why' => 'Tidak ada langganan di tautan ini.',
 			'errors.download.notFound.tips.0' => 'Pastikan Anda menyalin seluruh tautan',
 			'errors.download.notFound.tips.1' => 'Minta tautan baru ke penyedia VPN Anda: langganan mungkin sudah dihapus',
+			'errors.download.authRequired.title' => 'Tautan ini memerlukan nama pengguna dan kata sandi',
+			'errors.download.authRequired.why' => 'Server langganan ini meminta Anda masuk.',
+			'errors.download.authRequired.tips.0' => 'Tambahkan lagi tautannya dan masukkan nama pengguna serta kata sandi yang diberikan penyedia VPN Anda',
+			'errors.download.authRequired.tips.1' => 'Hubungi penyedia VPN Anda jika Anda tidak memilikinya',
 			'errors.download.denied.title' => 'Penyedia VPN menolak tautan ini',
 			'errors.download.denied.why' => 'Server penyedia VPN tidak menerima langganan ini.',
 			'errors.download.denied.tips.0' => 'Langganan Anda mungkin sudah kedaluwarsa, dimatikan, atau kuotanya habis',
@@ -4025,11 +7438,17 @@ extension on TranslationsId {
 			'errors.connectivity.missingVpnPermission' => 'Izin VPN hilang',
 			'errors.connectivity.missingNotificationPermission' => 'Izin notifikasi hilang',
 			'errors.connectivity.core' => 'Kesalahan inti',
+			'errors.connectivity.serviceLost' => 'Layanan VPN berhenti',
 			'errors.singbox.serviceNotRunning' => 'Layanan tidak berjalan',
 			'errors.singbox.missingPrivilege' => 'Izin hilang',
 			'errors.singbox.missingPrivilegeMsg' => 'Mode VPN tidak dapat dimulai. Mulai ulang aplikasi sebagai administrator atau ubah mode layanan.',
 			'errors.singbox.tunAddressInUse' => 'VPN lain sedang aktif',
 			'errors.singbox.tunAddressInUseMsg' => 'Mode VPN tidak dapat dimulai. Matikan VPN lain atau ubah mode layanan.',
+			'errors.singbox.ruleDns' => ({required Object rule}) => 'Tidak bisa terhubung karena aturan “${rule}”',
+			'errors.singbox.portUnavailable' => ({required Object port}) => 'Port ${port} tidak tersedia',
+			'errors.singbox.portUnavailableMsg' => 'Sistem atau aplikasi lain sedang menggunakannya. Pilih port lain di pengaturan.',
+			'errors.singbox.portUnavailableOffer' => ({required Object newPort, required Object port}) => 'Sistem atau aplikasi lain sedang menggunakannya. TipPro dapat menggunakan port ${newPort} sebagai gantinya. Aplikasi dan perangkat yang Anda atur dengan port ${port} memerlukan port yang baru.',
+			'errors.singbox.usePort' => ({required Object port}) => 'Gunakan port ${port}',
 			'errors.singbox.invalidConfigOptions' => 'Opsi konfigurasi tidak valid',
 			'errors.singbox.invalidConfig' => 'Konfigurasi tidak valid',
 			'errors.singbox.missingConfig' => 'Konfigurasi profil ini tidak ditemukan. Perbarui profil, atau tambahkan lagi.',

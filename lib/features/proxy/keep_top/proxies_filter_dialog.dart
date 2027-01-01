@@ -148,7 +148,7 @@ class ProxiesFilterDialog extends HookConsumerWidget {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () {
                   Navigator.of(context).pop();
-                  ref.read(keepTopNotifierProvider.notifier).choose(profile, running);
+                  ref.read(keepTopNotifierProvider.notifier).choose(profile);
                 },
               ),
             ],

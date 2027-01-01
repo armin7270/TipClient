@@ -44,43 +44,45 @@ void main() {
     (AppLocale.en, 360.0),
     (AppLocale.fa, 360.0),
   ]) {
-    testWidgets('a ${width.round()}dp phone in ${locale.languageCode}: the actions stay in one row, and ignore is offered', (
-      tester,
-    ) async {
-      tester.view.physicalSize = Size(width, 760);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final container = ProviderContainer(
-        overrides: [
-          translationsProvider.overrideWith((ref) => locale.build()),
-          appUpdaterProvider.overrideWith(_IdleUpdater.new),
-        ],
-      );
-      addTearDown(container.dispose);
-      final t = (await tester.runAsync(() => container.read(translationsProvider.future)))!;
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: MaterialApp(
-            theme: ThemeData(fontFamily: FontFamily.vazirmatn),
-            home: Builder(
-              builder: (context) => Directionality(
-                textDirection: locale == AppLocale.fa ? TextDirection.rtl : TextDirection.ltr,
-                child: Scaffold(body: NewVersionDialog('6.1.0', release)),
+    testWidgets(
+      'a ${width.round()}dp phone in ${locale.languageCode}: the actions stay in one row, and ignore is offered',
+      (tester) async {
+        tester.view.physicalSize = Size(width, 760);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final container = ProviderContainer(
+          overrides: [
+            translationsProvider.overrideWith((ref) => locale.build()),
+            appUpdaterProvider.overrideWith(_IdleUpdater.new),
+          ],
+        );
+        addTearDown(container.dispose);
+        final t = (await tester.runAsync(() => container.read(translationsProvider.future)))!;
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp(
+              theme: ThemeData(fontFamily: FontFamily.vazirmatn),
+              home: Builder(
+                builder: (context) => Directionality(
+                  textDirection: locale == AppLocale.fa ? TextDirection.rtl : TextDirection.ltr,
+                  child: Scaffold(body: NewVersionDialog('6.1.0', release)),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pump();
+        );
+        await tester.pump();
 
-      final later = find.widgetWithText(TextButton, t.common.later);
-      final update = find.widgetWithText(FilledButton, t.dialogs.newVersion.updateNow);
-      expect(later, findsOneWidget);
-      expect(update, findsOneWidget);
-      expect(find.widgetWithText(TextButton, t.common.ignore), findsOneWidget);
-      expect(tester.getTopLeft(later).dy, tester.getTopLeft(update).dy, reason: 'one row, not stacked');
-    });
+        final later = find.widgetWithText(TextButton, t.common.later);
+        final update = find.widgetWithText(FilledButton, t.dialogs.newVersion.updateNow);
+        expect(later, findsOneWidget);
+        expect(update, findsOneWidget);
+        expect(find.widgetWithText(TextButton, t.common.ignore), findsOneWidget);
+        expect(tester.getTopLeft(later).dy, tester.getTopLeft(update).dy, reason: 'one row, not stacked');
+        expect(find.byKey(const Key('new_version_share')), findsOneWidget);
+      },
+    );
   }
 
   testWidgets('cannot be ignored: no ignore button', (tester) async {

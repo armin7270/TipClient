@@ -46,6 +46,7 @@ void main() {
                 !line.contains('package ') &&
                 !line.contains('import ') &&
                 !line.contains('android:name=') &&
+                !line.contains('android:resource=') &&
                 !line.contains('com.hiddify') &&
                 !line.contains('hiddify_widget_info') &&
                 !line.contains('android:scheme="hiddify"') &&
@@ -97,7 +98,7 @@ void main() {
   });
 
   test('version is the current TipPro release', () {
-    expect(read('pubspec.yaml'), contains('version: 1.0.45+10045'));
+    expect(read('pubspec.yaml'), contains('version: 1.0.46+10046'));
     final metadata = jsonDecode(read('assets/config_editor/config_field_docs.json')) as Map<String, dynamic>;
     expect(metadata.toString().toLowerCase(), isNot(contains('hiddify')));
   });

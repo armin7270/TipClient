@@ -44,6 +44,7 @@ class TranslationsTh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$pages$th pages = Translations$pages$th._(_root);
 	@override late final Translations$components$th components = Translations$components$th._(_root);
 	@override late final Translations$dialogs$th dialogs = Translations$dialogs$th._(_root);
+	@override late final Translations$desktopControl$th desktopControl = Translations$desktopControl$th._(_root);
 	@override late final Translations$connection$th connection = Translations$connection$th._(_root);
 	@override late final Translations$errors$th errors = Translations$errors$th._(_root);
 }
@@ -99,6 +100,7 @@ class Translations$common$th extends Translations$common$en {
 	@override String get hide => 'ซ่อน';
 	@override String get exit => 'ออก';
 	@override String get reset => 'รีเซ็ต';
+	@override String get invalidValue => 'ค่าไม่ถูกต้อง';
 	@override String get done => 'เสร็จสิ้น';
 	@override String get decline => 'ปฏิเสธ';
 	@override String get agree => 'ยอมรับ';
@@ -146,6 +148,7 @@ class Translations$pages$th extends Translations$pages$en {
 
 	// Translations
 	@override late final Translations$pages$home$th home = Translations$pages$home$th._(_root);
+	@override late final Translations$pages$homeWidget$th homeWidget = Translations$pages$homeWidget$th._(_root);
 	@override late final Translations$pages$proxies$th proxies = Translations$pages$proxies$th._(_root);
 	@override late final Translations$pages$profiles$th profiles = Translations$pages$profiles$th._(_root);
 	@override late final Translations$pages$profileDetails$th profileDetails = Translations$pages$profileDetails$th._(_root);
@@ -153,7 +156,10 @@ class Translations$pages$th extends Translations$pages$en {
 	@override late final Translations$pages$logs$th logs = Translations$pages$logs$th._(_root);
 	@override late final Translations$pages$about$th about = Translations$pages$about$th._(_root);
 	@override late final Translations$pages$settings$th settings = Translations$pages$settings$th._(_root);
+	@override late final Translations$pages$filternet$th filternet = Translations$pages$filternet$th._(_root);
+	@override late final Translations$pages$networkCheck$th networkCheck = Translations$pages$networkCheck$th._(_root);
 	@override late final Translations$pages$leakTest$th leakTest = Translations$pages$leakTest$th._(_root);
+	@override late final Translations$pages$connections$th connections = Translations$pages$connections$th._(_root);
 	@override late final Translations$pages$killSwitch$th killSwitch = Translations$pages$killSwitch$th._(_root);
 }
 
@@ -198,6 +204,26 @@ class Translations$dialogs$th extends Translations$dialogs$en {
 	@override late final Translations$dialogs$telegramChannel$th telegramChannel = Translations$dialogs$telegramChannel$th._(_root);
 }
 
+// Path: desktopControl
+class Translations$desktopControl$th extends Translations$desktopControl$en {
+	Translations$desktopControl$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get profiles => 'โปรไฟล์';
+	@override String get proxies => 'พร็อกซี';
+	@override String get moreProxies => 'พร็อกซีทั้งหมด…';
+	@override String get copyProxyCommand => 'คัดลอกคำสั่งพร็อกซีสำหรับเทอร์มินัล';
+	@override String get shellPosix => 'Bash / Zsh';
+	@override String get shellPowershell => 'PowerShell';
+	@override String get shellCmd => 'Command Prompt';
+	@override String get proxyCommandCopied => 'คัดลอกคำสั่งพร็อกซีแล้ว: วางในเทอร์มินัล';
+	@override String get localPortClosed => 'พร็อกซีภายในถูกปิดในโหมด VPN หากต้องการใช้จากเทอร์มินัล ให้เปิด "เปิดไว้ในโหมด VPN" ใต้พร็อกซีภายในเครื่อง';
+	@override String get killSwitchKeepsVpn => 'สวิตช์ตัดการเชื่อมต่อทำให้โหมด VPN เปิดอยู่';
+	@override String get noOtherMode => 'ไม่มีโหมดอื่นให้สลับ';
+}
+
 // Path: connection
 class Translations$connection$th extends Translations$connection$en {
 	Translations$connection$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -220,6 +246,9 @@ class Translations$connection$th extends Translations$connection$en {
 	@override String get errorDetails => 'รายละเอียดข้อผิดพลาด';
 	@override String get reconnect => 'เชื่อมต่อใหม่';
 	@override String get reconnectMsg => 'กำลังเชื่อมต่อใหม่เพื่อให้การเปลี่ยนแปลงมีผล...';
+	@override String get linkConnectAsk => 'ลิงก์ขอให้ TipPro เชื่อมต่อ เชื่อมต่อตอนนี้ไหม?';
+	@override String get linkDisconnectAsk => 'ลิงก์ขอให้ TipPro ตัดการเชื่อมต่อ ตัดการเชื่อมต่อตอนนี้ไหม?';
+	@override late final Translations$connection$forwarding$th forwarding = Translations$connection$forwarding$th._(_root);
 	@override late final Translations$connection$health$th health = Translations$connection$health$th._(_root);
 }
 
@@ -230,6 +259,8 @@ class Translations$errors$th extends Translations$errors$en {
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
+	@override String get githubUnreachable => 'ดาวน์โหลดจาก GitHub ไม่ได้ ซึ่งอาจถูกบล็อกบนเครือข่ายนี้ เชื่อมต่อพร็อกซีแล้วลองอีกครั้ง หรือตั้งพร็อกซี GitHub ใน การตั้งค่า › การกำหนดเส้นทาง';
+	@override String get tryAgain => 'ลองอีกครั้ง';
 	@override String get unexpected => 'ข้อผิดพลาดที่ไม่คาดคิด';
 	@override late final Translations$errors$connection$th connection = Translations$errors$connection$th._(_root);
 	@override late final Translations$errors$profiles$th profiles = Translations$errors$profiles$th._(_root);
@@ -281,6 +312,23 @@ class Translations$pages$home$th extends Translations$pages$home$en {
 	// Translations
 	@override String get title => 'หน้าหลัก';
 	@override String get quickSettings => 'ตัวเลือกการตั้งค่าด่วน';
+	@override String get quickSettingsEdit => 'เลือกการตั้งค่าที่แผงนี้แสดง';
+	@override String get quickSettingsCustomize => 'ปรับแต่ง';
+	@override String get quickSettingsEditDone => 'เสร็จสิ้น';
+	@override String get tapProfileToSwitch => 'แตะโปรไฟล์เพื่อสลับโปรไฟล์';
+}
+
+// Path: pages.homeWidget
+class Translations$pages$homeWidget$th extends Translations$pages$homeWidget$en {
+	Translations$pages$homeWidget$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get openApp => 'เปิด TipPro';
+	@override String get tapAgainToStop => 'แตะอีกครั้งเพื่อหยุด';
+	@override late final Translations$pages$homeWidget$actions$th actions = Translations$pages$homeWidget$actions$th._(_root);
+	@override late final Translations$pages$homeWidget$config$th config = Translations$pages$homeWidget$config$th._(_root);
 }
 
 // Path: pages.proxies
@@ -292,6 +340,8 @@ class Translations$pages$proxies$th extends Translations$pages$proxies$en {
 	// Translations
 	@override String get title => 'พร็อกซี';
 	@override String get sort => 'เรียงลำดับพร็อกซี';
+	@override late final Translations$pages$proxies$filter$th filter = Translations$pages$proxies$filter$th._(_root);
+	@override String get invalidConfig => 'การกำหนดค่านี้มีข้อผิดพลาด จึงเชื่อมต่อไม่ได้';
 	@override String get testDelay => 'ทดสอบความหน่วง';
 	@override String get empty => 'ไม่มีพร็อกซีที่ใช้งานได้';
 	@override String get connectToSeeProxies => 'เชื่อมต่อเพื่อดูพร็อกซี';
@@ -303,6 +353,8 @@ class Translations$pages$proxies$th extends Translations$pages$proxies$en {
 	@override String get testFailed => 'ทดสอบพร็อกซีไม่ได้ โปรดลองอีกครั้ง';
 	@override String get notResponding => 'ไม่ตอบสนอง';
 	@override String get noneResponding => 'ไม่มีพร็อกซีใดตอบสนอง';
+	@override String get mainGroup => 'หลัก';
+	@override String ruleGroupNote({required Object filter}) => 'กฎการกำหนดเส้นทางจะส่งเว็บไซต์ของกฎผ่านกลุ่มนี้ ซึ่งคือพร็อกซีที่ชื่อตรงกับ “${filter}” เลือกหนึ่งตัวจากกลุ่ม หรือให้ “เร็วที่สุด” เลือกให้';
 	@override late final Translations$pages$proxies$deepSearch$th deepSearch = Translations$pages$proxies$deepSearch$th._(_root);
 	@override late final Translations$pages$proxies$sortOptions$th sortOptions = Translations$pages$proxies$sortOptions$th._(_root);
 	@override late final Translations$pages$proxies$ipInfo$th ipInfo = Translations$pages$proxies$ipInfo$th._(_root);
@@ -312,8 +364,10 @@ class Translations$pages$proxies$th extends Translations$pages$proxies$en {
 	@override String get usedBefore => 'เคยใช้แล้ว';
 	@override String get clearUsedMarks => 'ล้างเครื่องหมายที่เคยใช้';
 	@override String get clearUsedMarksFailed => 'ล้างเครื่องหมายที่เคยใช้ไม่ได้ โปรดลองอีกครั้ง';
+	@override late final Translations$pages$proxies$flag$th flag = Translations$pages$proxies$flag$th._(_root);
 	@override late final Translations$pages$proxies$keepTop$th keepTop = Translations$pages$proxies$keepTop$th._(_root);
 	@override late final Translations$pages$proxies$upload$th upload = Translations$pages$proxies$upload$th._(_root);
+	@override late final Translations$pages$proxies$speedCheck$th speedCheck = Translations$pages$proxies$speedCheck$th._(_root);
 	@override late final Translations$pages$proxies$speedTest$th speedTest = Translations$pages$proxies$speedTest$th._(_root);
 	@override late final Translations$pages$proxies$single$th single = Translations$pages$proxies$single$th._(_root);
 	@override late final Translations$pages$proxies$insecure$th insecure = Translations$pages$proxies$insecure$th._(_root);
@@ -330,16 +384,24 @@ class Translations$pages$profiles$th extends Translations$pages$profiles$en {
 	@override String get title => 'โปรไฟล์';
 	@override String get add => 'เพิ่มโปรไฟล์';
 	@override late final Translations$pages$profiles$fromPhone$th fromPhone = Translations$pages$profiles$fromPhone$th._(_root);
+	@override late final Translations$pages$profiles$fromDevice$th fromDevice = Translations$pages$profiles$fromDevice$th._(_root);
+	@override late final Translations$pages$profiles$qrImage$th qrImage = Translations$pages$profiles$qrImage$th._(_root);
+	@override late final Translations$pages$profiles$addFrom$th addFrom = Translations$pages$profiles$addFrom$th._(_root);
+	@override late final Translations$pages$profiles$severalLinks$th severalLinks = Translations$pages$profiles$severalLinks$th._(_root);
+	@override late final Translations$pages$profiles$duplicate$th duplicate = Translations$pages$profiles$duplicate$th._(_root);
 	@override String get update => 'อัปเดตโปรไฟล์';
 	@override String get viewAllProfiles => 'ดูโปรไฟล์ทั้งหมด';
 	@override String activeProfileName({required Object name}) => 'ชื่อโปรไฟล์ที่ใช้งานอยู่: "${name}"';
 	@override String nonActiveProfileName({required Object name}) => 'เลือก "${name}" เป็นโปรไฟล์ที่ใช้งาน';
+	@override String get serverless => 'ไม่ใช้เซิร์ฟเวอร์';
+	@override String get serverlessHint => 'ไม่ใช้เซิร์ฟเวอร์เท่านั้น: พร็อกซีเชื่อมต่อตรงไปยังเว็บไซต์ โดยไม่มีเซิร์ฟเวอร์คั่น เว็บไซต์ที่ถูกบล็อกตาม IP จะยังเข้าไม่ได้';
 	@override String get freeSubNotFound => 'ไม่พบการสมัครใช้งานฟรี';
 	@override String freeSubNotFoundForRegion({required Object region}) => 'ไม่พบการสมัครใช้งานฟรีสำหรับภูมิภาค "${region}"';
 	@override String get failedToLoad => 'โหลดไม่สำเร็จ';
 	@override String get updateSubscriptions => 'อัปเดตการสมัครใช้งาน';
 	@override late final Translations$pages$profiles$credentials$th credentials = Translations$pages$profiles$credentials$th._(_root);
 	@override late final Translations$pages$profiles$protection$th protection = Translations$pages$profiles$protection$th._(_root);
+	@override String get reorder => 'ลากเพื่อเรียงลำดับใหม่';
 	@override late final Translations$pages$profiles$share$th share = Translations$pages$profiles$share$th._(_root);
 	@override late final Translations$pages$profiles$msg$th msg = Translations$pages$profiles$msg$th._(_root);
 	@override late final Translations$pages$profiles$removeInactive$th removeInactive = Translations$pages$profiles$removeInactive$th._(_root);
@@ -356,6 +418,7 @@ class Translations$pages$profileDetails$th extends Translations$pages$profileDet
 	@override String get title => 'โปรไฟล์';
 	@override String get lastUpdate => 'อัปเดตล่าสุด';
 	@override late final Translations$pages$profileDetails$form$th form = Translations$pages$profileDetails$form$th._(_root);
+	@override late final Translations$pages$profileDetails$filter$th filter = Translations$pages$profileDetails$filter$th._(_root);
 }
 
 // Path: pages.configEditor
@@ -365,6 +428,7 @@ class Translations$pages$configEditor$th extends Translations$pages$configEditor
 	final TranslationsTh _root; // ignore: unused_field
 
 	// Translations
+	@override late final Translations$pages$configEditor$aether$th aether = Translations$pages$configEditor$aether$th._(_root);
 	@override String get proxies => 'พร็อกซี';
 	@override String get endpoints => 'ปลายทาง (Endpoint)';
 	@override String get addProxy => 'เพิ่มพร็อกซี';
@@ -377,6 +441,7 @@ class Translations$pages$configEditor$th extends Translations$pages$configEditor
 	@override String get duplicate => 'ทำสำเนา';
 	@override String get remove => 'นำออก';
 	@override String removed({required Object name}) => 'นำ ${name} ออกแล้ว';
+	@override String removedDetour({required Object name}) => 'นำ ${name} ออกแล้ว พร็อกซีที่เชื่อมต่อผ่านรายการนี้จะเชื่อมต่อโดยตรง';
 	@override String invalidJson({required Object error}) => 'JSON ไม่ถูกต้อง: ${error}';
 	@override String get notAnObject => 'การกำหนดค่าต้องเป็นออบเจ็กต์ JSON';
 	@override String get unparsable => 'การกำหนดค่านี้ไม่ใช่ JSON จึงแสดงเป็นข้อความ';
@@ -417,9 +482,23 @@ class Translations$pages$configEditor$th extends Translations$pages$configEditor
 	@override String get pickSubtitle => 'เลือกโปรโตคอลที่เซิร์ฟเวอร์ของคุณใช้';
 	@override String get pickSearch => 'ค้นหาโปรโตคอล';
 	@override String get endpointBadge => 'Endpoint';
+	@override String get addFromQr => 'สแกนคิวอาร์โค้ด';
+	@override String get addFromClipboard => 'วางลิงก์จากคลิปบอร์ด';
+	@override String get addManually => 'ตั้งค่าด้วยตนเอง';
+	@override String get addManuallyHint => 'เลือกโปรโตคอลและกรอกเซิร์ฟเวอร์';
+	@override String get importEmpty => 'ไม่พบลิงก์พร็อกซี';
+	@override String importFailed({required Object error}) => 'อ่านลิงก์ไม่ได้: ${error}';
+	@override String deviceFields({required Object fields}) => 'ไม่ใช้ไฟล์และอินเทอร์เฟซเครือข่ายของอุปกรณ์นี้: ${fields} ให้ใส่ใบรับรองและกุญแจในการกำหนดค่าเอง';
+	@override String get importProtected => 'เพิ่มโปรไฟล์ที่ได้รับการป้องกันลงในโปรไฟล์อื่นไม่ได้';
+	@override String imported({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(count,
+		one: 'เพิ่มพร็อกซี ${count} ตัวแล้ว',
+		other: 'เพิ่มพร็อกซี ${count} ตัวแล้ว',
+	);
+	@override late final Translations$pages$configEditor$cleanUp$th cleanUp = Translations$pages$configEditor$cleanUp$th._(_root);
 	@override late final Translations$pages$configEditor$category$th category = Translations$pages$configEditor$category$th._(_root);
 	@override late final Translations$pages$configEditor$wizard$th wizard = Translations$pages$configEditor$wizard$th._(_root);
 	@override late final Translations$pages$configEditor$manual$th manual = Translations$pages$configEditor$manual$th._(_root);
+	@override late final Translations$pages$configEditor$jsonEditor$th jsonEditor = Translations$pages$configEditor$jsonEditor$th._(_root);
 }
 
 // Path: pages.logs
@@ -465,6 +544,8 @@ class Translations$pages$about$th extends Translations$pages$about$en {
 	@override String get checkForUpdate => 'ตรวจสอบการอัปเดต';
 	@override String get betaUpdates => 'อัปเดตรุ่นเบต้า';
 	@override String get betaUpdatesMsg => 'รับเวอร์ชันใหม่ก่อนเผยแพร่ให้ทุกคน';
+	@override String get autoCheckUpdates => 'ตรวจหาการอัปเดต';
+	@override String get autoCheckUpdatesMsg => 'ตรวจหาเวอร์ชันใหม่เมื่อแอปเริ่มทำงานและขณะที่ทำงานอยู่ วันละครั้ง หรือทุก 6 ชั่วโมงหากใช้การอัปเดตเบตา เวอร์ชันใหม่มักผ่านการบล็อกแบบใหม่ได้';
 	@override String get openWorkingDir => 'เปิดโฟลเดอร์ทำงาน';
 	@override String get sourceCode => 'ซอร์สโค้ด';
 	@override String get telegramChannel => 'ช่อง Telegram';
@@ -472,6 +553,8 @@ class Translations$pages$about$th extends Translations$pages$about$en {
 	@override String get privacyPolicy => 'นโยบายความเป็นส่วนตัว';
 	@override String get reportProblem => 'รายงานปัญหา';
 	@override String get reportProblemMsg => 'ส่งบันทึกและสถานะของแอปให้นักพัฒนา';
+	@override String get appCommit => 'คอมมิตของแอป';
+	@override String get coreVersion => 'แกนหลัก';
 }
 
 // Path: pages.settings
@@ -483,6 +566,7 @@ class Translations$pages$settings$th extends Translations$pages$settings$en {
 	// Translations
 	@override String get title => 'การตั้งค่า';
 	@override String get resetTunnel => 'รีเซ็ตโปรไฟล์ VPN';
+	@override late final Translations$pages$settings$hotkeys$th hotkeys = Translations$pages$settings$hotkeys$th._(_root);
 	@override late final Translations$pages$settings$options$th options = Translations$pages$settings$options$th._(_root);
 	@override late final Translations$pages$settings$subscription$th subscription = Translations$pages$settings$subscription$th._(_root);
 	@override late final Translations$pages$settings$general$th general = Translations$pages$settings$general$th._(_root);
@@ -490,8 +574,58 @@ class Translations$pages$settings$th extends Translations$pages$settings$en {
 	@override late final Translations$pages$settings$routing$th routing = Translations$pages$settings$routing$th._(_root);
 	@override late final Translations$pages$settings$dns$th dns = Translations$pages$settings$dns$th._(_root);
 	@override late final Translations$pages$settings$inbound$th inbound = Translations$pages$settings$inbound$th._(_root);
+	@override late final Translations$pages$settings$advanced$th advanced = Translations$pages$settings$advanced$th._(_root);
 	@override late final Translations$pages$settings$tlsTricks$th tlsTricks = Translations$pages$settings$tlsTricks$th._(_root);
 	@override late final Translations$pages$settings$chain$th chain = Translations$pages$settings$chain$th._(_root);
+}
+
+// Path: pages.filternet
+class Translations$pages$filternet$th extends Translations$pages$filternet$en {
+	Translations$pages$filternet$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'วิเคราะห์ filternet';
+	@override String get entrySubtitle => 'รายงานฉบับเต็มเกี่ยวกับอินเทอร์เน็ตและการกรองของคุณ สำหรับเก็บไว้หรือใช้ยื่นร้องเรียน';
+	@override String get intro => 'ทดสอบอินเทอร์เน็ตจากอุปกรณ์นี้โดยไม่ใช้ VPN และเขียนรายงานที่เปิดในเบราว์เซอร์ เก็บเป็น PDF หรือส่งพร้อมคำร้องเรียนได้ ใช้เวลาประมาณหนึ่งถึงสองนาที และดาวน์โหลดไฟล์ทดสอบบางส่วนสำหรับการทดสอบความเร็ว';
+	@override String get checks => 'ตรวจสอบ DNS (และว่าคำตอบถูกปลอมหรือไม่) DNS over HTTPS, TLS, QUIC และ DoQ เว็บไซต์ใดถูกบล็อกตามชื่อ (SNI) Fastly และผู้ให้บริการคลาวด์ และเปรียบเทียบความเร็วไปยังเซิร์ฟเวอร์ในประเทศกับเซิร์ฟเวอร์ต่างประเทศ จากนั้นแยกแยะว่าเป็นปัญหาจากเสาอากาศ โมเด็ม หรือ Wi-Fi ที่อ่อน หรือเป็นการกรองโดยผู้ให้บริการของคุณ และแนะนำสิ่งที่ผ่านได้';
+	@override String get privacy => 'IP ของคุณถูกซ่อนในรายงาน จะไม่มีการส่งข้อมูลไปที่ใด รายงานจะอยู่บนอุปกรณ์นี้จนกว่าคุณจะแชร์';
+	@override String get credit => 'สร้างด้วย FilterNet';
+	@override String get creditSubtitle => 'โดย Aiden Azad (V7lthronyx) โอเพนซอร์สภายใต้สัญญาอนุญาต MIT แตะเพื่อดูโปรเจกต์';
+	@override String get disconnectFirst => 'ตัดการเชื่อมต่อก่อน: ขณะที่ VPN เปิดอยู่ การทดสอบจะผ่าน VPN และไม่บอกอะไรเกี่ยวกับอินเทอร์เน็ตของคุณ';
+	@override String get start => 'วิเคราะห์';
+	@override String get again => 'วิเคราะห์อีกครั้ง';
+	@override String get stop => 'หยุด';
+	@override String running({required Object percent}) => 'กำลังวิเคราะห์: ${percent}%';
+	@override late final Translations$pages$filternet$stages$th stages = Translations$pages$filternet$stages$th._(_root);
+	@override String get done => 'รายงานพร้อมแล้ว';
+	@override String get open => 'เปิดรายงาน';
+	@override String get save => 'บันทึก';
+	@override String failed({required Object error}) => 'การวิเคราะห์ไม่เสร็จสมบูรณ์: ${error}';
+	@override String get noReport => 'แกนหลักสิ้นสุดโดยไม่มีรายงาน';
+}
+
+// Path: pages.networkCheck
+class Translations$pages$networkCheck$th extends Translations$pages$networkCheck$en {
+	Translations$pages$networkCheck$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ตรวจสอบเครือข่าย';
+	@override String get entry => 'ตรวจสอบเครือข่าย';
+	@override String get entryMsg => 'ดูว่าเครือข่ายของคุณยอมให้อะไรผ่านได้บ้างเมื่อไม่ใช้ VPN';
+	@override String get intro => 'ทดสอบจากอุปกรณ์นี้โดยไม่ใช้ VPN ว่าเครือข่ายของคุณยอมให้อะไรผ่านได้บ้าง และแนะนำพร็อกซีประเภทที่ออกได้ ใช้เวลาไม่กี่วินาทีและสร้างการเชื่อมต่อประมาณสิบกว่าครั้ง';
+	@override String get disconnectFirst => 'ตัดการเชื่อมต่อก่อน: ขณะที่ VPN เปิดอยู่ การตรวจสอบจะผ่าน VPN และไม่บอกอะไรเกี่ยวกับเครือข่ายของคุณ';
+	@override String get start => 'ตรวจสอบ';
+	@override String get again => 'ตรวจสอบอีกครั้ง';
+	@override String failed({required Object error}) => 'การตรวจสอบไม่ทำงาน: ${error}';
+	@override String answered({required Object ok, required Object total}) => 'ตอบกลับ ${ok} จาก ${total}';
+	@override String time({required Object ms}) => '${ms} ms';
+	@override late final Translations$pages$networkCheck$checks$th checks = Translations$pages$networkCheck$checks$th._(_root);
+	@override late final Translations$pages$networkCheck$status$th status = Translations$pages$networkCheck$status$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$th suggestion = Translations$pages$networkCheck$suggestion$th._(_root);
 }
 
 // Path: pages.leakTest
@@ -521,6 +655,31 @@ class Translations$pages$leakTest$th extends Translations$pages$leakTest$en {
 	@override late final Translations$pages$leakTest$more$th more = Translations$pages$leakTest$more$th._(_root);
 	@override String get copied => 'คัดลอกแล้ว';
 	@override String get privacy => 'การทดสอบจะถาม ipleak.net, bash.ws, ip.sb และเซิร์ฟเวอร์ STUN ของ Google และ Cloudflare ไม่มีข้อมูลใดส่งไปยัง TipPro';
+}
+
+// Path: pages.connections
+class Translations$pages$connections$th extends Translations$pages$connections$en {
+	Translations$pages$connections$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'การเชื่อมต่อ';
+	@override String get notRunning => 'เชื่อมต่อเพื่อดูว่าอะไรผ่าน VPN';
+	@override String get empty => 'ขณะนี้ไม่มีการเชื่อมต่อ';
+	@override String error({required Object message}) => 'อ่านการเชื่อมต่อไม่ได้: ${message}';
+	@override String get filter => 'ค้นหา หรือพิมพ์เว็บไซต์เพื่อทดสอบ';
+	@override String noMatch({required Object query}) => 'ขณะนี้ไม่มีการเชื่อมต่อไปยัง ${query} ทดสอบว่าจะไปทางไหน:';
+	@override String get testRoute => 'ทดสอบเส้นทาง';
+	@override String routeOf({required Object query}) => 'เส้นทางของ ${query}';
+	@override String count({required Object n}) => '${n} การเชื่อมต่อ';
+	@override String get close => 'ปิดการเชื่อมต่อ';
+	@override String get closeAll => 'ปิดการเชื่อมต่อทั้งหมด';
+	@override String closeFailed({required Object message}) => 'ปิดไม่ได้: ${message}';
+	@override String get finalRule => 'ไม่มีกฎ: ขาออกสุดท้าย';
+	@override String get showPrograms => 'แสดงชื่อโปรแกรม';
+	@override String get showProgramsMsg => 'ถามระบบว่าโปรแกรมใดเปิดแต่ละการเชื่อมต่อ ใช้ CPU เพิ่มขึ้นเล็กน้อย และเชื่อมต่อใหม่';
+	@override late final Translations$pages$connections$routeTest$th routeTest = Translations$pages$connections$routeTest$th._(_root);
 }
 
 // Path: pages.killSwitch
@@ -554,13 +713,18 @@ class Translations$pages$killSwitch$th extends Translations$pages$killSwitch$en 
 	@override String get firewallCheck => 'ตรวจสอบ';
 	@override String get allowLan => 'อนุญาตเครือข่ายภายใน';
 	@override String get allowLanSubtitle => 'เครื่องพิมพ์ NAS และเราเตอร์ยังใช้งานได้ขณะที่ทราฟฟิกถูกบล็อก';
+	@override String get applePush => 'การแจ้งเตือนแบบพุชผ่าน VPN';
+	@override String get applePushSubtitle => 'การแจ้งเตือนของ Apple จะผ่านพร็อกซีและหยุดเมื่อพร็อกซีล่ม ต้องใช้ iOS 16.4 ขึ้นไป เชื่อมต่อใหม่เพื่อให้มีผล';
+	@override String get applePushTurnsOn => 'จะเปิด Kill switch ด้วย';
 	@override String get customRouting => 'การกำหนดเส้นทางแบบกำหนดเอง';
 	@override String get customRoutingSubtitle => 'ภูมิภาคและกฎการกำหนดเส้นทางของคุณมีผลเหมือนเมื่อไม่มีสวิตช์ตัดการเชื่อมต่อ เว็บไซต์ที่ส่งไปโดยตรงจะเห็น IP ของคุณเอง';
 	@override late final Translations$pages$killSwitch$customRoutingWarning$th customRoutingWarning = Translations$pages$killSwitch$customRoutingWarning$th._(_root);
 	@override String get hold => 'กดค้างเพื่อหยุด';
 	@override String get holdSubtitle => 'การแตะปุ่มเชื่อมต่อ ถาดระบบ การแจ้งเตือน หรือไทล์ จะไม่หยุด VPN';
 	@override String get quick => 'แสดงในการตั้งค่าด่วน';
-	@override String get quickSubtitle => 'แสดงที่นั่นเสมอขณะที่เปิดอยู่';
+	@override String get quickSubtitle => 'แสดงที่นั่นเสมอขณะที่สวิตช์ตัดการเชื่อมต่อเปิดอยู่';
+	@override String get exitTimeZone => 'แนะนำเขตเวลาที่ตรงกัน';
+	@override String get exitTimeZoneSubtitle => 'การทดสอบการรั่วไหลจะเปรียบเทียบเขตเวลาของอุปกรณ์กับของเซิร์ฟเวอร์ และตรวจสอบอีกครั้งเมื่อเซิร์ฟเวอร์เปลี่ยน โดยจะไม่เปลี่ยนเขตเวลาเอง';
 	@override String get alwaysOn => 'VPN แบบเปิดตลอดเวลา';
 	@override String get alwaysOnSubtitle => 'เปิด “บล็อกการเชื่อมต่อที่ไม่ใช้ VPN” ในการตั้งค่า Android ด้วย เพื่อให้ทราฟฟิกถูกบล็อกแม้ TipPro ไม่ได้ทำงาน';
 	@override String get leakTest => 'ตรวจสอบการรั่วไหล';
@@ -606,6 +770,20 @@ class Translations$components$subscriptionInfo$th extends Translations$component
 		other: 'เหลืออีก ${days} วัน',
 	);
 	@override String get remainingUnlimited => 'ไม่จำกัด';
+	@override String get updatedJustNow => 'อัปเดตเมื่อสักครู่';
+	@override String updatedMinutesAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n,
+		one: 'อัปเดตเมื่อ ${n} นาทีที่แล้ว',
+		other: 'อัปเดตเมื่อ ${n} นาทีที่แล้ว',
+	);
+	@override String updatedHoursAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n,
+		one: 'อัปเดตเมื่อ ${n} ชั่วโมงที่แล้ว',
+		other: 'อัปเดตเมื่อ ${n} ชั่วโมงที่แล้ว',
+	);
+	@override String updatedDaysAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n,
+		one: 'อัปเดตเมื่อ ${n} วันที่แล้ว',
+		other: 'อัปเดตเมื่อ ${n} วันที่แล้ว',
+	);
+	@override late final Translations$components$subscriptionInfo$updatedShort$th updatedShort = Translations$components$subscriptionInfo$updatedShort$th._(_root);
 	@override String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => 'ใช้ทราฟฟิกไปแล้ว ${consumed} จาก ${total}';
 	@override String get remainingTraffic => 'ทราฟฟิกที่เหลือ';
 	@override String get openWebPage => 'เปิดหน้าเว็บ';
@@ -676,12 +854,12 @@ class Translations$dialogs$newVersion$th extends Translations$dialogs$newVersion
 	@override String get downloading => 'กำลังดาวน์โหลด…';
 	@override String get installing => 'กำลังเริ่มตัวติดตั้ง…';
 	@override String get allowInstall => 'อนุญาตให้ TipPro ติดตั้งแอปในหน้าการตั้งค่าที่เปิดขึ้น แล้วลองอีกครั้ง';
+	@override String get ready => 'ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง';
+	@override String get install => 'ติดตั้ง';
 	@override String get failed => 'ติดตั้งการอัปเดตไม่ได้';
 	@override String get openPage => 'เปิดหน้ารุ่นที่เผยแพร่';
 	@override String get tryAgain => 'ลองอีกครั้ง';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
-	@override String get ready => 'ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง';
-	@override String get install => 'ติดตั้ง';
 }
 
 // Path: dialogs.confirmation
@@ -696,6 +874,7 @@ class Translations$dialogs$confirmation$th extends Translations$dialogs$confirma
 	@override late final Translations$dialogs$confirmation$appList$th appList = Translations$dialogs$confirmation$appList$th._(_root);
 	@override late final Translations$dialogs$confirmation$routeRule$th routeRule = Translations$dialogs$confirmation$routeRule$th._(_root);
 	@override late final Translations$dialogs$confirmation$addProfileByDeepLinkWarning$th addProfileByDeepLinkWarning = Translations$dialogs$confirmation$addProfileByDeepLinkWarning$th._(_root);
+	@override late final Translations$dialogs$confirmation$addProfileFromFilesWarning$th addProfileFromFilesWarning = Translations$dialogs$confirmation$addProfileFromFilesWarning$th._(_root);
 	@override late final Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$th importRouteRuleByDeepLinkWarning = Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$th._(_root);
 }
 
@@ -782,6 +961,8 @@ class Translations$dialogs$proxyInfo$th extends Translations$dialogs$proxyInfo$e
 	@override String get country => 'ประเทศ';
 	@override String get tapToTest => 'แตะเพื่อทดสอบ';
 	@override String get error => 'สาเหตุที่ล้มเหลว';
+	@override String get errors => 'ข้อผิดพลาด';
+	@override String get fieldNotRead => 'อ่านไม่ได้ จึงไม่ถูกใช้งาน';
 	@override String get realityRejected => 'เซิร์ฟเวอร์ไม่ยอมรับแอปนี้: ลิงก์อาจล้าสมัย (กุญแจ short id หรือชื่อเซิร์ฟเวอร์เปลี่ยนไป) ขอลิงก์ใหม่จากผู้ให้บริการ และตรวจสอบว่าวันที่และเวลาของอุปกรณ์ถูกต้อง';
 	@override String get keepLoaded => 'ปักหมุดพร็อกซี';
 	@override String get keepLoadedBody => 'พร็อกซีนี้จะถูกโหลดและทดสอบไว้คู่กับตัวที่เร็วที่สุด ไม่ว่าค่าปิงจะเป็นเท่าใด';
@@ -850,6 +1031,7 @@ class Translations$dialogs$qrScanner$th extends Translations$dialogs$qrScanner$e
 
 	// Translations
 	@override String get notFound => 'ไม่พบคิวอาร์โค้ดในรูปภาพนี้';
+	@override String get cameraFailed => 'กล้องไม่เริ่มทำงาน คุณเลือกรูปภาพของโค้ดแทนได้';
 }
 
 // Path: dialogs.crashReport
@@ -864,11 +1046,17 @@ class Translations$dialogs$crashReport$th extends Translations$dialogs$crashRepo
 	@override String get localOnly => 'เก็บไว้ในเครื่องเท่านั้น';
 	@override String get localOnlyMsg => 'ไม่มีการส่งข้อมูลใด: เก็บไว้ ดูเนื้อหา หรือส่งเองในภายหลัง';
 	@override String get scrubSecrets => 'กำลังลบ IP โดเมน และกุญแจ';
+	@override String get encryptingLogs => 'กำลังเข้ารหัสบันทึก';
 	@override String get notEncrypted => 'บันทึกไม่ได้เข้ารหัส';
 	@override String get title => 'TipPro ขัดข้องเมื่อครั้งที่แล้ว';
 	@override String get msg => 'ส่งรายงานเพื่อให้เราแก้ไขได้ บันทึกจะถูกส่งไปด้วย';
 	@override String get sendTipPro => 'ส่งให้ TipPro';
 	@override String get sendTipProMsg => 'แอปจะอัปโหลดรายงานเอง';
+	@override String get outOfMemoryTitle => 'iOS ปิด VPN';
+	@override String get outOfMemoryMsg => 'VPN ต้องใช้หน่วยความจำมากกว่าที่ iOS อนุญาต ส่งรายงานเพื่อให้เราแก้ไขได้ บันทึกจะถูกส่งไปด้วย';
+	@override String get closedByDeviceTitle => 'อุปกรณ์ของคุณปิด TipPro';
+	@override String get closedByDeviceMsg => 'VPN หยุดทำงาน แต่นี่ไม่ใช่การขัดข้อง หากต้องการให้ VPN เปิดอยู่ ให้ปิดการประหยัดแบตเตอรี่สำหรับ TipPro และอนุญาตการเริ่มอัตโนมัติหากโทรศัพท์ของคุณมีการตั้งค่านี้';
+	@override late final Translations$dialogs$crashReport$closedByDeviceSteps$th closedByDeviceSteps = Translations$dialogs$crashReport$closedByDeviceSteps$th._(_root);
 	@override String get sent => 'ส่งรายงานแล้ว ขอบคุณ!';
 	@override String get sendFailed => 'ส่งรายงานไม่ได้ ลองใช้อีเมลหรือ Telegram แทน';
 	@override String get subject => 'รายงานข้อขัดข้องของ TipPro';
@@ -881,7 +1069,6 @@ class Translations$dialogs$crashReport$th extends Translations$dialogs$crashRepo
 	@override String get chooseHow => 'คุณต้องการส่งด้วยวิธีใด?';
 	@override late final Translations$dialogs$crashReport$steps$th steps = Translations$dialogs$crashReport$steps$th._(_root);
 	@override late final Translations$dialogs$crashReport$trace$th trace = Translations$dialogs$crashReport$trace$th._(_root);
-	@override String get encryptingLogs => 'กำลังเข้ารหัสบันทึก';
 }
 
 // Path: dialogs.keepTop
@@ -902,6 +1089,8 @@ class Translations$dialogs$keepTop$th extends Translations$dialogs$keepTop$en {
 	@override String get pickByHand => 'เลือกพร็อกซีเอง';
 	@override String get region => 'ภูมิภาค';
 	@override String get anyRegion => 'ทุกภูมิภาค';
+	@override String get sameCountry => 'ทางออกในประเทศของเซิร์ฟเวอร์';
+	@override String get sameCountryHint => 'ไม่รวมพร็อกซีที่เซิร์ฟเวอร์และทางออกอยู่คนละประเทศ และบางตัวที่อยู่หลัง CDN';
 	@override String get kind => 'โปรโตคอล';
 	@override String get anyKind => 'ทุกโปรโตคอล';
 	@override String get protocols => 'โปรโตคอล';
@@ -910,12 +1099,18 @@ class Translations$dialogs$keepTop$th extends Translations$dialogs$keepTop$en {
 	@override String get keepingAnswering => 'เฉพาะตัวที่ใช้งานได้จะทำงาน';
 	@override String get answering => 'ใช้งานได้';
 	@override String get everyOne => 'ทั้งหมด';
+	@override String keepingFirst({required Object n}) => '${n} ตัวแรกที่ใช้งานได้จะเปิดไว้ ตัวอื่นหลับ';
 	@override String get quick => 'ทดสอบแบบด่วน';
 	@override String get quickHint => 'หยุดเมื่อพบตัวที่เร็วที่สุดแล้ว';
 	@override String get quickHelp => 'ทำอะไร?';
 	@override String get quickFirst => 'ตัวที่เร็วที่สุดจากครั้งก่อนจะถูกทดสอบก่อน';
 	@override String get quickStop => 'การทดสอบจะหยุดเมื่อที่เหลือเคยช้ากว่า';
 	@override String get quickNew => 'พร็อกซีใหม่และตัวที่ไม่ได้ทดสอบมาหนึ่งวันจะถูกทดสอบเสมอ';
+	@override String get firstFound => 'หยุดที่ตัวแรกที่ใช้งานได้';
+	@override String firstFoundHint({required Object found, required Object keep}) => 'หยุดเมื่อมีพร็อกซีใช้งานได้ ${found} ตัว และเก็บ ${keep} ตัวที่เร็วที่สุด';
+	@override String firstFoundStop({required Object found, required Object keep}) => 'การทดสอบจะหยุดทันทีที่พร็อกซี ${found} ตัวตอบกลับ ${keep} ตัวที่เร็วที่สุดในนั้นจะอยู่ต่อ ที่เหลือจะไม่ถูกทดสอบ';
+	@override String get firstFoundSaves => 'ประหยัดอินเทอร์เน็ต แบตเตอรี่ และหน่วยความจำ สำหรับการสมัครใช้งานขนาดใหญ่ที่มีพร็อกซีใช้งานได้เพียงไม่กี่ตัว';
+	@override String get firstFoundLater => 'ทุกชั่วโมงจะทดสอบตัวอื่นอีกครั้ง และตัวที่เร็วกว่าจะเข้ามาแทนที่';
 }
 
 // Path: dialogs.keepTags
@@ -944,6 +1139,9 @@ class Translations$dialogs$keepTags$th extends Translations$dialogs$keepTags$en 
 	@override String get wake => 'ปลุกทั้งหมดเพื่อทดสอบ';
 	@override String get offline => 'เชื่อมต่อเพื่อดูค่าปิงและทดสอบ';
 	@override String get offlineTitle => 'ไม่ได้เชื่อมต่อ';
+	@override String get otherProfileTitle => 'ไม่ใช่โปรไฟล์ที่ใช้งานอยู่';
+	@override String get otherProfile => 'โปรไฟล์อื่นกำลังใช้งานอยู่ สลับมาที่โปรไฟล์นี้แล้วเชื่อมต่อเพื่อดูค่าปิง';
+	@override String get switchProfile => 'สลับ';
 	@override String shown({required Object n}) => 'แสดง ${n} ตัว';
 	@override String get noMatch => 'ไม่มีพร็อกซีที่ตรงกัน';
 	@override String get chosenHint => 'แตะพร็อกซีด้านบนเพื่อเลือก';
@@ -1027,6 +1225,19 @@ class Translations$dialogs$telegramChannel$th extends Translations$dialogs$teleg
 	@override String get title => 'เข้าร่วม TipPro บน Telegram';
 	@override String get msg => 'ติดตามช่องทางการของ TipPro เพื่อรับข่าวสาร รุ่นใหม่ และเคล็ดลับในการเชื่อมต่อ';
 	@override String get join => 'เข้าร่วมช่อง';
+}
+
+// Path: connection.forwarding
+class Translations$connection$forwarding$th extends Translations$connection$forwarding$en {
+	Translations$connection$forwarding$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'การส่งต่อ IP ใน Windows บล็อก VPN';
+	@override String message({required Object adapter}) => 'เปิดอยู่สำหรับ “${adapter}” หากปิด ฮอตสปอตเคลื่อนที่และการแชร์อินเทอร์เน็ตบนอะแดปเตอร์นี้จะหยุดทำงาน TipPro จะเปิดกลับให้เมื่อคุณยกเลิกการเชื่อมต่อ';
+	@override String get turnOff => 'ปิด';
+	@override String get failed => 'ปิดการส่งต่อ IP ไม่สำเร็จ ปิดฮอตสปอตเคลื่อนที่ในการตั้งค่า Windows แล้วลองอีกครั้ง';
 }
 
 // Path: connection.health
@@ -1144,6 +1355,11 @@ class Translations$errors$singbox$th extends Translations$errors$singbox$en {
 	@override String get missingPrivilegeMsg => 'โหมด VPN ต้องใช้สิทธิ์ผู้ดูแลระบบ โปรดเปิดแอปใหม่ในฐานะผู้ดูแลระบบ หรือเปลี่ยนโหมดบริการ';
 	@override String get tunAddressInUse => 'มี VPN อื่นทำงานอยู่';
 	@override String get tunAddressInUseMsg => 'เริ่มโหมด VPN ไม่ได้ ปิด VPN อื่นหรือเปลี่ยนโหมดบริการ';
+	@override String ruleDns({required Object rule}) => 'เชื่อมต่อไม่ได้เพราะกฎ “${rule}”';
+	@override String portUnavailable({required Object port}) => 'พอร์ต ${port} ใช้ไม่ได้';
+	@override String get portUnavailableMsg => 'ระบบหรือแอปอื่นกำลังใช้พอร์ตนี้ เลือกพอร์ตอื่นในการตั้งค่า';
+	@override String portUnavailableOffer({required Object newPort, required Object port}) => 'ระบบหรือแอปอื่นกำลังใช้พอร์ตนี้ TipPro ใช้พอร์ต ${newPort} แทนได้ แอปและอุปกรณ์ที่คุณตั้งค่าด้วยพอร์ต ${port} ต้องเปลี่ยนเป็นพอร์ตใหม่';
+	@override String usePort({required Object port}) => 'ใช้พอร์ต ${port}';
 	@override String get invalidConfigOptions => 'ตัวเลือกการกำหนดค่าไม่ถูกต้อง';
 	@override String get invalidConfig => 'การกำหนดค่าไม่ถูกต้อง';
 	@override String get missingConfig => 'การกำหนดค่าของโปรไฟล์นี้หายไป อัปเดตโปรไฟล์ หรือเพิ่มใหม่อีกครั้ง';
@@ -1214,6 +1430,60 @@ class Translations$common$msg$autoSave$th extends Translations$common$msg$autoSa
 	@override String get success => 'บันทึกการเปลี่ยนแปลงอัตโนมัติสำเร็จ';
 }
 
+// Path: pages.homeWidget.actions
+class Translations$pages$homeWidget$actions$th extends Translations$pages$homeWidget$actions$en {
+	Translations$pages$homeWidget$actions$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get update => 'อัปเดตการสมัครใช้งาน';
+	@override String get profile => 'เลือกโปรไฟล์';
+	@override String get extra => 'ความปลอดภัยเพิ่มเติม';
+	@override String get unblocker => 'ตัวปลดบล็อก';
+	@override String get ipv6 => 'IPv6';
+	@override String get apps => 'การกำหนดเส้นทางตามแอป';
+	@override String get lan => 'การแชร์การเชื่อมต่อ';
+	@override String get killswitch => 'สวิตช์ตัดการเชื่อมต่อ';
+	@override String get mode => 'โหมดพร็อกซี';
+}
+
+// Path: pages.homeWidget.config
+class Translations$pages$homeWidget$config$th extends Translations$pages$homeWidget$config$en {
+	Translations$pages$homeWidget$config$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'การตั้งค่าวิดเจ็ต';
+	@override String get buttons => 'ปุ่ม';
+	@override String get buttonsHint => 'แสดงเป็นแถวใต้วิดเจ็ต';
+	@override String get save => 'บันทึก';
+	@override String get noProfiles => 'เปิด TipPro หนึ่งครั้งเพื่อแสดงรายการโปรไฟล์ของคุณที่นี่';
+}
+
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$th extends Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'กรองพร็อกซี';
+	@override String hopNote({required Object hop, required Object profile}) => 'ใช้เฉพาะเมื่อ ${hop} ดึงพร็อกซีจาก “${profile}”';
+	@override String get subtitle => 'เฉพาะพร็อกซีที่ตรงเงื่อนไขจะทำงาน ตัวที่ช้ากว่าจะพัก';
+	@override String get maxPing => 'ค่าปิงสูงสุด (ms)';
+	@override String currentPing({required Object ping}) => 'พร็อกซีปัจจุบัน: ${ping} ms';
+	@override String get more => 'ตัวเลือกเพิ่มเติม';
+	@override String get protocol => 'โปรโตคอล';
+	@override String get any => 'ใดก็ได้';
+	@override String get clear => 'ล้าง';
+	@override String get noMatch => 'ไม่มีพร็อกซีที่ตรงกับตัวกรอง';
+	@override String get hide => 'ซ่อน';
+	@override String get insecure => 'ไม่ปลอดภัย';
+	@override String get invalid => 'ไม่ถูกต้อง';
+}
+
 // Path: pages.proxies.deepSearch
 class Translations$pages$proxies$deepSearch$th extends Translations$pages$proxies$deepSearch$en {
 	Translations$pages$proxies$deepSearch$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -1257,6 +1527,8 @@ class Translations$pages$proxies$ipInfo$th extends Translations$pages$proxies$ip
 	@override String get address => 'ที่อยู่ IP';
 	@override String get country => 'ประเทศ';
 	@override String get organization => 'องค์กร';
+	@override String get serverCountry => 'ประเทศของเซิร์ฟเวอร์';
+	@override String get exitCountry => 'ประเทศทางออก';
 }
 
 // Path: pages.proxies.delay
@@ -1267,6 +1539,7 @@ class Translations$pages$proxies$delay$th extends Translations$pages$proxies$del
 
 	// Translations
 	@override String result({required Object delay}) => 'ความหน่วง: ${delay}ms';
+	@override String ping({required Object ms}) => '${ms} ms';
 	@override String get timeout => 'ทดสอบความหน่วงหมดเวลา';
 	@override String get unavailable => 'ไม่พร้อมใช้งาน';
 	@override String get testing => 'ความหน่วง: กำลังทดสอบ...';
@@ -1286,6 +1559,20 @@ class Translations$pages$proxies$status$th extends Translations$pages$proxies$st
 	@override String get searching => 'กำลังค้นหา';
 	@override String get reconnecting => 'กำลังเชื่อมต่อใหม่';
 	@override String get resting => 'หลับอยู่';
+}
+
+// Path: pages.proxies.flag
+class Translations$pages$proxies$flag$th extends Translations$pages$proxies$flag$en {
+	Translations$pages$proxies$flag$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ธงแสดง';
+	@override String get bubble => 'ทางออก เซิร์ฟเวอร์อยู่ในบับเบิล';
+	@override String get both => 'เซิร์ฟเวอร์และทางออก แยกกัน';
+	@override String get server => 'ประเทศของเซิร์ฟเวอร์';
+	@override String get exit => 'ประเทศทางออก';
 }
 
 // Path: pages.proxies.keepTop
@@ -1327,6 +1614,7 @@ class Translations$pages$proxies$keepTop$th extends Translations$pages$proxies$k
 	@override String get untested => 'รอทดสอบ…';
 	@override String modeTop({required Object keep}) => '${keep} อันดับแรก';
 	@override String get modeWorking => 'เฉพาะที่ใช้งานได้';
+	@override String modeWorkingMax({required Object n}) => 'ใช้งานได้ · สูงสุด ${n}';
 	@override String get modeChosen => 'ที่คุณเลือก';
 	@override String onlyAnswer({required Object keep, required Object n}) => '${keep} อันดับแรก · ตอบเพียง ${n}';
 	@override String get working => 'ใช้งานได้';
@@ -1344,6 +1632,19 @@ class Translations$pages$proxies$upload$th extends Translations$pages$proxies$up
 	@override String get failed => 'เริ่มการทดสอบความเร็วไม่ได้';
 	@override String get hint => 'แตะ: ความเร็วอัปโหลด · กดค้าง: ความเร็วดาวน์โหลด';
 	@override String get hintBoth => 'แตะ: ทั้งสองความเร็ว · กดค้าง: ความเร็วดาวน์โหลด';
+	@override String get queued => 'รอถึงคิวทดสอบ';
+}
+
+// Path: pages.proxies.speedCheck
+class Translations$pages$proxies$speedCheck$th extends Translations$pages$proxies$speedCheck$en {
+	Translations$pages$proxies$speedCheck$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ตรวจสอบความเร็วอัตโนมัติ';
+	@override String passed({required Object seconds}) => 'ผ่านใน ${seconds} วินาที';
+	@override String get failed => 'ล้มเหลว';
 }
 
 // Path: pages.proxies.speedTest
@@ -1376,6 +1677,9 @@ class Translations$pages$proxies$speedTest$th extends Translations$pages$proxies
 	@override String get which => 'พร็อกซีใดบ้าง';
 	@override String shown({required Object n}) => 'ที่แสดงอยู่ (${n})';
 	@override String chosen({required Object n}) => 'ที่เลือก (${n})';
+	@override String untested({required Object n}) => 'ยังไม่ได้ทดสอบ (${n})';
+	@override String get parallel => 'จำนวนพร็อกซีพร้อมกัน';
+	@override String get parallelNote => 'การทดสอบหลายตัวพร้อมกันเร็วกว่า แต่ใช้อินเทอร์เน็ตร่วมกัน แต่ละตัวจึงแสดงความเร็วต่ำลง การทดสอบทีละตัวแม่นยำที่สุด';
 }
 
 // Path: pages.proxies.single
@@ -1445,6 +1749,88 @@ class Translations$pages$profiles$fromPhone$th extends Translations$pages$profil
 	@override late final Translations$pages$profiles$fromPhone$page$th page = Translations$pages$profiles$fromPhone$page$th._(_root);
 }
 
+// Path: pages.profiles.fromDevice
+class Translations$pages$profiles$fromDevice$th extends Translations$pages$profiles$fromDevice$en {
+	Translations$pages$profiles$fromDevice$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'อุปกรณ์อื่น';
+	@override String get title => 'เพิ่มจากอุปกรณ์อื่น';
+	@override String get scan => 'บนโทรศัพท์ที่มี TipPro ให้สแกนโค้ดนี้จาก แชร์ › ส่งไปยังอุปกรณ์อื่น หรือสแกนด้วยกล้องของโทรศัพท์เครื่องใดก็ได้ หรือพิมพ์ที่อยู่ด้านล่างใน TipPro หรือเบราว์เซอร์บนอุปกรณ์อีกเครื่อง';
+	@override String get sameNetwork => 'อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายภายในเดียวกัน หากไฟร์วอลล์ถาม ให้อนุญาต TipPro บนเครือข่ายส่วนตัว';
+	@override String get noNetwork => 'คอมพิวเตอร์เครื่องนี้ไม่ได้อยู่ในเครือข่ายภายใน เชื่อมต่อ Wi-Fi หรือสายเคเบิลเพื่อเพิ่มลิงก์จากอุปกรณ์อื่น';
+	@override String get locked => 'มีการลองรหัสผิดหลายครั้งเกินไป จึงถูกล็อก ปิดหน้านี้แล้วเปิดใหม่เพื่อรับรหัสใหม่';
+	@override String get received => 'ได้รับจากอุปกรณ์อื่น';
+	@override String from({required Object address}) => 'จาก ${address}';
+	@override late final Translations$pages$profiles$fromDevice$page$th page = Translations$pages$profiles$fromDevice$page$th._(_root);
+}
+
+// Path: pages.profiles.qrImage
+class Translations$pages$profiles$qrImage$th extends Translations$pages$profiles$qrImage$en {
+	Translations$pages$profiles$qrImage$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'คิวอาร์บนหน้าจอ';
+	@override String found({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n,
+		one: 'พบคิวอาร์โค้ด ${n} รายการ',
+		other: 'พบคิวอาร์โค้ด ${n} รายการ',
+	);
+	@override String add({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n,
+		one: 'เพิ่มโปรไฟล์ ${n} รายการ',
+		other: 'เพิ่มโปรไฟล์ ${n} รายการ',
+	);
+	@override String get noCode => 'ไม่พบคิวอาร์โค้ด';
+	@override String get unreadable => 'อ่านรูปภาพไม่ได้';
+	@override String get failed => 'จับภาพหน้าจอไม่ได้';
+	@override String get unsupported => 'เดสก์ท็อปนี้ไม่อนุญาตให้แอปจับภาพหน้าจอ บันทึกคิวอาร์โค้ดเป็นรูปภาพแล้วเพิ่มด้วยไฟล์';
+	@override late final Translations$pages$profiles$qrImage$permission$th permission = Translations$pages$profiles$qrImage$permission$th._(_root);
+}
+
+// Path: pages.profiles.addFrom
+class Translations$pages$profiles$addFrom$th extends Translations$pages$profiles$addFrom$en {
+	Translations$pages$profiles$addFrom$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String clipboardTip({required Object shortcut}) => 'ลิงก์ การกำหนดค่า หรือรูปภาพคิวอาร์โค้ด · ${shortcut}';
+	@override String get fileTip => 'ไฟล์โปรไฟล์หรือรูปภาพคิวอาร์โค้ด';
+	@override String get screenTip => 'เลือกคิวอาร์โค้ดบนหน้าจอ';
+	@override String get clipboardNoText => 'คัดลอกลิงก์หรือการกำหนดค่าก่อน';
+	@override String get clipboardEmpty => 'คัดลอกลิงก์ การกำหนดค่า หรือรูปภาพคิวอาร์โค้ดก่อน';
+	@override String get fileEmpty => 'ไม่มีโปรไฟล์หรือคิวอาร์โค้ดในไฟล์นี้';
+}
+
+// Path: pages.profiles.severalLinks
+class Translations$pages$profiles$severalLinks$th extends Translations$pages$profiles$severalLinks$en {
+	Translations$pages$profiles$severalLinks$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object n}) => 'เพิ่มโปรไฟล์ ${n} รายการไหม?';
+	@override String message({required Object hosts}) => 'ข้อความนี้มีลิงก์ไปยัง:\n${hosts}';
+	@override String get all => 'เพิ่มทั้งหมด';
+	@override String get one => 'เฉพาะอันแรก';
+}
+
+// Path: pages.profiles.duplicate
+class Translations$pages$profiles$duplicate$th extends Translations$pages$profiles$duplicate$en {
+	Translations$pages$profiles$duplicate$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เพิ่มโปรไฟล์นี้แล้ว';
+	@override String message({required Object name}) => '“${name}” อยู่ในโปรไฟล์ของคุณแล้ว ใช้โปรไฟล์นั้น หรือเพิ่มสำเนาเป็นโปรไฟล์ใหม่?';
+	@override String get useExisting => 'ใช้อันที่มีอยู่';
+	@override String get addCopy => 'เพิ่มสำเนา';
+}
+
 // Path: pages.profiles.credentials
 class Translations$pages$profiles$credentials$th extends Translations$pages$profiles$credentials$en {
 	Translations$pages$profiles$credentials$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -1456,15 +1842,25 @@ class Translations$pages$profiles$credentials$th extends Translations$pages$prof
 	@override String get subscriptionMsg => 'เซิร์ฟเวอร์ของลิงก์นี้ต้องการชื่อผู้ใช้และรหัสผ่าน ข้อมูลจะถูกเก็บไว้ในลิงก์ของโปรไฟล์';
 	@override String get openvpnTitle => 'ลงชื่อเข้าใช้เซิร์ฟเวอร์ OpenVPN';
 	@override String openvpnMsg({required Object name}) => '“${name}” ต้องการชื่อผู้ใช้และรหัสผ่าน ข้อมูลจะถูกเก็บไว้ในโปรไฟล์';
+	@override String get sstpTitle => 'ลงชื่อเข้าใช้เซิร์ฟเวอร์ SSTP';
+	@override String get openconnectTitle => 'ลงชื่อเข้าใช้เซิร์ฟเวอร์ OpenConnect';
 	@override String get wrong => 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง';
 	@override String get username => 'ชื่อผู้ใช้';
 	@override String get trustTitle => 'เชื่อถือเซิร์ฟเวอร์นี้ไหม?';
 	@override String trustMsg({required Object name}) => 'ใบรับรองของ “${name}” ไม่ได้ลงนามโดยผู้ออกใบรับรองที่ระบุในโปรไฟล์ ให้เชื่อถือเฉพาะเมื่อคุณรู้จักเซิร์ฟเวอร์นี้ เช่น เมื่อผู้ให้บริการให้ลายนิ้วมือนี้แก่คุณ จากนั้นโปรไฟล์จะยอมรับเฉพาะใบรับรองนี้';
 	@override String trustChangedMsg({required Object name}) => 'ใบรับรองของ “${name}” ไม่ใช่ใบที่คุณเชื่อถือไว้ อาจมีผู้ดักฟังการเชื่อมต่ออยู่ ให้เชื่อถือใบใหม่เฉพาะเมื่อผู้ให้บริการแจ้งว่ามีการเปลี่ยนแปลง';
 	@override String get fingerprint => 'ลายนิ้วมือ SHA-256';
+	@override String get publicKeyFingerprint => 'ลายนิ้วมือ SHA-256 ของกุญแจสาธารณะ';
 	@override String get trust => 'เชื่อถือ';
 	@override String get saved => 'บันทึกแล้ว กำลังเชื่อมต่อใหม่';
 	@override String get saveFailed => 'บันทึกลงในโปรไฟล์ไม่ได้';
+	@override String challengeMsg({required Object name}) => '“${name}” ต้องการอีกหนึ่งขั้นตอนเพื่อลงชื่อเข้าใช้ คำตอบของคุณจะไม่ถูกบันทึก';
+	@override String get challengeAnswer => 'รหัส';
+	@override String get challengeFailed => 'เซิร์ฟเวอร์ไม่รอคำตอบนี้อีกแล้ว เชื่อมต่อใหม่เพื่อลองอีกครั้ง';
+	@override String browserMsg({required Object name}) => 'ลงชื่อเข้าใช้ “${name}” ในหน้าต่างเบราว์เซอร์ที่เปิดขึ้น';
+	@override String get browserMissing => 'หากต้องการลงชื่อเข้าใช้ ให้ติดตั้ง Chrome, Edge หรือ Chromium แล้วเชื่อมต่อใหม่';
+	@override String get browserFailed => 'หน้าลงชื่อเข้าใช้ไม่เปิด เชื่อมต่อใหม่เพื่อลองอีกครั้ง';
+	@override String browserOldSystem({required Object system}) => 'หากหน้านี้ไม่โหลด ให้อัปเดตระบบของคุณ: ในโหมด VPN การลงชื่อเข้าใช้ต้องใช้ ${system} ขึ้นไป';
 }
 
 // Path: pages.profiles.protection
@@ -1477,6 +1873,7 @@ class Translations$pages$profiles$protection$th extends Translations$pages$profi
 	@override String get fullMsg => 'โปรไฟล์นี้ถูกเข้ารหัสโดยผู้ให้บริการ คุณเชื่อมต่อได้ แต่ไม่สามารถดู แก้ไข หรือแชร์การกำหนดค่าได้';
 	@override String get fieldsMsg => 'เซิร์ฟเวอร์ ที่อยู่ และข้อมูลลับของโปรไฟล์นี้ถูกเข้ารหัส คุณเปลี่ยนการตั้งค่าอื่นได้';
 	@override String get cannotUnderstand => 'ไม่เข้าใจลิงก์นี้ หากเป็นเนื้อหาที่เข้ารหัส ให้ป้อนรหัสผ่าน';
+	@override String get subscriptionLocked => 'ดูเหมือนว่าการสมัครใช้งานนี้ถูกล็อกไว้ หากใช่ ให้ป้อนรหัสผ่าน แอปจะเก็บรหัสผ่านไว้กับโปรไฟล์เพื่อใช้ในการอัปเดตครั้งต่อไป';
 	@override String get wrongPassword => 'รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง';
 	@override String get password => 'รหัสผ่าน';
 	@override String get showPassword => 'แสดงรหัสผ่าน';
@@ -1509,6 +1906,7 @@ class Translations$pages$profiles$share$th extends Translations$pages$profiles$s
 	@override String get configFailed => 'สร้างการกำหนดค่าไม่ได้';
 	@override String get copy => 'คัดลอก';
 	@override String get tooLargeToCopy => 'ใหญ่เกินกว่าคลิปบอร์ด: แชร์หรือบันทึกเป็นไฟล์แทน';
+	@override late final Translations$pages$profiles$share$toDevice$th toDevice = Translations$pages$profiles$share$toDevice$th._(_root);
 	@override late final Translations$pages$profiles$share$mode$th mode = Translations$pages$profiles$share$mode$th._(_root);
 }
 
@@ -1521,6 +1919,7 @@ class Translations$pages$profiles$msg$th extends Translations$pages$profiles$msg
 	// Translations
 	@override late final Translations$pages$profiles$msg$save$th save = Translations$pages$profiles$msg$save$th._(_root);
 	@override String get invalidUrl => 'URL ไม่ถูกต้อง';
+	@override String skippedLinks({required Object count, required Object reason}) => 'การกำหนดค่าที่อ่านไม่ได้: ${count}\n${reason}';
 	@override late final Translations$pages$profiles$msg$add$th add = Translations$pages$profiles$msg$add$th._(_root);
 	@override late final Translations$pages$profiles$msg$update$th update = Translations$pages$profiles$msg$update$th._(_root);
 	@override late final Translations$pages$profiles$msg$delete$th delete = Translations$pages$profiles$msg$delete$th._(_root);
@@ -1568,6 +1967,7 @@ class Translations$pages$profiles$updateAll$th extends Translations$pages$profil
 	@override late final Translations$pages$profiles$updateAll$stat$th stat = Translations$pages$profiles$updateAll$stat$th._(_root);
 	@override String get allGood => 'การสมัครใช้งานทั้งหมดเป็นปัจจุบันแล้ว';
 	@override String get none => 'ไม่มีการสมัครใช้งานที่ต้องอัปเดต';
+	@override late final Translations$pages$profiles$updateAll$gone$th gone = Translations$pages$profiles$updateAll$gone$th._(_root);
 	@override late final Translations$pages$profiles$updateAll$stale$th stale = Translations$pages$profiles$updateAll$stale$th._(_root);
 }
 
@@ -1579,6 +1979,7 @@ class Translations$pages$profileDetails$form$th extends Translations$pages$profi
 
 	// Translations
 	@override String get nameHint => 'ชื่อโปรไฟล์';
+	@override String get nameOptionalHint => 'ไม่บังคับ หากเว้นว่างจะใช้ชื่อจากการสมัครใช้งาน';
 	@override String get emptyName => 'ต้องระบุชื่อ';
 	@override String get invalidUrl => 'URL ไม่ถูกต้อง';
 	@override String get urlHint => 'URL การกำหนดค่าแบบเต็ม';
@@ -1592,6 +1993,75 @@ class Translations$pages$profileDetails$form$th extends Translations$pages$profi
 	@override String get adminPreferencePreferAdmin => 'ใช้สิทธิ์ผู้ดูแลระบบเสมอ';
 	@override String get adminPreferencePreferNoAdmin => 'ดำเนินการต่อโดยไม่ใช้สิทธิ์ผู้ดูแลระบบเสมอ';
 	@override String get adminPreferenceReset => 'ถามเรื่องสิทธิ์ผู้ดูแลระบบทุกครั้ง';
+	@override String chainAppSetting({required Object value}) => 'การตั้งค่าของแอป (${value})';
+	@override String chainProfileDefault({required Object value}) => 'ค่าเริ่มต้นของโปรไฟล์ (${value})';
+}
+
+// Path: pages.profileDetails.filter
+class Translations$pages$profileDetails$filter$th extends Translations$pages$profileDetails$filter$en {
+	Translations$pages$profileDetails$filter$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get keepNames => 'เฉพาะชื่อที่ตรงกับ';
+	@override String get dropNames => 'ลบชื่อที่ตรงกับ';
+	@override String get namesHint => 'หนึ่งรายการต่อบรรทัด: ข้อความหรือนิพจน์ทั่วไป (regular expression)';
+	@override String get onlyThese => 'เฉพาะรายการเหล่านี้';
+	@override String get removeThese => 'ลบรายการเหล่านี้';
+	@override String get onlyTheseHint => 'เฉพาะรายการที่ติ๊กไว้จะอยู่ต่อ ที่เหลือจะถูกลบ';
+	@override String get removeTheseHint => 'รายการที่ติ๊กไว้จะถูกลบ ที่เหลือจะอยู่ต่อ';
+	@override String get noneLeft => 'หากตัวกรองไม่เหลือพร็อกซีเลย จะใช้ทั้งหมด';
+	@override String get noneLeftNow => 'ตัวกรองไม่เหลือพร็อกซีเลย จึงใช้ทั้งหมด';
+	@override String get filteredOut => 'ถูกกรองออก';
+	@override String filteredOutCount({required Object count, required Object total}) => 'ถูกกรองออก: ${count} จาก ${total} รายการ พร็อกซีเหล่านี้ยังอยู่ในโปรไฟล์แต่ไม่ได้ใช้';
+}
+
+// Path: pages.configEditor.aether
+class Translations$pages$configEditor$aether$th extends Translations$pages$configEditor$aether$en {
+	Translations$pages$configEditor$aether$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aether';
+	@override String get hint => 'Cloudflare WARP ฟรี ตั้งค่าได้ตามต้องการ';
+	@override String get protocol => 'โปรโตคอล';
+	@override String get protocolHint => 'วิธีที่พร็อกซีนี้เชื่อมต่อไปยัง Cloudflare หากเลือกสองแบบ แบบที่สองจะทำงานอยู่ภายในแบบแรก ซึ่งซ่อนได้มากกว่าแต่ช้ากว่า';
+	@override String get wireGuardHint => 'เร็ว บางเครือข่ายตรวจจับและบล็อกได้';
+	@override String get masqueHint => 'ดูเหมือนทราฟฟิกเว็บทั่วไป';
+	@override String get transportSubtitle => 'วิธีที่ทราฟฟิกเดินทางไปยัง Cloudflare';
+	@override String get http3Hint => 'เร็วกว่า เมื่อเครือข่ายยอมให้ UDP ผ่าน';
+	@override String get http2Hint => 'สำหรับเครือข่ายที่ทำให้ UDP ช้าลงหรือบล็อก';
+	@override String get exitCountry => 'ประเทศทางออก';
+	@override String get exitCountryPsiphonHint => 'Psiphon ติดต่อครั้งแรกจากประเทศนี้ จากนั้นทราฟฟิกจะไปโดยตรง';
+	@override String get exitCountryNat64Hint => 'ทราฟฟิกผ่านเกตเวย์สาธารณะในประเทศนี้ เกตเวย์อ่านทราฟฟิกของคุณไม่ได้';
+	@override String get obfuscation => 'การอำพรางข้อมูล';
+	@override String get obfuscationHint => 'แพ็กเก็ตเพิ่มเติมที่ซ่อนจุดเริ่มต้นของการเชื่อมต่อ โหมดอัตโนมัติจะหาแบบที่ผ่านได้';
+	@override String get off => 'ปิด';
+	@override String get endpointSubtitle => 'ที่อยู่ Cloudflare ที่พร็อกซีนี้เชื่อมต่อ';
+	@override String get endpointHint => 'เว้นว่างเพื่อสแกนหา หรือป้อนที่อยู่ เช่น `162.159.198.2:443`';
+	@override String get scan => 'ความลึกของการสแกน';
+	@override String get scanHint => 'จำนวนที่อยู่ที่จะลอง โหมดลอบเร้นจะลองเพียงไม่กี่ที่อยู่อย่างช้า ๆ เพื่อไม่ให้ถูกสังเกต';
+	@override String get scanFast => 'เร็ว';
+	@override String get scanBalanced => 'สมดุล';
+	@override String get scanThorough => 'ละเอียด';
+	@override String get scanStealth => 'ลอบเร้น';
+	@override String get ipVersion => 'เวอร์ชัน IP';
+	@override String get reviewTwoSubtitle => 'การนี้จะเพิ่มปลายทางสองรายการ รายการหนึ่งอยู่ภายในอีกรายการ แตะรายการในรายการเพื่อเปลี่ยนตัวเลือก';
+	@override String get serverNameHint => 'ชื่อเว็บไซต์ที่ตัวกรองมองเห็น คั่นหลายชื่อด้วยจุลภาค';
+}
+
+// Path: pages.configEditor.cleanUp
+class Translations$pages$configEditor$cleanUp$th extends Translations$pages$configEditor$cleanUp$en {
+	Translations$pages$configEditor$cleanUp$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get duplicates => 'รายการซ้ำ';
+	@override String duplicateOf({required Object name}) => 'เหมือนกับ “${name}”';
+	@override String get unreadableHint => 'ไม่มีโปรโตคอล หรือเป็นโปรโตคอลที่แอปนี้ไม่รู้จัก';
 }
 
 // Path: pages.configEditor.category
@@ -1664,6 +2134,37 @@ class Translations$pages$configEditor$manual$th extends Translations$pages$confi
 	@override String get empty => 'เพิ่มพร็อกซีอย่างน้อยหนึ่งตัวก่อน';
 }
 
+// Path: pages.configEditor.jsonEditor
+class Translations$pages$configEditor$jsonEditor$th extends Translations$pages$configEditor$jsonEditor$en {
+	Translations$pages$configEditor$jsonEditor$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ตัวแก้ไขการกำหนดค่า:';
+	@override String results({required Object n}) => '${n} ผลลัพธ์';
+	@override String get changeEditor => 'เปลี่ยนตัวแก้ไข';
+	@override String get tree => 'ต้นไม้';
+	@override String get text => 'ข้อความ';
+	@override String get expandAll => 'ขยายทั้งหมด';
+	@override String get collapseAll => 'ย่อทั้งหมด';
+	@override String get format => 'จัดรูปแบบ';
+	@override String get copy => 'คัดลอก';
+	@override String select({required Object path}) => 'เลือก ${path}';
+	@override String get addObject => 'เพิ่มออบเจ็กต์ใหม่';
+	@override String get insert => 'แทรก';
+	@override String get append => 'ต่อท้าย';
+	@override String get string => 'สตริง';
+	@override String get number => 'ตัวเลข';
+	@override String get boolean => 'บูลีน';
+	@override String get object => 'ออบเจ็กต์';
+	@override String get list => 'รายการ';
+	@override String get delete => 'ลบ';
+	@override String get search => 'ค้นหา';
+	@override String get next => 'ถัดไป';
+	@override String get previous => 'ก่อนหน้า';
+}
+
 // Path: pages.logs.toPhone
 class Translations$pages$logs$toPhone$th extends Translations$pages$logs$toPhone$en {
 	Translations$pages$logs$toPhone$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -1676,6 +2177,25 @@ class Translations$pages$logs$toPhone$th extends Translations$pages$logs$toPhone
 	@override String get sameNetwork => 'โทรศัพท์และทีวีเครื่องนี้ต้องอยู่ในเครือข่าย Wi-Fi เดียวกัน';
 	@override String get noNetwork => 'ทีวีเครื่องนี้ไม่ได้อยู่ในเครือข่ายภายใน เชื่อมต่อ Wi-Fi เพื่อดาวน์โหลดไฟล์บนโทรศัพท์ของคุณ';
 	@override String get downloaded => 'ดาวน์โหลดไปยังโทรศัพท์ของคุณแล้ว';
+}
+
+// Path: pages.settings.hotkeys
+class Translations$pages$settings$hotkeys$th extends Translations$pages$settings$hotkeys$en {
+	Translations$pages$settings$hotkeys$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'แป้นพิมพ์ลัด';
+	@override String get toggleConnection => 'เชื่อมต่อหรือตัดการเชื่อมต่อ';
+	@override String get cycleServiceMode => 'สลับไปโหมดบริการถัดไป';
+	@override String get off => 'ปิด';
+	@override String get failed => 'ลงทะเบียนไม่ได้: มีแอปอื่นใช้อยู่ หรือไม่รองรับที่นี่';
+	@override String get failedLinux => 'ลงทะเบียนไม่ได้: มีแอปอื่นใช้อยู่ หรือไม่รองรับที่นี่ (Wayland) คุณผูก “TipProCli app toggle” กับแป้นพิมพ์ลัดในการตั้งค่าแป้นพิมพ์ของเดสก์ท็อปแทนได้';
+	@override String recordMsg({required Object meta}) => 'กด Ctrl, Alt, Shift หรือ ${meta} ค้างไว้ แล้วกดตัวอักษร ตัวเลข F1 ถึง F12 หรือ Space กด Esc เพื่อยกเลิก';
+	@override String needModifier({required Object meta}) => 'กด Ctrl, Alt, Shift หรือ ${meta} ค้างไว้พร้อมกับปุ่มนั้น';
+	@override String get unsupportedKey => 'ใช้ปุ่มนี้ไม่ได้: เลือกตัวอักษร ตัวเลข F1 ถึง F12 หรือ Space';
+	@override String get inUse => 'แป้นพิมพ์ลัดนี้ถูกตั้งไว้สำหรับอีกการทำงานแล้ว';
 }
 
 // Path: pages.settings.options
@@ -1717,11 +2237,19 @@ class Translations$pages$settings$general$th extends Translations$pages$settings
 	@override String get reduceAnimations => 'ลดภาพเคลื่อนไหว';
 	@override String get reduceAnimationsMsg => 'ให้แสงรอบปุ่มเชื่อมต่ออยู่นิ่งขณะเชื่อมต่อ เพื่อประหยัดแบตเตอรี่';
 	@override String get dynamicNotification => 'แสดงความเร็วในการแจ้งเตือน';
+	@override String get externalControl => 'ควบคุมจากแอปอื่น';
+	@override String get externalControlMsg => 'ทางลัด Tasker และแอปอื่นสามารถเชื่อมต่อและตัดการเชื่อมต่อ VPN ได้ เมื่อปิด แอปเหล่านั้นจะเปิด TipPro เท่านั้น';
 	@override String get hapticFeedback => 'การตอบสนองแบบสั่น';
 	@override String get alwaysOnVpn => 'VPN แบบเปิดตลอดเวลา';
 	@override String get actionAtClosing => 'การทำงานเมื่อปิดแอป';
 	@override String get autoStart => 'เริ่มเมื่อเข้าสู่ระบบ';
+	@override String get autoStartMsg => 'เชื่อมต่ออีกครั้งหากเชื่อมต่ออยู่ตอนที่คุณออก';
 	@override String get silentStart => 'เริ่มแบบย่อหน้าต่าง';
+	@override String get keepInDock => 'คงไว้ใน Dock';
+	@override String get keepInTaskbar => 'คงไว้ในแถบงาน';
+	@override String get keepInDockMsg => 'ไอคอนจะอยู่ต่อขณะที่ซ่อนหน้าต่าง คลิกเพื่อเปิดหน้าต่าง';
+	@override String get trayModeLetter => 'แสดงโหมดบนไอคอนถาด';
+	@override String get trayModeLetterMsg => 'เมื่อเชื่อมต่อ ตัวอักษรเล็ก ๆ จะแสดงโหมด: V คือ VPN, P คือพร็อกซี, S คือพร็อกซีระบบ, R คือเราเตอร์';
 	@override String get ignoreBatteryOptimizations => 'ปิดการเพิ่มประสิทธิภาพแบตเตอรี่';
 	@override String get ignoreBatteryOptimizationsMsg => 'ยกเลิกข้อจำกัดเพื่อประสิทธิภาพ VPN ที่ดีที่สุด';
 	@override String get memoryLimit => 'จำกัดหน่วยความจำ';
@@ -1767,9 +2295,24 @@ class Translations$pages$settings$autoSelect$th extends Translations$pages$setti
 	@override String get gamingDescription => 'ค่าปิงต่ำและคงที่: ทดสอบความผันผวน (jitter) ของเซิร์ฟเวอร์ด้วยทุกนาที';
 	@override String get streaming => 'สตรีมมิง';
 	@override String get streamingDescription => 'เร็วและคงที่ เปลี่ยนเซิร์ฟเวอร์ไม่บ่อย: ทดสอบความผันผวน (jitter) ของเซิร์ฟเวอร์ด้วย';
+	@override String get speed => 'ความเร็วสูงสุด';
+	@override String get speedDescription => 'เซิร์ฟเวอร์ที่ดาวน์โหลดเร็วที่สุด ไม่ใช่ตัวที่ค่าปิงต่ำที่สุด: หลังการทดสอบแต่ละครั้ง เซิร์ฟเวอร์ที่เร็วที่สุดจะดาวน์โหลด 512 KB ขึ้นไปทีละตัว ใช้อินเทอร์เน็ตมากขึ้น';
 	@override String get checkInterval => 'ทดสอบเซิร์ฟเวอร์ทุก';
 	@override String checkIntervalDefault({required Object interval}) => '${interval} ค่าเริ่มต้นของเป้าหมายนี้';
+	@override String checkIntervalMinutes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n,
+		one: '${n} นาที',
+		other: '${n} นาที',
+	);
 	@override String get jitterNote => 'โหมดเล่นเกมและสตรีมมิงจะวัดความผันผวน (jitter) ของแต่ละเซิร์ฟเวอร์ด้วย คือค่าปิงแกว่งมากแค่ไหน ใช้คำขอเพิ่มอีกเล็กน้อยต่อการทดสอบ';
+	@override String get realSpeedTest => 'ตรวจสอบเซิร์ฟเวอร์ด้วยการถ่ายโอนข้อมูลจริง';
+	@override String get realSpeedTestDescription => 'เซิร์ฟเวอร์ที่เร็วที่สุดต้องส่งทั้งอัปโหลดและดาวน์โหลดได้ด้วย ตัวที่ไม่ผ่านจะใช้เมื่อไม่มีตัวอื่นที่ใช้งานได้เท่านั้น';
+	@override String get realSpeedTestWarning => 'ใช้แบนด์วิดท์อินเทอร์เน็ตมาก: หลังการทดสอบเซิร์ฟเวอร์ทุกครั้ง จะส่งและรับข้อมูลตามขนาดที่คุณเลือกผ่านเซิร์ฟเวอร์หลายตัว ไม่ควรใช้กับแพ็กเกจอินเทอร์เน็ตที่จำกัด';
+	@override String get realSpeedTestNoSize => 'เลือกขนาดอัปโหลดหรือดาวน์โหลด: หากตั้งทั้งสองเป็นไม่มี จะไม่มีการทดสอบ';
+	@override String get realSpeedTestUpload => 'ขนาดอัปโหลด';
+	@override String get realSpeedTestDownload => 'ขนาดดาวน์โหลด';
+	@override String get realSpeedTestMark => 'หลังการทดสอบแต่ละครั้ง เซิร์ฟเวอร์ที่ตรวจสอบด้วยวิธีนี้จะมีเครื่องหมายมาตรความเร็วบนหน้าพร็อกซี: สีเขียวหากผ่าน สีแดงหากไม่ผ่าน';
+	@override String get realSpeedTestNone => 'ไม่มี';
+	@override String realSpeedTestKb({required Object size}) => '${size} KB';
 	@override String get manualNote => 'เซิร์ฟเวอร์ที่คุณเลือกเองในหน้าพร็อกซีจะถูกใช้ต่อ จนกว่าคุณจะเลือกเป้าหมายที่นี่อีกครั้ง';
 	@override String get balanceGroup => 'อัตโนมัติ';
 	@override String get spreadNow => 'หลายเซิร์ฟเวอร์';
@@ -1788,9 +2331,13 @@ class Translations$pages$settings$routing$th extends Translations$pages$settings
 	@override late final Translations$pages$settings$routing$appBasedRouting$th appBasedRouting = Translations$pages$settings$routing$appBasedRouting$th._(_root);
 	@override String get region => 'ภูมิภาค';
 	@override late final Translations$pages$settings$routing$regions$th regions = Translations$pages$settings$routing$regions$th._(_root);
+	@override String get githubProxy => 'พร็อกซี GitHub';
+	@override String get githubProxyNone => 'ไม่มี: หาก GitHub ถูกบล็อก รายการและการอัปเดตของแอปจะมาจาก jsDelivr';
 	@override String get resolveDestination => 'แปลงชื่อปลายทาง';
 	@override String get resolveDestinationHint => 'ค้นหาโดเมนก่อน เพื่อให้กฎ IP (ภูมิภาค, LAN) มีผลกับโดเมนด้วย ช้าลงเล็กน้อย';
 	@override String get ipv6Route => 'IPv6';
+	@override String get combineNetworks => 'รวมการเชื่อมต่ออินเทอร์เน็ต';
+	@override String get combineNetworksHint => 'ใช้ Wi-Fi อินเทอร์เน็ตมือถือ และ Ethernet พร้อมกันเพื่อเข้าถึงพร็อกซีของคุณ จะใช้อินเทอร์เน็ตมือถือแม้เชื่อมต่อ Wi-Fi อยู่';
 	@override String get ipv6RouteHelpTitle => 'ทำไม IPv6 จึงปิดอยู่?';
 	@override String get ipv6RouteTurnOnTitle => 'เปิด IPv6 ไหม?';
 	@override String get ipv6RouteTurnOn => 'เปิด';
@@ -1798,6 +2345,15 @@ class Translations$pages$settings$routing$th extends Translations$pages$settings
 	@override late final Translations$pages$settings$routing$ipv6Modes$th ipv6Modes = Translations$pages$settings$routing$ipv6Modes$th._(_root);
 	@override String get blockQuic => 'บล็อก QUIC';
 	@override String get blockQuicHelp => 'QUIC (HTTP/3) ทำงานบน UDP เมื่อการเชื่อมต่อไปยังเซิร์ฟเวอร์ของคุณทำงานบน TCP (เช่น XHTTP, WebSocket หรือ gRPC) QUIC ที่อยู่ข้างในจะช้า และแอปต้องรอก่อนจะเปลี่ยนไปใช้ TCP\n\nการบล็อก QUIC จะปฏิเสธทันที แอปจึงใช้ TCP ได้เลย ทราฟฟิกที่ไปโดยตรงยังใช้ QUIC ได้ตามเดิม';
+	@override String get blockQuicHint => 'แอปใช้ TCP ทันที การสมัครใช้งานสามารถปิดตัวเลือกนี้สำหรับเซิร์ฟเวอร์ของตนได้';
+	@override String get strictProxyFilter => 'บล็อกกฎที่ไม่มีพร็อกซีตรงกัน';
+	@override String get strictProxyFilterHint => 'หากไม่มีพร็อกซีตรงกับตัวกรองของกฎ หรือเปิดความปลอดภัยเพิ่มเติมอยู่ ทราฟฟิกจะถูกบล็อกแทนการใช้พร็อกซีหลัก';
+	@override String get unownedTun => 'การเชื่อมต่อที่ไม่มีแอป';
+	@override String get unownedTunHelp => 'แอปที่ถูกยกเว้นจาก VPN ยังผูกการเชื่อมต่อของตนกับเครือข่าย VPN ได้โดยตั้งใจ Android จะรายงานว่าการเชื่อมต่อนั้นไม่มีแอป และการเชื่อมต่อจะออกผ่านเซิร์ฟเวอร์ของคุณ ทำให้แอปนั้นเห็นที่อยู่ของเซิร์ฟเวอร์\n\nบล็อกจะปฏิเสธการเชื่อมต่อดังกล่าว ข้ามจะส่งการเชื่อมต่อออกโดยตรง นอกพร็อกซี ใช้ได้เฉพาะ Android 10 ขึ้นไป หากทราฟฟิกบางส่วนหยุดทำงาน ให้ปิดตัวเลือกนี้';
+	@override late final Translations$pages$settings$routing$unownedTunModes$th unownedTunModes = Translations$pages$settings$routing$unownedTunModes$th._(_root);
+	@override String get defaultOutbound => 'ทราฟฟิกอื่น ๆ';
+	@override String get defaultOutboundHelp => 'ปลายทางของทราฟฟิกเมื่อไม่มีกฎข้างต้นตรงกัน\n\nพร็อกซีจะส่งผ่านเซิร์ฟเวอร์ของคุณ โดยตรงจะส่งออกโดยไม่ผ่านพร็อกซี จึงมีเพียงทราฟฟิกที่กฎของคุณส่งไปยังพร็อกซีเท่านั้นที่ใช้พร็อกซี บล็อกจะปฏิเสธทราฟฟิก จึงมีเพียงทราฟฟิกที่กฎของคุณส่งไปยังพร็อกซีหรือโดยตรงเท่านั้นที่เชื่อมต่อได้\n\nหากต้องการใช้พร็อกซีกับบางแอปเท่านั้น ให้เพิ่มกฎโดยตั้ง "ขาออกเมื่อตรงกับกฎ" เป็นพร็อกซี พร้อมชื่อกระบวนการของแอป แล้วตั้งตัวเลือกนี้เป็นโดยตรง ชื่อโดเมนยังคงถูกค้นหาผ่านเซิร์ฟเวอร์ของคุณ';
+	@override late final Translations$pages$settings$routing$defaultOutboundModes$th defaultOutboundModes = Translations$pages$settings$routing$defaultOutboundModes$th._(_root);
 }
 
 // Path: pages.settings.dns
@@ -1809,10 +2365,13 @@ class Translations$pages$settings$dns$th extends Translations$pages$settings$dns
 	// Translations
 	@override String get title => 'DNS';
 	@override String get remoteDns => 'DNS ระยะไกล';
+	@override String get remoteDnsOnly => 'ใช้เฉพาะ DNS ระยะไกลของคุณ';
+	@override String get remoteDnsOnlySubtitle => 'ไม่ใช้เซิร์ฟเวอร์ DNS สำรองสำหรับเว็บไซต์ที่ผ่านพร็อกซี หาก DNS ของคุณหยุดตอบ เว็บไซต์เหล่านั้นจะเปิดไม่ได้';
 	@override String get remoteDnsDomainStrategy => 'กลยุทธ์โดเมนของ DNS ระยะไกล';
 	@override String get directDns => 'ตัวแปลงชื่อเซิร์ฟเวอร์ขาออก (เชื่อมต่อตรง)';
 	@override String get directDnsDomainStrategy => 'กลยุทธ์โดเมนขาออก';
 	@override String get enableFakeDns => 'เปิดใช้งาน Fake DNS';
+	@override String fakeDnsRule({required Object rule}) => 'เปิดไม่ได้: กฎ “${rule}” มีเซิร์ฟเวอร์ DNS ของตัวเอง';
 	@override late final Translations$pages$settings$dns$domainStrategy$th domainStrategy = Translations$pages$settings$dns$domainStrategy$th._(_root);
 }
 
@@ -1830,18 +2389,27 @@ class Translations$pages$settings$inbound$th extends Translations$pages$settings
 	@override String get strictRoute => 'เส้นทางแบบเข้มงวด';
 	@override String get autoRedirect => 'เปลี่ยนเส้นทางอัตโนมัติ (nftables)';
 	@override String get autoRedirectHint => 'กำหนดเส้นทางได้เร็วขึ้นบน Linux ปิดตัวเลือกนี้หาก VPN อื่นบนอุปกรณ์นี้ (OpenVPN, WireGuard) เข้าถึงเครือข่ายของตัวเองไม่ได้';
+	@override late final Translations$pages$settings$inbound$excludedRanges$th excludedRanges = Translations$pages$settings$inbound$excludedRanges$th._(_root);
 	@override String get tunImplementation => 'การทำงานของ TUN';
 	@override late final Translations$pages$settings$inbound$tunImplementations$th tunImplementations = Translations$pages$settings$inbound$tunImplementations$th._(_root);
+	@override String get tunNotWithKillSwitch => 'System และ Mixed ใช้กับสวิตช์ตัดการเชื่อมต่อไม่ได้';
 	@override String get mixedPort => 'พอร์ตผสม';
 	@override String get tproxyPort => 'พอร์ตพร็อกซีโปร่งใส';
 	@override String get directPort => 'พอร์ตเชื่อมต่อตรง';
 	@override String get redirectPort => 'พอร์ตเปลี่ยนเส้นทาง';
 	@override String get lanSharing => 'แชร์ VPN';
+	@override String get lanAllowedIps => 'อุปกรณ์ที่อนุญาต';
+	@override String get lanAllowedIpsAll => 'ทุกอุปกรณ์ในเครือข่าย จำกัดได้ด้วยที่อยู่ IP หรือช่วง เช่น 192.168.1.20, 192.168.1.0/24';
+	@override String get lanTrustedWifi => 'แชร์เฉพาะในเครือข่าย Wi-Fi เหล่านี้';
+	@override String get lanTrustedWifiAll => 'ทุกเครือข่าย ระบุชื่อ Wi-Fi คั่นด้วย ; เพื่อหยุดแชร์ที่อื่น เช่น บน Wi-Fi สาธารณะ';
+	@override String get lanTrustWired => 'แชร์บนเครือข่ายแบบใช้สายด้วย';
 	@override String get connectionSharing => 'การแชร์การเชื่อมต่อ';
 	@override String get qrCode => 'คิวอาร์โค้ด';
 	@override String get closedInVpn => 'ปิดในโหมด VPN เว้นแต่แชร์ไว้';
 	@override String get proxySecret => 'รหัสลับของพร็อกซี';
 	@override String get noSecret => 'ไม่มีรหัสลับ: แอปหรืออุปกรณ์ใดก็ตามที่เข้าถึงพอร์ตได้จะใช้งานได้';
+	@override String get vpnNeedsSecret => 'ตั้งรหัสลับของพร็อกซีเพื่อแชร์ในโหมด VPN';
+	@override String get killSwitchBlocksLan => 'สวิตช์ตัดการเชื่อมต่อบล็อกเครือข่ายภายใน อนุญาตเครือข่ายภายในเพื่อแชร์';
 	@override String get generateSecret => 'สร้างใหม่';
 	@override String get removeSecret => 'ลบรหัสลับไหม?';
 	@override String get removeSecretMsg => 'หากไม่มีรหัสลับ แอปใดก็ได้บนอุปกรณ์นี้ และอุปกรณ์ใดก็ได้ในเครือข่ายขณะแชร์ จะใช้พร็อกซีได้โดยไม่ต้องมีชื่อผู้ใช้หรือรหัสผ่าน ลบโดยยอมรับความเสี่ยงเอง';
@@ -1857,6 +2425,17 @@ class Translations$pages$settings$inbound$th extends Translations$pages$settings
 	@override String get closedInVpnLocal => 'ปิดในโหมด VPN';
 }
 
+// Path: pages.settings.advanced
+class Translations$pages$settings$advanced$th extends Translations$pages$settings$advanced$en {
+	Translations$pages$settings$advanced$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ขั้นสูง';
+	@override String get subtitle => 'เครื่องมือวิเคราะห์เครือข่ายของคุณ';
+}
+
 // Path: pages.settings.tlsTricks
 class Translations$pages$settings$tlsTricks$th extends Translations$pages$settings$tlsTricks$en {
 	Translations$pages$settings$tlsTricks$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -1868,6 +2447,7 @@ class Translations$pages$settings$tlsTricks$th extends Translations$pages$settin
 	@override String get enable => 'เปิดใช้งาน Fragment';
 	@override String get packets => 'แพ็กเก็ตที่แบ่ง Fragment';
 	@override String get packetsTlsHello => 'TLS Hello';
+	@override String get packetsSni => 'TLS Hello เฉพาะถึงชื่อเซิร์ฟเวอร์ (SNI)';
 	@override String get packets1_1 => '1-1';
 	@override String get packets1_2 => '1-2';
 	@override String get packets1_3 => '1-3';
@@ -1877,6 +2457,7 @@ class Translations$pages$settings$tlsTricks$th extends Translations$pages$settin
 	@override String get sleep => 'เวลาหน่วงของ Fragment';
 	@override late final Translations$pages$settings$tlsTricks$mixedSniCase$th mixedSniCase = Translations$pages$settings$tlsTricks$mixedSniCase$th._(_root);
 	@override late final Translations$pages$settings$tlsTricks$padding$th padding = Translations$pages$settings$tlsTricks$padding$th._(_root);
+	@override late final Translations$pages$settings$tlsTricks$spoof$th spoof = Translations$pages$settings$tlsTricks$spoof$th._(_root);
 }
 
 // Path: pages.settings.chain
@@ -1895,6 +2476,64 @@ class Translations$pages$settings$chain$th extends Translations$pages$settings$c
 	@override late final Translations$pages$settings$chain$warp$th warp = Translations$pages$settings$chain$warp$th._(_root);
 	@override late final Translations$pages$settings$chain$psiphon$th psiphon = Translations$pages$settings$chain$psiphon$th._(_root);
 	@override late final Translations$pages$settings$chain$profile$th profile = Translations$pages$settings$chain$profile$th._(_root);
+}
+
+// Path: pages.filternet.stages
+class Translations$pages$filternet$stages$th extends Translations$pages$filternet$stages$en {
+	Translations$pages$filternet$stages$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get region => 'กำลังเตรียม';
+	@override String get probes => 'ทดสอบ DNS, TLS, QUIC และเว็บไซต์ที่ถูกบล็อก';
+	@override String get speedtest => 'เปรียบเทียบความเร็วภายในประเทศและต่างประเทศ';
+	@override String get analyze => 'กำลังเขียนรายงาน';
+}
+
+// Path: pages.networkCheck.checks
+class Translations$pages$networkCheck$checks$th extends Translations$pages$networkCheck$checks$en {
+	Translations$pages$networkCheck$checks$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$networkCheck$checks$http$th http = Translations$pages$networkCheck$checks$http$th._(_root);
+	@override late final Translations$pages$networkCheck$checks$systemDns$th systemDns = Translations$pages$networkCheck$checks$systemDns$th._(_root);
+	@override late final Translations$pages$networkCheck$checks$udpDns$th udpDns = Translations$pages$networkCheck$checks$udpDns$th._(_root);
+	@override late final Translations$pages$networkCheck$checks$tls$th tls = Translations$pages$networkCheck$checks$tls$th._(_root);
+	@override late final Translations$pages$networkCheck$checks$quic$th quic = Translations$pages$networkCheck$checks$quic$th._(_root);
+	@override late final Translations$pages$networkCheck$checks$ipv6$th ipv6 = Translations$pages$networkCheck$checks$ipv6$th._(_root);
+}
+
+// Path: pages.networkCheck.status
+class Translations$pages$networkCheck$status$th extends Translations$pages$networkCheck$status$en {
+	Translations$pages$networkCheck$status$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get checking => 'กำลังตรวจสอบ';
+	@override String get ok => 'ใช้งานได้';
+	@override String get partial => 'บางส่วน';
+	@override String get failed => 'ถูกบล็อก';
+}
+
+// Path: pages.networkCheck.suggestion
+class Translations$pages$networkCheck$suggestion$th extends Translations$pages$networkCheck$suggestion$en {
+	Translations$pages$networkCheck$suggestion$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$networkCheck$suggestion$open$th open = Translations$pages$networkCheck$suggestion$open$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$openNoUdp$th openNoUdp = Translations$pages$networkCheck$suggestion$openNoUdp$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$tls$th tls = Translations$pages$networkCheck$suggestion$tls$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$udp$th udp = Translations$pages$networkCheck$suggestion$udp$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$plain$th plain = Translations$pages$networkCheck$suggestion$plain$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$dnsTunnel$th dnsTunnel = Translations$pages$networkCheck$suggestion$dnsTunnel$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$captive$th captive = Translations$pages$networkCheck$suggestion$captive$th._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$offline$th offline = Translations$pages$networkCheck$suggestion$offline$th._(_root);
 }
 
 // Path: pages.leakTest.hero
@@ -1919,6 +2558,8 @@ class Translations$pages$leakTest$hero$th extends Translations$pages$leakTest$he
 	@override String get disconnected => 'เชื่อมต่อเพื่อเริ่มการทดสอบ';
 	@override String get disconnectedMsg => 'การทดสอบจะตรวจว่าเว็บไซต์รู้อะไรเกี่ยวกับคุณได้บ้างขณะเชื่อมต่ออยู่';
 	@override String get waiting => 'กำลังรอการเชื่อมต่อ…';
+	@override String get noTestPort => 'การทดสอบเข้าถึงการเชื่อมต่อไม่ได้';
+	@override String get noTestPortMsg => 'Android ทำให้ TipPro เองอยู่นอก VPN การทดสอบจึงผ่านพอร์ตส่วนตัวของการเชื่อมต่อ และพอร์ตนั้นไม่เปิด เชื่อมต่อใหม่ แล้วทดสอบอีกครั้ง';
 }
 
 // Path: pages.leakTest.route
@@ -2173,8 +2814,42 @@ class Translations$pages$leakTest$more$th extends Translations$pages$leakTest$mo
 	@override String get languages => 'ภาษา';
 	@override String get unknown => 'ไม่ทราบ';
 	@override String mismatch({required Object country}) => 'เขตเวลาของคุณอยู่ใน ${country} แต่ที่อยู่ของคุณอยู่ที่อื่น เว็บไซต์จึงรู้ได้ว่าคุณใช้พร็อกซี';
+	@override String suggestZone({required Object zone}) => 'ที่อยู่ของคุณดูเหมือนอยู่ในเขตเวลา ${zone} ซึ่งเป็นการคาดเดาจาก IP ของคุณ หากต้องการให้ตรงกัน ให้ตั้งอุปกรณ์เป็นเขตเวลานั้น และตั้งกลับเมื่อยกเลิกการเชื่อมต่อ';
+	@override String get dateSettings => 'การตั้งค่าวันที่และเวลา';
 	@override String get tipLocation => 'อย่าให้เบราว์เซอร์ใช้ตำแหน่งของคุณ หรือให้ถามทุกครั้ง';
 	@override String get test => 'ตรวจสอบเต็มรูปแบบที่ ipleak.net';
+}
+
+// Path: pages.connections.routeTest
+class Translations$pages$connections$routeTest$th extends Translations$pages$connections$routeTest$en {
+	Translations$pages$connections$routeTest$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ทดสอบเส้นทาง';
+	@override String get subtitle => 'เว็บไซต์จะไปทางไหน ไม่มีการเปิดอะไรจริง';
+	@override String get hint => 'โดเมน ที่อยู่ IP หรือลิงก์';
+	@override String get site => 'เว็บไซต์';
+	@override String get address => 'ที่อยู่ IP (ไม่บังคับ)';
+	@override String get addressHelp => 'ใช้แทนการถาม DNS';
+	@override String get app => 'แอป (ไม่บังคับ)';
+	@override String get chooseApp => 'เลือกแอป';
+	@override String get port => 'พอร์ต';
+	@override String get offlineNote => 'ไม่ได้เชื่อมต่อ จึงไม่ได้ถาม DNS หากต้องการตรวจกฎตามที่อยู่ IP ด้วย ให้ป้อนที่อยู่ IP ของเว็บไซต์';
+	@override String missingRuleSets({required Object names}) => 'ดาวน์โหลดรายการกฎเหล่านี้ไม่ได้ จึงไม่ได้ตรวจสอบ: ${names}';
+	@override String get test => 'ทดสอบ';
+	@override String get dnsAnswer => 'คำตอบ DNS';
+	@override String get dnsServers => 'เซิร์ฟเวอร์ DNS';
+	@override String get dnsRules => 'กฎ DNS';
+	@override String get noDnsRule => 'ไม่มีกฎ DNS ที่ตรงกัน: ใช้เซิร์ฟเวอร์เริ่มต้น';
+	@override String get rule => 'กฎการกำหนดเส้นทาง';
+	@override String get noRule => 'ไม่มีกฎที่ตรงกัน: ขาออกสุดท้าย';
+	@override String get outbound => 'ผ่านทาง';
+	@override String get blocked => 'ถูกบล็อก';
+	@override String get dnsHijack => 'ตอบโดย DNS ของแอปเอง';
+	@override String error({required Object message}) => 'ทดสอบไม่ได้: ${message}';
+	@override String get note => 'สมมติว่าเห็นชื่อเว็บไซต์ในคำขอ การเชื่อมต่อจริงอาจต่างออกไป เช่น การเชื่อมต่อที่แอปอ่านไม่ได้';
 }
 
 // Path: pages.killSwitch.how
@@ -2229,9 +2904,22 @@ class Translations$pages$killSwitch$releaseFailed$th extends Translations$pages$
 
 	// Translations
 	@override String get title => 'ไฟร์วอลล์ยังเปิดอยู่';
-	@override String get msg => 'บริการ VPN ของ TipPro ไม่ตอบสนอง กฎไฟร์วอลล์จึงอาจยังบล็อกอินเทอร์เน็ตของคุณอยู่ TipPro จะพยายามต่อไปเมื่อบริการเริ่มทำงานอีกครั้ง หากต้องการลบตอนนี้ ให้เริ่ม TipPro ใหม่ในฐานะผู้ดูแลระบบ';
+	@override String get msg => 'TipPro ไม่สามารถปิดไฟร์วอลล์ของ Kill switch ได้ อินเทอร์เน็ตของคุณจึงอาจยังถูกบล็อกอยู่ TipPro จะพยายามต่อไปในเบื้องหลัง ลองอีกครั้งตอนนี้ไหม';
 	@override String get ok => 'ตกลง';
 	@override String get retry => 'ลองอีกครั้ง';
+}
+
+// Path: components.subscriptionInfo.updatedShort
+class Translations$components$subscriptionInfo$updatedShort$th extends Translations$components$subscriptionInfo$updatedShort$en {
+	Translations$components$subscriptionInfo$updatedShort$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get now => 'ตอนนี้';
+	@override String minutes({required Object n}) => '${n} นาที';
+	@override String hours({required Object n}) => '${n} ชม.';
+	@override String days({required Object n}) => '${n} วัน';
 }
 
 // Path: dialogs.sortProfiles.sort
@@ -2243,6 +2931,7 @@ class Translations$dialogs$sortProfiles$sort$th extends Translations$dialogs$sor
 	// Translations
 	@override String get name => 'ตามตัวอักษร';
 	@override String get lastUpdate => 'อัปเดตล่าสุด';
+	@override String get manual => 'ลำดับของฉัน';
 }
 
 // Path: dialogs.sortProfiles.direction
@@ -2307,6 +2996,17 @@ class Translations$dialogs$confirmation$addProfileByDeepLinkWarning$th extends T
 	@override String message({required Object host}) => 'ลิงก์ภายนอกจาก "${host}" กำลังขอเพิ่มโปรไฟล์ใหม่ คุณต้องการนำเข้าหรือไม่?';
 }
 
+// Path: dialogs.confirmation.addProfileFromFilesWarning
+class Translations$dialogs$confirmation$addProfileFromFilesWarning$th extends Translations$dialogs$confirmation$addProfileFromFilesWarning$en {
+	Translations$dialogs$confirmation$addProfileFromFilesWarning$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เพิ่มโปรไฟล์จากไฟล์ไหม?';
+	@override String message({required Object names}) => 'ไฟล์เหล่านี้ถูกเปิดด้วย TipPro:\n${names}\nเพิ่มเป็นโปรไฟล์ไหม?';
+}
+
 // Path: dialogs.confirmation.importRouteRuleByDeepLinkWarning
 class Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$th extends Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$en {
 	Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -2351,6 +3051,10 @@ class Translations$dialogs$adminBgService$vpnNeedsAdmin$th extends Translations$
 	@override String get helpConsTitle => 'ข้อควรทราบ';
 	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpVpn$th helpVpn = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpVpn$th._(_root);
 	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$th helpSystemProxy = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$th._(_root);
+	@override String get routerMode => 'โหมดเราเตอร์';
+	@override String get routerCovers => 'คอมพิวเตอร์เครื่องนี้และอุปกรณ์ที่ใช้เครื่องนี้เป็นเกตเวย์';
+	@override String get useRouter => 'ใช้โหมดเราเตอร์';
+	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$th helpRouter = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$th._(_root);
 }
 
 // Path: dialogs.adminBgService.proxyNeedsAdmin
@@ -2436,10 +3140,14 @@ class Translations$dialogs$serviceCheck$details$th extends Translations$dialogs$
 	@override String get editingBlocked => 'การแก้ไขจากที่อยู่นี้ถูกบล็อก';
 	@override String get notOffered => 'ไม่มีให้บริการในภูมิภาคนี้';
 	@override String get challenge => 'เว็บไซต์ขอให้เบราว์เซอร์พิสูจน์ว่าเป็นมนุษย์';
-	@override String googlePlaces({required Object country}) => 'หน้าของ Google เองถือว่าที่อยู่นี้อยู่ใน ${country} ส่วน Gemini ดูจากตำแหน่งของที่อยู่';
+	@override String googlePlaces({required Object country}) => 'Google ถือว่าที่อยู่นี้อยู่ใน ${country} และอาจตัดสินจากประเทศนั้น';
 	@override String offeredFrom({required Object price}) => 'วางขายตั้งแต่ ${price}';
 	@override String get noPlan => 'หน้าเว็บไม่มีแพ็กเกจและไม่ให้เหตุผล';
 	@override String get addressCountry => 'หน้าเว็บไม่บอกภูมิภาค จึงใช้ประเทศของที่อยู่ตัดสิน';
+	@override String get telegramAppsOnly => 'แอปเชื่อมต่อได้ แต่เปิด t.me ไม่ได้';
+	@override String get telegramSiteOnly => 'เปิด t.me ได้ แต่เซิร์ฟเวอร์ของ Telegram ไม่ตอบแอป';
+	@override String get awsSiteOnly => 'เปิด aws.amazon.com ได้ แต่เปิดหน้าลงชื่อเข้าใช้คอนโซลไม่ได้';
+	@override String get awsConsoleOnly => 'เปิดหน้าลงชื่อเข้าใช้คอนโซลได้ แต่เปิด aws.amazon.com ไม่ได้';
 }
 
 // Path: dialogs.serviceCheck.sheet
@@ -2473,23 +3181,28 @@ class Translations$dialogs$serviceCheck$about$th extends Translations$dialogs$se
 	// Translations
 	@override String get chatgpt => 'ถาม API ของ OpenAI ว่ารองรับประเทศนี้หรือไม่ โดยจะตอบ "unsupported_country" ในที่ที่ไม่มี ChatGPT ให้บริการ ประเทศคือที่ที่ Cloudflare ซึ่งอยู่หน้า chatgpt.com ระบุว่าที่อยู่นั้นอยู่';
 	@override String get claude => 'เปิด claude.ai โดยไม่ตามการเปลี่ยนเส้นทาง ในที่ที่ไม่มี Claude ให้บริการ จะส่งผู้เข้าชมไปยังหน้า "unavailable in region" ประเทศคือที่ที่ Cloudflare ซึ่งอยู่หน้า claude.ai ระบุว่าที่อยู่นั้นอยู่';
-	@override String get gemini => 'เปิด gemini.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Gemini ให้บริการ บางครั้งหน้าของ Google เองถือว่าทางออกของ VPN อยู่ในประเทศที่ผู้ใช้มาจาก ซึ่งจะแสดงไว้ แต่ไม่ใช้ตัดสิน';
+	@override String get gemini => 'เปิด gemini.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Gemini ให้บริการ บางครั้งหน้าของ Google เองถือว่าทางออกของ VPN อยู่ในประเทศที่ผู้ใช้มาจาก หาก Gemini ไม่ให้บริการในประเทศนั้น ผลลัพธ์จะเป็น "ไม่ทราบ"';
 	@override String get grok => 'เปิด grok.com และอ่านประเทศที่ xAI ระบุว่าที่อยู่นั้นอยู่ และหน้าเว็บบอกว่า Grok ไม่มีให้บริการที่นั่นหรือไม่';
 	@override String get copilot => 'เปิด copilot.microsoft.com ซึ่งต้องตอบ และอ่านภูมิภาคที่ Bing (ซึ่ง Copilot ใช้บริการร่วมกัน) ระบุว่าที่อยู่นั้นอยู่';
-	@override String get antigravity => 'เปิด antigravity.google ซึ่งต้องตอบ ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Antigravity ให้บริการ Antigravity ยังดูจากประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดก็มองไม่เห็น';
+	@override String get antigravity => 'เปิด antigravity.google ซึ่งต้องตอบ ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Antigravity ให้บริการ หาก Google ถือว่าที่อยู่นี้อยู่ในประเทศที่ไม่มีในรายชื่อ ผลลัพธ์จะเป็น "ไม่ทราบ" Antigravity ยังดูจากประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดก็มองไม่เห็น';
 	@override String get netflix => 'เปิดเรื่อง Netflix Original ซึ่งมีในทุกที่ที่มี Netflix และเรื่องที่มีลิขสิทธิ์ ซึ่งมีเฉพาะที่ที่ Netflix ถือว่าที่อยู่นั้นเป็นบ้าน ประเทศอยู่ในที่อยู่ที่ Netflix เปลี่ยนเส้นทางไป หากเปิดได้เฉพาะ Original: เฉพาะ Originals';
 	@override String get youtubePremium => 'เปิด youtube.com/premium และมองหาแพ็กเกจที่วางขาย (ราคา ปุ่มทดลองใช้) YouTube ขาย Premium เฉพาะในที่ที่ระบุว่าที่อยู่นั้นอยู่ และแสดง "Premium is not available in your country" ในที่อื่น ข้อความ "ad-free" และประเทศมีอยู่ในหน้าเว็บทุกที่ จึงใช้ตัดสินเพียงลำพังไม่ได้';
 	@override String get spotify => 'เปิด spotify.com/premium โดยไม่ตามการเปลี่ยนเส้นทาง และอ่านประเทศที่ส่งผู้เข้าชมไป';
 	@override String get primeVideo => 'เปิด primevideo.com และอ่านอาณาเขตของหน้าเว็บ และหน้าเว็บบอกว่าบริการถูกจำกัดที่นั่นหรือไม่';
 	@override String get tiktok => 'เปิด tiktok.com และอ่านภูมิภาคของหน้าเว็บ หากหน้าเว็บไม่บอกภูมิภาค เช่นหน้าสั้นๆ ที่ TikTok ส่งให้บางที่อยู่ก่อน จะใช้ประเทศของที่อยู่ตัดสิน: TikTok ไม่ให้บริการในจีน ฮ่องกง และอินเดีย';
+	@override String get discord => 'ถาม API ของ Discord ว่าแอปต้องเชื่อมต่อที่ใด ซึ่งตอบได้โดยไม่ต้องมีบัญชี ไม่ได้ตรวจสอบการโทรด้วยเสียงและวิดีโอ';
+	@override String get telegram => 'ส่งข้อความแรกของการเชื่อมต่อไปยังเซิร์ฟเวอร์หนึ่งที่แอป Telegram ใช้เชื่อมต่อ ซึ่งไม่ต้องมีบัญชี และเปิด t.me หากตอบเพียงอย่างเดียว ผลจะเป็น "บางส่วน" ไม่ได้ตรวจสอบการโทรด้วยเสียงและวิดีโอ';
+	@override String get linkedin => 'เปิด linkedin.com ซึ่งต้องตอบด้วยหน้าเว็บของ LinkedIn เอง LinkedIn ปฏิเสธที่อยู่ที่ไม่น่าเชื่อถือ (HTTP 999) ประเทศที่แสดงคือประเทศของที่อยู่นั้นและไม่มีผลต่อผลลัพธ์ LinkedIn อาจยังขอให้คุณยืนยันตัวตนเมื่อลงชื่อเข้าใช้ ซึ่งการตรวจสอบใดๆ ก็มองไม่เห็น';
 	@override String get googleSearch => 'ค้นหาใน Google: Google จะส่งที่อยู่ที่ถือว่าเป็นบอตไปยังหน้า CAPTCHA หรือปฏิเสธด้วย "too many requests"';
 	@override String get wikipediaEditing => 'เปิดหน้าแก้ไขกระบะทราย (sandbox) ของ Wikipedia ซึ่งจะบอกเมื่อการแก้ไขจากที่อยู่นั้นถูกบล็อก เพราะ Wikipedia บล็อกพร็อกซีเปิดและเครือข่ายโฮสติ้ง';
 	@override String get steam => 'เปิดร้านค้า Steam และอ่านประเทศที่ใช้แสดงราคา';
-	@override String get notebooklm => 'เปิด notebooklm.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศที่ Google ให้บริการ NotebookLM ซึ่งเป็นประเทศเดียวกับเว็บแอป Gemini NotebookLM ยังดูประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดๆ มองไม่เห็น';
+	@override String get notebooklm => 'เปิด notebooklm.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศที่ Google ให้บริการ NotebookLM ซึ่งเป็นประเทศเดียวกับเว็บแอป Gemini หาก Google ถือว่าที่อยู่นี้อยู่ในประเทศที่ไม่มีในรายชื่อ ผลลัพธ์จะเป็น "ไม่ทราบ" NotebookLM ยังดูประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดๆ มองไม่เห็น';
 	@override String get qwen => 'เปิด chat.qwen.ai ซึ่งต้องตอบโดยไม่ปฏิเสธที่อยู่หรือบอกว่า Qwen ไม่พร้อมให้บริการในภูมิภาคนี้ Qwen ไม่เผยแพร่รายชื่อประเทศ จึงไม่มีสิ่งอื่นตัดสิน ประเทศที่แสดงคือประเทศของที่อยู่';
 	@override String get metaAi => 'เปิด meta.ai เว็บไซต์ของแอป Meta AI และโมเดล Muse ซึ่งต้องตอบโดยไม่ปฏิเสธที่อยู่หรือบอกว่า Meta AI ไม่พร้อมให้บริการในภูมิภาคนี้ Meta ไม่ให้บริการในประเทศที่ถูกคว่ำบาตร รัสเซีย และจีน ที่นั่นประเทศของที่อยู่เป็นตัวตัดสิน';
+	@override String get perplexity => 'เปิด perplexity.ai หากเว็บไซต์ขอให้เบราว์เซอร์พิสูจน์ว่าเป็นมนุษย์ก่อน ซึ่งเกิดกับพร็อกซีจำนวนมาก จะถาม API ของ Perplexity แทน ซึ่งตอบได้โดยไม่ต้องมีบัญชี ประเทศที่แสดงคือประเทศที่เว็บไซต์ระบุให้กับที่อยู่นั้น';
 	@override String get youtubeMusic => 'เปิด youtube.com/musicpremium และมองหาแพ็กเกจที่ขาย (ราคา ปุ่มทดลองใช้) เหมือน YouTube Premium YouTube ขาย Music Premium เฉพาะที่ที่ระบุตำแหน่งของที่อยู่ และแจ้งว่า "Premium is not available in your country" ในที่อื่น';
 	@override String get playstation => 'เปิด playstation.com โดยไม่ตามการเปลี่ยนเส้นทาง เครือข่ายของ Sony ปฏิเสธที่อยู่ที่ไม่ไว้วางใจ ("Access Denied") และส่งที่อยู่อื่นไปยังเว็บไซต์ของประเทศนั้น PlayStation Network ไม่ให้บริการในรัสเซีย เบลารุส และประเทศที่ถูกคว่ำบาตร';
+	@override String get aws => 'เปิด aws.amazon.com และหน้าลงชื่อเข้าใช้คอนโซล AWS หากเปิดได้เพียงอย่างเดียว ผลจะเป็น "บางส่วน" AWS ยังพิจารณาประเทศและบัตรชำระเงินของบัญชีคุณด้วย ซึ่งไม่มีการตรวจสอบใดมองเห็นได้';
 	@override String get ipType => 'ถาม ipquery.io ว่าที่อยู่ที่บริการเห็นอยู่ที่ใด และเป็นของศูนย์ข้อมูล VPN พร็อกซี หรือ Tor หรือไม่ ซึ่งเป็นสาเหตุที่เว็บไซต์ปฏิเสธ พร้อมคะแนนความเสี่ยงและเครือข่าย Cloudflare จะบอกประเทศเมื่อ ipquery.io ไม่ตอบ';
 }
 
@@ -2515,6 +3228,26 @@ class Translations$dialogs$serviceCheck$address$th extends Translations$dialogs$
 	@override String get copied => 'คัดลอกที่อยู่แล้ว';
 }
 
+// Path: dialogs.crashReport.closedByDeviceSteps
+class Translations$dialogs$crashReport$closedByDeviceSteps$th extends Translations$dialogs$crashReport$closedByDeviceSteps$en {
+	Translations$dialogs$crashReport$closedByDeviceSteps$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get msg => 'VPN หยุดทำงานด้วย นี่ไม่ใช่การขัดข้อง เพื่อช่วยให้ VPN เปิดอยู่:';
+	@override String get recents => 'เก็บไว้ในแอปล่าสุด';
+	@override String get recentsMsg => 'อย่าปัดทิ้ง TipPro หรือล็อกไว้ที่นั่น';
+	@override String get battery => 'แบตเตอรี่';
+	@override String get batteryMsg => 'ให้ TipPro ทำงานโดยไม่มีข้อจำกัด';
+	@override String get batteryButton => 'ปิดการเพิ่มประสิทธิภาพ';
+	@override String get autostart => 'เริ่มอัตโนมัติ';
+	@override String get autostartMsg => 'อนุญาต หากโทรศัพท์ของคุณมีการตั้งค่านี้';
+	@override String get appSettings => 'เปิดการตั้งค่าแอป';
+	@override String get sendReport => 'ส่งรายงาน';
+	@override String get dontShowAgain => 'ไม่ต้องแสดงอีก';
+}
+
 // Path: dialogs.crashReport.steps
 class Translations$dialogs$crashReport$steps$th extends Translations$dialogs$crashReport$steps$en {
 	Translations$dialogs$crashReport$steps$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -2528,8 +3261,13 @@ class Translations$dialogs$crashReport$steps$th extends Translations$dialogs$cra
 	@override String get save => 'บันทึกรายงาน';
 	@override String get saveDesktopMsg => 'เลือกที่เก็บ';
 	@override String get saveMobileMsg => 'ในเมนู เลือกบันทึกไปยังไฟล์หรือดาวน์โหลด';
+	@override String get saveMsg => 'เลือกที่เก็บ';
 	@override String get openBot => 'เปิดบอตฝ่ายสนับสนุนแล้วแตะ Start';
 	@override String get openBotButton => 'เปิดบอต';
+	@override String get sendToBot => 'ส่งรายงานให้บอต';
+	@override String get sendToBotMsg => 'ในเมนู เลือก Telegram แล้วเลือกบอต';
+	@override String get sendTelegram => 'ส่งไปยัง Telegram';
+	@override String get download => 'ดาวน์โหลด';
 	@override String get openMail => 'เปิดแอปอีเมลของคุณ';
 	@override String openMailMsg({required Object address}) => 'ข้อความใหม่ถึง ${address} พร้อมกรอกหัวเรื่องไว้แล้ว';
 	@override String get openMailButton => 'เปิดอีเมล';
@@ -2585,6 +3323,7 @@ class Translations$errors$profiles$content$th extends Translations$errors$profil
 	// Translations
 	@override late final Translations$errors$profiles$content$empty$th empty = Translations$errors$profiles$content$empty$th._(_root);
 	@override late final Translations$errors$profiles$content$html$th html = Translations$errors$profiles$content$html$th._(_root);
+	@override late final Translations$errors$profiles$content$text$th text = Translations$errors$profiles$content$text$th._(_root);
 	@override late final Translations$errors$profiles$content$unreadable$th unreadable = Translations$errors$profiles$content$unreadable$th._(_root);
 	@override List<String> get tips => [
 		'ขอลิงก์ใหม่จากผู้ให้บริการ VPN และคัดลอกให้ครบทั้งหมด',
@@ -2895,6 +3634,56 @@ class Translations$pages$profiles$fromPhone$page$th extends Translations$pages$p
 	@override String get footer => 'หน้านี้ใช้ได้เฉพาะเมื่อเปิด “เพิ่มโปรไฟล์” บนทีวีอยู่ และใช้ได้เฉพาะในเครือข่ายภายในของคุณ';
 }
 
+// Path: pages.profiles.fromDevice.page
+class Translations$pages$profiles$fromDevice$page$th extends Translations$pages$profiles$fromDevice$page$en {
+	Translations$pages$profiles$fromDevice$page$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ส่งไปยัง TipPro บนคอมพิวเตอร์ของคุณ';
+	@override String get intro => 'เพิ่มการสมัครใช้งานลงในคอมพิวเตอร์ด้วยสี่ขั้นตอนง่าย ๆ';
+	@override late final Translations$pages$profiles$fromDevice$page$steps$th steps = Translations$pages$profiles$fromDevice$page$steps$th._(_root);
+	@override String get label => 'ลิงก์การสมัครใช้งาน';
+	@override String get hint => 'วางลิงก์การสมัครใช้งานหรือการกำหนดค่า';
+	@override String get send => 'ส่ง';
+	@override String get sentTitle => 'ส่งไปยังคอมพิวเตอร์ของคุณแล้ว';
+	@override String get sent => 'คลิกนำเข้าบนคอมพิวเตอร์เพื่อเพิ่ม คุณสามารถส่งลิงก์อื่นได้ด้านล่าง';
+	@override String get empty => 'วางลิงก์ก่อน';
+	@override String get footer => 'หน้านี้ใช้ได้เฉพาะเมื่อเปิด “อุปกรณ์อื่น” ใน TipPro บนคอมพิวเตอร์อยู่ และใช้ได้เฉพาะในเครือข่ายภายในของคุณ';
+}
+
+// Path: pages.profiles.qrImage.permission
+class Translations$pages$profiles$qrImage$permission$th extends Translations$pages$profiles$qrImage$permission$en {
+	Translations$pages$profiles$qrImage$permission$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'อนุญาตการบันทึกหน้าจอ';
+	@override String get message => 'เปิด TipPro ในการตั้งค่าระบบ';
+	@override String get openSettings => 'เปิดการตั้งค่า';
+}
+
+// Path: pages.profiles.share.toDevice
+class Translations$pages$profiles$share$toDevice$th extends Translations$pages$profiles$share$toDevice$en {
+	Translations$pages$profiles$share$toDevice$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'ส่งไปยังอุปกรณ์อื่น';
+	@override String get scanHint => 'บนอุปกรณ์อีกเครื่อง ให้เปิด TipPro แล้วแตะ + เพื่อเพิ่มโปรไฟล์ ทีวีจะแสดงรหัสที่นั่น ส่วนคอมพิวเตอร์จะแสดงใต้ “อุปกรณ์อื่น” จากนั้นสแกนรหัส อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายเดียวกัน';
+	@override String get typeHint => 'บนอุปกรณ์อีกเครื่อง ให้เปิด TipPro แตะ + เพื่อเพิ่มโปรไฟล์ แล้วเลือก “อุปกรณ์อื่น” (ทีวีจะแสดงให้เอง) พิมพ์ที่อยู่ที่แสดง อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายเดียวกัน';
+	@override String get typeLabel => 'ที่อยู่';
+	@override String get send => 'ส่ง';
+	@override String get sent => 'ส่งแล้ว กดนำเข้าบนอุปกรณ์อีกเครื่องเพื่อเพิ่ม';
+	@override String get notCode => 'นี่ไม่ใช่ที่อยู่ที่ TipPro แสดงสำหรับการนี้ บนอุปกรณ์อีกเครื่อง ให้แตะ + เพื่อเพิ่มโปรไฟล์และแสดงที่อยู่';
+	@override String get expired => 'อุปกรณ์อีกเครื่องไม่รับลิงก์ที่ที่อยู่นี้ ตรวจสอบที่อยู่ หรือเปิดใหม่ที่นั่นแล้วใช้ที่อยู่ใหม่';
+	@override String get busy => 'อุปกรณ์อีกเครื่องมีลิงก์รออยู่มากเกินไป นำเข้าหรือละทิ้งลิงก์ที่นั่น แล้วลองอีกครั้ง';
+	@override String get unreachable => 'เข้าถึงอุปกรณ์อีกเครื่องไม่ได้ ตรวจสอบว่าทั้งสองเครื่องอยู่ในเครือข่ายเดียวกันและไฟร์วอลล์อนุญาต TipPro';
+}
+
 // Path: pages.profiles.share.mode
 class Translations$pages$profiles$share$mode$th extends Translations$pages$profiles$share$mode$en {
 	Translations$pages$profiles$share$mode$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -2976,6 +3765,8 @@ class Translations$pages$profiles$msg$add$th extends Translations$pages$profiles
 
 	// Translations
 	@override String get failure => 'เพิ่มโปรไฟล์ไม่สำเร็จ';
+	@override String filesPartial({required Object added, required Object failed, required Object names}) => 'เพิ่มแล้ว ${added}\nล้มเหลว ${failed}: ${names}';
+	@override String tooManyLinks({required Object count, required Object max}) => 'ลิงก์มากเกินไป: ${count}\nเพิ่มได้ครั้งละไม่เกิน ${max}';
 }
 
 // Path: pages.profiles.msg.update
@@ -3034,6 +3825,17 @@ class Translations$pages$profiles$updateAll$stat$th extends Translations$pages$p
 	@override String get updated => 'อัปเดตแล้ว';
 	@override String get files => 'ไฟล์';
 	@override String get failed => 'ล้มเหลว';
+}
+
+// Path: pages.profiles.updateAll.gone
+class Translations$pages$profiles$updateAll$gone$th extends Translations$pages$profiles$updateAll$gone$en {
+	Translations$pages$profiles$updateAll$gone$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ไม่มีอยู่แล้ว';
+	@override String get hint => 'เซิร์ฟเวอร์ของผู้ให้บริการแจ้งว่าไม่มีการสมัครใช้งานเหล่านี้ ต้องการลบไหม?';
 }
 
 // Path: pages.profiles.updateAll.stale
@@ -3194,6 +3996,36 @@ class Translations$pages$settings$routing$ipv6Modes$th extends Translations$page
 	@override String get preferIpv6Description => 'IPv6 ก่อน เฉพาะผ่านพร็อกซีที่ยืนยันแล้วว่ารองรับ';
 }
 
+// Path: pages.settings.routing.unownedTunModes
+class Translations$pages$settings$routing$unownedTunModes$th extends Translations$pages$settings$routing$unownedTunModes$en {
+	Translations$pages$settings$routing$unownedTunModes$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get off => 'ปิด';
+	@override String get block => 'บล็อก';
+	@override String get bypass => 'ข้าม';
+	@override String get offDescription => 'ทำตามกฎปกติ';
+	@override String get blockDescription => 'ปฏิเสธการเชื่อมต่อที่ Android ตรวจสอบย้อนกลับไปยังแอปไม่ได้';
+	@override String get bypassDescription => 'ส่งการเชื่อมต่อที่ Android ตรวจสอบย้อนกลับไปยังแอปไม่ได้ออกโดยตรง ไม่ผ่านพร็อกซี';
+}
+
+// Path: pages.settings.routing.defaultOutboundModes
+class Translations$pages$settings$routing$defaultOutboundModes$th extends Translations$pages$settings$routing$defaultOutboundModes$en {
+	Translations$pages$settings$routing$defaultOutboundModes$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get proxy => 'พร็อกซี';
+	@override String get direct => 'โดยตรง';
+	@override String get block => 'บล็อก';
+	@override String get proxyDescription => 'ทราฟฟิกที่ไม่มีกฎตรงกันจะผ่านพร็อกซี';
+	@override String get directDescription => 'เฉพาะทราฟฟิกที่กฎของคุณส่งไปยังพร็อกซีเท่านั้นที่ใช้พร็อกซี';
+	@override String get blockDescription => 'ทราฟฟิกที่ไม่มีกฎตรงกันจะถูกบล็อก';
+}
+
 // Path: pages.settings.dns.domainStrategy
 class Translations$pages$settings$dns$domainStrategy$th extends Translations$pages$settings$dns$domainStrategy$en {
 	Translations$pages$settings$dns$domainStrategy$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -3234,6 +4066,22 @@ class Translations$pages$settings$inbound$shortServiceModes$th extends Translati
 	@override String get router => 'เราเตอร์';
 }
 
+// Path: pages.settings.inbound.excludedRanges
+class Translations$pages$settings$inbound$excludedRanges$th extends Translations$pages$settings$inbound$excludedRanges$en {
+	Translations$pages$settings$inbound$excludedRanges$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ช่วงที่ยกเว้น';
+	@override String get none => 'ไม่มี: ทุกอย่างผ่าน VPN';
+	@override String get offByKillSwitch => 'ปิดอยู่ขณะที่สวิตช์ตัดการเชื่อมต่อเปิด';
+	@override String get hint => 'ที่อยู่เหล่านี้จะอยู่นอก VPN เหมือนเมื่อปิด VPN เช่น เซิร์ฟเวอร์ของ VPN อื่น อุปกรณ์ของ Tailscale หรือเครือข่ายของคุณ พร็อกซี เว็บไซต์ หรือเซิร์ฟเวอร์ DNS ในช่วงเหล่านี้จะออกนอก VPN ด้วย';
+	@override String get tailscale => 'Tailscale';
+	@override String get addHint => 'IP หรือช่วง เช่น 10.8.0.0/24';
+	@override String get invalid => 'ไม่ใช่ที่อยู่ IP หรือช่วง';
+}
+
 // Path: pages.settings.inbound.tunImplementations
 class Translations$pages$settings$inbound$tunImplementations$th extends Translations$pages$settings$inbound$tunImplementations$en {
 	Translations$pages$settings$inbound$tunImplementations$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -3266,6 +4114,26 @@ class Translations$pages$settings$tlsTricks$padding$th extends Translations$page
 	// Translations
 	@override String get enable => 'เปิดใช้งาน Padding';
 	@override String get size => 'ขนาด Padding';
+}
+
+// Path: pages.settings.tlsTricks.spoof
+class Translations$pages$settings$tlsTricks$spoof$th extends Translations$pages$settings$tlsTricks$spoof$en {
+	Translations$pages$settings$tlsTricks$spoof$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get sni => 'SNI spoof (ทดลอง)';
+	@override String get off => 'ปิด';
+	@override String get method => 'วิธี SNI spoof';
+	@override String get needsAdmin => 'ต้องใช้สิทธิ์ผู้ดูแลระบบ (root) TipPro จะขอสิทธิ์นี้เมื่อคุณเชื่อมต่อ เว้นแต่คุณเลือกเชื่อมต่อโดยไม่ใช้สิทธิ์นี้ หากไม่มีสิทธิ์ SNI spoof จะปิดอยู่';
+	@override String get needsRoot => 'ต้องใช้สิทธิ์ root ซึ่ง TipPro ไม่มีบนอุปกรณ์นี้ SNI spoof จะปิดอยู่';
+	@override String get needsVpnMode => 'ต้องใช้สิทธิ์ root ซึ่ง TipPro มีเฉพาะในโหมด VPN ในโหมดพร็อกซี SNI spoof จะปิดอยู่';
+	@override String get ttl => 'TTL ของ SNI spoof';
+	@override String get ttlDefault => 'ค่าเริ่มต้น (8)';
+	@override String get fakeTtlInfo => 'fake-ttl ไม่ต้องใช้สิทธิ์ root ข้อมูลปลอมจะถูกส่งด้วย TTL ต่ำเพื่อไม่ให้ไปถึงเซิร์ฟเวอร์ ให้ตั้ง TTL ต่ำกว่าจำนวนฮอปไปยังเซิร์ฟเวอร์ หากเชื่อมต่อไม่ได้ ให้ลดค่าลง';
+	@override String get embedInfo => 'embed ไม่ต้องใช้สิทธิ์ root หากเชื่อมต่อไม่ได้ ให้ปิด SNI spoof';
+	@override String get useFakeTtl => 'เลือกวิธี fake-ttl ซึ่งใช้ได้ที่นี่โดยไม่ต้องมีสิทธิ์ root วิธีอื่นต้องใช้ root หากเลือกวิธีเหล่านั้น SNI spoof จะปิดอยู่';
 }
 
 // Path: pages.settings.chain.quick
@@ -3325,6 +4193,13 @@ class Translations$pages$settings$chain$psiphon$th extends Translations$pages$se
 
 	// Translations
 	@override String get selectServerRegion => 'เลือกภูมิภาคของเซิร์ฟเวอร์';
+	@override String get protocolMode => 'โปรโตคอล';
+	@override late final Translations$pages$settings$chain$psiphon$protocolModes$th protocolModes = Translations$pages$settings$chain$psiphon$protocolModes$th._(_root);
+	@override String get oslRootUrl => 'URL รายการเซิร์ฟเวอร์ที่อำพราง (OSL)';
+	@override String get beastMode => 'โหมดบีสต์';
+	@override String get beastModeMsg => 'ค้นหาอย่างเต็มที่ตั้งแต่เริ่ม: ทุกโปรโตคอลและเซิร์ฟเวอร์มากขึ้นพร้อมกัน ใช้แบตเตอรี่และอินเทอร์เน็ตมากขึ้น';
+	@override String get keepServer => 'คง IP ทางออกของ Psiphon เดิม';
+	@override String get keepServerMsg => 'หลังเชื่อมต่อใหม่ จะรอเซิร์ฟเวอร์ Psiphon ตัวล่าสุดนานขึ้นเพื่อให้ IP ทางออกคงเดิม ใช้กับ Psiphon ในการสมัครใช้งานของคุณด้วย การเชื่อมต่อใหม่จะช้าลงหากเซิร์ฟเวอร์นั้นใช้ไม่ได้แล้ว';
 	@override late final Translations$pages$settings$chain$psiphon$regions$th regions = Translations$pages$settings$chain$psiphon$regions$th._(_root);
 }
 
@@ -3337,6 +4212,160 @@ class Translations$pages$settings$chain$profile$th extends Translations$pages$se
 	// Translations
 	@override String get selectProfile => 'เลือกโปรไฟล์';
 	@override String get conduitPairingId => 'รหัสจับคู่ Conduit';
+}
+
+// Path: pages.networkCheck.checks.http
+class Translations$pages$networkCheck$checks$http$th extends Translations$pages$networkCheck$checks$http$en {
+	Translations$pages$networkCheck$checks$http$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'HTTP ธรรมดา';
+	@override String get about => 'คำขอไปยังเซิร์ฟเวอร์ตรวจสอบการเชื่อมต่อ อาจมีหน้าลงชื่อเข้าใช้หรือตัวกรองตอบกลับแทน';
+}
+
+// Path: pages.networkCheck.checks.systemDns
+class Translations$pages$networkCheck$checks$systemDns$th extends Translations$pages$networkCheck$checks$systemDns$en {
+	Translations$pages$networkCheck$checks$systemDns$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS ของคุณ';
+	@override String get about => 'ค้นหาชื่อด้วยเซิร์ฟเวอร์ DNS ของอุปกรณ์เอง เหมือนที่อุโมงค์ DNS ใช้เข้าถึงเซิร์ฟเวอร์ของตน';
+}
+
+// Path: pages.networkCheck.checks.udpDns
+class Translations$pages$networkCheck$checks$udpDns$th extends Translations$pages$networkCheck$checks$udpDns$en {
+	Translations$pages$networkCheck$checks$udpDns$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS สาธารณะผ่าน UDP';
+	@override String get about => 'ค้นหาชื่อที่ตัวแปลงชื่อสาธารณะ คำตอบใน 10.10.34.x คือคำตอบที่ตัวกรองแทรกเข้ามา';
+}
+
+// Path: pages.networkCheck.checks.tls
+class Translations$pages$networkCheck$checks$tls$th extends Translations$pages$networkCheck$checks$tls$en {
+	Translations$pages$networkCheck$checks$tls$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TLS (HTTPS)';
+	@override String get about => 'การจับมือแบบเดียวกับที่ Chrome ทำ กับเว็บไซต์ที่รู้จักกันดี พร็อกซีส่วนใหญ่ต้องใช้สิ่งนี้';
+}
+
+// Path: pages.networkCheck.checks.quic
+class Translations$pages$networkCheck$checks$quic$th extends Translations$pages$networkCheck$checks$quic$en {
+	Translations$pages$networkCheck$checks$quic$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'QUIC (UDP)';
+	@override String get about => 'การจับมือ QUIC กับเว็บไซต์ที่รู้จักกันดี โปรโตคอลที่ใช้ UDP ต้องใช้สิ่งนี้';
+}
+
+// Path: pages.networkCheck.checks.ipv6
+class Translations$pages$networkCheck$checks$ipv6$th extends Translations$pages$networkCheck$checks$ipv6$en {
+	Translations$pages$networkCheck$checks$ipv6$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'IPv6';
+	@override String get about => 'การเชื่อมต่อไปยังที่อยู่ IPv6 สาธารณะ';
+}
+
+// Path: pages.networkCheck.suggestion.open
+class Translations$pages$networkCheck$suggestion$open$th extends Translations$pages$networkCheck$suggestion$open$en {
+	Translations$pages$networkCheck$suggestion$open$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เครือข่ายดูเหมือนเปิดอยู่';
+	@override String get text => 'TLS เข้าถึงทุกเว็บไซต์ที่ทดสอบ โปรโตคอลใดก็น่าจะใช้ได้';
+}
+
+// Path: pages.networkCheck.suggestion.openNoUdp
+class Translations$pages$networkCheck$suggestion$openNoUdp$th extends Translations$pages$networkCheck$suggestion$openNoUdp$en {
+	Translations$pages$networkCheck$suggestion$openNoUdp$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เปิด แต่ดูเหมือน UDP ถูกบล็อก';
+	@override String get text => 'TLS เข้าถึงทุกเว็บไซต์ที่ทดสอบ แต่ QUIC ไม่มีคำตอบ ใช้พร็อกซีผ่าน TLS: Hysteria2, TUIC, WireGuard และโปรโตคอลอื่นผ่าน UDP อาจใช้ไม่ได้';
+}
+
+// Path: pages.networkCheck.suggestion.tls
+class Translations$pages$networkCheck$suggestion$tls$th extends Translations$pages$networkCheck$suggestion$tls$en {
+	Translations$pages$networkCheck$suggestion$tls$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ใช้พร็อกซีผ่าน TLS';
+	@override String get text => 'TLS เข้าถึงได้เพียงบางเว็บไซต์ พร็อกซีที่ใช้ REALITY อยู่หลัง CDN หรือใช้ TLS fragment น่าจะใช้ได้';
+}
+
+// Path: pages.networkCheck.suggestion.udp
+class Translations$pages$networkCheck$suggestion$udp$th extends Translations$pages$networkCheck$suggestion$udp$en {
+	Translations$pages$networkCheck$suggestion$udp$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ลองโปรโตคอลผ่าน UDP';
+	@override String get text => 'TLS ถูกบล็อกแต่ QUIC ผ่านได้ Hysteria2, TUIC, WireGuard หรือ WARP อาจใช้ได้';
+}
+
+// Path: pages.networkCheck.suggestion.plain
+class Translations$pages$networkCheck$suggestion$plain$th extends Translations$pages$networkCheck$suggestion$plain$en {
+	Translations$pages$networkCheck$suggestion$plain$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ลองพร็อกซีที่ไม่ใช้ TLS';
+	@override String get text => 'มีเพียง HTTP ธรรมดาที่ออกได้ VMess หรือ VLESS ผ่าน WebSocket หรือ HTTP บนพอร์ต 80 อาจอยู่หลัง CDN อาจใช้ได้';
+}
+
+// Path: pages.networkCheck.suggestion.dnsTunnel
+class Translations$pages$networkCheck$suggestion$dnsTunnel$th extends Translations$pages$networkCheck$suggestion$dnsTunnel$en {
+	Translations$pages$networkCheck$suggestion$dnsTunnel$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ใช้อุโมงค์ DNS';
+	@override String get text => 'มีเพียง DNS ที่ออกได้ อุโมงค์ DNS (DNSTT, MasterDNS, Soar) คือทางที่เหลืออยู่ แม้จะช้าแต่อาจใช้ได้';
+}
+
+// Path: pages.networkCheck.suggestion.captive
+class Translations$pages$networkCheck$suggestion$captive$th extends Translations$pages$networkCheck$suggestion$captive$en {
+	Translations$pages$networkCheck$suggestion$captive$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ลงชื่อเข้าใช้เครือข่าย';
+	@override String get text => 'หน้าของเครือข่ายตอบกลับแทนเว็บไซต์ เปิดเบราว์เซอร์ ลงชื่อเข้าใช้ แล้วตรวจสอบอีกครั้ง';
+}
+
+// Path: pages.networkCheck.suggestion.offline
+class Translations$pages$networkCheck$suggestion$offline$th extends Translations$pages$networkCheck$suggestion$offline$en {
+	Translations$pages$networkCheck$suggestion$offline$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ไม่มีอะไรออกได้';
+	@override String get text => 'ไม่มีการตรวจสอบใดได้รับคำตอบ ตรวจสอบว่าอุปกรณ์ออนไลน์อยู่ เครือข่ายอาจบล็อกทุกอย่างอยู่ในขณะนี้';
 }
 
 // Path: dialogs.confirmation.settings.import
@@ -3419,6 +4448,24 @@ class Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$th exten
 	];
 }
 
+// Path: dialogs.adminBgService.vpnNeedsAdmin.helpRouter
+class Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$th extends Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$en {
+	Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get what => 'โหมด VPN สำหรับทั้งเครือข่าย: TipPro จะส่งทราฟฟิกของโทรศัพท์ ทีวี และคอมพิวเตอร์ที่ใช้เครื่องนี้เป็นเกตเวย์ด้วย โดยไม่ต้องตั้งค่าอะไรบนอุปกรณ์เหล่านั้น';
+	@override List<String> get pros => [
+		'ทุกอุปกรณ์ที่อยู่หลังคอมพิวเตอร์เครื่องนี้ผ่าน TipPro',
+		'ใช้ nftables จึงเร็วและยังใช้งานได้กับแอปที่ไม่สนใจพร็อกซี',
+	];
+	@override List<String> get cons => [
+		'ต้องใช้สิทธิ์ผู้ดูแลระบบ เช่นเดียวกับโหมด VPN',
+		'อุปกรณ์อื่นต้องใช้คอมพิวเตอร์เครื่องนี้เป็นเกตเวย์',
+	];
+}
+
 // Path: dialogs.serviceCheck.address.kinds
 class Translations$dialogs$serviceCheck$address$kinds$th extends Translations$dialogs$serviceCheck$address$kinds$en {
 	Translations$dialogs$serviceCheck$address$kinds$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -3456,6 +4503,17 @@ class Translations$errors$profiles$content$html$th extends Translations$errors$p
 	@override String get why => 'เซิร์ฟเวอร์ของผู้ให้บริการ VPN ส่งหน้าเว็บมา ไม่ใช่การสมัครใช้งาน ลิงก์อาจผิด หรือหน้าเว็บขอให้คุณลงชื่อเข้าใช้';
 }
 
+// Path: errors.profiles.content.text
+class Translations$errors$profiles$content$text$th extends Translations$errors$profiles$content$text$en {
+	Translations$errors$profiles$content$text$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'นี่คือข้อความธรรมดา';
+	@override String get why => 'ไม่มีลิงก์หรือการกำหนดค่า คัดลอกลิงก์หรือการกำหนดค่าให้ครบทั้งหมดแล้วลองอีกครั้ง';
+}
+
 // Path: errors.profiles.content.unreadable
 class Translations$errors$profiles$content$unreadable$th extends Translations$errors$profiles$content$unreadable$en {
 	Translations$errors$profiles$content$unreadable$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -3478,6 +4536,19 @@ class Translations$pages$profiles$fromPhone$page$steps$th extends Translations$p
 	@override late final Translations$pages$profiles$fromPhone$page$steps$copy$th copy = Translations$pages$profiles$fromPhone$page$steps$copy$th._(_root);
 	@override late final Translations$pages$profiles$fromPhone$page$steps$paste$th paste = Translations$pages$profiles$fromPhone$page$steps$paste$th._(_root);
 	@override late final Translations$pages$profiles$fromPhone$page$steps$confirm$th confirm = Translations$pages$profiles$fromPhone$page$steps$confirm$th._(_root);
+}
+
+// Path: pages.profiles.fromDevice.page.steps
+class Translations$pages$profiles$fromDevice$page$steps$th extends Translations$pages$profiles$fromDevice$page$steps$en {
+	Translations$pages$profiles$fromDevice$page$steps$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$profiles$fromDevice$page$steps$network$th network = Translations$pages$profiles$fromDevice$page$steps$network$th._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$copy$th copy = Translations$pages$profiles$fromDevice$page$steps$copy$th._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$paste$th paste = Translations$pages$profiles$fromDevice$page$steps$paste$th._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$confirm$th confirm = Translations$pages$profiles$fromDevice$page$steps$confirm$th._(_root);
 }
 
 // Path: pages.profiles.share.mode.methodNames
@@ -3550,6 +4621,30 @@ class Translations$pages$settings$routing$routeRule$rule$th extends Translations
 	@override String get validDomainSuffixEx => '.com หรือ .th';
 	@override String get validDomainSuffix => '"ส่วนท้ายโดเมน" ที่ถูกต้อง เช่น\n${_root.pages.settings.routing.routeRule.rule.validDomainSuffixEx}';
 	@override String get builtinReadOnly => 'กฎในตัวเปลี่ยนแปลงไม่ได้ ให้ทำสำเนาแล้วแก้ไขสำเนา';
+	@override String get proxyFilterTitle => 'พร็อกซีใดบ้าง';
+	@override late final Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$th proxyFilterModes = Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$th._(_root);
+	@override late final Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$th proxyFilterExample = Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$th._(_root);
+	@override String get proxyFilterAll => 'ทราฟฟิกของกฎนี้ใช้พร็อกซีทุกตัวของโปรไฟล์ได้';
+	@override String proxyFilterContains({required Object text}) => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อมีคำว่า “${text}”';
+	@override String proxyFilterExact({required Object text}) => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อ “${text}”';
+	@override String proxyFilterRegex({required Object text}) => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อตรงกับ ${text}';
+	@override String get proxyFilterGroup => 'ตัวพิมพ์ใหญ่และเล็กถือว่าเหมือนกัน พร็อกซีเหล่านี้จะมีกลุ่มของตัวเองบนหน้าพร็อกซี หรือหากตรงกันเพียงตัวเดียว กฎจะใช้ตัวนั้นโดยตรง หากไม่มีตัวใดตรงกัน จะใช้พร็อกซีหลัก';
+	@override String get proxyFilterHint => 'พร็อกซีทั้งหมด หรือเฉพาะที่ชื่อตรงกัน เช่น 🇩🇪|germany: พร็อกซีเหล่านั้นจะมีกลุ่มของตัวเองบนหน้าพร็อกซี หรือหากตรงกันเพียงตัวเดียว กฎจะใช้ตัวนั้นโดยตรง';
+	@override String get proxyFilterContainsAny => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อมีคำใดคำหนึ่งเหล่านี้';
+	@override String get proxyFilterExactAny => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่มีชื่อเหล่านี้';
+	@override String get proxyFilterChoose => 'เลือกพร็อกซี';
+	@override String proxyFilterMissing({required Object names}) => 'ไม่มีพร็อกซีของโปรไฟล์ที่ใช้งานอยู่ที่ตรงกัน: ${names}';
+	@override String get proxyFilterMissingAll => 'ไม่มีพร็อกซีของโปรไฟล์ที่ใช้งานอยู่ที่ตรงกัน กฎนี้จึงใช้พร็อกซีหลัก';
+	@override String get proxyDnsTitle => 'เซิร์ฟเวอร์ DNS ของกฎนี้';
+	@override String get proxyDnsHint => 'ไม่บังคับ เฉพาะเซิร์ฟเวอร์นี้เท่านั้นที่ค้นหาโดเมนของกฎนี้ ผ่านพร็อกซีที่เลือกไว้ด้านบน หากไม่มีพร็อกซีใดใช้งานได้ หรือเปิดความปลอดภัยเพิ่มเติมอยู่ กฎนี้จะถูกบล็อก';
+	@override String get proxyDnsInvalid => 'ใส่ที่อยู่ที่มี IP เช่น https://1.1.1.1/dns-query หรือ tls://8.8.8.8';
+	@override String get proxyDnsNeedsFilter => 'เลือกพร็อกซีของกฎนี้ตามชื่อก่อน';
+	@override String get proxyDnsNeedsDomain => 'เพิ่มโดเมนในกฎนี้: เซิร์ฟเวอร์ DNS ของกฎค้นหาเฉพาะโดเมนของกฎเอง';
+	@override String proxyDnsOnlyDomains({required Object conditions}) => 'กฎที่มีเซิร์ฟเวอร์ DNS ของตัวเองมีได้เฉพาะโดเมน ให้ลบ: ${conditions}';
+	@override String get proxyDnsFakeDns => 'กฎมีเซิร์ฟเวอร์ DNS ของตัวเองไม่ได้ขณะเปิด Fake DNS ให้ปิด Fake DNS ในการตั้งค่า DNS';
+	@override String get proxyFilterGroupBlocked => 'ตัวพิมพ์ใหญ่และเล็กถือว่าเหมือนกัน หากไม่มีรายการใดตรงกัน กฎนี้จะถูกบล็อก';
+	@override String get proxyFilterMissingAllBlocked => 'ไม่มีพร็อกซีของโปรไฟล์ที่ใช้งานอยู่ที่ตรงกัน กฎนี้จึงถูกบล็อก';
+	@override String get validProxyFilter => 'นิพจน์ทั่วไป (regular expression) ที่ถูกต้อง เช่น 🇩🇪|germany';
 	@override Map<String, String> get tileTitle => {
 		'name': 'ชื่อ',
 		'outbound': 'ขาออกเมื่อตรงกับกฎ',
@@ -3567,6 +4662,8 @@ class Translations$pages$settings$routing$routeRule$rule$th extends Translations
 		'domain_suffixe': 'ส่วนท้ายโดเมน',
 		'domain_keyword': 'คีย์เวิร์ดโดเมน',
 		'domain_regex': 'Regex ของโดเมน',
+		'proxy_filter': 'ตัวกรองพร็อกซี',
+		'proxy_dns': 'เซิร์ฟเวอร์ DNS',
 	};
 	@override Map<String, String> get outbound => {
 		'proxy': 'พร็อกซี',
@@ -3757,6 +4854,7 @@ class Translations$pages$settings$chain$levels$mainProfile$th extends Translatio
 
 	// Translations
 	@override String get title => 'โปรไฟล์หลัก';
+	@override String get ownChain => 'โปรไฟล์นี้มีการตั้งค่าของตัวเอง';
 }
 
 // Path: pages.settings.chain.levels.unblocker
@@ -3823,6 +4921,9 @@ class Translations$pages$settings$chain$warp$scanner$th extends Translations$pag
 	@override String get concurrency => 'การตรวจพร้อมกัน';
 	@override String get ports => 'พอร์ต';
 	@override String get cidrs => 'ช่วงที่อยู่';
+	@override String get colos => 'เฉพาะศูนย์ข้อมูลเหล่านี้';
+	@override String get excludeColos => 'ศูนย์ข้อมูลที่ยกเว้น';
+	@override String get colosHint => 'รหัสสนามบิน เช่น FRA, AMS';
 }
 
 // Path: pages.settings.chain.warp.masque
@@ -3840,6 +4941,7 @@ class Translations$pages$settings$chain$warp$masque$th extends Translations$page
 	@override String get keepalive => 'UDP keepalive (s)';
 	@override String get packetSize => 'ขนาดแพ็กเก็ตเริ่มต้น';
 	@override String get reconnectDelay => 'ระยะรอก่อนเชื่อมต่อใหม่ (s)';
+	@override String get disableConnectionId => 'ปิดรหัสการเชื่อมต่อ QUIC';
 	@override String get tlsInsecure => 'ข้ามการตรวจสอบ TLS';
 	@override String get fragment => 'แบ่งส่วน TLS';
 	@override String get fragmentDelay => 'ระยะรอก่อนใช้การแบ่งส่วนสำรอง (ms)';
@@ -3860,6 +4962,19 @@ class Translations$pages$settings$chain$warp$awg$th extends Translations$pages$s
 	@override String get jc => 'แพ็กเก็ตขยะ';
 	@override String get jmin => 'ขนาดขยะต่ำสุด';
 	@override String get jmax => 'ขนาดขยะสูงสุด';
+}
+
+// Path: pages.settings.chain.psiphon.protocolModes
+class Translations$pages$settings$chain$psiphon$protocolModes$th extends Translations$pages$settings$chain$psiphon$protocolModes$en {
+	Translations$pages$settings$chain$psiphon$protocolModes$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get auto => _root.common.auto;
+	@override String get direct => 'เชื่อมต่อตรงไปยังเซิร์ฟเวอร์ Psiphon';
+	@override String get cdn => 'CDN fronting';
+	@override String get inproxy => 'Conduit (in-proxy)';
 }
 
 // Path: pages.settings.chain.psiphon.regions
@@ -3947,6 +5062,50 @@ class Translations$pages$profiles$fromPhone$page$steps$confirm$th extends Transl
 	@override String get body => 'ลิงก์จะแสดงบนทีวี กดนำเข้าด้วยรีโมต จะยังไม่มีการเพิ่มใด ๆ จนกว่าคุณจะกด';
 }
 
+// Path: pages.profiles.fromDevice.page.steps.network
+class Translations$pages$profiles$fromDevice$page$steps$network$th extends Translations$pages$profiles$fromDevice$page$steps$network$en {
+	Translations$pages$profiles$fromDevice$page$steps$network$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'เชื่อมต่อเครือข่ายเดียวกัน';
+	@override String get body => 'อุปกรณ์นี้และคอมพิวเตอร์ต้องอยู่ในเครือข่ายภายในเดียวกัน มิฉะนั้นหน้านี้จะเข้าถึงคอมพิวเตอร์ไม่ได้';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.copy
+class Translations$pages$profiles$fromDevice$page$steps$copy$th extends Translations$pages$profiles$fromDevice$page$steps$copy$en {
+	Translations$pages$profiles$fromDevice$page$steps$copy$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'คัดลอกลิงก์ของคุณ';
+	@override String get body => 'คัดลอกลิงก์การสมัครใช้งานจากผู้ให้บริการ หรือลิงก์พร็อกซีหรือการกำหนดค่าใดก็ได้';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.paste
+class Translations$pages$profiles$fromDevice$page$steps$paste$th extends Translations$pages$profiles$fromDevice$page$steps$paste$en {
+	Translations$pages$profiles$fromDevice$page$steps$paste$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'วางที่นี่';
+	@override String get body => 'แตะช่องด้านล่าง วางลิงก์ แล้วแตะ “ส่ง”';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.confirm
+class Translations$pages$profiles$fromDevice$page$steps$confirm$th extends Translations$pages$profiles$fromDevice$page$steps$confirm$en {
+	Translations$pages$profiles$fromDevice$page$steps$confirm$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ยืนยันบนคอมพิวเตอร์';
+	@override String get body => 'ลิงก์จะแสดงใน TipPro บนคอมพิวเตอร์ คลิกนำเข้าที่นั่น จะยังไม่มีการเพิ่มใด ๆ จนกว่าคุณจะคลิก';
+}
+
 // Path: pages.settings.routing.routeRule.options.import
 class Translations$pages$settings$routing$routeRule$options$import$th extends Translations$pages$settings$routing$routeRule$options$import$en {
 	Translations$pages$settings$routing$routeRule$options$import$th._(TranslationsTh root) : this._root = root, super.internal(root);
@@ -3967,6 +5126,31 @@ class Translations$pages$settings$routing$routeRule$options$export$th extends Tr
 	// Translations
 	@override String get clipboard => 'คัดลอกกฎไปยังคลิปบอร์ด';
 	@override String get file => 'บันทึกกฎเป็นไฟล์';
+}
+
+// Path: pages.settings.routing.routeRule.rule.proxyFilterModes
+class Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$th extends Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$en {
+	Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'พร็อกซีทั้งหมด';
+	@override String get contains => 'ชื่อมีคำว่า';
+	@override String get exact => 'ชื่อคือ';
+	@override String get regex => 'Regex';
+}
+
+// Path: pages.settings.routing.routeRule.rule.proxyFilterExample
+class Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$th extends Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$en {
+	Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$th._(TranslationsTh root) : this._root = root, super.internal(root);
+
+	final TranslationsTh _root; // ignore: unused_field
+
+	// Translations
+	@override String get contains => 'germany';
+	@override String get exact => 'Germany 1';
+	@override String get regex => '🇩🇪|germany';
 }
 
 // Path: pages.settings.routing.appBasedRouting.share.bot
@@ -4073,6 +5257,7 @@ extension on TranslationsTh {
 			'common.hide' => 'ซ่อน',
 			'common.exit' => 'ออก',
 			'common.reset' => 'รีเซ็ต',
+			'common.invalidValue' => 'ค่าไม่ถูกต้อง',
 			'common.done' => 'เสร็จสิ้น',
 			'common.decline' => 'ปฏิเสธ',
 			'common.agree' => 'ยอมรับ',
@@ -4104,8 +5289,42 @@ extension on TranslationsTh {
 			'intro.info' => ({required InlineSpanBuilder tap_source, required InlineSpanBuilder tap_license}) => TextSpan(children: [ const TextSpan(text: 'สร้างด้วย ❤️ โดย TipPro - '), tap_source('โอเพนซอร์ส'), const TextSpan(text: ' ('), tap_license('สัญญาอนุญาต'), const TextSpan(text: ')'), ]), 
 			'pages.home.title' => 'หน้าหลัก',
 			'pages.home.quickSettings' => 'ตัวเลือกการตั้งค่าด่วน',
+			'pages.home.quickSettingsEdit' => 'เลือกการตั้งค่าที่แผงนี้แสดง',
+			'pages.home.quickSettingsCustomize' => 'ปรับแต่ง',
+			'pages.home.quickSettingsEditDone' => 'เสร็จสิ้น',
+			'pages.home.tapProfileToSwitch' => 'แตะโปรไฟล์เพื่อสลับโปรไฟล์',
+			'pages.homeWidget.openApp' => 'เปิด TipPro',
+			'pages.homeWidget.tapAgainToStop' => 'แตะอีกครั้งเพื่อหยุด',
+			'pages.homeWidget.actions.update' => 'อัปเดตการสมัครใช้งาน',
+			'pages.homeWidget.actions.profile' => 'เลือกโปรไฟล์',
+			'pages.homeWidget.actions.extra' => 'ความปลอดภัยเพิ่มเติม',
+			'pages.homeWidget.actions.unblocker' => 'ตัวปลดบล็อก',
+			'pages.homeWidget.actions.ipv6' => 'IPv6',
+			'pages.homeWidget.actions.apps' => 'การกำหนดเส้นทางตามแอป',
+			'pages.homeWidget.actions.lan' => 'การแชร์การเชื่อมต่อ',
+			'pages.homeWidget.actions.killswitch' => 'สวิตช์ตัดการเชื่อมต่อ',
+			'pages.homeWidget.actions.mode' => 'โหมดพร็อกซี',
+			'pages.homeWidget.config.title' => 'การตั้งค่าวิดเจ็ต',
+			'pages.homeWidget.config.buttons' => 'ปุ่ม',
+			'pages.homeWidget.config.buttonsHint' => 'แสดงเป็นแถวใต้วิดเจ็ต',
+			'pages.homeWidget.config.save' => 'บันทึก',
+			'pages.homeWidget.config.noProfiles' => 'เปิด TipPro หนึ่งครั้งเพื่อแสดงรายการโปรไฟล์ของคุณที่นี่',
 			'pages.proxies.title' => 'พร็อกซี',
 			'pages.proxies.sort' => 'เรียงลำดับพร็อกซี',
+			'pages.proxies.filter.title' => 'กรองพร็อกซี',
+			'pages.proxies.filter.hopNote' => ({required Object hop, required Object profile}) => 'ใช้เฉพาะเมื่อ ${hop} ดึงพร็อกซีจาก “${profile}”',
+			'pages.proxies.filter.subtitle' => 'เฉพาะพร็อกซีที่ตรงเงื่อนไขจะทำงาน ตัวที่ช้ากว่าจะพัก',
+			'pages.proxies.filter.maxPing' => 'ค่าปิงสูงสุด (ms)',
+			'pages.proxies.filter.currentPing' => ({required Object ping}) => 'พร็อกซีปัจจุบัน: ${ping} ms',
+			'pages.proxies.filter.more' => 'ตัวเลือกเพิ่มเติม',
+			'pages.proxies.filter.protocol' => 'โปรโตคอล',
+			'pages.proxies.filter.any' => 'ใดก็ได้',
+			'pages.proxies.filter.clear' => 'ล้าง',
+			'pages.proxies.filter.noMatch' => 'ไม่มีพร็อกซีที่ตรงกับตัวกรอง',
+			'pages.proxies.filter.hide' => 'ซ่อน',
+			'pages.proxies.filter.insecure' => 'ไม่ปลอดภัย',
+			'pages.proxies.filter.invalid' => 'ไม่ถูกต้อง',
+			'pages.proxies.invalidConfig' => 'การกำหนดค่านี้มีข้อผิดพลาด จึงเชื่อมต่อไม่ได้',
 			'pages.proxies.testDelay' => 'ทดสอบความหน่วง',
 			'pages.proxies.empty' => 'ไม่มีพร็อกซีที่ใช้งานได้',
 			'pages.proxies.connectToSeeProxies' => 'เชื่อมต่อเพื่อดูพร็อกซี',
@@ -4117,6 +5336,8 @@ extension on TranslationsTh {
 			'pages.proxies.testFailed' => 'ทดสอบพร็อกซีไม่ได้ โปรดลองอีกครั้ง',
 			'pages.proxies.notResponding' => 'ไม่ตอบสนอง',
 			'pages.proxies.noneResponding' => 'ไม่มีพร็อกซีใดตอบสนอง',
+			'pages.proxies.mainGroup' => 'หลัก',
+			'pages.proxies.ruleGroupNote' => ({required Object filter}) => 'กฎการกำหนดเส้นทางจะส่งเว็บไซต์ของกฎผ่านกลุ่มนี้ ซึ่งคือพร็อกซีที่ชื่อตรงกับ “${filter}” เลือกหนึ่งตัวจากกลุ่ม หรือให้ “เร็วที่สุด” เลือกให้',
 			'pages.proxies.deepSearch.title' => 'ค้นหาต่อไหม?',
 			'pages.proxies.deepSearch.message' => ({required Object name}) => '${name} ค้นหาเส้นทางผ่าน (ปลายทาง WARP หรือเส้นทาง Psiphon) เป็นเวลาหนึ่งนาทีแล้วแต่ไม่พบ การค้นหาเชิงลึกจะค้นหาต่อโดยไม่จำกัดเวลา อาจใช้เวลาหลายชั่วโมงและใช้แบตเตอรี่และ CPU มาก',
 			'pages.proxies.deepSearch.start' => 'ค้นหาเชิงลึก',
@@ -4135,7 +5356,10 @@ extension on TranslationsTh {
 			'pages.proxies.ipInfo.address' => 'ที่อยู่ IP',
 			'pages.proxies.ipInfo.country' => 'ประเทศ',
 			'pages.proxies.ipInfo.organization' => 'องค์กร',
+			'pages.proxies.ipInfo.serverCountry' => 'ประเทศของเซิร์ฟเวอร์',
+			'pages.proxies.ipInfo.exitCountry' => 'ประเทศทางออก',
 			'pages.proxies.delay.result' => ({required Object delay}) => 'ความหน่วง: ${delay}ms',
+			'pages.proxies.delay.ping' => ({required Object ms}) => '${ms} ms',
 			'pages.proxies.delay.timeout' => 'ทดสอบความหน่วงหมดเวลา',
 			'pages.proxies.delay.unavailable' => 'ไม่พร้อมใช้งาน',
 			'pages.proxies.delay.testing' => 'ความหน่วง: กำลังทดสอบ...',
@@ -4150,6 +5374,11 @@ extension on TranslationsTh {
 			'pages.proxies.usedBefore' => 'เคยใช้แล้ว',
 			'pages.proxies.clearUsedMarks' => 'ล้างเครื่องหมายที่เคยใช้',
 			'pages.proxies.clearUsedMarksFailed' => 'ล้างเครื่องหมายที่เคยใช้ไม่ได้ โปรดลองอีกครั้ง',
+			'pages.proxies.flag.title' => 'ธงแสดง',
+			'pages.proxies.flag.bubble' => 'ทางออก เซิร์ฟเวอร์อยู่ในบับเบิล',
+			'pages.proxies.flag.both' => 'เซิร์ฟเวอร์และทางออก แยกกัน',
+			'pages.proxies.flag.server' => 'ประเทศของเซิร์ฟเวอร์',
+			'pages.proxies.flag.exit' => 'ประเทศทางออก',
 			'pages.proxies.keepTop.picking' => ({required Object keep, required Object count}) => 'กำลังหา ${keep} ตัวที่เร็วที่สุดจาก ${count}…',
 			'pages.proxies.keepTop.pickingBody' => 'พร็อกซีทั้งหมดจะถูกทดสอบหนึ่งครั้ง จากนั้นจะเปิดไว้เฉพาะตัวที่เร็วที่สุด',
 			'pages.proxies.keepTop.thenFastest' => ({required Object keep, required Object where}) => 'หลังการทดสอบ จะทำงานต่อเฉพาะ ${keep} ตัวที่เร็วที่สุด${where}',
@@ -4182,6 +5411,7 @@ extension on TranslationsTh {
 			'pages.proxies.keepTop.untested' => 'รอทดสอบ…',
 			'pages.proxies.keepTop.modeTop' => ({required Object keep}) => '${keep} อันดับแรก',
 			'pages.proxies.keepTop.modeWorking' => 'เฉพาะที่ใช้งานได้',
+			'pages.proxies.keepTop.modeWorkingMax' => ({required Object n}) => 'ใช้งานได้ · สูงสุด ${n}',
 			'pages.proxies.keepTop.modeChosen' => 'ที่คุณเลือก',
 			'pages.proxies.keepTop.onlyAnswer' => ({required Object keep, required Object n}) => '${keep} อันดับแรก · ตอบเพียง ${n}',
 			'pages.proxies.keepTop.working' => 'ใช้งานได้',
@@ -4190,6 +5420,10 @@ extension on TranslationsTh {
 			'pages.proxies.upload.failed' => 'เริ่มการทดสอบความเร็วไม่ได้',
 			'pages.proxies.upload.hint' => 'แตะ: ความเร็วอัปโหลด · กดค้าง: ความเร็วดาวน์โหลด',
 			'pages.proxies.upload.hintBoth' => 'แตะ: ทั้งสองความเร็ว · กดค้าง: ความเร็วดาวน์โหลด',
+			'pages.proxies.upload.queued' => 'รอถึงคิวทดสอบ',
+			'pages.proxies.speedCheck.title' => 'ตรวจสอบความเร็วอัตโนมัติ',
+			'pages.proxies.speedCheck.passed' => ({required Object seconds}) => 'ผ่านใน ${seconds} วินาที',
+			'pages.proxies.speedCheck.failed' => 'ล้มเหลว',
 			'pages.proxies.speedTest.title' => 'ทดสอบความเร็ว',
 			'pages.proxies.speedTest.what' => 'สิ่งที่จะทดสอบ',
 			'pages.proxies.speedTest.download' => 'ดาวน์โหลด',
@@ -4213,6 +5447,9 @@ extension on TranslationsTh {
 			'pages.proxies.speedTest.which' => 'พร็อกซีใดบ้าง',
 			'pages.proxies.speedTest.shown' => ({required Object n}) => 'ที่แสดงอยู่ (${n})',
 			'pages.proxies.speedTest.chosen' => ({required Object n}) => 'ที่เลือก (${n})',
+			'pages.proxies.speedTest.untested' => ({required Object n}) => 'ยังไม่ได้ทดสอบ (${n})',
+			'pages.proxies.speedTest.parallel' => 'จำนวนพร็อกซีพร้อมกัน',
+			'pages.proxies.speedTest.parallelNote' => 'การทดสอบหลายตัวพร้อมกันเร็วกว่า แต่ใช้อินเทอร์เน็ตร่วมกัน แต่ละตัวจึงแสดงความเร็วต่ำลง การทดสอบทีละตัวแม่นยำที่สุด',
 			'pages.proxies.single.share' => 'แชร์',
 			'pages.proxies.single.edit' => 'แก้ไข',
 			'pages.proxies.single.shareTitle' => 'แชร์พร็อกซี',
@@ -4262,10 +5499,61 @@ extension on TranslationsTh {
 			'pages.profiles.fromPhone.page.sent' => 'กดนำเข้าบนทีวีเพื่อเพิ่ม คุณสามารถส่งลิงก์อื่นได้ด้านล่าง',
 			'pages.profiles.fromPhone.page.empty' => 'วางลิงก์ก่อน',
 			'pages.profiles.fromPhone.page.footer' => 'หน้านี้ใช้ได้เฉพาะเมื่อเปิด “เพิ่มโปรไฟล์” บนทีวีอยู่ และใช้ได้เฉพาะในเครือข่ายภายในของคุณ',
+			'pages.profiles.fromDevice.button' => 'อุปกรณ์อื่น',
+			'pages.profiles.fromDevice.title' => 'เพิ่มจากอุปกรณ์อื่น',
+			'pages.profiles.fromDevice.scan' => 'บนโทรศัพท์ที่มี TipPro ให้สแกนโค้ดนี้จาก แชร์ › ส่งไปยังอุปกรณ์อื่น หรือสแกนด้วยกล้องของโทรศัพท์เครื่องใดก็ได้ หรือพิมพ์ที่อยู่ด้านล่างใน TipPro หรือเบราว์เซอร์บนอุปกรณ์อีกเครื่อง',
+			'pages.profiles.fromDevice.sameNetwork' => 'อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายภายในเดียวกัน หากไฟร์วอลล์ถาม ให้อนุญาต TipPro บนเครือข่ายส่วนตัว',
+			'pages.profiles.fromDevice.noNetwork' => 'คอมพิวเตอร์เครื่องนี้ไม่ได้อยู่ในเครือข่ายภายใน เชื่อมต่อ Wi-Fi หรือสายเคเบิลเพื่อเพิ่มลิงก์จากอุปกรณ์อื่น',
+			'pages.profiles.fromDevice.locked' => 'มีการลองรหัสผิดหลายครั้งเกินไป จึงถูกล็อก ปิดหน้านี้แล้วเปิดใหม่เพื่อรับรหัสใหม่',
+			'pages.profiles.fromDevice.received' => 'ได้รับจากอุปกรณ์อื่น',
+			'pages.profiles.fromDevice.from' => ({required Object address}) => 'จาก ${address}',
+			'pages.profiles.fromDevice.page.title' => 'ส่งไปยัง TipPro บนคอมพิวเตอร์ของคุณ',
+			'pages.profiles.fromDevice.page.intro' => 'เพิ่มการสมัครใช้งานลงในคอมพิวเตอร์ด้วยสี่ขั้นตอนง่าย ๆ',
+			'pages.profiles.fromDevice.page.steps.network.title' => 'เชื่อมต่อเครือข่ายเดียวกัน',
+			'pages.profiles.fromDevice.page.steps.network.body' => 'อุปกรณ์นี้และคอมพิวเตอร์ต้องอยู่ในเครือข่ายภายในเดียวกัน มิฉะนั้นหน้านี้จะเข้าถึงคอมพิวเตอร์ไม่ได้',
+			'pages.profiles.fromDevice.page.steps.copy.title' => 'คัดลอกลิงก์ของคุณ',
+			'pages.profiles.fromDevice.page.steps.copy.body' => 'คัดลอกลิงก์การสมัครใช้งานจากผู้ให้บริการ หรือลิงก์พร็อกซีหรือการกำหนดค่าใดก็ได้',
+			'pages.profiles.fromDevice.page.steps.paste.title' => 'วางที่นี่',
+			'pages.profiles.fromDevice.page.steps.paste.body' => 'แตะช่องด้านล่าง วางลิงก์ แล้วแตะ “ส่ง”',
+			'pages.profiles.fromDevice.page.steps.confirm.title' => 'ยืนยันบนคอมพิวเตอร์',
+			'pages.profiles.fromDevice.page.steps.confirm.body' => 'ลิงก์จะแสดงใน TipPro บนคอมพิวเตอร์ คลิกนำเข้าที่นั่น จะยังไม่มีการเพิ่มใด ๆ จนกว่าคุณจะคลิก',
+			'pages.profiles.fromDevice.page.label' => 'ลิงก์การสมัครใช้งาน',
+			'pages.profiles.fromDevice.page.hint' => 'วางลิงก์การสมัครใช้งานหรือการกำหนดค่า',
+			'pages.profiles.fromDevice.page.send' => 'ส่ง',
+			'pages.profiles.fromDevice.page.sentTitle' => 'ส่งไปยังคอมพิวเตอร์ของคุณแล้ว',
+			'pages.profiles.fromDevice.page.sent' => 'คลิกนำเข้าบนคอมพิวเตอร์เพื่อเพิ่ม คุณสามารถส่งลิงก์อื่นได้ด้านล่าง',
+			'pages.profiles.fromDevice.page.empty' => 'วางลิงก์ก่อน',
+			'pages.profiles.fromDevice.page.footer' => 'หน้านี้ใช้ได้เฉพาะเมื่อเปิด “อุปกรณ์อื่น” ใน TipPro บนคอมพิวเตอร์อยู่ และใช้ได้เฉพาะในเครือข่ายภายในของคุณ',
+			'pages.profiles.qrImage.button' => 'คิวอาร์บนหน้าจอ',
+			'pages.profiles.qrImage.found' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n, one: 'พบคิวอาร์โค้ด ${n} รายการ', other: 'พบคิวอาร์โค้ด ${n} รายการ', ), 
+			'pages.profiles.qrImage.add' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n, one: 'เพิ่มโปรไฟล์ ${n} รายการ', other: 'เพิ่มโปรไฟล์ ${n} รายการ', ), 
+			'pages.profiles.qrImage.noCode' => 'ไม่พบคิวอาร์โค้ด',
+			'pages.profiles.qrImage.unreadable' => 'อ่านรูปภาพไม่ได้',
+			'pages.profiles.qrImage.failed' => 'จับภาพหน้าจอไม่ได้',
+			'pages.profiles.qrImage.unsupported' => 'เดสก์ท็อปนี้ไม่อนุญาตให้แอปจับภาพหน้าจอ บันทึกคิวอาร์โค้ดเป็นรูปภาพแล้วเพิ่มด้วยไฟล์',
+			'pages.profiles.qrImage.permission.title' => 'อนุญาตการบันทึกหน้าจอ',
+			'pages.profiles.qrImage.permission.message' => 'เปิด TipPro ในการตั้งค่าระบบ',
+			'pages.profiles.qrImage.permission.openSettings' => 'เปิดการตั้งค่า',
+			'pages.profiles.addFrom.clipboardTip' => ({required Object shortcut}) => 'ลิงก์ การกำหนดค่า หรือรูปภาพคิวอาร์โค้ด · ${shortcut}',
+			'pages.profiles.addFrom.fileTip' => 'ไฟล์โปรไฟล์หรือรูปภาพคิวอาร์โค้ด',
+			'pages.profiles.addFrom.screenTip' => 'เลือกคิวอาร์โค้ดบนหน้าจอ',
+			'pages.profiles.addFrom.clipboardNoText' => 'คัดลอกลิงก์หรือการกำหนดค่าก่อน',
+			'pages.profiles.addFrom.clipboardEmpty' => 'คัดลอกลิงก์ การกำหนดค่า หรือรูปภาพคิวอาร์โค้ดก่อน',
+			'pages.profiles.addFrom.fileEmpty' => 'ไม่มีโปรไฟล์หรือคิวอาร์โค้ดในไฟล์นี้',
+			'pages.profiles.severalLinks.title' => ({required Object n}) => 'เพิ่มโปรไฟล์ ${n} รายการไหม?',
+			'pages.profiles.severalLinks.message' => ({required Object hosts}) => 'ข้อความนี้มีลิงก์ไปยัง:\n${hosts}',
+			'pages.profiles.severalLinks.all' => 'เพิ่มทั้งหมด',
+			'pages.profiles.severalLinks.one' => 'เฉพาะอันแรก',
+			'pages.profiles.duplicate.title' => 'เพิ่มโปรไฟล์นี้แล้ว',
+			'pages.profiles.duplicate.message' => ({required Object name}) => '“${name}” อยู่ในโปรไฟล์ของคุณแล้ว ใช้โปรไฟล์นั้น หรือเพิ่มสำเนาเป็นโปรไฟล์ใหม่?',
+			'pages.profiles.duplicate.useExisting' => 'ใช้อันที่มีอยู่',
+			'pages.profiles.duplicate.addCopy' => 'เพิ่มสำเนา',
 			'pages.profiles.update' => 'อัปเดตโปรไฟล์',
 			'pages.profiles.viewAllProfiles' => 'ดูโปรไฟล์ทั้งหมด',
 			'pages.profiles.activeProfileName' => ({required Object name}) => 'ชื่อโปรไฟล์ที่ใช้งานอยู่: "${name}"',
 			'pages.profiles.nonActiveProfileName' => ({required Object name}) => 'เลือก "${name}" เป็นโปรไฟล์ที่ใช้งาน',
+			'pages.profiles.serverless' => 'ไม่ใช้เซิร์ฟเวอร์',
+			'pages.profiles.serverlessHint' => 'ไม่ใช้เซิร์ฟเวอร์เท่านั้น: พร็อกซีเชื่อมต่อตรงไปยังเว็บไซต์ โดยไม่มีเซิร์ฟเวอร์คั่น เว็บไซต์ที่ถูกบล็อกตาม IP จะยังเข้าไม่ได้',
 			'pages.profiles.freeSubNotFound' => 'ไม่พบการสมัครใช้งานฟรี',
 			'pages.profiles.freeSubNotFoundForRegion' => ({required Object region}) => 'ไม่พบการสมัครใช้งานฟรีสำหรับภูมิภาค "${region}"',
 			'pages.profiles.failedToLoad' => 'โหลดไม่สำเร็จ',
@@ -4274,18 +5562,29 @@ extension on TranslationsTh {
 			'pages.profiles.credentials.subscriptionMsg' => 'เซิร์ฟเวอร์ของลิงก์นี้ต้องการชื่อผู้ใช้และรหัสผ่าน ข้อมูลจะถูกเก็บไว้ในลิงก์ของโปรไฟล์',
 			'pages.profiles.credentials.openvpnTitle' => 'ลงชื่อเข้าใช้เซิร์ฟเวอร์ OpenVPN',
 			'pages.profiles.credentials.openvpnMsg' => ({required Object name}) => '“${name}” ต้องการชื่อผู้ใช้และรหัสผ่าน ข้อมูลจะถูกเก็บไว้ในโปรไฟล์',
+			'pages.profiles.credentials.sstpTitle' => 'ลงชื่อเข้าใช้เซิร์ฟเวอร์ SSTP',
+			'pages.profiles.credentials.openconnectTitle' => 'ลงชื่อเข้าใช้เซิร์ฟเวอร์ OpenConnect',
 			'pages.profiles.credentials.wrong' => 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง',
 			'pages.profiles.credentials.username' => 'ชื่อผู้ใช้',
 			'pages.profiles.credentials.trustTitle' => 'เชื่อถือเซิร์ฟเวอร์นี้ไหม?',
 			'pages.profiles.credentials.trustMsg' => ({required Object name}) => 'ใบรับรองของ “${name}” ไม่ได้ลงนามโดยผู้ออกใบรับรองที่ระบุในโปรไฟล์ ให้เชื่อถือเฉพาะเมื่อคุณรู้จักเซิร์ฟเวอร์นี้ เช่น เมื่อผู้ให้บริการให้ลายนิ้วมือนี้แก่คุณ จากนั้นโปรไฟล์จะยอมรับเฉพาะใบรับรองนี้',
 			'pages.profiles.credentials.trustChangedMsg' => ({required Object name}) => 'ใบรับรองของ “${name}” ไม่ใช่ใบที่คุณเชื่อถือไว้ อาจมีผู้ดักฟังการเชื่อมต่ออยู่ ให้เชื่อถือใบใหม่เฉพาะเมื่อผู้ให้บริการแจ้งว่ามีการเปลี่ยนแปลง',
 			'pages.profiles.credentials.fingerprint' => 'ลายนิ้วมือ SHA-256',
+			'pages.profiles.credentials.publicKeyFingerprint' => 'ลายนิ้วมือ SHA-256 ของกุญแจสาธารณะ',
 			'pages.profiles.credentials.trust' => 'เชื่อถือ',
 			'pages.profiles.credentials.saved' => 'บันทึกแล้ว กำลังเชื่อมต่อใหม่',
 			'pages.profiles.credentials.saveFailed' => 'บันทึกลงในโปรไฟล์ไม่ได้',
+			'pages.profiles.credentials.challengeMsg' => ({required Object name}) => '“${name}” ต้องการอีกหนึ่งขั้นตอนเพื่อลงชื่อเข้าใช้ คำตอบของคุณจะไม่ถูกบันทึก',
+			'pages.profiles.credentials.challengeAnswer' => 'รหัส',
+			'pages.profiles.credentials.challengeFailed' => 'เซิร์ฟเวอร์ไม่รอคำตอบนี้อีกแล้ว เชื่อมต่อใหม่เพื่อลองอีกครั้ง',
+			'pages.profiles.credentials.browserMsg' => ({required Object name}) => 'ลงชื่อเข้าใช้ “${name}” ในหน้าต่างเบราว์เซอร์ที่เปิดขึ้น',
+			'pages.profiles.credentials.browserMissing' => 'หากต้องการลงชื่อเข้าใช้ ให้ติดตั้ง Chrome, Edge หรือ Chromium แล้วเชื่อมต่อใหม่',
+			'pages.profiles.credentials.browserFailed' => 'หน้าลงชื่อเข้าใช้ไม่เปิด เชื่อมต่อใหม่เพื่อลองอีกครั้ง',
+			'pages.profiles.credentials.browserOldSystem' => ({required Object system}) => 'หากหน้านี้ไม่โหลด ให้อัปเดตระบบของคุณ: ในโหมด VPN การลงชื่อเข้าใช้ต้องใช้ ${system} ขึ้นไป',
 			'pages.profiles.protection.fullMsg' => 'โปรไฟล์นี้ถูกเข้ารหัสโดยผู้ให้บริการ คุณเชื่อมต่อได้ แต่ไม่สามารถดู แก้ไข หรือแชร์การกำหนดค่าได้',
 			'pages.profiles.protection.fieldsMsg' => 'เซิร์ฟเวอร์ ที่อยู่ และข้อมูลลับของโปรไฟล์นี้ถูกเข้ารหัส คุณเปลี่ยนการตั้งค่าอื่นได้',
 			'pages.profiles.protection.cannotUnderstand' => 'ไม่เข้าใจลิงก์นี้ หากเป็นเนื้อหาที่เข้ารหัส ให้ป้อนรหัสผ่าน',
+			'pages.profiles.protection.subscriptionLocked' => 'ดูเหมือนว่าการสมัครใช้งานนี้ถูกล็อกไว้ หากใช่ ให้ป้อนรหัสผ่าน แอปจะเก็บรหัสผ่านไว้กับโปรไฟล์เพื่อใช้ในการอัปเดตครั้งต่อไป',
 			'pages.profiles.protection.wrongPassword' => 'รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง',
 			'pages.profiles.protection.password' => 'รหัสผ่าน',
 			'pages.profiles.protection.showPassword' => 'แสดงรหัสผ่าน',
@@ -4305,10 +5604,21 @@ extension on TranslationsTh {
 			'pages.profiles.protection.decryptionPasswordHint' => 'ใช้รหัสผ่านนี้ และเฉพาะรหัสผ่านนี้เท่านั้น เพื่อเปลี่ยนการกำหนดค่ากลับเป็นแบบปกติ',
 			'pages.profiles.protection.publicKey' => 'กุญแจสาธารณะสำหรับเข้ารหัสการกำหนดค่า',
 			'pages.profiles.protection.publicKeyMsg' => 'ผู้ให้บริการใช้กุญแจนี้เข้ารหัสการกำหนดค่าสำหรับ TipPro',
+			'pages.profiles.reorder' => 'ลากเพื่อเรียงลำดับใหม่',
 			'pages.profiles.share.title' => 'แชร์โปรไฟล์',
 			'pages.profiles.share.configFailed' => 'สร้างการกำหนดค่าไม่ได้',
 			'pages.profiles.share.copy' => 'คัดลอก',
 			'pages.profiles.share.tooLargeToCopy' => 'ใหญ่เกินกว่าคลิปบอร์ด: แชร์หรือบันทึกเป็นไฟล์แทน',
+			'pages.profiles.share.toDevice.button' => 'ส่งไปยังอุปกรณ์อื่น',
+			'pages.profiles.share.toDevice.scanHint' => 'บนอุปกรณ์อีกเครื่อง ให้เปิด TipPro แล้วแตะ + เพื่อเพิ่มโปรไฟล์ ทีวีจะแสดงรหัสที่นั่น ส่วนคอมพิวเตอร์จะแสดงใต้ “อุปกรณ์อื่น” จากนั้นสแกนรหัส อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายเดียวกัน',
+			'pages.profiles.share.toDevice.typeHint' => 'บนอุปกรณ์อีกเครื่อง ให้เปิด TipPro แตะ + เพื่อเพิ่มโปรไฟล์ แล้วเลือก “อุปกรณ์อื่น” (ทีวีจะแสดงให้เอง) พิมพ์ที่อยู่ที่แสดง อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายเดียวกัน',
+			'pages.profiles.share.toDevice.typeLabel' => 'ที่อยู่',
+			'pages.profiles.share.toDevice.send' => 'ส่ง',
+			'pages.profiles.share.toDevice.sent' => 'ส่งแล้ว กดนำเข้าบนอุปกรณ์อีกเครื่องเพื่อเพิ่ม',
+			'pages.profiles.share.toDevice.notCode' => 'นี่ไม่ใช่ที่อยู่ที่ TipPro แสดงสำหรับการนี้ บนอุปกรณ์อีกเครื่อง ให้แตะ + เพื่อเพิ่มโปรไฟล์และแสดงที่อยู่',
+			'pages.profiles.share.toDevice.expired' => 'อุปกรณ์อีกเครื่องไม่รับลิงก์ที่ที่อยู่นี้ ตรวจสอบที่อยู่ หรือเปิดใหม่ที่นั่นแล้วใช้ที่อยู่ใหม่',
+			'pages.profiles.share.toDevice.busy' => 'อุปกรณ์อีกเครื่องมีลิงก์รออยู่มากเกินไป นำเข้าหรือละทิ้งลิงก์ที่นั่น แล้วลองอีกครั้ง',
+			'pages.profiles.share.toDevice.unreachable' => 'เข้าถึงอุปกรณ์อีกเครื่องไม่ได้ ตรวจสอบว่าทั้งสองเครื่องอยู่ในเครือข่ายเดียวกันและไฟร์วอลล์อนุญาต TipPro',
 			'pages.profiles.share.mode.lockStep' => 'ล็อก',
 			'pages.profiles.share.mode.lockStepHint' => 'เข้ารหัสสำหรับแอป TipPro',
 			'pages.profiles.share.mode.lockNone' => 'ไม่มี',
@@ -4377,7 +5687,10 @@ extension on TranslationsTh {
 			'pages.profiles.share.mode.tooLongForQr' => 'ยาวเกินไปสำหรับคิวอาร์โค้ด: คัดลอก ส่ง หรือบันทึกแทน',
 			'pages.profiles.msg.save.success' => 'บันทึกโปรไฟล์สำเร็จ',
 			'pages.profiles.msg.invalidUrl' => 'URL ไม่ถูกต้อง',
+			'pages.profiles.msg.skippedLinks' => ({required Object count, required Object reason}) => 'การกำหนดค่าที่อ่านไม่ได้: ${count}\n${reason}',
 			'pages.profiles.msg.add.failure' => 'เพิ่มโปรไฟล์ไม่สำเร็จ',
+			'pages.profiles.msg.add.filesPartial' => ({required Object added, required Object failed, required Object names}) => 'เพิ่มแล้ว ${added}\nล้มเหลว ${failed}: ${names}',
+			'pages.profiles.msg.add.tooManyLinks' => ({required Object count, required Object max}) => 'ลิงก์มากเกินไป: ${count}\nเพิ่มได้ครั้งละไม่เกิน ${max}',
 			'pages.profiles.msg.update.success' => 'อัปเดตโปรไฟล์สำเร็จ',
 			'pages.profiles.msg.update.failure' => 'อัปเดตโปรไฟล์ไม่สำเร็จ',
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => 'อัปเดต "${name}" ไม่สำเร็จ',
@@ -4412,6 +5725,10 @@ extension on TranslationsTh {
 			'pages.profiles.updateAll.stat.failed' => 'ล้มเหลว',
 			'pages.profiles.updateAll.allGood' => 'การสมัครใช้งานทั้งหมดเป็นปัจจุบันแล้ว',
 			'pages.profiles.updateAll.none' => 'ไม่มีการสมัครใช้งานที่ต้องอัปเดต',
+			_ => null,
+		} ?? switch (path) {
+			'pages.profiles.updateAll.gone.title' => 'ไม่มีอยู่แล้ว',
+			'pages.profiles.updateAll.gone.hint' => 'เซิร์ฟเวอร์ของผู้ให้บริการแจ้งว่าไม่มีการสมัครใช้งานเหล่านี้ ต้องการลบไหม?',
 			'pages.profiles.updateAll.stale.title' => 'ล้มเหลวนานกว่า 3 วัน',
 			'pages.profiles.updateAll.stale.hint' => 'การสมัครใช้งานเหล่านี้ไม่ได้อัปเดตมานานกว่า 3 วัน ต้องการลบไหม?',
 			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'ล้มเหลวตั้งแต่ ${date}',
@@ -4419,6 +5736,7 @@ extension on TranslationsTh {
 			'pages.profileDetails.title' => 'โปรไฟล์',
 			'pages.profileDetails.lastUpdate' => 'อัปเดตล่าสุด',
 			'pages.profileDetails.form.nameHint' => 'ชื่อโปรไฟล์',
+			'pages.profileDetails.form.nameOptionalHint' => 'ไม่บังคับ หากเว้นว่างจะใช้ชื่อจากการสมัครใช้งาน',
 			'pages.profileDetails.form.emptyName' => 'ต้องระบุชื่อ',
 			'pages.profileDetails.form.invalidUrl' => 'URL ไม่ถูกต้อง',
 			'pages.profileDetails.form.urlHint' => 'URL การกำหนดค่าแบบเต็ม',
@@ -4432,6 +5750,45 @@ extension on TranslationsTh {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'ใช้สิทธิ์ผู้ดูแลระบบเสมอ',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'ดำเนินการต่อโดยไม่ใช้สิทธิ์ผู้ดูแลระบบเสมอ',
 			'pages.profileDetails.form.adminPreferenceReset' => 'ถามเรื่องสิทธิ์ผู้ดูแลระบบทุกครั้ง',
+			'pages.profileDetails.form.chainAppSetting' => ({required Object value}) => 'การตั้งค่าของแอป (${value})',
+			'pages.profileDetails.form.chainProfileDefault' => ({required Object value}) => 'ค่าเริ่มต้นของโปรไฟล์ (${value})',
+			'pages.profileDetails.filter.keepNames' => 'เฉพาะชื่อที่ตรงกับ',
+			'pages.profileDetails.filter.dropNames' => 'ลบชื่อที่ตรงกับ',
+			'pages.profileDetails.filter.namesHint' => 'หนึ่งรายการต่อบรรทัด: ข้อความหรือนิพจน์ทั่วไป (regular expression)',
+			'pages.profileDetails.filter.onlyThese' => 'เฉพาะรายการเหล่านี้',
+			'pages.profileDetails.filter.removeThese' => 'ลบรายการเหล่านี้',
+			'pages.profileDetails.filter.onlyTheseHint' => 'เฉพาะรายการที่ติ๊กไว้จะอยู่ต่อ ที่เหลือจะถูกลบ',
+			'pages.profileDetails.filter.removeTheseHint' => 'รายการที่ติ๊กไว้จะถูกลบ ที่เหลือจะอยู่ต่อ',
+			'pages.profileDetails.filter.noneLeft' => 'หากตัวกรองไม่เหลือพร็อกซีเลย จะใช้ทั้งหมด',
+			'pages.profileDetails.filter.noneLeftNow' => 'ตัวกรองไม่เหลือพร็อกซีเลย จึงใช้ทั้งหมด',
+			'pages.profileDetails.filter.filteredOut' => 'ถูกกรองออก',
+			'pages.profileDetails.filter.filteredOutCount' => ({required Object count, required Object total}) => 'ถูกกรองออก: ${count} จาก ${total} รายการ พร็อกซีเหล่านี้ยังอยู่ในโปรไฟล์แต่ไม่ได้ใช้',
+			'pages.configEditor.aether.title' => 'Aether',
+			'pages.configEditor.aether.hint' => 'Cloudflare WARP ฟรี ตั้งค่าได้ตามต้องการ',
+			'pages.configEditor.aether.protocol' => 'โปรโตคอล',
+			'pages.configEditor.aether.protocolHint' => 'วิธีที่พร็อกซีนี้เชื่อมต่อไปยัง Cloudflare หากเลือกสองแบบ แบบที่สองจะทำงานอยู่ภายในแบบแรก ซึ่งซ่อนได้มากกว่าแต่ช้ากว่า',
+			'pages.configEditor.aether.wireGuardHint' => 'เร็ว บางเครือข่ายตรวจจับและบล็อกได้',
+			'pages.configEditor.aether.masqueHint' => 'ดูเหมือนทราฟฟิกเว็บทั่วไป',
+			'pages.configEditor.aether.transportSubtitle' => 'วิธีที่ทราฟฟิกเดินทางไปยัง Cloudflare',
+			'pages.configEditor.aether.http3Hint' => 'เร็วกว่า เมื่อเครือข่ายยอมให้ UDP ผ่าน',
+			'pages.configEditor.aether.http2Hint' => 'สำหรับเครือข่ายที่ทำให้ UDP ช้าลงหรือบล็อก',
+			'pages.configEditor.aether.exitCountry' => 'ประเทศทางออก',
+			'pages.configEditor.aether.exitCountryPsiphonHint' => 'Psiphon ติดต่อครั้งแรกจากประเทศนี้ จากนั้นทราฟฟิกจะไปโดยตรง',
+			'pages.configEditor.aether.exitCountryNat64Hint' => 'ทราฟฟิกผ่านเกตเวย์สาธารณะในประเทศนี้ เกตเวย์อ่านทราฟฟิกของคุณไม่ได้',
+			'pages.configEditor.aether.obfuscation' => 'การอำพรางข้อมูล',
+			'pages.configEditor.aether.obfuscationHint' => 'แพ็กเก็ตเพิ่มเติมที่ซ่อนจุดเริ่มต้นของการเชื่อมต่อ โหมดอัตโนมัติจะหาแบบที่ผ่านได้',
+			'pages.configEditor.aether.off' => 'ปิด',
+			'pages.configEditor.aether.endpointSubtitle' => 'ที่อยู่ Cloudflare ที่พร็อกซีนี้เชื่อมต่อ',
+			'pages.configEditor.aether.endpointHint' => 'เว้นว่างเพื่อสแกนหา หรือป้อนที่อยู่ เช่น `162.159.198.2:443`',
+			'pages.configEditor.aether.scan' => 'ความลึกของการสแกน',
+			'pages.configEditor.aether.scanHint' => 'จำนวนที่อยู่ที่จะลอง โหมดลอบเร้นจะลองเพียงไม่กี่ที่อยู่อย่างช้า ๆ เพื่อไม่ให้ถูกสังเกต',
+			'pages.configEditor.aether.scanFast' => 'เร็ว',
+			'pages.configEditor.aether.scanBalanced' => 'สมดุล',
+			'pages.configEditor.aether.scanThorough' => 'ละเอียด',
+			'pages.configEditor.aether.scanStealth' => 'ลอบเร้น',
+			'pages.configEditor.aether.ipVersion' => 'เวอร์ชัน IP',
+			'pages.configEditor.aether.reviewTwoSubtitle' => 'การนี้จะเพิ่มปลายทางสองรายการ รายการหนึ่งอยู่ภายในอีกรายการ แตะรายการในรายการเพื่อเปลี่ยนตัวเลือก',
+			'pages.configEditor.aether.serverNameHint' => 'ชื่อเว็บไซต์ที่ตัวกรองมองเห็น คั่นหลายชื่อด้วยจุลภาค',
 			'pages.configEditor.proxies' => 'พร็อกซี',
 			'pages.configEditor.endpoints' => 'ปลายทาง (Endpoint)',
 			'pages.configEditor.addProxy' => 'เพิ่มพร็อกซี',
@@ -4444,6 +5801,7 @@ extension on TranslationsTh {
 			'pages.configEditor.duplicate' => 'ทำสำเนา',
 			'pages.configEditor.remove' => 'นำออก',
 			'pages.configEditor.removed' => ({required Object name}) => 'นำ ${name} ออกแล้ว',
+			'pages.configEditor.removedDetour' => ({required Object name}) => 'นำ ${name} ออกแล้ว พร็อกซีที่เชื่อมต่อผ่านรายการนี้จะเชื่อมต่อโดยตรง',
 			'pages.configEditor.invalidJson' => ({required Object error}) => 'JSON ไม่ถูกต้อง: ${error}',
 			'pages.configEditor.notAnObject' => 'การกำหนดค่าต้องเป็นออบเจ็กต์ JSON',
 			'pages.configEditor.unparsable' => 'การกำหนดค่านี้ไม่ใช่ JSON จึงแสดงเป็นข้อความ',
@@ -4484,6 +5842,18 @@ extension on TranslationsTh {
 			'pages.configEditor.pickSubtitle' => 'เลือกโปรโตคอลที่เซิร์ฟเวอร์ของคุณใช้',
 			'pages.configEditor.pickSearch' => 'ค้นหาโปรโตคอล',
 			'pages.configEditor.endpointBadge' => 'Endpoint',
+			'pages.configEditor.addFromQr' => 'สแกนคิวอาร์โค้ด',
+			'pages.configEditor.addFromClipboard' => 'วางลิงก์จากคลิปบอร์ด',
+			'pages.configEditor.addManually' => 'ตั้งค่าด้วยตนเอง',
+			'pages.configEditor.addManuallyHint' => 'เลือกโปรโตคอลและกรอกเซิร์ฟเวอร์',
+			'pages.configEditor.importEmpty' => 'ไม่พบลิงก์พร็อกซี',
+			'pages.configEditor.importFailed' => ({required Object error}) => 'อ่านลิงก์ไม่ได้: ${error}',
+			'pages.configEditor.deviceFields' => ({required Object fields}) => 'ไม่ใช้ไฟล์และอินเทอร์เฟซเครือข่ายของอุปกรณ์นี้: ${fields} ให้ใส่ใบรับรองและกุญแจในการกำหนดค่าเอง',
+			'pages.configEditor.importProtected' => 'เพิ่มโปรไฟล์ที่ได้รับการป้องกันลงในโปรไฟล์อื่นไม่ได้',
+			'pages.configEditor.imported' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(count, one: 'เพิ่มพร็อกซี ${count} ตัวแล้ว', other: 'เพิ่มพร็อกซี ${count} ตัวแล้ว', ), 
+			'pages.configEditor.cleanUp.duplicates' => 'รายการซ้ำ',
+			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => 'เหมือนกับ “${name}”',
+			'pages.configEditor.cleanUp.unreadableHint' => 'ไม่มีโปรโตคอล หรือเป็นโปรโตคอลที่แอปนี้ไม่รู้จัก',
 			'pages.configEditor.category.popular' => 'ยอดนิยม',
 			'pages.configEditor.category.wireguard' => 'WireGuard, WARP และ MASQUE',
 			'pages.configEditor.category.unblock' => 'สำหรับเครือข่ายที่เข้มงวด',
@@ -4527,6 +5897,28 @@ extension on TranslationsTh {
 			'pages.configEditor.manual.subscriptionTitle' => 'ลิงก์การสมัครใช้งาน',
 			'pages.configEditor.manual.nameHint' => 'เช่น เซิร์ฟเวอร์ของฉัน',
 			'pages.configEditor.manual.empty' => 'เพิ่มพร็อกซีอย่างน้อยหนึ่งตัวก่อน',
+			'pages.configEditor.jsonEditor.title' => 'ตัวแก้ไขการกำหนดค่า:',
+			'pages.configEditor.jsonEditor.results' => ({required Object n}) => '${n} ผลลัพธ์',
+			'pages.configEditor.jsonEditor.changeEditor' => 'เปลี่ยนตัวแก้ไข',
+			'pages.configEditor.jsonEditor.tree' => 'ต้นไม้',
+			'pages.configEditor.jsonEditor.text' => 'ข้อความ',
+			'pages.configEditor.jsonEditor.expandAll' => 'ขยายทั้งหมด',
+			'pages.configEditor.jsonEditor.collapseAll' => 'ย่อทั้งหมด',
+			'pages.configEditor.jsonEditor.format' => 'จัดรูปแบบ',
+			'pages.configEditor.jsonEditor.copy' => 'คัดลอก',
+			'pages.configEditor.jsonEditor.select' => ({required Object path}) => 'เลือก ${path}',
+			'pages.configEditor.jsonEditor.addObject' => 'เพิ่มออบเจ็กต์ใหม่',
+			'pages.configEditor.jsonEditor.insert' => 'แทรก',
+			'pages.configEditor.jsonEditor.append' => 'ต่อท้าย',
+			'pages.configEditor.jsonEditor.string' => 'สตริง',
+			'pages.configEditor.jsonEditor.number' => 'ตัวเลข',
+			'pages.configEditor.jsonEditor.boolean' => 'บูลีน',
+			'pages.configEditor.jsonEditor.object' => 'ออบเจ็กต์',
+			'pages.configEditor.jsonEditor.list' => 'รายการ',
+			'pages.configEditor.jsonEditor.delete' => 'ลบ',
+			'pages.configEditor.jsonEditor.search' => 'ค้นหา',
+			'pages.configEditor.jsonEditor.next' => 'ถัดไป',
+			'pages.configEditor.jsonEditor.previous' => 'ก่อนหน้า',
 			'pages.logs.title' => 'บันทึก',
 			'pages.logs.category' => 'หมวดหมู่',
 			'pages.logs.level' => 'ระดับ',
@@ -4541,8 +5933,6 @@ extension on TranslationsTh {
 			'pages.logs.exportToFile' => 'ส่งออกเป็นไฟล์',
 			'pages.logs.linesMatch' => ({required Object count}) => 'ตรงกัน ${count} บรรทัด',
 			'pages.logs.fileSaved' => 'บันทึกไฟล์แล้ว',
-			_ => null,
-		} ?? switch (path) {
 			'pages.logs.fileSaveFailed' => 'บันทึกไฟล์ไม่ได้',
 			'pages.logs.coreLogLevel' => 'ระดับของแกนหลัก',
 			'pages.logs.coreLogLevelMsg' => 'มีผลหลังเชื่อมต่อใหม่',
@@ -4560,6 +5950,8 @@ extension on TranslationsTh {
 			'pages.about.checkForUpdate' => 'ตรวจสอบการอัปเดต',
 			'pages.about.betaUpdates' => 'อัปเดตรุ่นเบต้า',
 			'pages.about.betaUpdatesMsg' => 'รับเวอร์ชันใหม่ก่อนเผยแพร่ให้ทุกคน',
+			'pages.about.autoCheckUpdates' => 'ตรวจหาการอัปเดต',
+			'pages.about.autoCheckUpdatesMsg' => 'ตรวจหาเวอร์ชันใหม่เมื่อแอปเริ่มทำงานและขณะที่ทำงานอยู่ วันละครั้ง หรือทุก 6 ชั่วโมงหากใช้การอัปเดตเบตา เวอร์ชันใหม่มักผ่านการบล็อกแบบใหม่ได้',
 			'pages.about.openWorkingDir' => 'เปิดโฟลเดอร์ทำงาน',
 			'pages.about.sourceCode' => 'ซอร์สโค้ด',
 			'pages.about.telegramChannel' => 'ช่อง Telegram',
@@ -4567,8 +5959,20 @@ extension on TranslationsTh {
 			'pages.about.privacyPolicy' => 'นโยบายความเป็นส่วนตัว',
 			'pages.about.reportProblem' => 'รายงานปัญหา',
 			'pages.about.reportProblemMsg' => 'ส่งบันทึกและสถานะของแอปให้นักพัฒนา',
+			'pages.about.appCommit' => 'คอมมิตของแอป',
+			'pages.about.coreVersion' => 'แกนหลัก',
 			'pages.settings.title' => 'การตั้งค่า',
 			'pages.settings.resetTunnel' => 'รีเซ็ตโปรไฟล์ VPN',
+			'pages.settings.hotkeys.title' => 'แป้นพิมพ์ลัด',
+			'pages.settings.hotkeys.toggleConnection' => 'เชื่อมต่อหรือตัดการเชื่อมต่อ',
+			'pages.settings.hotkeys.cycleServiceMode' => 'สลับไปโหมดบริการถัดไป',
+			'pages.settings.hotkeys.off' => 'ปิด',
+			'pages.settings.hotkeys.failed' => 'ลงทะเบียนไม่ได้: มีแอปอื่นใช้อยู่ หรือไม่รองรับที่นี่',
+			'pages.settings.hotkeys.failedLinux' => 'ลงทะเบียนไม่ได้: มีแอปอื่นใช้อยู่ หรือไม่รองรับที่นี่ (Wayland) คุณผูก “TipProCli app toggle” กับแป้นพิมพ์ลัดในการตั้งค่าแป้นพิมพ์ของเดสก์ท็อปแทนได้',
+			'pages.settings.hotkeys.recordMsg' => ({required Object meta}) => 'กด Ctrl, Alt, Shift หรือ ${meta} ค้างไว้ แล้วกดตัวอักษร ตัวเลข F1 ถึง F12 หรือ Space กด Esc เพื่อยกเลิก',
+			'pages.settings.hotkeys.needModifier' => ({required Object meta}) => 'กด Ctrl, Alt, Shift หรือ ${meta} ค้างไว้พร้อมกับปุ่มนั้น',
+			'pages.settings.hotkeys.unsupportedKey' => 'ใช้ปุ่มนี้ไม่ได้: เลือกตัวอักษร ตัวเลข F1 ถึง F12 หรือ Space',
+			'pages.settings.hotkeys.inUse' => 'แป้นพิมพ์ลัดนี้ถูกตั้งไว้สำหรับอีกการทำงานแล้ว',
 			'pages.settings.options.import.clipboard' => 'นำเข้าตัวเลือกจากคลิปบอร์ด',
 			'pages.settings.options.import.file' => 'นำเข้าตัวเลือกจากไฟล์',
 			'pages.settings.options.export.anonymousToClipboard' => 'คัดลอกตัวเลือกแบบไม่ระบุตัวตนไปยังคลิปบอร์ด',
@@ -4590,11 +5994,19 @@ extension on TranslationsTh {
 			'pages.settings.general.reduceAnimations' => 'ลดภาพเคลื่อนไหว',
 			'pages.settings.general.reduceAnimationsMsg' => 'ให้แสงรอบปุ่มเชื่อมต่ออยู่นิ่งขณะเชื่อมต่อ เพื่อประหยัดแบตเตอรี่',
 			'pages.settings.general.dynamicNotification' => 'แสดงความเร็วในการแจ้งเตือน',
+			'pages.settings.general.externalControl' => 'ควบคุมจากแอปอื่น',
+			'pages.settings.general.externalControlMsg' => 'ทางลัด Tasker และแอปอื่นสามารถเชื่อมต่อและตัดการเชื่อมต่อ VPN ได้ เมื่อปิด แอปเหล่านั้นจะเปิด TipPro เท่านั้น',
 			'pages.settings.general.hapticFeedback' => 'การตอบสนองแบบสั่น',
 			'pages.settings.general.alwaysOnVpn' => 'VPN แบบเปิดตลอดเวลา',
 			'pages.settings.general.actionAtClosing' => 'การทำงานเมื่อปิดแอป',
 			'pages.settings.general.autoStart' => 'เริ่มเมื่อเข้าสู่ระบบ',
+			'pages.settings.general.autoStartMsg' => 'เชื่อมต่ออีกครั้งหากเชื่อมต่ออยู่ตอนที่คุณออก',
 			'pages.settings.general.silentStart' => 'เริ่มแบบย่อหน้าต่าง',
+			'pages.settings.general.keepInDock' => 'คงไว้ใน Dock',
+			'pages.settings.general.keepInTaskbar' => 'คงไว้ในแถบงาน',
+			'pages.settings.general.keepInDockMsg' => 'ไอคอนจะอยู่ต่อขณะที่ซ่อนหน้าต่าง คลิกเพื่อเปิดหน้าต่าง',
+			'pages.settings.general.trayModeLetter' => 'แสดงโหมดบนไอคอนถาด',
+			'pages.settings.general.trayModeLetterMsg' => 'เมื่อเชื่อมต่อ ตัวอักษรเล็ก ๆ จะแสดงโหมด: V คือ VPN, P คือพร็อกซี, S คือพร็อกซีระบบ, R คือเราเตอร์',
 			'pages.settings.general.ignoreBatteryOptimizations' => 'ปิดการเพิ่มประสิทธิภาพแบตเตอรี่',
 			'pages.settings.general.ignoreBatteryOptimizationsMsg' => 'ยกเลิกข้อจำกัดเพื่อประสิทธิภาพ VPN ที่ดีที่สุด',
 			'pages.settings.general.memoryLimit' => 'จำกัดหน่วยความจำ',
@@ -4634,9 +6046,21 @@ extension on TranslationsTh {
 			'pages.settings.autoSelect.gamingDescription' => 'ค่าปิงต่ำและคงที่: ทดสอบความผันผวน (jitter) ของเซิร์ฟเวอร์ด้วยทุกนาที',
 			'pages.settings.autoSelect.streaming' => 'สตรีมมิง',
 			'pages.settings.autoSelect.streamingDescription' => 'เร็วและคงที่ เปลี่ยนเซิร์ฟเวอร์ไม่บ่อย: ทดสอบความผันผวน (jitter) ของเซิร์ฟเวอร์ด้วย',
+			'pages.settings.autoSelect.speed' => 'ความเร็วสูงสุด',
+			'pages.settings.autoSelect.speedDescription' => 'เซิร์ฟเวอร์ที่ดาวน์โหลดเร็วที่สุด ไม่ใช่ตัวที่ค่าปิงต่ำที่สุด: หลังการทดสอบแต่ละครั้ง เซิร์ฟเวอร์ที่เร็วที่สุดจะดาวน์โหลด 512 KB ขึ้นไปทีละตัว ใช้อินเทอร์เน็ตมากขึ้น',
 			'pages.settings.autoSelect.checkInterval' => 'ทดสอบเซิร์ฟเวอร์ทุก',
 			'pages.settings.autoSelect.checkIntervalDefault' => ({required Object interval}) => '${interval} ค่าเริ่มต้นของเป้าหมายนี้',
+			'pages.settings.autoSelect.checkIntervalMinutes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n, one: '${n} นาที', other: '${n} นาที', ), 
 			'pages.settings.autoSelect.jitterNote' => 'โหมดเล่นเกมและสตรีมมิงจะวัดความผันผวน (jitter) ของแต่ละเซิร์ฟเวอร์ด้วย คือค่าปิงแกว่งมากแค่ไหน ใช้คำขอเพิ่มอีกเล็กน้อยต่อการทดสอบ',
+			'pages.settings.autoSelect.realSpeedTest' => 'ตรวจสอบเซิร์ฟเวอร์ด้วยการถ่ายโอนข้อมูลจริง',
+			'pages.settings.autoSelect.realSpeedTestDescription' => 'เซิร์ฟเวอร์ที่เร็วที่สุดต้องส่งทั้งอัปโหลดและดาวน์โหลดได้ด้วย ตัวที่ไม่ผ่านจะใช้เมื่อไม่มีตัวอื่นที่ใช้งานได้เท่านั้น',
+			'pages.settings.autoSelect.realSpeedTestWarning' => 'ใช้แบนด์วิดท์อินเทอร์เน็ตมาก: หลังการทดสอบเซิร์ฟเวอร์ทุกครั้ง จะส่งและรับข้อมูลตามขนาดที่คุณเลือกผ่านเซิร์ฟเวอร์หลายตัว ไม่ควรใช้กับแพ็กเกจอินเทอร์เน็ตที่จำกัด',
+			'pages.settings.autoSelect.realSpeedTestNoSize' => 'เลือกขนาดอัปโหลดหรือดาวน์โหลด: หากตั้งทั้งสองเป็นไม่มี จะไม่มีการทดสอบ',
+			'pages.settings.autoSelect.realSpeedTestUpload' => 'ขนาดอัปโหลด',
+			'pages.settings.autoSelect.realSpeedTestDownload' => 'ขนาดดาวน์โหลด',
+			'pages.settings.autoSelect.realSpeedTestMark' => 'หลังการทดสอบแต่ละครั้ง เซิร์ฟเวอร์ที่ตรวจสอบด้วยวิธีนี้จะมีเครื่องหมายมาตรความเร็วบนหน้าพร็อกซี: สีเขียวหากผ่าน สีแดงหากไม่ผ่าน',
+			'pages.settings.autoSelect.realSpeedTestNone' => 'ไม่มี',
+			'pages.settings.autoSelect.realSpeedTestKb' => ({required Object size}) => '${size} KB',
 			'pages.settings.autoSelect.manualNote' => 'เซิร์ฟเวอร์ที่คุณเลือกเองในหน้าพร็อกซีจะถูกใช้ต่อ จนกว่าคุณจะเลือกเป้าหมายที่นี่อีกครั้ง',
 			'pages.settings.autoSelect.balanceGroup' => 'อัตโนมัติ',
 			'pages.settings.autoSelect.spreadNow' => 'หลายเซิร์ฟเวอร์',
@@ -4670,6 +6094,35 @@ extension on TranslationsTh {
 			'pages.settings.routing.routeRule.rule.validDomainSuffixEx' => '.com หรือ .th',
 			'pages.settings.routing.routeRule.rule.validDomainSuffix' => '"ส่วนท้ายโดเมน" ที่ถูกต้อง เช่น\n${_root.pages.settings.routing.routeRule.rule.validDomainSuffixEx}',
 			'pages.settings.routing.routeRule.rule.builtinReadOnly' => 'กฎในตัวเปลี่ยนแปลงไม่ได้ ให้ทำสำเนาแล้วแก้ไขสำเนา',
+			'pages.settings.routing.routeRule.rule.proxyFilterTitle' => 'พร็อกซีใดบ้าง',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.all' => 'พร็อกซีทั้งหมด',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.contains' => 'ชื่อมีคำว่า',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.exact' => 'ชื่อคือ',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.regex' => 'Regex',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.contains' => 'germany',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.exact' => 'Germany 1',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.regex' => '🇩🇪|germany',
+			'pages.settings.routing.routeRule.rule.proxyFilterAll' => 'ทราฟฟิกของกฎนี้ใช้พร็อกซีทุกตัวของโปรไฟล์ได้',
+			'pages.settings.routing.routeRule.rule.proxyFilterContains' => ({required Object text}) => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อมีคำว่า “${text}”',
+			'pages.settings.routing.routeRule.rule.proxyFilterExact' => ({required Object text}) => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อ “${text}”',
+			'pages.settings.routing.routeRule.rule.proxyFilterRegex' => ({required Object text}) => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อตรงกับ ${text}',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroup' => 'ตัวพิมพ์ใหญ่และเล็กถือว่าเหมือนกัน พร็อกซีเหล่านี้จะมีกลุ่มของตัวเองบนหน้าพร็อกซี หรือหากตรงกันเพียงตัวเดียว กฎจะใช้ตัวนั้นโดยตรง หากไม่มีตัวใดตรงกัน จะใช้พร็อกซีหลัก',
+			'pages.settings.routing.routeRule.rule.proxyFilterHint' => 'พร็อกซีทั้งหมด หรือเฉพาะที่ชื่อตรงกัน เช่น 🇩🇪|germany: พร็อกซีเหล่านั้นจะมีกลุ่มของตัวเองบนหน้าพร็อกซี หรือหากตรงกันเพียงตัวเดียว กฎจะใช้ตัวนั้นโดยตรง',
+			'pages.settings.routing.routeRule.rule.proxyFilterContainsAny' => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่ชื่อมีคำใดคำหนึ่งเหล่านี้',
+			'pages.settings.routing.routeRule.rule.proxyFilterExactAny' => 'ทราฟฟิกของกฎนี้จะผ่านเฉพาะพร็อกซีที่มีชื่อเหล่านี้',
+			'pages.settings.routing.routeRule.rule.proxyFilterChoose' => 'เลือกพร็อกซี',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissing' => ({required Object names}) => 'ไม่มีพร็อกซีของโปรไฟล์ที่ใช้งานอยู่ที่ตรงกัน: ${names}',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAll' => 'ไม่มีพร็อกซีของโปรไฟล์ที่ใช้งานอยู่ที่ตรงกัน กฎนี้จึงใช้พร็อกซีหลัก',
+			'pages.settings.routing.routeRule.rule.proxyDnsTitle' => 'เซิร์ฟเวอร์ DNS ของกฎนี้',
+			'pages.settings.routing.routeRule.rule.proxyDnsHint' => 'ไม่บังคับ เฉพาะเซิร์ฟเวอร์นี้เท่านั้นที่ค้นหาโดเมนของกฎนี้ ผ่านพร็อกซีที่เลือกไว้ด้านบน หากไม่มีพร็อกซีใดใช้งานได้ หรือเปิดความปลอดภัยเพิ่มเติมอยู่ กฎนี้จะถูกบล็อก',
+			'pages.settings.routing.routeRule.rule.proxyDnsInvalid' => 'ใส่ที่อยู่ที่มี IP เช่น https://1.1.1.1/dns-query หรือ tls://8.8.8.8',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsFilter' => 'เลือกพร็อกซีของกฎนี้ตามชื่อก่อน',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsDomain' => 'เพิ่มโดเมนในกฎนี้: เซิร์ฟเวอร์ DNS ของกฎค้นหาเฉพาะโดเมนของกฎเอง',
+			'pages.settings.routing.routeRule.rule.proxyDnsOnlyDomains' => ({required Object conditions}) => 'กฎที่มีเซิร์ฟเวอร์ DNS ของตัวเองมีได้เฉพาะโดเมน ให้ลบ: ${conditions}',
+			'pages.settings.routing.routeRule.rule.proxyDnsFakeDns' => 'กฎมีเซิร์ฟเวอร์ DNS ของตัวเองไม่ได้ขณะเปิด Fake DNS ให้ปิด Fake DNS ในการตั้งค่า DNS',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroupBlocked' => 'ตัวพิมพ์ใหญ่และเล็กถือว่าเหมือนกัน หากไม่มีรายการใดตรงกัน กฎนี้จะถูกบล็อก',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAllBlocked' => 'ไม่มีพร็อกซีของโปรไฟล์ที่ใช้งานอยู่ที่ตรงกัน กฎนี้จึงถูกบล็อก',
+			'pages.settings.routing.routeRule.rule.validProxyFilter' => 'นิพจน์ทั่วไป (regular expression) ที่ถูกต้อง เช่น 🇩🇪|germany',
 			'pages.settings.routing.routeRule.rule.tileTitle.name' => 'ชื่อ',
 			'pages.settings.routing.routeRule.rule.tileTitle.outbound' => 'ขาออกเมื่อตรงกับกฎ',
 			'pages.settings.routing.routeRule.rule.tileTitle.rule_set' => 'URL ชุดกฎ',
@@ -4686,6 +6139,8 @@ extension on TranslationsTh {
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_suffixe' => 'ส่วนท้ายโดเมน',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_keyword' => 'คีย์เวิร์ดโดเมน',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_regex' => 'Regex ของโดเมน',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_filter' => 'ตัวกรองพร็อกซี',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_dns' => 'เซิร์ฟเวอร์ DNS',
 			'pages.settings.routing.routeRule.rule.outbound.proxy' => 'พร็อกซี',
 			'pages.settings.routing.routeRule.rule.outbound.direct' => 'เชื่อมต่อตรง',
 			'pages.settings.routing.routeRule.rule.outbound.direct_with_fragment' => 'เชื่อมต่อตรงพร้อม Fragment',
@@ -4755,9 +6210,13 @@ extension on TranslationsTh {
 			'pages.settings.routing.regions.tr' => 'ตุรกี (tr)',
 			'pages.settings.routing.regions.br' => 'บราซิล (br)',
 			'pages.settings.routing.regions.other' => 'อื่น ๆ',
+			'pages.settings.routing.githubProxy' => 'พร็อกซี GitHub',
+			'pages.settings.routing.githubProxyNone' => 'ไม่มี: หาก GitHub ถูกบล็อก รายการและการอัปเดตของแอปจะมาจาก jsDelivr',
 			'pages.settings.routing.resolveDestination' => 'แปลงชื่อปลายทาง',
 			'pages.settings.routing.resolveDestinationHint' => 'ค้นหาโดเมนก่อน เพื่อให้กฎ IP (ภูมิภาค, LAN) มีผลกับโดเมนด้วย ช้าลงเล็กน้อย',
 			'pages.settings.routing.ipv6Route' => 'IPv6',
+			'pages.settings.routing.combineNetworks' => 'รวมการเชื่อมต่ออินเทอร์เน็ต',
+			'pages.settings.routing.combineNetworksHint' => 'ใช้ Wi-Fi อินเทอร์เน็ตมือถือ และ Ethernet พร้อมกันเพื่อเข้าถึงพร็อกซีของคุณ จะใช้อินเทอร์เน็ตมือถือแม้เชื่อมต่อ Wi-Fi อยู่',
 			'pages.settings.routing.ipv6RouteHelpTitle' => 'ทำไม IPv6 จึงปิดอยู่?',
 			'pages.settings.routing.ipv6RouteTurnOnTitle' => 'เปิด IPv6 ไหม?',
 			'pages.settings.routing.ipv6RouteTurnOn' => 'เปิด',
@@ -4770,12 +6229,36 @@ extension on TranslationsTh {
 			'pages.settings.routing.ipv6Modes.preferIpv6Description' => 'IPv6 ก่อน เฉพาะผ่านพร็อกซีที่ยืนยันแล้วว่ารองรับ',
 			'pages.settings.routing.blockQuic' => 'บล็อก QUIC',
 			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) ทำงานบน UDP เมื่อการเชื่อมต่อไปยังเซิร์ฟเวอร์ของคุณทำงานบน TCP (เช่น XHTTP, WebSocket หรือ gRPC) QUIC ที่อยู่ข้างในจะช้า และแอปต้องรอก่อนจะเปลี่ยนไปใช้ TCP\n\nการบล็อก QUIC จะปฏิเสธทันที แอปจึงใช้ TCP ได้เลย ทราฟฟิกที่ไปโดยตรงยังใช้ QUIC ได้ตามเดิม',
+			'pages.settings.routing.blockQuicHint' => 'แอปใช้ TCP ทันที การสมัครใช้งานสามารถปิดตัวเลือกนี้สำหรับเซิร์ฟเวอร์ของตนได้',
+			'pages.settings.routing.strictProxyFilter' => 'บล็อกกฎที่ไม่มีพร็อกซีตรงกัน',
+			'pages.settings.routing.strictProxyFilterHint' => 'หากไม่มีพร็อกซีตรงกับตัวกรองของกฎ หรือเปิดความปลอดภัยเพิ่มเติมอยู่ ทราฟฟิกจะถูกบล็อกแทนการใช้พร็อกซีหลัก',
+			'pages.settings.routing.unownedTun' => 'การเชื่อมต่อที่ไม่มีแอป',
+			'pages.settings.routing.unownedTunHelp' => 'แอปที่ถูกยกเว้นจาก VPN ยังผูกการเชื่อมต่อของตนกับเครือข่าย VPN ได้โดยตั้งใจ Android จะรายงานว่าการเชื่อมต่อนั้นไม่มีแอป และการเชื่อมต่อจะออกผ่านเซิร์ฟเวอร์ของคุณ ทำให้แอปนั้นเห็นที่อยู่ของเซิร์ฟเวอร์\n\nบล็อกจะปฏิเสธการเชื่อมต่อดังกล่าว ข้ามจะส่งการเชื่อมต่อออกโดยตรง นอกพร็อกซี ใช้ได้เฉพาะ Android 10 ขึ้นไป หากทราฟฟิกบางส่วนหยุดทำงาน ให้ปิดตัวเลือกนี้',
+			'pages.settings.routing.unownedTunModes.off' => 'ปิด',
+			'pages.settings.routing.unownedTunModes.block' => 'บล็อก',
+			'pages.settings.routing.unownedTunModes.bypass' => 'ข้าม',
+			'pages.settings.routing.unownedTunModes.offDescription' => 'ทำตามกฎปกติ',
+			'pages.settings.routing.unownedTunModes.blockDescription' => 'ปฏิเสธการเชื่อมต่อที่ Android ตรวจสอบย้อนกลับไปยังแอปไม่ได้',
+			_ => null,
+		} ?? switch (path) {
+			'pages.settings.routing.unownedTunModes.bypassDescription' => 'ส่งการเชื่อมต่อที่ Android ตรวจสอบย้อนกลับไปยังแอปไม่ได้ออกโดยตรง ไม่ผ่านพร็อกซี',
+			'pages.settings.routing.defaultOutbound' => 'ทราฟฟิกอื่น ๆ',
+			'pages.settings.routing.defaultOutboundHelp' => 'ปลายทางของทราฟฟิกเมื่อไม่มีกฎข้างต้นตรงกัน\n\nพร็อกซีจะส่งผ่านเซิร์ฟเวอร์ของคุณ โดยตรงจะส่งออกโดยไม่ผ่านพร็อกซี จึงมีเพียงทราฟฟิกที่กฎของคุณส่งไปยังพร็อกซีเท่านั้นที่ใช้พร็อกซี บล็อกจะปฏิเสธทราฟฟิก จึงมีเพียงทราฟฟิกที่กฎของคุณส่งไปยังพร็อกซีหรือโดยตรงเท่านั้นที่เชื่อมต่อได้\n\nหากต้องการใช้พร็อกซีกับบางแอปเท่านั้น ให้เพิ่มกฎโดยตั้ง "ขาออกเมื่อตรงกับกฎ" เป็นพร็อกซี พร้อมชื่อกระบวนการของแอป แล้วตั้งตัวเลือกนี้เป็นโดยตรง ชื่อโดเมนยังคงถูกค้นหาผ่านเซิร์ฟเวอร์ของคุณ',
+			'pages.settings.routing.defaultOutboundModes.proxy' => 'พร็อกซี',
+			'pages.settings.routing.defaultOutboundModes.direct' => 'โดยตรง',
+			'pages.settings.routing.defaultOutboundModes.block' => 'บล็อก',
+			'pages.settings.routing.defaultOutboundModes.proxyDescription' => 'ทราฟฟิกที่ไม่มีกฎตรงกันจะผ่านพร็อกซี',
+			'pages.settings.routing.defaultOutboundModes.directDescription' => 'เฉพาะทราฟฟิกที่กฎของคุณส่งไปยังพร็อกซีเท่านั้นที่ใช้พร็อกซี',
+			'pages.settings.routing.defaultOutboundModes.blockDescription' => 'ทราฟฟิกที่ไม่มีกฎตรงกันจะถูกบล็อก',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'DNS ระยะไกล',
+			'pages.settings.dns.remoteDnsOnly' => 'ใช้เฉพาะ DNS ระยะไกลของคุณ',
+			'pages.settings.dns.remoteDnsOnlySubtitle' => 'ไม่ใช้เซิร์ฟเวอร์ DNS สำรองสำหรับเว็บไซต์ที่ผ่านพร็อกซี หาก DNS ของคุณหยุดตอบ เว็บไซต์เหล่านั้นจะเปิดไม่ได้',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'กลยุทธ์โดเมนของ DNS ระยะไกล',
 			'pages.settings.dns.directDns' => 'ตัวแปลงชื่อเซิร์ฟเวอร์ขาออก (เชื่อมต่อตรง)',
 			'pages.settings.dns.directDnsDomainStrategy' => 'กลยุทธ์โดเมนขาออก',
 			'pages.settings.dns.enableFakeDns' => 'เปิดใช้งาน Fake DNS',
+			'pages.settings.dns.fakeDnsRule' => ({required Object rule}) => 'เปิดไม่ได้: กฎ “${rule}” มีเซิร์ฟเวอร์ DNS ของตัวเอง',
 			'pages.settings.dns.domainStrategy.auto' => 'อัตโนมัติ',
 			'pages.settings.dns.domainStrategy.preferIpv6' => 'ให้ความสำคัญ IPv6',
 			'pages.settings.dns.domainStrategy.preferIpv4' => 'ให้ความสำคัญ IPv4',
@@ -4794,21 +6277,36 @@ extension on TranslationsTh {
 			'pages.settings.inbound.strictRoute' => 'เส้นทางแบบเข้มงวด',
 			'pages.settings.inbound.autoRedirect' => 'เปลี่ยนเส้นทางอัตโนมัติ (nftables)',
 			'pages.settings.inbound.autoRedirectHint' => 'กำหนดเส้นทางได้เร็วขึ้นบน Linux ปิดตัวเลือกนี้หาก VPN อื่นบนอุปกรณ์นี้ (OpenVPN, WireGuard) เข้าถึงเครือข่ายของตัวเองไม่ได้',
+			'pages.settings.inbound.excludedRanges.title' => 'ช่วงที่ยกเว้น',
+			'pages.settings.inbound.excludedRanges.none' => 'ไม่มี: ทุกอย่างผ่าน VPN',
+			'pages.settings.inbound.excludedRanges.offByKillSwitch' => 'ปิดอยู่ขณะที่สวิตช์ตัดการเชื่อมต่อเปิด',
+			'pages.settings.inbound.excludedRanges.hint' => 'ที่อยู่เหล่านี้จะอยู่นอก VPN เหมือนเมื่อปิด VPN เช่น เซิร์ฟเวอร์ของ VPN อื่น อุปกรณ์ของ Tailscale หรือเครือข่ายของคุณ พร็อกซี เว็บไซต์ หรือเซิร์ฟเวอร์ DNS ในช่วงเหล่านี้จะออกนอก VPN ด้วย',
+			'pages.settings.inbound.excludedRanges.tailscale' => 'Tailscale',
+			'pages.settings.inbound.excludedRanges.addHint' => 'IP หรือช่วง เช่น 10.8.0.0/24',
+			'pages.settings.inbound.excludedRanges.invalid' => 'ไม่ใช่ที่อยู่ IP หรือช่วง',
 			'pages.settings.inbound.tunImplementation' => 'การทำงานของ TUN',
 			'pages.settings.inbound.tunImplementations.sing15' => 'Sing 15',
 			'pages.settings.inbound.tunImplementations.mixed' => 'ผสม',
 			'pages.settings.inbound.tunImplementations.system' => 'ระบบ',
 			'pages.settings.inbound.tunImplementations.gvisor' => 'gVisor',
+			'pages.settings.inbound.tunNotWithKillSwitch' => 'System และ Mixed ใช้กับสวิตช์ตัดการเชื่อมต่อไม่ได้',
 			'pages.settings.inbound.mixedPort' => 'พอร์ตผสม',
 			'pages.settings.inbound.tproxyPort' => 'พอร์ตพร็อกซีโปร่งใส',
 			'pages.settings.inbound.directPort' => 'พอร์ตเชื่อมต่อตรง',
 			'pages.settings.inbound.redirectPort' => 'พอร์ตเปลี่ยนเส้นทาง',
 			'pages.settings.inbound.lanSharing' => 'แชร์ VPN',
+			'pages.settings.inbound.lanAllowedIps' => 'อุปกรณ์ที่อนุญาต',
+			'pages.settings.inbound.lanAllowedIpsAll' => 'ทุกอุปกรณ์ในเครือข่าย จำกัดได้ด้วยที่อยู่ IP หรือช่วง เช่น 192.168.1.20, 192.168.1.0/24',
+			'pages.settings.inbound.lanTrustedWifi' => 'แชร์เฉพาะในเครือข่าย Wi-Fi เหล่านี้',
+			'pages.settings.inbound.lanTrustedWifiAll' => 'ทุกเครือข่าย ระบุชื่อ Wi-Fi คั่นด้วย ; เพื่อหยุดแชร์ที่อื่น เช่น บน Wi-Fi สาธารณะ',
+			'pages.settings.inbound.lanTrustWired' => 'แชร์บนเครือข่ายแบบใช้สายด้วย',
 			'pages.settings.inbound.connectionSharing' => 'การแชร์การเชื่อมต่อ',
 			'pages.settings.inbound.qrCode' => 'คิวอาร์โค้ด',
 			'pages.settings.inbound.closedInVpn' => 'ปิดในโหมด VPN เว้นแต่แชร์ไว้',
 			'pages.settings.inbound.proxySecret' => 'รหัสลับของพร็อกซี',
 			'pages.settings.inbound.noSecret' => 'ไม่มีรหัสลับ: แอปหรืออุปกรณ์ใดก็ตามที่เข้าถึงพอร์ตได้จะใช้งานได้',
+			'pages.settings.inbound.vpnNeedsSecret' => 'ตั้งรหัสลับของพร็อกซีเพื่อแชร์ในโหมด VPN',
+			'pages.settings.inbound.killSwitchBlocksLan' => 'สวิตช์ตัดการเชื่อมต่อบล็อกเครือข่ายภายใน อนุญาตเครือข่ายภายในเพื่อแชร์',
 			'pages.settings.inbound.generateSecret' => 'สร้างใหม่',
 			'pages.settings.inbound.removeSecret' => 'ลบรหัสลับไหม?',
 			'pages.settings.inbound.removeSecretMsg' => 'หากไม่มีรหัสลับ แอปใดก็ได้บนอุปกรณ์นี้ และอุปกรณ์ใดก็ได้ในเครือข่ายขณะแชร์ จะใช้พร็อกซีได้โดยไม่ต้องมีชื่อผู้ใช้หรือรหัสผ่าน ลบโดยยอมรับความเสี่ยงเอง',
@@ -4822,10 +6320,13 @@ extension on TranslationsTh {
 			'pages.settings.inbound.lanSharingPort' => 'พอร์ตสำหรับแชร์',
 			'pages.settings.inbound.otherPorts' => 'พอร์ตอื่น',
 			'pages.settings.inbound.closedInVpnLocal' => 'ปิดในโหมด VPN',
+			'pages.settings.advanced.title' => 'ขั้นสูง',
+			'pages.settings.advanced.subtitle' => 'เครื่องมือวิเคราะห์เครือข่ายของคุณ',
 			'pages.settings.tlsTricks.title' => 'เทคนิค TLS',
 			'pages.settings.tlsTricks.enable' => 'เปิดใช้งาน Fragment',
 			'pages.settings.tlsTricks.packets' => 'แพ็กเก็ตที่แบ่ง Fragment',
 			'pages.settings.tlsTricks.packetsTlsHello' => 'TLS Hello',
+			'pages.settings.tlsTricks.packetsSni' => 'TLS Hello เฉพาะถึงชื่อเซิร์ฟเวอร์ (SNI)',
 			'pages.settings.tlsTricks.packets1_1' => '1-1',
 			'pages.settings.tlsTricks.packets1_2' => '1-2',
 			'pages.settings.tlsTricks.packets1_3' => '1-3',
@@ -4836,6 +6337,17 @@ extension on TranslationsTh {
 			'pages.settings.tlsTricks.mixedSniCase.enable' => 'เปิดใช้งาน SNI แบบตัวพิมพ์ผสม',
 			'pages.settings.tlsTricks.padding.enable' => 'เปิดใช้งาน Padding',
 			'pages.settings.tlsTricks.padding.size' => 'ขนาด Padding',
+			'pages.settings.tlsTricks.spoof.sni' => 'SNI spoof (ทดลอง)',
+			'pages.settings.tlsTricks.spoof.off' => 'ปิด',
+			'pages.settings.tlsTricks.spoof.method' => 'วิธี SNI spoof',
+			'pages.settings.tlsTricks.spoof.needsAdmin' => 'ต้องใช้สิทธิ์ผู้ดูแลระบบ (root) TipPro จะขอสิทธิ์นี้เมื่อคุณเชื่อมต่อ เว้นแต่คุณเลือกเชื่อมต่อโดยไม่ใช้สิทธิ์นี้ หากไม่มีสิทธิ์ SNI spoof จะปิดอยู่',
+			'pages.settings.tlsTricks.spoof.needsRoot' => 'ต้องใช้สิทธิ์ root ซึ่ง TipPro ไม่มีบนอุปกรณ์นี้ SNI spoof จะปิดอยู่',
+			'pages.settings.tlsTricks.spoof.needsVpnMode' => 'ต้องใช้สิทธิ์ root ซึ่ง TipPro มีเฉพาะในโหมด VPN ในโหมดพร็อกซี SNI spoof จะปิดอยู่',
+			'pages.settings.tlsTricks.spoof.ttl' => 'TTL ของ SNI spoof',
+			'pages.settings.tlsTricks.spoof.ttlDefault' => 'ค่าเริ่มต้น (8)',
+			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'fake-ttl ไม่ต้องใช้สิทธิ์ root ข้อมูลปลอมจะถูกส่งด้วย TTL ต่ำเพื่อไม่ให้ไปถึงเซิร์ฟเวอร์ ให้ตั้ง TTL ต่ำกว่าจำนวนฮอปไปยังเซิร์ฟเวอร์ หากเชื่อมต่อไม่ได้ ให้ลดค่าลง',
+			'pages.settings.tlsTricks.spoof.embedInfo' => 'embed ไม่ต้องใช้สิทธิ์ root หากเชื่อมต่อไม่ได้ ให้ปิด SNI spoof',
+			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'เลือกวิธี fake-ttl ซึ่งใช้ได้ที่นี่โดยไม่ต้องมีสิทธิ์ root วิธีอื่นต้องใช้ root หากเลือกวิธีเหล่านั้น SNI spoof จะปิดอยู่',
 			'pages.settings.chain.quick.off' => 'ปิด',
 			'pages.settings.chain.quick.extraSecurity.title' => 'ความปลอดภัยเพิ่มเติม',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'เมื่อคุณไม่ไว้ใจพร็อกซี',
@@ -4858,6 +6370,7 @@ extension on TranslationsTh {
 			'pages.settings.chain.levels.extraSecurity.title' => 'ความปลอดภัยเพิ่มเติม',
 			'pages.settings.chain.levels.extraSecurity.msg' => 'เพิ่มเกราะป้องกันอีกชั้นเพื่อรักษาความเป็นส่วนตัวของข้อมูล แม้โปรไฟล์หลักจะไม่น่าเชื่อถือ',
 			'pages.settings.chain.levels.mainProfile.title' => 'โปรไฟล์หลัก',
+			'pages.settings.chain.levels.mainProfile.ownChain' => 'โปรไฟล์นี้มีการตั้งค่าของตัวเอง',
 			'pages.settings.chain.levels.unblocker.title' => 'ตัวปลดบล็อก',
 			'pages.settings.chain.levels.unblocker.msg' => 'ช่วยหลบเลี่ยงข้อจำกัดของเครือข่าย หากตัวช่วยเชื่อมต่อได้ โปรไฟล์หลักของคุณจะยังใช้งานได้แม้ขณะนี้จะถูกบล็อกอยู่',
 			'pages.settings.chain.levels.filtering.title' => 'การกรอง',
@@ -4895,6 +6408,9 @@ extension on TranslationsTh {
 			'pages.settings.chain.warp.scanner.concurrency' => 'การตรวจพร้อมกัน',
 			'pages.settings.chain.warp.scanner.ports' => 'พอร์ต',
 			'pages.settings.chain.warp.scanner.cidrs' => 'ช่วงที่อยู่',
+			'pages.settings.chain.warp.scanner.colos' => 'เฉพาะศูนย์ข้อมูลเหล่านี้',
+			'pages.settings.chain.warp.scanner.excludeColos' => 'ศูนย์ข้อมูลที่ยกเว้น',
+			'pages.settings.chain.warp.scanner.colosHint' => 'รหัสสนามบิน เช่น FRA, AMS',
 			'pages.settings.chain.warp.masque.title' => 'MASQUE',
 			'pages.settings.chain.warp.masque.vhttp' => 'เวอร์ชัน HTTP',
 			'pages.settings.chain.warp.masque.serverName' => 'ชื่อเซิร์ฟเวอร์',
@@ -4903,6 +6419,7 @@ extension on TranslationsTh {
 			'pages.settings.chain.warp.masque.keepalive' => 'UDP keepalive (s)',
 			'pages.settings.chain.warp.masque.packetSize' => 'ขนาดแพ็กเก็ตเริ่มต้น',
 			'pages.settings.chain.warp.masque.reconnectDelay' => 'ระยะรอก่อนเชื่อมต่อใหม่ (s)',
+			'pages.settings.chain.warp.masque.disableConnectionId' => 'ปิดรหัสการเชื่อมต่อ QUIC',
 			'pages.settings.chain.warp.masque.tlsInsecure' => 'ข้ามการตรวจสอบ TLS',
 			'pages.settings.chain.warp.masque.fragment' => 'แบ่งส่วน TLS',
 			'pages.settings.chain.warp.masque.fragmentDelay' => 'ระยะรอก่อนใช้การแบ่งส่วนสำรอง (ms)',
@@ -4915,6 +6432,16 @@ extension on TranslationsTh {
 			'pages.settings.chain.warp.awg.jmin' => 'ขนาดขยะต่ำสุด',
 			'pages.settings.chain.warp.awg.jmax' => 'ขนาดขยะสูงสุด',
 			'pages.settings.chain.psiphon.selectServerRegion' => 'เลือกภูมิภาคของเซิร์ฟเวอร์',
+			'pages.settings.chain.psiphon.protocolMode' => 'โปรโตคอล',
+			'pages.settings.chain.psiphon.protocolModes.auto' => _root.common.auto,
+			'pages.settings.chain.psiphon.protocolModes.direct' => 'เชื่อมต่อตรงไปยังเซิร์ฟเวอร์ Psiphon',
+			'pages.settings.chain.psiphon.protocolModes.cdn' => 'CDN fronting',
+			'pages.settings.chain.psiphon.protocolModes.inproxy' => 'Conduit (in-proxy)',
+			'pages.settings.chain.psiphon.oslRootUrl' => 'URL รายการเซิร์ฟเวอร์ที่อำพราง (OSL)',
+			'pages.settings.chain.psiphon.beastMode' => 'โหมดบีสต์',
+			'pages.settings.chain.psiphon.beastModeMsg' => 'ค้นหาอย่างเต็มที่ตั้งแต่เริ่ม: ทุกโปรโตคอลและเซิร์ฟเวอร์มากขึ้นพร้อมกัน ใช้แบตเตอรี่และอินเทอร์เน็ตมากขึ้น',
+			'pages.settings.chain.psiphon.keepServer' => 'คง IP ทางออกของ Psiphon เดิม',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'หลังเชื่อมต่อใหม่ จะรอเซิร์ฟเวอร์ Psiphon ตัวล่าสุดนานขึ้นเพื่อให้ IP ทางออกคงเดิม ใช้กับ Psiphon ในการสมัครใช้งานของคุณด้วย การเชื่อมต่อใหม่จะช้าลงหากเซิร์ฟเวอร์นั้นใช้ไม่ได้แล้ว',
 			'pages.settings.chain.psiphon.regions.auto' => _root.common.auto,
 			'pages.settings.chain.psiphon.regions.at' => 'ออสเตรีย (at)',
 			'pages.settings.chain.psiphon.regions.au' => 'ออสเตรเลีย (au)',
@@ -4949,6 +6476,69 @@ extension on TranslationsTh {
 			'pages.settings.chain.psiphon.regions.us' => 'สหรัฐอเมริกา (us)',
 			'pages.settings.chain.profile.selectProfile' => 'เลือกโปรไฟล์',
 			'pages.settings.chain.profile.conduitPairingId' => 'รหัสจับคู่ Conduit',
+			'pages.filternet.title' => 'วิเคราะห์ filternet',
+			'pages.filternet.entrySubtitle' => 'รายงานฉบับเต็มเกี่ยวกับอินเทอร์เน็ตและการกรองของคุณ สำหรับเก็บไว้หรือใช้ยื่นร้องเรียน',
+			'pages.filternet.intro' => 'ทดสอบอินเทอร์เน็ตจากอุปกรณ์นี้โดยไม่ใช้ VPN และเขียนรายงานที่เปิดในเบราว์เซอร์ เก็บเป็น PDF หรือส่งพร้อมคำร้องเรียนได้ ใช้เวลาประมาณหนึ่งถึงสองนาที และดาวน์โหลดไฟล์ทดสอบบางส่วนสำหรับการทดสอบความเร็ว',
+			'pages.filternet.checks' => 'ตรวจสอบ DNS (และว่าคำตอบถูกปลอมหรือไม่) DNS over HTTPS, TLS, QUIC และ DoQ เว็บไซต์ใดถูกบล็อกตามชื่อ (SNI) Fastly และผู้ให้บริการคลาวด์ และเปรียบเทียบความเร็วไปยังเซิร์ฟเวอร์ในประเทศกับเซิร์ฟเวอร์ต่างประเทศ จากนั้นแยกแยะว่าเป็นปัญหาจากเสาอากาศ โมเด็ม หรือ Wi-Fi ที่อ่อน หรือเป็นการกรองโดยผู้ให้บริการของคุณ และแนะนำสิ่งที่ผ่านได้',
+			'pages.filternet.privacy' => 'IP ของคุณถูกซ่อนในรายงาน จะไม่มีการส่งข้อมูลไปที่ใด รายงานจะอยู่บนอุปกรณ์นี้จนกว่าคุณจะแชร์',
+			'pages.filternet.credit' => 'สร้างด้วย FilterNet',
+			'pages.filternet.creditSubtitle' => 'โดย Aiden Azad (V7lthronyx) โอเพนซอร์สภายใต้สัญญาอนุญาต MIT แตะเพื่อดูโปรเจกต์',
+			'pages.filternet.disconnectFirst' => 'ตัดการเชื่อมต่อก่อน: ขณะที่ VPN เปิดอยู่ การทดสอบจะผ่าน VPN และไม่บอกอะไรเกี่ยวกับอินเทอร์เน็ตของคุณ',
+			'pages.filternet.start' => 'วิเคราะห์',
+			'pages.filternet.again' => 'วิเคราะห์อีกครั้ง',
+			'pages.filternet.stop' => 'หยุด',
+			'pages.filternet.running' => ({required Object percent}) => 'กำลังวิเคราะห์: ${percent}%',
+			'pages.filternet.stages.region' => 'กำลังเตรียม',
+			'pages.filternet.stages.probes' => 'ทดสอบ DNS, TLS, QUIC และเว็บไซต์ที่ถูกบล็อก',
+			'pages.filternet.stages.speedtest' => 'เปรียบเทียบความเร็วภายในประเทศและต่างประเทศ',
+			'pages.filternet.stages.analyze' => 'กำลังเขียนรายงาน',
+			'pages.filternet.done' => 'รายงานพร้อมแล้ว',
+			'pages.filternet.open' => 'เปิดรายงาน',
+			'pages.filternet.save' => 'บันทึก',
+			'pages.filternet.failed' => ({required Object error}) => 'การวิเคราะห์ไม่เสร็จสมบูรณ์: ${error}',
+			'pages.filternet.noReport' => 'แกนหลักสิ้นสุดโดยไม่มีรายงาน',
+			'pages.networkCheck.title' => 'ตรวจสอบเครือข่าย',
+			'pages.networkCheck.entry' => 'ตรวจสอบเครือข่าย',
+			'pages.networkCheck.entryMsg' => 'ดูว่าเครือข่ายของคุณยอมให้อะไรผ่านได้บ้างเมื่อไม่ใช้ VPN',
+			'pages.networkCheck.intro' => 'ทดสอบจากอุปกรณ์นี้โดยไม่ใช้ VPN ว่าเครือข่ายของคุณยอมให้อะไรผ่านได้บ้าง และแนะนำพร็อกซีประเภทที่ออกได้ ใช้เวลาไม่กี่วินาทีและสร้างการเชื่อมต่อประมาณสิบกว่าครั้ง',
+			'pages.networkCheck.disconnectFirst' => 'ตัดการเชื่อมต่อก่อน: ขณะที่ VPN เปิดอยู่ การตรวจสอบจะผ่าน VPN และไม่บอกอะไรเกี่ยวกับเครือข่ายของคุณ',
+			'pages.networkCheck.start' => 'ตรวจสอบ',
+			'pages.networkCheck.again' => 'ตรวจสอบอีกครั้ง',
+			'pages.networkCheck.failed' => ({required Object error}) => 'การตรวจสอบไม่ทำงาน: ${error}',
+			'pages.networkCheck.answered' => ({required Object ok, required Object total}) => 'ตอบกลับ ${ok} จาก ${total}',
+			'pages.networkCheck.time' => ({required Object ms}) => '${ms} ms',
+			'pages.networkCheck.checks.http.title' => 'HTTP ธรรมดา',
+			'pages.networkCheck.checks.http.about' => 'คำขอไปยังเซิร์ฟเวอร์ตรวจสอบการเชื่อมต่อ อาจมีหน้าลงชื่อเข้าใช้หรือตัวกรองตอบกลับแทน',
+			'pages.networkCheck.checks.systemDns.title' => 'DNS ของคุณ',
+			'pages.networkCheck.checks.systemDns.about' => 'ค้นหาชื่อด้วยเซิร์ฟเวอร์ DNS ของอุปกรณ์เอง เหมือนที่อุโมงค์ DNS ใช้เข้าถึงเซิร์ฟเวอร์ของตน',
+			'pages.networkCheck.checks.udpDns.title' => 'DNS สาธารณะผ่าน UDP',
+			'pages.networkCheck.checks.udpDns.about' => 'ค้นหาชื่อที่ตัวแปลงชื่อสาธารณะ คำตอบใน 10.10.34.x คือคำตอบที่ตัวกรองแทรกเข้ามา',
+			'pages.networkCheck.checks.tls.title' => 'TLS (HTTPS)',
+			'pages.networkCheck.checks.tls.about' => 'การจับมือแบบเดียวกับที่ Chrome ทำ กับเว็บไซต์ที่รู้จักกันดี พร็อกซีส่วนใหญ่ต้องใช้สิ่งนี้',
+			'pages.networkCheck.checks.quic.title' => 'QUIC (UDP)',
+			'pages.networkCheck.checks.quic.about' => 'การจับมือ QUIC กับเว็บไซต์ที่รู้จักกันดี โปรโตคอลที่ใช้ UDP ต้องใช้สิ่งนี้',
+			'pages.networkCheck.checks.ipv6.title' => 'IPv6',
+			'pages.networkCheck.checks.ipv6.about' => 'การเชื่อมต่อไปยังที่อยู่ IPv6 สาธารณะ',
+			'pages.networkCheck.status.checking' => 'กำลังตรวจสอบ',
+			'pages.networkCheck.status.ok' => 'ใช้งานได้',
+			'pages.networkCheck.status.partial' => 'บางส่วน',
+			'pages.networkCheck.status.failed' => 'ถูกบล็อก',
+			'pages.networkCheck.suggestion.open.title' => 'เครือข่ายดูเหมือนเปิดอยู่',
+			'pages.networkCheck.suggestion.open.text' => 'TLS เข้าถึงทุกเว็บไซต์ที่ทดสอบ โปรโตคอลใดก็น่าจะใช้ได้',
+			'pages.networkCheck.suggestion.openNoUdp.title' => 'เปิด แต่ดูเหมือน UDP ถูกบล็อก',
+			'pages.networkCheck.suggestion.openNoUdp.text' => 'TLS เข้าถึงทุกเว็บไซต์ที่ทดสอบ แต่ QUIC ไม่มีคำตอบ ใช้พร็อกซีผ่าน TLS: Hysteria2, TUIC, WireGuard และโปรโตคอลอื่นผ่าน UDP อาจใช้ไม่ได้',
+			'pages.networkCheck.suggestion.tls.title' => 'ใช้พร็อกซีผ่าน TLS',
+			'pages.networkCheck.suggestion.tls.text' => 'TLS เข้าถึงได้เพียงบางเว็บไซต์ พร็อกซีที่ใช้ REALITY อยู่หลัง CDN หรือใช้ TLS fragment น่าจะใช้ได้',
+			'pages.networkCheck.suggestion.udp.title' => 'ลองโปรโตคอลผ่าน UDP',
+			'pages.networkCheck.suggestion.udp.text' => 'TLS ถูกบล็อกแต่ QUIC ผ่านได้ Hysteria2, TUIC, WireGuard หรือ WARP อาจใช้ได้',
+			'pages.networkCheck.suggestion.plain.title' => 'ลองพร็อกซีที่ไม่ใช้ TLS',
+			'pages.networkCheck.suggestion.plain.text' => 'มีเพียง HTTP ธรรมดาที่ออกได้ VMess หรือ VLESS ผ่าน WebSocket หรือ HTTP บนพอร์ต 80 อาจอยู่หลัง CDN อาจใช้ได้',
+			'pages.networkCheck.suggestion.dnsTunnel.title' => 'ใช้อุโมงค์ DNS',
+			'pages.networkCheck.suggestion.dnsTunnel.text' => 'มีเพียง DNS ที่ออกได้ อุโมงค์ DNS (DNSTT, MasterDNS, Soar) คือทางที่เหลืออยู่ แม้จะช้าแต่อาจใช้ได้',
+			'pages.networkCheck.suggestion.captive.title' => 'ลงชื่อเข้าใช้เครือข่าย',
+			'pages.networkCheck.suggestion.captive.text' => 'หน้าของเครือข่ายตอบกลับแทนเว็บไซต์ เปิดเบราว์เซอร์ ลงชื่อเข้าใช้ แล้วตรวจสอบอีกครั้ง',
+			'pages.networkCheck.suggestion.offline.title' => 'ไม่มีอะไรออกได้',
+			'pages.networkCheck.suggestion.offline.text' => 'ไม่มีการตรวจสอบใดได้รับคำตอบ ตรวจสอบว่าอุปกรณ์ออนไลน์อยู่ เครือข่ายอาจบล็อกทุกอย่างอยู่ในขณะนี้',
 			'pages.leakTest.title' => 'ทดสอบการรั่วไหล',
 			'pages.leakTest.entry' => 'ตรวจสอบการรั่วไหล',
 			'pages.leakTest.again' => 'ทดสอบอีกครั้ง',
@@ -4967,6 +6557,8 @@ extension on TranslationsTh {
 			'pages.leakTest.hero.disconnected' => 'เชื่อมต่อเพื่อเริ่มการทดสอบ',
 			'pages.leakTest.hero.disconnectedMsg' => 'การทดสอบจะตรวจว่าเว็บไซต์รู้อะไรเกี่ยวกับคุณได้บ้างขณะเชื่อมต่ออยู่',
 			'pages.leakTest.hero.waiting' => 'กำลังรอการเชื่อมต่อ…',
+			'pages.leakTest.hero.noTestPort' => 'การทดสอบเข้าถึงการเชื่อมต่อไม่ได้',
+			'pages.leakTest.hero.noTestPortMsg' => 'Android ทำให้ TipPro เองอยู่นอก VPN การทดสอบจึงผ่านพอร์ตส่วนตัวของการเชื่อมต่อ และพอร์ตนั้นไม่เปิด เชื่อมต่อใหม่ แล้วทดสอบอีกครั้ง',
 			'pages.leakTest.route.you' => 'คุณ',
 			'pages.leakTest.route.proxy' => 'พร็อกซี',
 			'pages.leakTest.route.sites' => 'เว็บไซต์',
@@ -5055,8 +6647,6 @@ extension on TranslationsTh {
 			'pages.leakTest.details.timeZone' => 'เขตเวลา',
 			'pages.leakTest.details.registered' => ({required Object country}) => 'จดทะเบียนใน ${country}',
 			'pages.leakTest.ipv6.title' => 'IPv4 และ IPv6',
-			_ => null,
-		} ?? switch (path) {
 			'pages.leakTest.ipv6.about' => 'หลายเครือข่ายรองรับ IPv6 ควบคู่กับ IPv4 หากพร็อกซีรองรับเฉพาะ IPv4 ทราฟฟิก IPv6 อาจอ้อมพร็อกซีและแสดงที่อยู่ของคุณเอง',
 			'pages.leakTest.ipv6.checking' => 'กำลังตรวจสอบที่อยู่ของคุณผ่าน IPv4 และ IPv6…',
 			'pages.leakTest.ipv6.safe' => 'IPv6 ผ่านพร็อกซีของคุณ',
@@ -5097,10 +6687,50 @@ extension on TranslationsTh {
 			'pages.leakTest.more.languages' => 'ภาษา',
 			'pages.leakTest.more.unknown' => 'ไม่ทราบ',
 			'pages.leakTest.more.mismatch' => ({required Object country}) => 'เขตเวลาของคุณอยู่ใน ${country} แต่ที่อยู่ของคุณอยู่ที่อื่น เว็บไซต์จึงรู้ได้ว่าคุณใช้พร็อกซี',
+			'pages.leakTest.more.suggestZone' => ({required Object zone}) => 'ที่อยู่ของคุณดูเหมือนอยู่ในเขตเวลา ${zone} ซึ่งเป็นการคาดเดาจาก IP ของคุณ หากต้องการให้ตรงกัน ให้ตั้งอุปกรณ์เป็นเขตเวลานั้น และตั้งกลับเมื่อยกเลิกการเชื่อมต่อ',
+			'pages.leakTest.more.dateSettings' => 'การตั้งค่าวันที่และเวลา',
 			'pages.leakTest.more.tipLocation' => 'อย่าให้เบราว์เซอร์ใช้ตำแหน่งของคุณ หรือให้ถามทุกครั้ง',
 			'pages.leakTest.more.test' => 'ตรวจสอบเต็มรูปแบบที่ ipleak.net',
 			'pages.leakTest.copied' => 'คัดลอกแล้ว',
 			'pages.leakTest.privacy' => 'การทดสอบจะถาม ipleak.net, bash.ws, ip.sb และเซิร์ฟเวอร์ STUN ของ Google และ Cloudflare ไม่มีข้อมูลใดส่งไปยัง TipPro',
+			'pages.connections.title' => 'การเชื่อมต่อ',
+			'pages.connections.notRunning' => 'เชื่อมต่อเพื่อดูว่าอะไรผ่าน VPN',
+			'pages.connections.empty' => 'ขณะนี้ไม่มีการเชื่อมต่อ',
+			'pages.connections.error' => ({required Object message}) => 'อ่านการเชื่อมต่อไม่ได้: ${message}',
+			'pages.connections.filter' => 'ค้นหา หรือพิมพ์เว็บไซต์เพื่อทดสอบ',
+			'pages.connections.noMatch' => ({required Object query}) => 'ขณะนี้ไม่มีการเชื่อมต่อไปยัง ${query} ทดสอบว่าจะไปทางไหน:',
+			'pages.connections.testRoute' => 'ทดสอบเส้นทาง',
+			'pages.connections.routeOf' => ({required Object query}) => 'เส้นทางของ ${query}',
+			'pages.connections.count' => ({required Object n}) => '${n} การเชื่อมต่อ',
+			'pages.connections.close' => 'ปิดการเชื่อมต่อ',
+			'pages.connections.closeAll' => 'ปิดการเชื่อมต่อทั้งหมด',
+			'pages.connections.closeFailed' => ({required Object message}) => 'ปิดไม่ได้: ${message}',
+			'pages.connections.finalRule' => 'ไม่มีกฎ: ขาออกสุดท้าย',
+			'pages.connections.showPrograms' => 'แสดงชื่อโปรแกรม',
+			'pages.connections.showProgramsMsg' => 'ถามระบบว่าโปรแกรมใดเปิดแต่ละการเชื่อมต่อ ใช้ CPU เพิ่มขึ้นเล็กน้อย และเชื่อมต่อใหม่',
+			'pages.connections.routeTest.title' => 'ทดสอบเส้นทาง',
+			'pages.connections.routeTest.subtitle' => 'เว็บไซต์จะไปทางไหน ไม่มีการเปิดอะไรจริง',
+			'pages.connections.routeTest.hint' => 'โดเมน ที่อยู่ IP หรือลิงก์',
+			'pages.connections.routeTest.site' => 'เว็บไซต์',
+			'pages.connections.routeTest.address' => 'ที่อยู่ IP (ไม่บังคับ)',
+			'pages.connections.routeTest.addressHelp' => 'ใช้แทนการถาม DNS',
+			'pages.connections.routeTest.app' => 'แอป (ไม่บังคับ)',
+			'pages.connections.routeTest.chooseApp' => 'เลือกแอป',
+			'pages.connections.routeTest.port' => 'พอร์ต',
+			'pages.connections.routeTest.offlineNote' => 'ไม่ได้เชื่อมต่อ จึงไม่ได้ถาม DNS หากต้องการตรวจกฎตามที่อยู่ IP ด้วย ให้ป้อนที่อยู่ IP ของเว็บไซต์',
+			'pages.connections.routeTest.missingRuleSets' => ({required Object names}) => 'ดาวน์โหลดรายการกฎเหล่านี้ไม่ได้ จึงไม่ได้ตรวจสอบ: ${names}',
+			'pages.connections.routeTest.test' => 'ทดสอบ',
+			'pages.connections.routeTest.dnsAnswer' => 'คำตอบ DNS',
+			'pages.connections.routeTest.dnsServers' => 'เซิร์ฟเวอร์ DNS',
+			'pages.connections.routeTest.dnsRules' => 'กฎ DNS',
+			'pages.connections.routeTest.noDnsRule' => 'ไม่มีกฎ DNS ที่ตรงกัน: ใช้เซิร์ฟเวอร์เริ่มต้น',
+			'pages.connections.routeTest.rule' => 'กฎการกำหนดเส้นทาง',
+			'pages.connections.routeTest.noRule' => 'ไม่มีกฎที่ตรงกัน: ขาออกสุดท้าย',
+			'pages.connections.routeTest.outbound' => 'ผ่านทาง',
+			'pages.connections.routeTest.blocked' => 'ถูกบล็อก',
+			'pages.connections.routeTest.dnsHijack' => 'ตอบโดย DNS ของแอปเอง',
+			'pages.connections.routeTest.error' => ({required Object message}) => 'ทดสอบไม่ได้: ${message}',
+			'pages.connections.routeTest.note' => 'สมมติว่าเห็นชื่อเว็บไซต์ในคำขอ การเชื่อมต่อจริงอาจต่างออกไป เช่น การเชื่อมต่อที่แอปอ่านไม่ได้',
 			'pages.killSwitch.title' => 'สวิตช์ตัดการเชื่อมต่อ (Kill switch)',
 			'pages.killSwitch.subtitle' => 'ไม่มีการรั่วไหล แม้ VPN จะหลุด',
 			'pages.killSwitch.on' => 'เปิด',
@@ -5123,12 +6753,17 @@ extension on TranslationsTh {
 			'pages.killSwitch.firewall' => 'บล็อกด้วยไฟร์วอลล์',
 			'pages.killSwitch.firewallSubtitle' => 'กฎไฟร์วอลล์ของระบบจะบล็อกทุกอย่างนอกอุโมงค์ แม้แกนหลักจะขัดข้อง',
 			'pages.killSwitch.firewallStatus' => 'ไฟร์วอลล์',
+			_ => null,
+		} ?? switch (path) {
 			'pages.killSwitch.firewallActive' => 'ทำงานอยู่: ทราฟฟิกนอกอุโมงค์ถูกบล็อก',
 			'pages.killSwitch.firewallInactive' => 'ไม่ทำงาน',
 			'pages.killSwitch.firewallUnknown' => 'ไม่ทราบ: เชื่อมต่อหนึ่งครั้งเพื่อตรวจสอบ',
 			'pages.killSwitch.firewallCheck' => 'ตรวจสอบ',
 			'pages.killSwitch.allowLan' => 'อนุญาตเครือข่ายภายใน',
 			'pages.killSwitch.allowLanSubtitle' => 'เครื่องพิมพ์ NAS และเราเตอร์ยังใช้งานได้ขณะที่ทราฟฟิกถูกบล็อก',
+			'pages.killSwitch.applePush' => 'การแจ้งเตือนแบบพุชผ่าน VPN',
+			'pages.killSwitch.applePushSubtitle' => 'การแจ้งเตือนของ Apple จะผ่านพร็อกซีและหยุดเมื่อพร็อกซีล่ม ต้องใช้ iOS 16.4 ขึ้นไป เชื่อมต่อใหม่เพื่อให้มีผล',
+			'pages.killSwitch.applePushTurnsOn' => 'จะเปิด Kill switch ด้วย',
 			'pages.killSwitch.customRouting' => 'การกำหนดเส้นทางแบบกำหนดเอง',
 			'pages.killSwitch.customRoutingSubtitle' => 'ภูมิภาคและกฎการกำหนดเส้นทางของคุณมีผลเหมือนเมื่อไม่มีสวิตช์ตัดการเชื่อมต่อ เว็บไซต์ที่ส่งไปโดยตรงจะเห็น IP ของคุณเอง',
 			'pages.killSwitch.customRoutingWarning.title' => 'เปิดการกำหนดเส้นทางแบบกำหนดเองไหม?',
@@ -5137,7 +6772,9 @@ extension on TranslationsTh {
 			'pages.killSwitch.hold' => 'กดค้างเพื่อหยุด',
 			'pages.killSwitch.holdSubtitle' => 'การแตะปุ่มเชื่อมต่อ ถาดระบบ การแจ้งเตือน หรือไทล์ จะไม่หยุด VPN',
 			'pages.killSwitch.quick' => 'แสดงในการตั้งค่าด่วน',
-			'pages.killSwitch.quickSubtitle' => 'แสดงที่นั่นเสมอขณะที่เปิดอยู่',
+			'pages.killSwitch.quickSubtitle' => 'แสดงที่นั่นเสมอขณะที่สวิตช์ตัดการเชื่อมต่อเปิดอยู่',
+			'pages.killSwitch.exitTimeZone' => 'แนะนำเขตเวลาที่ตรงกัน',
+			'pages.killSwitch.exitTimeZoneSubtitle' => 'การทดสอบการรั่วไหลจะเปรียบเทียบเขตเวลาของอุปกรณ์กับของเซิร์ฟเวอร์ และตรวจสอบอีกครั้งเมื่อเซิร์ฟเวอร์เปลี่ยน โดยจะไม่เปลี่ยนเขตเวลาเอง',
 			'pages.killSwitch.alwaysOn' => 'VPN แบบเปิดตลอดเวลา',
 			'pages.killSwitch.alwaysOnSubtitle' => 'เปิด “บล็อกการเชื่อมต่อที่ไม่ใช้ VPN” ในการตั้งค่า Android ด้วย เพื่อให้ทราฟฟิกถูกบล็อกแม้ TipPro ไม่ได้ทำงาน',
 			'pages.killSwitch.leakTest' => 'ตรวจสอบการรั่วไหล',
@@ -5154,7 +6791,7 @@ extension on TranslationsTh {
 			'pages.killSwitch.bySystem' => 'ควบคุมโดยระบบ',
 			'pages.killSwitch.bySystemSubtitle' => 'VPN ของ Apple ส่งทราฟฟิกทั้งหมดเข้าอุโมงค์และบล็อกไว้ขณะที่อุโมงค์ล่ม ไม่ต้องใช้กฎไฟร์วอลล์หรือสิทธิ์ผู้ดูแลระบบ',
 			'pages.killSwitch.releaseFailed.title' => 'ไฟร์วอลล์ยังเปิดอยู่',
-			'pages.killSwitch.releaseFailed.msg' => 'บริการ VPN ของ TipPro ไม่ตอบสนอง กฎไฟร์วอลล์จึงอาจยังบล็อกอินเทอร์เน็ตของคุณอยู่ TipPro จะพยายามต่อไปเมื่อบริการเริ่มทำงานอีกครั้ง หากต้องการลบตอนนี้ ให้เริ่ม TipPro ใหม่ในฐานะผู้ดูแลระบบ',
+			'pages.killSwitch.releaseFailed.msg' => 'TipPro ไม่สามารถปิดไฟร์วอลล์ของ Kill switch ได้ อินเทอร์เน็ตของคุณจึงอาจยังถูกบล็อกอยู่ TipPro จะพยายามต่อไปในเบื้องหลัง ลองอีกครั้งตอนนี้ไหม',
 			'pages.killSwitch.releaseFailed.ok' => 'ตกลง',
 			'pages.killSwitch.releaseFailed.retry' => 'ลองอีกครั้ง',
 			'components.stats.connection' => 'การเชื่อมต่อ',
@@ -5173,6 +6810,14 @@ extension on TranslationsTh {
 			'components.subscriptionInfo.noTraffic' => 'โควตาหมดแล้ว',
 			'components.subscriptionInfo.remainingDuration' => ({required num days}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(days, one: 'เหลืออีก ${days} วัน', other: 'เหลืออีก ${days} วัน', ), 
 			'components.subscriptionInfo.remainingUnlimited' => 'ไม่จำกัด',
+			'components.subscriptionInfo.updatedJustNow' => 'อัปเดตเมื่อสักครู่',
+			'components.subscriptionInfo.updatedMinutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n, one: 'อัปเดตเมื่อ ${n} นาทีที่แล้ว', other: 'อัปเดตเมื่อ ${n} นาทีที่แล้ว', ), 
+			'components.subscriptionInfo.updatedHoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n, one: 'อัปเดตเมื่อ ${n} ชั่วโมงที่แล้ว', other: 'อัปเดตเมื่อ ${n} ชั่วโมงที่แล้ว', ), 
+			'components.subscriptionInfo.updatedDaysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(n, one: 'อัปเดตเมื่อ ${n} วันที่แล้ว', other: 'อัปเดตเมื่อ ${n} วันที่แล้ว', ), 
+			'components.subscriptionInfo.updatedShort.now' => 'ตอนนี้',
+			'components.subscriptionInfo.updatedShort.minutes' => ({required Object n}) => '${n} นาที',
+			'components.subscriptionInfo.updatedShort.hours' => ({required Object n}) => '${n} ชม.',
+			'components.subscriptionInfo.updatedShort.days' => ({required Object n}) => '${n} วัน',
 			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => 'ใช้ทราฟฟิกไปแล้ว ${consumed} จาก ${total}',
 			'components.subscriptionInfo.remainingTraffic' => 'ทราฟฟิกที่เหลือ',
 			'components.subscriptionInfo.openWebPage' => 'เปิดหน้าเว็บ',
@@ -5182,6 +6827,7 @@ extension on TranslationsTh {
 			'dialogs.sortProfiles.title' => 'เรียงตาม',
 			'dialogs.sortProfiles.sort.name' => 'ตามตัวอักษร',
 			'dialogs.sortProfiles.sort.lastUpdate' => 'อัปเดตล่าสุด',
+			'dialogs.sortProfiles.sort.manual' => 'ลำดับของฉัน',
 			'dialogs.sortProfiles.direction.newestFirst' => 'ใหม่สุดก่อน',
 			'dialogs.sortProfiles.direction.oldestFirst' => 'เก่าสุดก่อน',
 			'dialogs.warpLicense.title' => 'การยินยอม Cloudflare WARP',
@@ -5197,12 +6843,12 @@ extension on TranslationsTh {
 			'dialogs.newVersion.downloading' => 'กำลังดาวน์โหลด…',
 			'dialogs.newVersion.installing' => 'กำลังเริ่มตัวติดตั้ง…',
 			'dialogs.newVersion.allowInstall' => 'อนุญาตให้ TipPro ติดตั้งแอปในหน้าการตั้งค่าที่เปิดขึ้น แล้วลองอีกครั้ง',
+			'dialogs.newVersion.ready' => 'ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง',
+			'dialogs.newVersion.install' => 'ติดตั้ง',
 			'dialogs.newVersion.failed' => 'ติดตั้งการอัปเดตไม่ได้',
 			'dialogs.newVersion.openPage' => 'เปิดหน้ารุ่นที่เผยแพร่',
 			'dialogs.newVersion.tryAgain' => 'ลองอีกครั้ง',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
-			'dialogs.newVersion.ready' => 'ดาวน์โหลดอัปเดตแล้ว พร้อมติดตั้ง',
-			'dialogs.newVersion.install' => 'ติดตั้ง',
 			'dialogs.confirmation.settings.import.msg' => 'การดำเนินการนี้จะเขียนทับตัวเลือกการกำหนดค่าทั้งหมดด้วยค่าที่ระบุ คุณแน่ใจหรือไม่?',
 			'dialogs.confirmation.profile.delete.title' => 'ลบโปรไฟล์',
 			'dialogs.confirmation.profile.delete.msg' => 'คุณแน่ใจหรือไม่ว่าต้องการลบโปรไฟล์นี้อย่างถาวร?',
@@ -5211,6 +6857,8 @@ extension on TranslationsTh {
 			'dialogs.confirmation.routeRule.delete.msg' => ({required Object rulename}) => 'คุณแน่ใจหรือไม่ว่าต้องการลบกฎ "${rulename}"?',
 			'dialogs.confirmation.addProfileByDeepLinkWarning.title' => 'เพิ่มโปรไฟล์?',
 			'dialogs.confirmation.addProfileByDeepLinkWarning.message' => ({required Object host}) => 'ลิงก์ภายนอกจาก "${host}" กำลังขอเพิ่มโปรไฟล์ใหม่ คุณต้องการนำเข้าหรือไม่?',
+			'dialogs.confirmation.addProfileFromFilesWarning.title' => 'เพิ่มโปรไฟล์จากไฟล์ไหม?',
+			'dialogs.confirmation.addProfileFromFilesWarning.message' => ({required Object names}) => 'ไฟล์เหล่านี้ถูกเปิดด้วย TipPro:\n${names}\nเพิ่มเป็นโปรไฟล์ไหม?',
 			'dialogs.confirmation.importRouteRuleByDeepLinkWarning.title' => 'นำเข้ากฎการกำหนดเส้นทาง?',
 			'dialogs.confirmation.importRouteRuleByDeepLinkWarning.message' => 'การนำเข้ากฎการกำหนดเส้นทางจากแหล่งที่ไม่น่าเชื่อถืออาจมีความเสี่ยงด้านความปลอดภัย\nโปรดดำเนินการต่อเฉพาะเมื่อคุณเชื่อถือลิงก์นี้',
 			'dialogs.adminBgService.vpnNeedsAdmin.title' => 'ส่งทุกแอปผ่าน VPN ไหม?',
@@ -5249,6 +6897,14 @@ extension on TranslationsTh {
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.pros.2' => 'ทำงานร่วมกับเครื่องมือเครือข่ายอื่นบนคอมพิวเตอร์ของคุณได้',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.0' => 'แอปที่ไม่สนใจพร็อกซีของระบบ เช่น Telegram เกมหลายเกม และเครื่องมืออัปเดตบางตัว จะไม่ได้รับการปกป้อง',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.1' => 'หากแอปเหล่านั้นใช้งานไม่ได้ ให้เลือกโหมด VPN แทน',
+			'dialogs.adminBgService.vpnNeedsAdmin.routerMode' => 'โหมดเราเตอร์',
+			'dialogs.adminBgService.vpnNeedsAdmin.routerCovers' => 'คอมพิวเตอร์เครื่องนี้และอุปกรณ์ที่ใช้เครื่องนี้เป็นเกตเวย์',
+			'dialogs.adminBgService.vpnNeedsAdmin.useRouter' => 'ใช้โหมดเราเตอร์',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.what' => 'โหมด VPN สำหรับทั้งเครือข่าย: TipPro จะส่งทราฟฟิกของโทรศัพท์ ทีวี และคอมพิวเตอร์ที่ใช้เครื่องนี้เป็นเกตเวย์ด้วย โดยไม่ต้องตั้งค่าอะไรบนอุปกรณ์เหล่านั้น',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.pros.0' => 'ทุกอุปกรณ์ที่อยู่หลังคอมพิวเตอร์เครื่องนี้ผ่าน TipPro',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.pros.1' => 'ใช้ nftables จึงเร็วและยังใช้งานได้กับแอปที่ไม่สนใจพร็อกซี',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.0' => 'ต้องใช้สิทธิ์ผู้ดูแลระบบ เช่นเดียวกับโหมด VPN',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.1' => 'อุปกรณ์อื่นต้องใช้คอมพิวเตอร์เครื่องนี้เป็นเกตเวย์',
 			'dialogs.adminBgService.proxyNeedsAdmin.title' => 'แนะนำให้ใช้สิทธิ์ผู้ดูแลระบบ',
 			'dialogs.adminBgService.proxyNeedsAdmin.msg' => 'การตั้งค่าบางอย่างในโปรไฟล์นี้ทำงานได้ดีกว่าเมื่อมีสิทธิ์ผู้ดูแลระบบ คุณเรียกใช้ด้วยสิทธิ์ผู้ดูแลระบบได้ หรือดำเนินการต่อโดยไม่ใช้และปิดการตั้งค่าเหล่านั้นสำหรับการเชื่อมต่อนี้',
 			'dialogs.adminBgService.proxyNeedsAdmin.seeConfigs' => 'แสดงการกำหนดค่า',
@@ -5298,6 +6954,8 @@ extension on TranslationsTh {
 			'dialogs.proxyInfo.country' => 'ประเทศ',
 			'dialogs.proxyInfo.tapToTest' => 'แตะเพื่อทดสอบ',
 			'dialogs.proxyInfo.error' => 'สาเหตุที่ล้มเหลว',
+			'dialogs.proxyInfo.errors' => 'ข้อผิดพลาด',
+			'dialogs.proxyInfo.fieldNotRead' => 'อ่านไม่ได้ จึงไม่ถูกใช้งาน',
 			'dialogs.proxyInfo.realityRejected' => 'เซิร์ฟเวอร์ไม่ยอมรับแอปนี้: ลิงก์อาจล้าสมัย (กุญแจ short id หรือชื่อเซิร์ฟเวอร์เปลี่ยนไป) ขอลิงก์ใหม่จากผู้ให้บริการ และตรวจสอบว่าวันที่และเวลาของอุปกรณ์ถูกต้อง',
 			'dialogs.proxyInfo.keepLoaded' => 'ปักหมุดพร็อกซี',
 			'dialogs.proxyInfo.keepLoadedBody' => 'พร็อกซีนี้จะถูกโหลดและทดสอบไว้คู่กับตัวที่เร็วที่สุด ไม่ว่าค่าปิงจะเป็นเท่าใด',
@@ -5328,10 +6986,14 @@ extension on TranslationsTh {
 			'dialogs.serviceCheck.details.editingBlocked' => 'การแก้ไขจากที่อยู่นี้ถูกบล็อก',
 			'dialogs.serviceCheck.details.notOffered' => 'ไม่มีให้บริการในภูมิภาคนี้',
 			'dialogs.serviceCheck.details.challenge' => 'เว็บไซต์ขอให้เบราว์เซอร์พิสูจน์ว่าเป็นมนุษย์',
-			'dialogs.serviceCheck.details.googlePlaces' => ({required Object country}) => 'หน้าของ Google เองถือว่าที่อยู่นี้อยู่ใน ${country} ส่วน Gemini ดูจากตำแหน่งของที่อยู่',
+			'dialogs.serviceCheck.details.googlePlaces' => ({required Object country}) => 'Google ถือว่าที่อยู่นี้อยู่ใน ${country} และอาจตัดสินจากประเทศนั้น',
 			'dialogs.serviceCheck.details.offeredFrom' => ({required Object price}) => 'วางขายตั้งแต่ ${price}',
 			'dialogs.serviceCheck.details.noPlan' => 'หน้าเว็บไม่มีแพ็กเกจและไม่ให้เหตุผล',
 			'dialogs.serviceCheck.details.addressCountry' => 'หน้าเว็บไม่บอกภูมิภาค จึงใช้ประเทศของที่อยู่ตัดสิน',
+			'dialogs.serviceCheck.details.telegramAppsOnly' => 'แอปเชื่อมต่อได้ แต่เปิด t.me ไม่ได้',
+			'dialogs.serviceCheck.details.telegramSiteOnly' => 'เปิด t.me ได้ แต่เซิร์ฟเวอร์ของ Telegram ไม่ตอบแอป',
+			'dialogs.serviceCheck.details.awsSiteOnly' => 'เปิด aws.amazon.com ได้ แต่เปิดหน้าลงชื่อเข้าใช้คอนโซลไม่ได้',
+			'dialogs.serviceCheck.details.awsConsoleOnly' => 'เปิดหน้าลงชื่อเข้าใช้คอนโซลได้ แต่เปิด aws.amazon.com ไม่ได้',
 			'dialogs.serviceCheck.sheet.howChecked' => 'วิธีตรวจสอบ',
 			'dialogs.serviceCheck.sheet.requests' => 'คำขอผ่านพร็อกซี',
 			'dialogs.serviceCheck.sheet.noRequests' => 'การตรวจสอบไม่ได้ส่งคำขอใด',
@@ -5347,23 +7009,28 @@ extension on TranslationsTh {
 			'dialogs.serviceCheck.sheet.report' => 'รายงานผลที่ผิด',
 			'dialogs.serviceCheck.about.chatgpt' => 'ถาม API ของ OpenAI ว่ารองรับประเทศนี้หรือไม่ โดยจะตอบ "unsupported_country" ในที่ที่ไม่มี ChatGPT ให้บริการ ประเทศคือที่ที่ Cloudflare ซึ่งอยู่หน้า chatgpt.com ระบุว่าที่อยู่นั้นอยู่',
 			'dialogs.serviceCheck.about.claude' => 'เปิด claude.ai โดยไม่ตามการเปลี่ยนเส้นทาง ในที่ที่ไม่มี Claude ให้บริการ จะส่งผู้เข้าชมไปยังหน้า "unavailable in region" ประเทศคือที่ที่ Cloudflare ซึ่งอยู่หน้า claude.ai ระบุว่าที่อยู่นั้นอยู่',
-			'dialogs.serviceCheck.about.gemini' => 'เปิด gemini.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Gemini ให้บริการ บางครั้งหน้าของ Google เองถือว่าทางออกของ VPN อยู่ในประเทศที่ผู้ใช้มาจาก ซึ่งจะแสดงไว้ แต่ไม่ใช้ตัดสิน',
+			'dialogs.serviceCheck.about.gemini' => 'เปิด gemini.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Gemini ให้บริการ บางครั้งหน้าของ Google เองถือว่าทางออกของ VPN อยู่ในประเทศที่ผู้ใช้มาจาก หาก Gemini ไม่ให้บริการในประเทศนั้น ผลลัพธ์จะเป็น "ไม่ทราบ"',
 			'dialogs.serviceCheck.about.grok' => 'เปิด grok.com และอ่านประเทศที่ xAI ระบุว่าที่อยู่นั้นอยู่ และหน้าเว็บบอกว่า Grok ไม่มีให้บริการที่นั่นหรือไม่',
 			'dialogs.serviceCheck.about.copilot' => 'เปิด copilot.microsoft.com ซึ่งต้องตอบ และอ่านภูมิภาคที่ Bing (ซึ่ง Copilot ใช้บริการร่วมกัน) ระบุว่าที่อยู่นั้นอยู่',
-			'dialogs.serviceCheck.about.antigravity' => 'เปิด antigravity.google ซึ่งต้องตอบ ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Antigravity ให้บริการ Antigravity ยังดูจากประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดก็มองไม่เห็น',
+			'dialogs.serviceCheck.about.antigravity' => 'เปิด antigravity.google ซึ่งต้องตอบ ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศของ Google ที่มี Antigravity ให้บริการ หาก Google ถือว่าที่อยู่นี้อยู่ในประเทศที่ไม่มีในรายชื่อ ผลลัพธ์จะเป็น "ไม่ทราบ" Antigravity ยังดูจากประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดก็มองไม่เห็น',
 			'dialogs.serviceCheck.about.netflix' => 'เปิดเรื่อง Netflix Original ซึ่งมีในทุกที่ที่มี Netflix และเรื่องที่มีลิขสิทธิ์ ซึ่งมีเฉพาะที่ที่ Netflix ถือว่าที่อยู่นั้นเป็นบ้าน ประเทศอยู่ในที่อยู่ที่ Netflix เปลี่ยนเส้นทางไป หากเปิดได้เฉพาะ Original: เฉพาะ Originals',
 			'dialogs.serviceCheck.about.youtubePremium' => 'เปิด youtube.com/premium และมองหาแพ็กเกจที่วางขาย (ราคา ปุ่มทดลองใช้) YouTube ขาย Premium เฉพาะในที่ที่ระบุว่าที่อยู่นั้นอยู่ และแสดง "Premium is not available in your country" ในที่อื่น ข้อความ "ad-free" และประเทศมีอยู่ในหน้าเว็บทุกที่ จึงใช้ตัดสินเพียงลำพังไม่ได้',
 			'dialogs.serviceCheck.about.spotify' => 'เปิด spotify.com/premium โดยไม่ตามการเปลี่ยนเส้นทาง และอ่านประเทศที่ส่งผู้เข้าชมไป',
 			'dialogs.serviceCheck.about.primeVideo' => 'เปิด primevideo.com และอ่านอาณาเขตของหน้าเว็บ และหน้าเว็บบอกว่าบริการถูกจำกัดที่นั่นหรือไม่',
 			'dialogs.serviceCheck.about.tiktok' => 'เปิด tiktok.com และอ่านภูมิภาคของหน้าเว็บ หากหน้าเว็บไม่บอกภูมิภาค เช่นหน้าสั้นๆ ที่ TikTok ส่งให้บางที่อยู่ก่อน จะใช้ประเทศของที่อยู่ตัดสิน: TikTok ไม่ให้บริการในจีน ฮ่องกง และอินเดีย',
+			'dialogs.serviceCheck.about.discord' => 'ถาม API ของ Discord ว่าแอปต้องเชื่อมต่อที่ใด ซึ่งตอบได้โดยไม่ต้องมีบัญชี ไม่ได้ตรวจสอบการโทรด้วยเสียงและวิดีโอ',
+			'dialogs.serviceCheck.about.telegram' => 'ส่งข้อความแรกของการเชื่อมต่อไปยังเซิร์ฟเวอร์หนึ่งที่แอป Telegram ใช้เชื่อมต่อ ซึ่งไม่ต้องมีบัญชี และเปิด t.me หากตอบเพียงอย่างเดียว ผลจะเป็น "บางส่วน" ไม่ได้ตรวจสอบการโทรด้วยเสียงและวิดีโอ',
+			'dialogs.serviceCheck.about.linkedin' => 'เปิด linkedin.com ซึ่งต้องตอบด้วยหน้าเว็บของ LinkedIn เอง LinkedIn ปฏิเสธที่อยู่ที่ไม่น่าเชื่อถือ (HTTP 999) ประเทศที่แสดงคือประเทศของที่อยู่นั้นและไม่มีผลต่อผลลัพธ์ LinkedIn อาจยังขอให้คุณยืนยันตัวตนเมื่อลงชื่อเข้าใช้ ซึ่งการตรวจสอบใดๆ ก็มองไม่เห็น',
 			'dialogs.serviceCheck.about.googleSearch' => 'ค้นหาใน Google: Google จะส่งที่อยู่ที่ถือว่าเป็นบอตไปยังหน้า CAPTCHA หรือปฏิเสธด้วย "too many requests"',
 			'dialogs.serviceCheck.about.wikipediaEditing' => 'เปิดหน้าแก้ไขกระบะทราย (sandbox) ของ Wikipedia ซึ่งจะบอกเมื่อการแก้ไขจากที่อยู่นั้นถูกบล็อก เพราะ Wikipedia บล็อกพร็อกซีเปิดและเครือข่ายโฮสติ้ง',
 			'dialogs.serviceCheck.about.steam' => 'เปิดร้านค้า Steam และอ่านประเทศที่ใช้แสดงราคา',
-			'dialogs.serviceCheck.about.notebooklm' => 'เปิด notebooklm.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศที่ Google ให้บริการ NotebookLM ซึ่งเป็นประเทศเดียวกับเว็บแอป Gemini NotebookLM ยังดูประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดๆ มองไม่เห็น',
+			'dialogs.serviceCheck.about.notebooklm' => 'เปิด notebooklm.google.com ซึ่งต้องตอบโดยไม่มี CAPTCHA ค้นหาประเทศของที่อยู่ที่บริการเห็น และหาในรายชื่อประเทศที่ Google ให้บริการ NotebookLM ซึ่งเป็นประเทศเดียวกับเว็บแอป Gemini หาก Google ถือว่าที่อยู่นี้อยู่ในประเทศที่ไม่มีในรายชื่อ ผลลัพธ์จะเป็น "ไม่ทราบ" NotebookLM ยังดูประเทศของบัญชี Google ของคุณด้วย ซึ่งการตรวจสอบใดๆ มองไม่เห็น',
 			'dialogs.serviceCheck.about.qwen' => 'เปิด chat.qwen.ai ซึ่งต้องตอบโดยไม่ปฏิเสธที่อยู่หรือบอกว่า Qwen ไม่พร้อมให้บริการในภูมิภาคนี้ Qwen ไม่เผยแพร่รายชื่อประเทศ จึงไม่มีสิ่งอื่นตัดสิน ประเทศที่แสดงคือประเทศของที่อยู่',
 			'dialogs.serviceCheck.about.metaAi' => 'เปิด meta.ai เว็บไซต์ของแอป Meta AI และโมเดล Muse ซึ่งต้องตอบโดยไม่ปฏิเสธที่อยู่หรือบอกว่า Meta AI ไม่พร้อมให้บริการในภูมิภาคนี้ Meta ไม่ให้บริการในประเทศที่ถูกคว่ำบาตร รัสเซีย และจีน ที่นั่นประเทศของที่อยู่เป็นตัวตัดสิน',
+			'dialogs.serviceCheck.about.perplexity' => 'เปิด perplexity.ai หากเว็บไซต์ขอให้เบราว์เซอร์พิสูจน์ว่าเป็นมนุษย์ก่อน ซึ่งเกิดกับพร็อกซีจำนวนมาก จะถาม API ของ Perplexity แทน ซึ่งตอบได้โดยไม่ต้องมีบัญชี ประเทศที่แสดงคือประเทศที่เว็บไซต์ระบุให้กับที่อยู่นั้น',
 			'dialogs.serviceCheck.about.youtubeMusic' => 'เปิด youtube.com/musicpremium และมองหาแพ็กเกจที่ขาย (ราคา ปุ่มทดลองใช้) เหมือน YouTube Premium YouTube ขาย Music Premium เฉพาะที่ที่ระบุตำแหน่งของที่อยู่ และแจ้งว่า "Premium is not available in your country" ในที่อื่น',
 			'dialogs.serviceCheck.about.playstation' => 'เปิด playstation.com โดยไม่ตามการเปลี่ยนเส้นทาง เครือข่ายของ Sony ปฏิเสธที่อยู่ที่ไม่ไว้วางใจ ("Access Denied") และส่งที่อยู่อื่นไปยังเว็บไซต์ของประเทศนั้น PlayStation Network ไม่ให้บริการในรัสเซีย เบลารุส และประเทศที่ถูกคว่ำบาตร',
+			'dialogs.serviceCheck.about.aws' => 'เปิด aws.amazon.com และหน้าลงชื่อเข้าใช้คอนโซล AWS หากเปิดได้เพียงอย่างเดียว ผลจะเป็น "บางส่วน" AWS ยังพิจารณาประเทศและบัตรชำระเงินของบัญชีคุณด้วย ซึ่งไม่มีการตรวจสอบใดมองเห็นได้',
 			'dialogs.serviceCheck.about.ipType' => 'ถาม ipquery.io ว่าที่อยู่ที่บริการเห็นอยู่ที่ใด และเป็นของศูนย์ข้อมูล VPN พร็อกซี หรือ Tor หรือไม่ ซึ่งเป็นสาเหตุที่เว็บไซต์ปฏิเสธ พร้อมคะแนนความเสี่ยงและเครือข่าย Cloudflare จะบอกประเทศเมื่อ ipquery.io ไม่ตอบ',
 			'dialogs.serviceCheck.address.title' => 'ที่อยู่ที่บริการเห็น',
 			'dialogs.serviceCheck.address.network' => 'เครือข่าย',
@@ -5397,16 +7064,33 @@ extension on TranslationsTh {
 			'dialogs.qrCode.showPassword' => 'แสดงรหัสผ่าน',
 			'dialogs.qrCode.hidePassword' => 'ซ่อนรหัสผ่าน',
 			'dialogs.qrScanner.notFound' => 'ไม่พบคิวอาร์โค้ดในรูปภาพนี้',
+			'dialogs.qrScanner.cameraFailed' => 'กล้องไม่เริ่มทำงาน คุณเลือกรูปภาพของโค้ดแทนได้',
 			'dialogs.crashReport.recommended' => 'แนะนำ',
 			'dialogs.crashReport.email' => 'อีเมล',
 			'dialogs.crashReport.localOnly' => 'เก็บไว้ในเครื่องเท่านั้น',
 			'dialogs.crashReport.localOnlyMsg' => 'ไม่มีการส่งข้อมูลใด: เก็บไว้ ดูเนื้อหา หรือส่งเองในภายหลัง',
 			'dialogs.crashReport.scrubSecrets' => 'กำลังลบ IP โดเมน และกุญแจ',
+			'dialogs.crashReport.encryptingLogs' => 'กำลังเข้ารหัสบันทึก',
 			'dialogs.crashReport.notEncrypted' => 'บันทึกไม่ได้เข้ารหัส',
 			'dialogs.crashReport.title' => 'TipPro ขัดข้องเมื่อครั้งที่แล้ว',
 			'dialogs.crashReport.msg' => 'ส่งรายงานเพื่อให้เราแก้ไขได้ บันทึกจะถูกส่งไปด้วย',
 			'dialogs.crashReport.sendTipPro' => 'ส่งให้ TipPro',
 			'dialogs.crashReport.sendTipProMsg' => 'แอปจะอัปโหลดรายงานเอง',
+			'dialogs.crashReport.outOfMemoryTitle' => 'iOS ปิด VPN',
+			'dialogs.crashReport.outOfMemoryMsg' => 'VPN ต้องใช้หน่วยความจำมากกว่าที่ iOS อนุญาต ส่งรายงานเพื่อให้เราแก้ไขได้ บันทึกจะถูกส่งไปด้วย',
+			'dialogs.crashReport.closedByDeviceTitle' => 'อุปกรณ์ของคุณปิด TipPro',
+			'dialogs.crashReport.closedByDeviceMsg' => 'VPN หยุดทำงาน แต่นี่ไม่ใช่การขัดข้อง หากต้องการให้ VPN เปิดอยู่ ให้ปิดการประหยัดแบตเตอรี่สำหรับ TipPro และอนุญาตการเริ่มอัตโนมัติหากโทรศัพท์ของคุณมีการตั้งค่านี้',
+			'dialogs.crashReport.closedByDeviceSteps.msg' => 'VPN หยุดทำงานด้วย นี่ไม่ใช่การขัดข้อง เพื่อช่วยให้ VPN เปิดอยู่:',
+			'dialogs.crashReport.closedByDeviceSteps.recents' => 'เก็บไว้ในแอปล่าสุด',
+			'dialogs.crashReport.closedByDeviceSteps.recentsMsg' => 'อย่าปัดทิ้ง TipPro หรือล็อกไว้ที่นั่น',
+			'dialogs.crashReport.closedByDeviceSteps.battery' => 'แบตเตอรี่',
+			'dialogs.crashReport.closedByDeviceSteps.batteryMsg' => 'ให้ TipPro ทำงานโดยไม่มีข้อจำกัด',
+			'dialogs.crashReport.closedByDeviceSteps.batteryButton' => 'ปิดการเพิ่มประสิทธิภาพ',
+			'dialogs.crashReport.closedByDeviceSteps.autostart' => 'เริ่มอัตโนมัติ',
+			'dialogs.crashReport.closedByDeviceSteps.autostartMsg' => 'อนุญาต หากโทรศัพท์ของคุณมีการตั้งค่านี้',
+			'dialogs.crashReport.closedByDeviceSteps.appSettings' => 'เปิดการตั้งค่าแอป',
+			'dialogs.crashReport.closedByDeviceSteps.sendReport' => 'ส่งรายงาน',
+			'dialogs.crashReport.closedByDeviceSteps.dontShowAgain' => 'ไม่ต้องแสดงอีก',
 			'dialogs.crashReport.sent' => 'ส่งรายงานแล้ว ขอบคุณ!',
 			'dialogs.crashReport.sendFailed' => 'ส่งรายงานไม่ได้ ลองใช้อีเมลหรือ Telegram แทน',
 			'dialogs.crashReport.subject' => 'รายงานข้อขัดข้องของ TipPro',
@@ -5423,8 +7107,13 @@ extension on TranslationsTh {
 			'dialogs.crashReport.steps.save' => 'บันทึกรายงาน',
 			'dialogs.crashReport.steps.saveDesktopMsg' => 'เลือกที่เก็บ',
 			'dialogs.crashReport.steps.saveMobileMsg' => 'ในเมนู เลือกบันทึกไปยังไฟล์หรือดาวน์โหลด',
+			'dialogs.crashReport.steps.saveMsg' => 'เลือกที่เก็บ',
 			'dialogs.crashReport.steps.openBot' => 'เปิดบอตฝ่ายสนับสนุนแล้วแตะ Start',
 			'dialogs.crashReport.steps.openBotButton' => 'เปิดบอต',
+			'dialogs.crashReport.steps.sendToBot' => 'ส่งรายงานให้บอต',
+			'dialogs.crashReport.steps.sendToBotMsg' => 'ในเมนู เลือก Telegram แล้วเลือกบอต',
+			'dialogs.crashReport.steps.sendTelegram' => 'ส่งไปยัง Telegram',
+			'dialogs.crashReport.steps.download' => 'ดาวน์โหลด',
 			'dialogs.crashReport.steps.openMail' => 'เปิดแอปอีเมลของคุณ',
 			'dialogs.crashReport.steps.openMailMsg' => ({required Object address}) => 'ข้อความใหม่ถึง ${address} พร้อมกรอกหัวเรื่องไว้แล้ว',
 			'dialogs.crashReport.steps.openMailButton' => 'เปิดอีเมล',
@@ -5460,7 +7149,6 @@ extension on TranslationsTh {
 			'dialogs.crashReport.trace.bannerMsg' => 'อธิบายสิ่งที่เกิดขึ้นแล้วกดดำเนินการต่อ',
 			'dialogs.crashReport.trace.stop' => 'หยุด',
 			'dialogs.crashReport.trace.ended' => 'การบันทึกโดยละเอียดสิ้นสุดแล้ว ส่งได้จากรายงานปัญหา',
-			'dialogs.crashReport.encryptingLogs' => 'กำลังเข้ารหัสบันทึก',
 			'dialogs.keepTop.title' => 'การสมัครใช้งานขนาดใหญ่',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => 'พร็อกซี ${count} ตัว · การเปิดทั้งหมดสิ้นเปลืองแบตเตอรี่ อินเทอร์เน็ต และหน่วยความจำ',
 			'dialogs.keepTop.hint' => 'ยกเลิกได้ทุกเมื่อจากท้ายรายการ',
@@ -5472,6 +7160,8 @@ extension on TranslationsTh {
 			'dialogs.keepTop.pickByHand' => 'เลือกพร็อกซีเอง',
 			'dialogs.keepTop.region' => 'ภูมิภาค',
 			'dialogs.keepTop.anyRegion' => 'ทุกภูมิภาค',
+			'dialogs.keepTop.sameCountry' => 'ทางออกในประเทศของเซิร์ฟเวอร์',
+			'dialogs.keepTop.sameCountryHint' => 'ไม่รวมพร็อกซีที่เซิร์ฟเวอร์และทางออกอยู่คนละประเทศ และบางตัวที่อยู่หลัง CDN',
 			'dialogs.keepTop.kind' => 'โปรโตคอล',
 			'dialogs.keepTop.anyKind' => 'ทุกโปรโตคอล',
 			'dialogs.keepTop.protocols' => 'โปรโตคอล',
@@ -5480,12 +7170,18 @@ extension on TranslationsTh {
 			'dialogs.keepTop.keepingAnswering' => 'เฉพาะตัวที่ใช้งานได้จะทำงาน',
 			'dialogs.keepTop.answering' => 'ใช้งานได้',
 			'dialogs.keepTop.everyOne' => 'ทั้งหมด',
+			'dialogs.keepTop.keepingFirst' => ({required Object n}) => '${n} ตัวแรกที่ใช้งานได้จะเปิดไว้ ตัวอื่นหลับ',
 			'dialogs.keepTop.quick' => 'ทดสอบแบบด่วน',
 			'dialogs.keepTop.quickHint' => 'หยุดเมื่อพบตัวที่เร็วที่สุดแล้ว',
 			'dialogs.keepTop.quickHelp' => 'ทำอะไร?',
 			'dialogs.keepTop.quickFirst' => 'ตัวที่เร็วที่สุดจากครั้งก่อนจะถูกทดสอบก่อน',
 			'dialogs.keepTop.quickStop' => 'การทดสอบจะหยุดเมื่อที่เหลือเคยช้ากว่า',
 			'dialogs.keepTop.quickNew' => 'พร็อกซีใหม่และตัวที่ไม่ได้ทดสอบมาหนึ่งวันจะถูกทดสอบเสมอ',
+			'dialogs.keepTop.firstFound' => 'หยุดที่ตัวแรกที่ใช้งานได้',
+			'dialogs.keepTop.firstFoundHint' => ({required Object found, required Object keep}) => 'หยุดเมื่อมีพร็อกซีใช้งานได้ ${found} ตัว และเก็บ ${keep} ตัวที่เร็วที่สุด',
+			'dialogs.keepTop.firstFoundStop' => ({required Object found, required Object keep}) => 'การทดสอบจะหยุดทันทีที่พร็อกซี ${found} ตัวตอบกลับ ${keep} ตัวที่เร็วที่สุดในนั้นจะอยู่ต่อ ที่เหลือจะไม่ถูกทดสอบ',
+			'dialogs.keepTop.firstFoundSaves' => 'ประหยัดอินเทอร์เน็ต แบตเตอรี่ และหน่วยความจำ สำหรับการสมัครใช้งานขนาดใหญ่ที่มีพร็อกซีใช้งานได้เพียงไม่กี่ตัว',
+			'dialogs.keepTop.firstFoundLater' => 'ทุกชั่วโมงจะทดสอบตัวอื่นอีกครั้ง และตัวที่เร็วกว่าจะเข้ามาแทนที่',
 			'dialogs.keepTags.title' => 'เลือกพร็อกซี',
 			'dialogs.keepTags.hint' => 'เฉพาะตัวเหล่านี้จะทำงานทุกครั้งที่คุณเชื่อมต่อ',
 			'dialogs.keepTags.search' => 'ค้นหา',
@@ -5505,6 +7201,9 @@ extension on TranslationsTh {
 			'dialogs.keepTags.wake' => 'ปลุกทั้งหมดเพื่อทดสอบ',
 			'dialogs.keepTags.offline' => 'เชื่อมต่อเพื่อดูค่าปิงและทดสอบ',
 			'dialogs.keepTags.offlineTitle' => 'ไม่ได้เชื่อมต่อ',
+			'dialogs.keepTags.otherProfileTitle' => 'ไม่ใช่โปรไฟล์ที่ใช้งานอยู่',
+			'dialogs.keepTags.otherProfile' => 'โปรไฟล์อื่นกำลังใช้งานอยู่ สลับมาที่โปรไฟล์นี้แล้วเชื่อมต่อเพื่อดูค่าปิง',
+			'dialogs.keepTags.switchProfile' => 'สลับ',
 			'dialogs.keepTags.shown' => ({required Object n}) => 'แสดง ${n} ตัว',
 			'dialogs.keepTags.noMatch' => 'ไม่มีพร็อกซีที่ตรงกัน',
 			'dialogs.keepTags.chosenHint' => 'แตะพร็อกซีด้านบนเพื่อเลือก',
@@ -5550,6 +7249,17 @@ extension on TranslationsTh {
 			'dialogs.telegramChannel.title' => 'เข้าร่วม TipPro บน Telegram',
 			'dialogs.telegramChannel.msg' => 'ติดตามช่องทางการของ TipPro เพื่อรับข่าวสาร รุ่นใหม่ และเคล็ดลับในการเชื่อมต่อ',
 			'dialogs.telegramChannel.join' => 'เข้าร่วมช่อง',
+			'desktopControl.profiles' => 'โปรไฟล์',
+			'desktopControl.proxies' => 'พร็อกซี',
+			'desktopControl.moreProxies' => 'พร็อกซีทั้งหมด…',
+			'desktopControl.copyProxyCommand' => 'คัดลอกคำสั่งพร็อกซีสำหรับเทอร์มินัล',
+			'desktopControl.shellPosix' => 'Bash / Zsh',
+			'desktopControl.shellPowershell' => 'PowerShell',
+			'desktopControl.shellCmd' => 'Command Prompt',
+			'desktopControl.proxyCommandCopied' => 'คัดลอกคำสั่งพร็อกซีแล้ว: วางในเทอร์มินัล',
+			'desktopControl.localPortClosed' => 'พร็อกซีภายในถูกปิดในโหมด VPN หากต้องการใช้จากเทอร์มินัล ให้เปิด "เปิดไว้ในโหมด VPN" ใต้พร็อกซีภายในเครื่อง',
+			'desktopControl.killSwitchKeepsVpn' => 'สวิตช์ตัดการเชื่อมต่อทำให้โหมด VPN เปิดอยู่',
+			'desktopControl.noOtherMode' => 'ไม่มีโหมดอื่นให้สลับ',
 			'connection.tapToConnect' => 'แตะเพื่อเชื่อมต่อ',
 			'connection.connect' => 'เชื่อมต่อ',
 			'connection.connecting' => 'กำลังเชื่อมต่อ...',
@@ -5557,6 +7267,8 @@ extension on TranslationsTh {
 			'connection.noAvailableProxies' => 'เชื่อมต่อไม่สำเร็จ',
 			'connection.hotReloading' => 'กำลังใช้การเปลี่ยนแปลง…',
 			'connection.connected' => 'เชื่อมต่อแล้ว',
+			_ => null,
+		} ?? switch (path) {
 			'connection.disconnect' => 'ยกเลิกการเชื่อมต่อ',
 			'connection.disconnecting' => 'กำลังยกเลิกการเชื่อมต่อ...',
 			'connection.failed' => 'เชื่อมต่อไม่ได้',
@@ -5565,12 +7277,16 @@ extension on TranslationsTh {
 			'connection.errorDetails' => 'รายละเอียดข้อผิดพลาด',
 			'connection.reconnect' => 'เชื่อมต่อใหม่',
 			'connection.reconnectMsg' => 'กำลังเชื่อมต่อใหม่เพื่อให้การเปลี่ยนแปลงมีผล...',
+			'connection.linkConnectAsk' => 'ลิงก์ขอให้ TipPro เชื่อมต่อ เชื่อมต่อตอนนี้ไหม?',
+			'connection.linkDisconnectAsk' => 'ลิงก์ขอให้ TipPro ตัดการเชื่อมต่อ ตัดการเชื่อมต่อตอนนี้ไหม?',
+			'connection.forwarding.title' => 'การส่งต่อ IP ใน Windows บล็อก VPN',
+			'connection.forwarding.message' => ({required Object adapter}) => 'เปิดอยู่สำหรับ “${adapter}” หากปิด ฮอตสปอตเคลื่อนที่และการแชร์อินเทอร์เน็ตบนอะแดปเตอร์นี้จะหยุดทำงาน TipPro จะเปิดกลับให้เมื่อคุณยกเลิกการเชื่อมต่อ',
+			'connection.forwarding.turnOff' => 'ปิด',
+			'connection.forwarding.failed' => 'ปิดการส่งต่อ IP ไม่สำเร็จ ปิดฮอตสปอตเคลื่อนที่ในการตั้งค่า Windows แล้วลองอีกครั้ง',
 			'connection.health.title' => 'ตรวจสอบการเชื่อมต่อ',
 			'connection.health.allGood' => 'ทราฟฟิกของคุณผ่านได้',
 			'connection.health.pickDead' => 'พร็อกซีที่เลือกไม่ตอบสนอง',
 			'connection.health.hopPending' => ({required Object chain}) => '${chain} กำลังเชื่อมต่อ…',
-			_ => null,
-		} ?? switch (path) {
 			'connection.health.hopFailed' => ({required Object chain}) => '${chain} เชื่อมต่อไม่ได้',
 			'connection.health.coreTesting' => 'กำลังทดสอบเซิร์ฟเวอร์…',
 			'connection.health.coreNone' => 'ไม่มีเซิร์ฟเวอร์ใดตอบสนอง',
@@ -5587,6 +7303,8 @@ extension on TranslationsTh {
 			'connection.health.retry' => 'ทดสอบอีกครั้ง',
 			'connection.health.change' => 'เปลี่ยน',
 			'connection.health.turnOff' => 'ปิด',
+			'errors.githubUnreachable' => 'ดาวน์โหลดจาก GitHub ไม่ได้ ซึ่งอาจถูกบล็อกบนเครือข่ายนี้ เชื่อมต่อพร็อกซีแล้วลองอีกครั้ง หรือตั้งพร็อกซี GitHub ใน การตั้งค่า › การกำหนดเส้นทาง',
+			'errors.tryAgain' => 'ลองอีกครั้ง',
 			'errors.unexpected' => 'ข้อผิดพลาดที่ไม่คาดคิด',
 			'errors.connection.unexpected' => 'ข้อผิดพลาดการเชื่อมต่อที่ไม่คาดคิด',
 			'errors.connection.timeout' => 'การเชื่อมต่อหมดเวลา',
@@ -5602,6 +7320,8 @@ extension on TranslationsTh {
 			'errors.profiles.content.empty.why' => 'เซิร์ฟเวอร์ของผู้ให้บริการ VPN ไม่ได้ส่งอะไรมาที่ลิงก์นี้',
 			'errors.profiles.content.html.title' => 'ลิงก์เปิดเป็นหน้าเว็บ',
 			'errors.profiles.content.html.why' => 'เซิร์ฟเวอร์ของผู้ให้บริการ VPN ส่งหน้าเว็บมา ไม่ใช่การสมัครใช้งาน ลิงก์อาจผิด หรือหน้าเว็บขอให้คุณลงชื่อเข้าใช้',
+			'errors.profiles.content.text.title' => 'นี่คือข้อความธรรมดา',
+			'errors.profiles.content.text.why' => 'ไม่มีลิงก์หรือการกำหนดค่า คัดลอกลิงก์หรือการกำหนดค่าให้ครบทั้งหมดแล้วลองอีกครั้ง',
 			'errors.profiles.content.unreadable.title' => 'ไม่พบเซิร์ฟเวอร์ในการสมัครใช้งาน',
 			'errors.profiles.content.unreadable.why' => 'TipPro อ่านเซิร์ฟเวอร์ใดจากสิ่งที่ได้รับไม่ได้เลย',
 			'errors.profiles.content.tips.0' => 'ขอลิงก์ใหม่จากผู้ให้บริการ VPN และคัดลอกให้ครบทั้งหมด',
@@ -5699,6 +7419,11 @@ extension on TranslationsTh {
 			'errors.singbox.missingPrivilegeMsg' => 'โหมด VPN ต้องใช้สิทธิ์ผู้ดูแลระบบ โปรดเปิดแอปใหม่ในฐานะผู้ดูแลระบบ หรือเปลี่ยนโหมดบริการ',
 			'errors.singbox.tunAddressInUse' => 'มี VPN อื่นทำงานอยู่',
 			'errors.singbox.tunAddressInUseMsg' => 'เริ่มโหมด VPN ไม่ได้ ปิด VPN อื่นหรือเปลี่ยนโหมดบริการ',
+			'errors.singbox.ruleDns' => ({required Object rule}) => 'เชื่อมต่อไม่ได้เพราะกฎ “${rule}”',
+			'errors.singbox.portUnavailable' => ({required Object port}) => 'พอร์ต ${port} ใช้ไม่ได้',
+			'errors.singbox.portUnavailableMsg' => 'ระบบหรือแอปอื่นกำลังใช้พอร์ตนี้ เลือกพอร์ตอื่นในการตั้งค่า',
+			'errors.singbox.portUnavailableOffer' => ({required Object newPort, required Object port}) => 'ระบบหรือแอปอื่นกำลังใช้พอร์ตนี้ TipPro ใช้พอร์ต ${newPort} แทนได้ แอปและอุปกรณ์ที่คุณตั้งค่าด้วยพอร์ต ${port} ต้องเปลี่ยนเป็นพอร์ตใหม่',
+			'errors.singbox.usePort' => ({required Object port}) => 'ใช้พอร์ต ${port}',
 			'errors.singbox.invalidConfigOptions' => 'ตัวเลือกการกำหนดค่าไม่ถูกต้อง',
 			'errors.singbox.invalidConfig' => 'การกำหนดค่าไม่ถูกต้อง',
 			'errors.singbox.missingConfig' => 'การกำหนดค่าของโปรไฟล์นี้หายไป อัปเดตโปรไฟล์ หรือเพิ่มใหม่อีกครั้ง',

@@ -44,12 +44,7 @@ class LogsPage extends ConsumerStatefulWidget {
 
 class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
   final _search = TextEditingController();
-  final _scroll = ScrollController();
-
-  /// Terminal behaviour: the view follows the newest line until you scroll up,
-  /// and follows again as soon as you come back to the bottom. Not in
-  /// [setState] — nothing on screen depends on it.
-  bool _follow = true;
+  final _scroll = ScrollController(keepScrollOffset: false);
 
   /// Windows live log: rows clicked for "copy selected", keyed by record
   /// sequence number, and the toolbar's level bucket.
@@ -94,23 +89,17 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     });
   }
 
+  /// Terminal behaviour: the view follows the newest line until you scroll up,
+  /// and follows again as soon as you come back to the bottom. The list starts
+  /// at the bottom, so its offset is the distance from the newest line.
   void _onScroll() {
     if (!_scroll.hasClients) return;
-    final position = _scroll.position;
-    _follow = position.maxScrollExtent - position.pixels < _bottomSlack;
+    ref.read(logsOverviewNotifierProvider.notifier).setFollowing(_scroll.offset < _bottomSlack);
   }
 
-  /// New rows land below the fold, so following means jumping after the frame
-  /// that laid them out — the extent is not known before then.
-  void _stickToBottom() {
-    if (!_follow) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scroll.hasClients) return;
-      final position = _scroll.position;
-      if (position.pixels < position.maxScrollExtent) {
-        _scroll.jumpTo(position.maxScrollExtent);
-      }
-    });
+  /// Another filter, or no lines at all, is another list: it starts at its newest line.
+  void _toNewest() {
+    if (_scroll.hasClients && _scroll.offset > 0) _scroll.jumpTo(0);
   }
 
   @override
@@ -118,8 +107,6 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
     final t = ref.watch(translationsProvider).requireValue;
     final state = ref.watch(logsOverviewNotifierProvider);
     final notifier = ref.watch(logsOverviewNotifierProvider.notifier);
-
-    _stickToBottom();
 
     return Scaffold(
       // Premium live log carries its own header (title, live state) like
@@ -130,8 +117,8 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
           : AppBar(
               title: Text(t.pages.logs.title),
               actions: [
-                const _BufferChip(),
-                const SizedBox(width: 4),
+                // on a phone it left no room for the title: there it stands with the other chips
+                if (_isOneRow(context)) ...[const _BufferChip(), const SizedBox(width: 4)],
                 IconButton(
                   onPressed: state.paused ? notifier.resume : notifier.pause,
                   icon: Icon(state.paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
@@ -139,7 +126,10 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
                   iconSize: 20,
                 ),
                 IconButton(
-                  onPressed: notifier.clear,
+                  onPressed: () {
+                    _toNewest();
+                    notifier.clear();
+                  },
                   icon: const Icon(Icons.delete_sweep_outlined),
                   tooltip: t.common.clear,
                   iconSize: 20,
@@ -253,23 +243,47 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
           LogFilterBar(
             category: state.category,
             minLevel: state.minLevel,
-            onCategory: notifier.filterCategory,
-            onLevel: notifier.filterLevel,
+            onCategory: (category) {
+              _toNewest();
+              notifier.filterCategory(category);
+            },
+            onLevel: (level) {
+              _toNewest();
+              notifier.filterLevel(level);
+            },
             search: _search,
-            onSearch: notifier.filterText,
+            onSearch: (text) {
+              _toNewest();
+              notifier.filterText(text);
+            },
             showCoreLevel: true,
             // The buffer size lived in the removed legacy app bar; it stays
-            // reachable beside clear instead of disappearing with it.
+            // reachable among the chips instead of disappearing with it.
+            showBuffer: true,
             action: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 FilledButton.tonalIcon(
-                  onPressed: notifier.clear,
+                  onPressed: () {
+                    _toNewest();
+                    notifier.clear();
+                  },
                   icon: const Icon(Icons.delete_sweep_outlined, size: 16),
                   label: Text(t.common.clear),
                 ),
                 const SizedBox(width: 6),
-                const _BufferChip(),
+                // one tap to the developers: these logs with everything else that explains them
+                FilledButton.tonalIcon(
+                  onPressed: () => ref.read(dialogNotifierProvider.notifier).showReportProblem(),
+                  icon: const Icon(Icons.report_problem_rounded, size: 16),
+                  label: Text(t.pages.logs.fullReport),
+                  style: FilledButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    textStyle: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ),
               ],
             ),
           ),
@@ -597,6 +611,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
           search: _search,
           onSearch: notifier.filterText,
           showCoreLevel: true,
+          showBuffer: !_isOneRow(context),
           // one tap to the developers: these logs with everything else that explains them
           action: FilledButton.tonalIcon(
             onPressed: () => ref.read(dialogNotifierProvider.notifier).showReportProblem(),
@@ -686,6 +701,9 @@ class _BufferChip extends ConsumerWidget {
   }
 }
 
+/// Whether the window is wide enough for the search field and the chips in one row.
+bool _isOneRow(BuildContext context) => MediaQuery.sizeOf(context).width >= _oneRowMinWindowWidth;
+
 /// Borrowed from the app list page, so the whole app draws a dropdown the
 /// same way: a filled rounded rect with a hairline, not a pill.
 BoxDecoration _chipShape(ThemeData theme) => BoxDecoration(
@@ -712,6 +730,7 @@ class LogFilterBar extends ConsumerWidget {
     this.search,
     this.onSearch,
     this.showCoreLevel = false,
+    this.showBuffer = false,
     this.action,
   });
 
@@ -728,6 +747,9 @@ class LogFilterBar extends ConsumerWidget {
   /// Also left out by the share sheet: it decides what to send from what has
   /// already been recorded, and cannot change what the core records.
   final bool showCoreLevel;
+
+  /// Whether the buffer's size is among the chips: on a narrow page, whose title bar has no room for it.
+  final bool showBuffer;
 
   /// Shown between the search field and the chips: the page's way to the full report.
   final Widget? action;
@@ -757,13 +779,14 @@ class LogFilterBar extends ConsumerWidget {
         onSelected: (value) => onLevel(value!),
       ),
       if (showCoreLevel) ...[const SizedBox(width: 6), const _CoreLevelChip()],
+      if (showBuffer) ...[const SizedBox(width: 6), const _BufferChip()],
     ];
 
     // A window narrower than the breakpoint reaches this size a frame before
     // the nav rail collapses, so the bar can be asked to draw while the page is
     // still short of room. The narrow form survives that: its chips wrap rather
     // than overflow.
-    final oneRow = MediaQuery.sizeOf(context).width >= _oneRowMinWindowWidth;
+    final oneRow = _isOneRow(context);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
@@ -923,8 +946,10 @@ class _LevelChip extends StatelessWidget {
   }
 }
 
-/// Oldest at the top, newest at the bottom, like a terminal. Only the visible
-/// rows are built, so the list can hold thousands without paying for them.
+/// Oldest at the top, newest at the bottom, like a terminal. Built from the
+/// newest line up: from the oldest, showing the newest meant a jump to the end,
+/// and as rows differ in height that laid out every row before it in one frame,
+/// which froze the page for seconds as it opened.
 class _LogList extends ConsumerWidget {
   const _LogList({required this.logs, required this.controller, this.selected, this.onToggle});
 
@@ -963,14 +988,23 @@ class _LogList extends ConsumerWidget {
       );
     }
 
-    return ListView.separated(
-      controller: controller,
-      itemCount: logs.length,
-      separatorBuilder: (_, _) => const Divider(indent: 16, endIndent: 16, height: 1),
-      itemBuilder: (context, index) => _LogRow(
-        record: logs[index],
-        selected: selected?.contains(logs[index].sequenceNumber) ?? false,
-        onToggle: onToggle,
+    // a few lines still stand at the top of the page
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ListView.separated(
+        controller: controller,
+        reverse: true,
+        shrinkWrap: true,
+        itemCount: logs.length,
+        separatorBuilder: (_, _) => const Divider(indent: 16, endIndent: 16, height: 1),
+        itemBuilder: (context, index) {
+          final record = logs[logs.length - 1 - index];
+          return _LogRow(
+            record: record,
+            selected: selected?.contains(record.sequenceNumber) ?? false,
+            onToggle: onToggle,
+          );
+        },
       ),
     );
   }

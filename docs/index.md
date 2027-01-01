@@ -25,6 +25,8 @@ and name; when a page and the code disagree, the code is right and the page need
   network and its filtering, made by FilterNet.
 - [Android premium design](android-premium-design.md): the approved TipsTopNetwork premium Android shell, gated away from Windows.
 - [Windows premium design](windows-premium-design.md): the approved TipsTopNetwork premium Windows desktop shell, gated away from Android.
+- [Navigation and layout](navigation.md): the routes, the phone and the wide layout, and what stays open
+  when a phone is rotated or a window resized.
 - [Platforms](platforms.md): Android, iOS, macOS, Windows and Linux: processes, VPN services,
   native channels.
 - [App updates](app-updates.md): the in-app update check and installer, per install kind.

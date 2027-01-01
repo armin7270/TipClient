@@ -10,7 +10,7 @@
 import 'dart:async';
 import 'dart:developer' as dev;
 
-import 'package:flutter/foundation.dart' show debugPrint, kReleaseMode;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb, kReleaseMode;
 import 'package:hiddify/core/logger/export_sanitizer.dart';
 import 'package:hiddify/core/logger/log_level_compat.dart';
 import 'package:hiddify/core/logger/ring/log_ring.dart';
@@ -141,6 +141,12 @@ StackTrace? _ownFrames(StackTrace? stack) {
 
 void _toConsole(LogRecord r) {
   if (r.level < _consoleLevel) return;
+  // a browser has no VM service for dev.log: its console is where a developer looks
+  if (kIsWeb) {
+    debugPrint(formatRecord(r));
+    if (r.stackTrace != null) debugPrint(_ownFrames(r.stackTrace).toString());
+    return;
+  }
   dev.log(
     messageOf(r),
     time: r.time,
@@ -159,11 +165,19 @@ void _toConsole(LogRecord r) {
 /// The file exists to survive a crash, and everything quieter than an error is
 /// already somewhere better: the page reads the in-memory ring, and the engine
 /// keeps its own complete log in data/box.log. Narrowing it to errors is also
-/// what lets the file stay unbounded — it grows by the handful, not by the
-/// thousand.
+/// what lets a small file span many runs — it grows by the handful, not by the
+/// thousand, and the sink cuts it to its newest part when it is full.
+///
+/// The core's errors are the exception: without internet every connection of every app is one, so they
+/// are written in the background (see [writeLogLineLater]).
 void _toFile(LogRecord r) {
   if (r.level < Level.SEVERE) return;
-  writeLogLine(formatRecord(r));
+  final line = formatRecord(r);
+  if (r.loggerName.startsWith('core.')) {
+    writeLogLineLater(line);
+  } else {
+    writeLogLine(line);
+  }
 }
 
 /// Marks where a run begins, since the file now spans several of them.

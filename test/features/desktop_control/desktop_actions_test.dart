@@ -28,13 +28,13 @@ void main() {
     });
 
     test('the secret is in the address, escaped', () {
-      final command = terminalProxyCommand(TerminalShell.posix, 1, user: 'hiddify', password: 'a@b:c');
-      expect(command, contains('http://hiddify:a%40b%3Ac@127.0.0.1:1'));
+      final command = terminalProxyCommand(TerminalShell.posix, 1, user: 'tippro', password: 'a@b:c');
+      expect(command, contains('http://tippro:a%40b%3Ac@127.0.0.1:1'));
     });
 
     test('shell characters in the secret are encoded', () {
-      final command = terminalProxyCommand(TerminalShell.posix, 1, user: 'hiddify', password: "pa(ss!'*~)");
-      expect(command, contains('http://hiddify:pa%28ss%21%27%2A%7E%29@127.0.0.1:1'));
+      final command = terminalProxyCommand(TerminalShell.posix, 1, user: 'tippro', password: "pa(ss!'*~)");
+      expect(command, contains('http://tippro:pa%28ss%21%27%2A%7E%29@127.0.0.1:1'));
     });
   });
 
@@ -81,11 +81,7 @@ void main() {
 /// always asks for the secret, as hiddify-core's proxyListeners opens it.
 void _localProxyEndpointTests() {
   Future<({int port, String? user, String? password})?> endpoint(Map<String, Object> prefs) async {
-    SharedPreferences.setMockInitialValues({
-      'mixed-port': 12334,
-      'lan_sharing_password': 's3cret',
-      ...prefs,
-    });
+    SharedPreferences.setMockInitialValues({'mixed-port': 12334, 'lan_sharing_password': 's3cret', ...prefs});
     final container = ProviderContainer();
     addTearDown(container.dispose);
     await container.read(sharedPreferencesProvider.future);
@@ -102,19 +98,25 @@ void _localProxyEndpointTests() {
 
     test('the LAN sharing port on the same number always asks for the secret', () async {
       final shared = {'allow-connection-from-lan': true, 'lan-sharing-port': 12334};
-      expect(
-        await endpoint({'service-mode': ServiceMode.proxy.key, ...shared}),
-        (port: 12334, user: 'tippro', password: 's3cret'),
-      );
+      expect(await endpoint({'service-mode': ServiceMode.proxy.key, ...shared}), (
+        port: 12334,
+        user: 'tippro',
+        password: 's3cret',
+      ));
       // open in VPN mode too, where the local port alone is closed
-      expect(
-        await endpoint({'service-mode': ServiceMode.tun.key, ...shared}),
-        (port: 12334, user: 'tippro', password: 's3cret'),
-      );
+      expect(await endpoint({'service-mode': ServiceMode.tun.key, ...shared}), (
+        port: 12334,
+        user: 'tippro',
+        password: 's3cret',
+      ));
       expect(await endpoint({'service-mode': ServiceMode.tun.key}), isNull);
       // on another number it does not touch the local port
       expect(
-        await endpoint({'service-mode': ServiceMode.proxy.key, 'allow-connection-from-lan': true, 'lan-sharing-port': 12338}),
+        await endpoint({
+          'service-mode': ServiceMode.proxy.key,
+          'allow-connection-from-lan': true,
+          'lan-sharing-port': 12338,
+        }),
         (port: 12334, user: null, password: null),
       );
     });

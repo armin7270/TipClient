@@ -1,6 +1,7 @@
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
+#include <shobjidl.h>
 
 #include "flutter_window.h"
 #include "utils.h"
@@ -46,6 +47,25 @@ bool SendAppLinkToInstance(const std::wstring &title)
   return false;
 }
 
+// Gives the app a taskbar identity of its own. Without one Windows takes the app for its Start menu
+// shortcut and the taskbar button keeps that shortcut's icon, whatever icon the window sets, so the
+// colors of the connection's status never showed (FlutterWindow::ApplyWindowIcon, hiddify-app#3204).
+// No shortcut may have this id, or its icon is back on the button. The MSIX has the identity of its
+// package, which must stay.
+void SetTaskbarIdentity()
+{
+  // looked up, as it is only in Windows 8 and later
+  using GetPackageName = LONG(WINAPI *)(UINT32 *, PWSTR);
+  const auto get_package_name = reinterpret_cast<GetPackageName>(
+      ::GetProcAddress(::GetModuleHandleW(L"kernel32.dll"), "GetCurrentPackageFullName"));
+  UINT32 length = 0;
+  if (get_package_name && get_package_name(&length, nullptr) != APPMODEL_ERROR_NO_PACKAGE)
+  {
+    return;
+  }
+  ::SetCurrentProcessExplicitAppUserModelID(L"TipClient.TipPro.Window");
+}
+
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command)
 {
@@ -53,8 +73,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // A launch at login (the Run key, the Startup folder shortcut or the MSIX startup task) can
   // find a copy that another of those entries already started. Showing that copy's window, as a
   // second launch by hand does, would undo a silent start, so this one just leaves.
-  if (wcsstr(command_line, L"--autostart") != nullptr &&
-      ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"TipPro") != nullptr)
+  const bool autostart = wcsstr(command_line, L"--autostart") != nullptr;
+  if (autostart && ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"TipPro") != nullptr)
   {
     return EXIT_SUCCESS;
   }
@@ -79,9 +99,30 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   }
 
   HANDLE hMutexInstance = CreateMutex(NULL, TRUE, L"TipClientMutex");
+  // read at once: any call after it may set another one
+  bool other_copy = GetLastError() == ERROR_ALREADY_EXISTS;
   HWND handle = FindWindowA(NULL, "TipPro");
 
-  if (GetLastError() == ERROR_ALREADY_EXISTS)
+  // Another copy without a window of that title starts, and will have one, or quits: its window is gone at
+  // once, the process a few seconds later (WindowNotifier.exit). Once it has ended, this copy takes its place.
+  for (int waited = 0; other_copy && handle == NULL && waited < 20000; waited += 100)
+  {
+    const DWORD taken = ::WaitForSingleObject(hMutexInstance, 100);
+    if (taken == WAIT_OBJECT_0 || taken == WAIT_ABANDONED)
+    {
+      other_copy = false;
+      break;
+    }
+    handle = FindWindowA(NULL, "TipPro");
+  }
+
+  // as above, for two of those entries at once: the other copy had no window yet when it was looked for
+  if (other_copy && autostart)
+  {
+    return EXIT_SUCCESS;
+  }
+
+  if (other_copy)
   {
     // Another copy took the mutex after this one looked for it (Explorer starts one copy per
     // file at once): hand the files to it, waiting for its window, or they are lost.
@@ -131,6 +172,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
   FlutterWindow window(project);
+  SetTaskbarIdentity();
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
   if (!window.Create(L"TipPro", origin, size))

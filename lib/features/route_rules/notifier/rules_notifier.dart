@@ -181,7 +181,17 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
       state = _withBuiltins(file.existsSync() ? state : []);
       await _updateFile();
     });
-    return _withBuiltins(file.existsSync() ? RouteRule.fromBuffer(file.readAsBytesSync()).rules : []);
+    return _withBuiltins(_readFile());
+  }
+
+  List<Rule> _readFile() {
+    if (!file.existsSync()) return [];
+    try {
+      return RouteRule.fromBuffer(file.readAsBytesSync()).rules;
+    } catch (e, st) {
+      loggy.error("the saved routing rules can not be read, using the default ones: ${e.runtimeType}", null, st);
+      return [];
+    }
   }
 
   /// Every built-in rule once, with the app's content and the user's switch and place; the ones missing go
@@ -197,7 +207,9 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     for (final rule in saved) {
       final builtin = BuiltinRule.of(rule);
       if (builtin == null) {
-        rules.add(rule);
+        // the core refuses it on a rule that goes elsewhere, where it says nothing
+        final strayDns = rule.outbound != Outbound.proxy && rule.hasProxyDns();
+        rules.add(strayDns ? (rule.deepCopy()..clearProxyDns()) : rule);
       } else if (missing.remove(builtin)) {
         rules.add(builtin.rule..enabled = BuiltinRule.keepsSwitch(rule) ? rule.enabled : builtin.enabledByDefault);
       }
@@ -269,7 +281,7 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     final t = ref.read(translationsProvider).requireValue;
     try {
       final routeRules = RouteRule(rules: state);
-      final base64Data = base64.encode(utf8.encode(jsonEncode(routeRules.writeToJson())));
+      final base64Data = base64Url.encode(utf8.encode(jsonEncode(routeRules.writeToJson())));
       await Clipboard.setData(ClipboardData(text: 'tipstop:///settings/routing-options?routeRule=$base64Data'));
       ref.read(inAppNotificationControllerProvider).showSuccessToast(t.common.msg.export.clipboard.success);
       return true;
@@ -293,7 +305,8 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
       if (encodedBase64 == null) return false;
       return await importRules(encodedBase64);
     } catch (e, st) {
-      loggy.warning("error importing route rules from clipboard", e, st);
+      // the type alone: the text of the error quotes the input
+      loggy.warning("error importing route rules from clipboard: ${e.runtimeType}", null, st);
       ref.read(inAppNotificationControllerProvider).showErrorToast(t.common.msg.import.failure);
       return false;
     }
@@ -314,7 +327,8 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
       }
       return false;
     } catch (e, st) {
-      loggy.warning("error importing route rules from deep link", e, st);
+      // the type alone: the text of the error quotes the input
+      loggy.warning("error importing route rules from deep link: ${e.runtimeType}", null, st);
       ref.read(inAppNotificationControllerProvider).showErrorToast(t.common.msg.import.failure);
       return false;
     }
@@ -323,12 +337,19 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
   //import
   Future<bool> importRules(String encodedBase64) async {
     final t = ref.read(translationsProvider).requireValue;
-    final base64Content = base64.decode(encodedBase64);
+    // a link of an older version has standard base64, whose + the query of a link reads as a space
+    final base64Content = base64.decode(encodedBase64.replaceAll(' ', '+'));
     final routeRules = RouteRule.fromJson(jsonDecode(utf8.decode(base64Content)) as String);
     state = _withBuiltins(routeRules.rules);
     await _updateFile();
     ref.read(inAppNotificationControllerProvider).showSuccessToast(t.common.msg.import.success);
     return true;
+  }
+
+  /// The rules of an exported options file, its `route-rule`, in place of the ones here.
+  Future<void> importOptions(RouteRule imported) async {
+    state = _withBuiltins(imported.rules);
+    await _updateFile();
   }
 
   //export JSON
@@ -361,23 +382,42 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
       ref.read(inAppNotificationControllerProvider).showSuccessToast(t.common.msg.import.success);
       return true;
     } catch (e, st) {
-      loggy.warning("error importing route rules from json file", e, st);
+      // the type alone: the text of the error quotes the input
+      loggy.warning("error importing route rules from json file: ${e.runtimeType}", null, st);
       ref.read(inAppNotificationControllerProvider).showErrorToast(t.common.msg.import.failure);
       return false;
     }
   }
 
   Future<void> resetRules() async {
-    if (await file.exists()) {
-      await file.delete(recursive: true);
-      state = _withBuiltins([]);
-    }
+    final target = file;
+    await _inOrder(() async {
+      if (await target.exists()) await target.delete(recursive: true);
+    });
+    state = _withBuiltins([]);
   }
 
   /// The list is always in its order: every change renumbers it or keeps each rule's place.
   Future<void> _updateFile() async {
-    await file.parent.create(recursive: true);
-    await file.writeAsBytes(RouteRule(rules: state).writeToBuffer());
+    // read before the wait: this notifier can be disposed by the end of it
+    final bytes = RouteRule(rules: state).writeToBuffer();
+    final target = file;
+    await _inOrder(() async {
+      await target.parent.create(recursive: true);
+      // renamed over the old file once whole: an app that ends meanwhile leaves the old rules
+      final temp = File('${target.path}.tmp');
+      await temp.writeAsBytes(bytes, flush: true);
+      await temp.rename(target.path);
+    });
+  }
+
+  /// Kept over the notifier's rebuilds: the last change to the file, which the next one waits for.
+  static Future<void> _lastWrite = Future.value();
+
+  static Future<void> _inOrder(Future<void> Function() change) {
+    final done = _lastWrite.then((_) => change());
+    _lastWrite = done.catchError((_) {});
+    return done;
   }
 
   List<Rule> _updateListOrder(List<Rule> rules) {

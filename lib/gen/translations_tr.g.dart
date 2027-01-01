@@ -44,6 +44,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$pages$tr pages = Translations$pages$tr._(_root);
 	@override late final Translations$components$tr components = Translations$components$tr._(_root);
 	@override late final Translations$dialogs$tr dialogs = Translations$dialogs$tr._(_root);
+	@override late final Translations$desktopControl$tr desktopControl = Translations$desktopControl$tr._(_root);
 	@override late final Translations$connection$tr connection = Translations$connection$tr._(_root);
 	@override late final Translations$errors$tr errors = Translations$errors$tr._(_root);
 }
@@ -99,6 +100,7 @@ class Translations$common$tr extends Translations$common$en {
 	@override String get hide => 'Gizle';
 	@override String get exit => 'Çıkış';
 	@override String get reset => 'Sıfırla';
+	@override String get invalidValue => 'Geçerli bir değer değil';
 	@override String get done => 'Bitti';
 	@override String get decline => 'Reddet';
 	@override String get agree => 'Kabul et';
@@ -146,12 +148,19 @@ class Translations$pages$tr extends Translations$pages$en {
 
 	// Translations
 	@override late final Translations$pages$home$tr home = Translations$pages$home$tr._(_root);
+	@override late final Translations$pages$homeWidget$tr homeWidget = Translations$pages$homeWidget$tr._(_root);
 	@override late final Translations$pages$proxies$tr proxies = Translations$pages$proxies$tr._(_root);
 	@override late final Translations$pages$profiles$tr profiles = Translations$pages$profiles$tr._(_root);
 	@override late final Translations$pages$profileDetails$tr profileDetails = Translations$pages$profileDetails$tr._(_root);
+	@override late final Translations$pages$configEditor$tr configEditor = Translations$pages$configEditor$tr._(_root);
 	@override late final Translations$pages$logs$tr logs = Translations$pages$logs$tr._(_root);
 	@override late final Translations$pages$about$tr about = Translations$pages$about$tr._(_root);
 	@override late final Translations$pages$settings$tr settings = Translations$pages$settings$tr._(_root);
+	@override late final Translations$pages$filternet$tr filternet = Translations$pages$filternet$tr._(_root);
+	@override late final Translations$pages$networkCheck$tr networkCheck = Translations$pages$networkCheck$tr._(_root);
+	@override late final Translations$pages$leakTest$tr leakTest = Translations$pages$leakTest$tr._(_root);
+	@override late final Translations$pages$connections$tr connections = Translations$pages$connections$tr._(_root);
+	@override late final Translations$pages$killSwitch$tr killSwitch = Translations$pages$killSwitch$tr._(_root);
 }
 
 // Path: components
@@ -182,6 +191,7 @@ class Translations$dialogs$tr extends Translations$dialogs$en {
 	@override late final Translations$dialogs$noActiveProfile$tr noActiveProfile = Translations$dialogs$noActiveProfile$tr._(_root);
 	@override late final Translations$dialogs$unknownDomainsWarning$tr unknownDomainsWarning = Translations$dialogs$unknownDomainsWarning$tr._(_root);
 	@override late final Translations$dialogs$proxyInfo$tr proxyInfo = Translations$dialogs$proxyInfo$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$tr serviceCheck = Translations$dialogs$serviceCheck$tr._(_root);
 	@override late final Translations$dialogs$windowClosing$tr windowClosing = Translations$dialogs$windowClosing$tr._(_root);
 	@override late final Translations$dialogs$qrCode$tr qrCode = Translations$dialogs$qrCode$tr._(_root);
 	@override late final Translations$dialogs$qrScanner$tr qrScanner = Translations$dialogs$qrScanner$tr._(_root);
@@ -192,6 +202,26 @@ class Translations$dialogs$tr extends Translations$dialogs$en {
 	@override late final Translations$dialogs$dbNewerThanApp$tr dbNewerThanApp = Translations$dialogs$dbNewerThanApp$tr._(_root);
 	@override late final Translations$dialogs$dbBroken$tr dbBroken = Translations$dialogs$dbBroken$tr._(_root);
 	@override late final Translations$dialogs$telegramChannel$tr telegramChannel = Translations$dialogs$telegramChannel$tr._(_root);
+}
+
+// Path: desktopControl
+class Translations$desktopControl$tr extends Translations$desktopControl$en {
+	Translations$desktopControl$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get profiles => 'Profil';
+	@override String get proxies => 'Proxy';
+	@override String get moreProxies => 'Tüm proxy\'ler…';
+	@override String get copyProxyCommand => 'Terminal proxy komutunu kopyala';
+	@override String get shellPosix => 'Bash / Zsh';
+	@override String get shellPowershell => 'PowerShell';
+	@override String get shellCmd => 'Komut İstemi';
+	@override String get proxyCommandCopied => 'Proxy komutu kopyalandı: bir terminale yapıştırın';
+	@override String get localPortClosed => 'Yerel proxy VPN modunda kapalı. Terminalden kullanmak için Yerel proxy altında “VPN modunda açık tut”u açın.';
+	@override String get killSwitchKeepsVpn => 'Kill switch VPN modunu korur';
+	@override String get noOtherMode => 'Geçilecek başka mod yok';
 }
 
 // Path: connection
@@ -216,6 +246,9 @@ class Translations$connection$tr extends Translations$connection$en {
 	@override String get errorDetails => 'Hata ayrıntıları';
 	@override String get reconnect => 'Yeniden bağlan';
 	@override String get reconnectMsg => 'Değişiklikleri uygulamak için yeniden bağlanılıyor…';
+	@override String get linkConnectAsk => 'Bir bağlantı TipPro\'dan bağlanmasını istiyor. Şimdi bağlanılsın mı?';
+	@override String get linkDisconnectAsk => 'Bir bağlantı TipPro\'dan bağlantıyı kesmesini istiyor. Şimdi kesilsin mi?';
+	@override late final Translations$connection$forwarding$tr forwarding = Translations$connection$forwarding$tr._(_root);
 	@override late final Translations$connection$health$tr health = Translations$connection$health$tr._(_root);
 }
 
@@ -226,6 +259,8 @@ class Translations$errors$tr extends Translations$errors$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
+	@override String get githubUnreachable => 'GitHub\'dan indirilemedi; bu ağda engelli olabilir. Bir proxy\'ye bağlanıp tekrar deneyin veya Ayarlar › Yönlendirme bölümünde bir GitHub proxy\'si ayarlayın.';
+	@override String get tryAgain => 'Tekrar dene';
 	@override String get unexpected => 'Beklenmeyen hata';
 	@override late final Translations$errors$connection$tr connection = Translations$errors$connection$tr._(_root);
 	@override late final Translations$errors$profiles$tr profiles = Translations$errors$profiles$tr._(_root);
@@ -277,6 +312,23 @@ class Translations$pages$home$tr extends Translations$pages$home$en {
 	// Translations
 	@override String get title => 'Ana sayfa';
 	@override String get quickSettings => 'Hızlı ayarlar';
+	@override String get quickSettingsEdit => 'Bu sayfanın göstereceği ayarları seçin';
+	@override String get quickSettingsCustomize => 'Özelleştir';
+	@override String get quickSettingsEditDone => 'Bitti';
+	@override String get tapProfileToSwitch => 'Profil değiştirmek için profile dokunun';
+}
+
+// Path: pages.homeWidget
+class Translations$pages$homeWidget$tr extends Translations$pages$homeWidget$en {
+	Translations$pages$homeWidget$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get openApp => 'TipPro\'ı aç';
+	@override String get tapAgainToStop => 'Durdurmak için tekrar dokunun';
+	@override late final Translations$pages$homeWidget$actions$tr actions = Translations$pages$homeWidget$actions$tr._(_root);
+	@override late final Translations$pages$homeWidget$config$tr config = Translations$pages$homeWidget$config$tr._(_root);
 }
 
 // Path: pages.proxies
@@ -288,6 +340,8 @@ class Translations$pages$proxies$tr extends Translations$pages$proxies$en {
 	// Translations
 	@override String get title => 'Proxy\'ler';
 	@override String get sort => 'Proxy\'leri sırala';
+	@override late final Translations$pages$proxies$filter$tr filter = Translations$pages$proxies$filter$tr._(_root);
+	@override String get invalidConfig => 'Bu yapılandırmada hata var, bu yüzden bağlanamıyor';
 	@override String get testDelay => 'Gecikmeyi test et';
 	@override String get empty => 'Kullanılabilir proxy yok';
 	@override String get connectToSeeProxies => 'Proxy’leri görmek için bağlanın';
@@ -296,17 +350,28 @@ class Translations$pages$proxies$tr extends Translations$pages$proxies$en {
 	@override String get unknownIp => 'Bilinmeyen IP';
 	@override String get checkingIp => 'IP kontrol ediliyor…';
 	@override String get switchFailed => 'Bu proxy\'ye geçilemedi. Tekrar deneyin.';
+	@override String get testFailed => 'Proxy\'ler test edilemedi. Tekrar deneyin.';
 	@override String get notResponding => 'Yanıt vermiyor';
 	@override String get noneResponding => 'Hiçbir proxy yanıt vermiyor';
+	@override String get mainGroup => 'Ana';
+	@override String ruleGroupNote({required Object filter}) => 'Bir yönlendirme kuralı, sitelerini bu grup üzerinden gönderir: adı “${filter}” ile eşleşen proxy\'ler. Bunlardan birini seçin ya da “En hızlı”nın seçmesine izin verin.';
+	@override late final Translations$pages$proxies$deepSearch$tr deepSearch = Translations$pages$proxies$deepSearch$tr._(_root);
 	@override late final Translations$pages$proxies$sortOptions$tr sortOptions = Translations$pages$proxies$sortOptions$tr._(_root);
 	@override late final Translations$pages$proxies$ipInfo$tr ipInfo = Translations$pages$proxies$ipInfo$tr._(_root);
 	@override late final Translations$pages$proxies$delay$tr delay = Translations$pages$proxies$delay$tr._(_root);
 	@override late final Translations$pages$proxies$status$tr status = Translations$pages$proxies$status$tr._(_root);
 	@override String get signalStyle => 'Sinyal stili';
+	@override String get usedBefore => 'Daha önce kullanıldı';
+	@override String get clearUsedMarks => 'Kullanıldı işaretlerini temizle';
+	@override String get clearUsedMarksFailed => 'Kullanıldı işaretleri temizlenemedi. Tekrar deneyin.';
+	@override late final Translations$pages$proxies$flag$tr flag = Translations$pages$proxies$flag$tr._(_root);
 	@override late final Translations$pages$proxies$keepTop$tr keepTop = Translations$pages$proxies$keepTop$tr._(_root);
 	@override late final Translations$pages$proxies$upload$tr upload = Translations$pages$proxies$upload$tr._(_root);
+	@override late final Translations$pages$proxies$speedCheck$tr speedCheck = Translations$pages$proxies$speedCheck$tr._(_root);
 	@override late final Translations$pages$proxies$speedTest$tr speedTest = Translations$pages$proxies$speedTest$tr._(_root);
 	@override late final Translations$pages$proxies$single$tr single = Translations$pages$proxies$single$tr._(_root);
+	@override late final Translations$pages$proxies$insecure$tr insecure = Translations$pages$proxies$insecure$tr._(_root);
+	@override late final Translations$pages$proxies$serverUpgrade$tr serverUpgrade = Translations$pages$proxies$serverUpgrade$tr._(_root);
 }
 
 // Path: pages.profiles
@@ -319,19 +384,28 @@ class Translations$pages$profiles$tr extends Translations$pages$profiles$en {
 	@override String get title => 'Profiller';
 	@override String get add => 'Profil ekle';
 	@override late final Translations$pages$profiles$fromPhone$tr fromPhone = Translations$pages$profiles$fromPhone$tr._(_root);
+	@override late final Translations$pages$profiles$fromDevice$tr fromDevice = Translations$pages$profiles$fromDevice$tr._(_root);
 	@override late final Translations$pages$profiles$qrImage$tr qrImage = Translations$pages$profiles$qrImage$tr._(_root);
 	@override late final Translations$pages$profiles$addFrom$tr addFrom = Translations$pages$profiles$addFrom$tr._(_root);
+	@override late final Translations$pages$profiles$severalLinks$tr severalLinks = Translations$pages$profiles$severalLinks$tr._(_root);
+	@override late final Translations$pages$profiles$duplicate$tr duplicate = Translations$pages$profiles$duplicate$tr._(_root);
 	@override String get update => 'Profili güncelle';
 	@override String get viewAllProfiles => 'Tüm profilleri görüntüle';
 	@override String activeProfileName({required Object name}) => 'Aktif profil adı: “${name}”';
 	@override String nonActiveProfileName({required Object name}) => 'Aktif profil olarak “${name}” seçin';
+	@override String get serverless => 'Sunucusuz';
+	@override String get serverlessHint => 'Yalnızca sunucusuz: proxy\'leri arada sunucu olmadan doğrudan sitelere bağlanır. IP\'ye göre engellenen siteler erişilemez kalır.';
 	@override String get freeSubNotFound => 'Ücretsiz abonelik bulunamadı';
 	@override String freeSubNotFoundForRegion({required Object region}) => '“${region}” bölgesi için ücretsiz abonelik bulunamadı';
 	@override String get failedToLoad => 'Yüklenemedi';
 	@override String get updateSubscriptions => 'Abonelikleri güncelle';
+	@override late final Translations$pages$profiles$credentials$tr credentials = Translations$pages$profiles$credentials$tr._(_root);
+	@override late final Translations$pages$profiles$protection$tr protection = Translations$pages$profiles$protection$tr._(_root);
+	@override String get reorder => 'Sıralamak için sürükleyin';
 	@override late final Translations$pages$profiles$share$tr share = Translations$pages$profiles$share$tr._(_root);
 	@override late final Translations$pages$profiles$msg$tr msg = Translations$pages$profiles$msg$tr._(_root);
 	@override late final Translations$pages$profiles$removeInactive$tr removeInactive = Translations$pages$profiles$removeInactive$tr._(_root);
+	@override late final Translations$pages$profiles$updateAll$tr updateAll = Translations$pages$profiles$updateAll$tr._(_root);
 }
 
 // Path: pages.profileDetails
@@ -345,6 +419,86 @@ class Translations$pages$profileDetails$tr extends Translations$pages$profileDet
 	@override String get lastUpdate => 'Son güncelleme';
 	@override late final Translations$pages$profileDetails$form$tr form = Translations$pages$profileDetails$form$tr._(_root);
 	@override late final Translations$pages$profileDetails$filter$tr filter = Translations$pages$profileDetails$filter$tr._(_root);
+}
+
+// Path: pages.configEditor
+class Translations$pages$configEditor$tr extends Translations$pages$configEditor$en {
+	Translations$pages$configEditor$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$configEditor$aether$tr aether = Translations$pages$configEditor$aether$tr._(_root);
+	@override String get proxies => 'Proxy\'ler';
+	@override String get endpoints => 'Uç noktalar';
+	@override String get addProxy => 'Proxy ekle';
+	@override String get search => 'Proxy ara';
+	@override String get editAsJson => 'JSON olarak düzenle';
+	@override String get jsonTitle => 'JSON olarak yapılandırma';
+	@override String get emptyTitle => 'Henüz proxy yok';
+	@override String get emptyBody => 'Bir protokol seçin; kısa bir sihirbaz sunucuyu, aktarımı ve güvenliği ayarlasın. Sonra her seçeneği değiştirebilirsiniz.';
+	@override String noMatch({required Object query}) => '“${query}” ile eşleşen proxy yok.';
+	@override String get duplicate => 'Çoğalt';
+	@override String get remove => 'Kaldır';
+	@override String removed({required Object name}) => '${name} kaldırıldı';
+	@override String removedDetour({required Object name}) => '${name} kaldırıldı. Üzerinden bağlanan proxy\'ler artık doğrudan bağlanıyor.';
+	@override String invalidJson({required Object error}) => 'Geçerli JSON değil: ${error}';
+	@override String get notAnObject => 'Yapılandırma bir JSON nesnesi olmalı.';
+	@override String get unparsable => 'Bu yapılandırma JSON değil, bu yüzden metin olarak gösteriliyor.';
+	@override String get learnMore => 'Daha fazla bilgi';
+	@override String get docs => 'Belgeler';
+	@override String newItem({required Object protocol}) => 'Yeni ${protocol}';
+	@override String get editItem => 'Proxy\'yi düzenle';
+	@override String get discardTitle => 'Değişikliklerden vazgeçilsin mi?';
+	@override String get discardBody => 'Bu proxy\'de yaptığınız değişiklikler kaybolacak.';
+	@override String get general => 'Genel';
+	@override String get security => 'Güvenlik';
+	@override String get transport => 'Aktarım';
+	@override String get multiplex => 'Multiplex';
+	@override String get otherOptions => 'Diğer seçenekler';
+	@override String get connectionOptions => 'Bağlantı seçenekleri';
+	@override String get connectionOptionsHint => 'Çekirdeğin sunucuya nasıl ulaştığı: başka bir proxy üzerinden, bir arayüzle, zaman aşımları ve paket hileleriyle.';
+	@override String get addOption => 'Seçenek ekle';
+	@override String get searchOptions => 'Seçeneklerde ara';
+	@override String get required => 'Gerekli';
+	@override String get invalidNumber => 'Bir sayı girin';
+	@override String outOfRange({required Object min, required Object max}) => '${min} ile ${max} arasında';
+	@override String get invalidFormat => 'Geçerli bir değer değil.';
+	@override String get durationHint => '30s, 5m veya 1h gibi';
+	@override String get defaultValue => 'Varsayılan';
+	@override String get none => 'Yok';
+	@override String get kind => 'Tür';
+	@override String get addItem => 'Ekle';
+	@override String get addEntry => 'Girdi ekle';
+	@override String get addValueHint => 'Bir değer ekle';
+	@override String get entryName => 'İsim';
+	@override String get entryValue => 'Değer';
+	@override String unknownProtocol({required Object type}) => 'Çekirdek “${type}” protokolünü tanımıyor, bu yüzden JSON olarak düzenleniyor.';
+	@override String get formView => 'Form';
+	@override String get jsonView => 'JSON';
+	@override String get tagTaken => 'Başka bir proxy zaten bu ada sahip.';
+	@override String loadFailed({required Object error}) => 'Yapılandırma düzenleyicisi yüklenemedi: ${error}';
+	@override String get pickTitle => 'Proxy ekle';
+	@override String get pickSubtitle => 'Sunucunuzun kullandığı protokolü seçin.';
+	@override String get pickSearch => 'Protokollerde ara';
+	@override String get endpointBadge => 'Uç nokta';
+	@override String get addFromQr => 'QR kod tara';
+	@override String get addFromClipboard => 'Bağlantıları panodan yapıştır';
+	@override String get addManually => 'Elle ayarla';
+	@override String get addManuallyHint => 'Bir protokol seçin ve sunucuyu doldurun';
+	@override String get importEmpty => 'Proxy bağlantısı bulunamadı.';
+	@override String importFailed({required Object error}) => 'Bağlantılar okunamadı: ${error}';
+	@override String deviceFields({required Object fields}) => 'Bu cihazın dosyaları ve ağ arayüzleri kullanılmaz: ${fields}. Sertifikaları ve anahtarları yapılandırmanın içine koyun.';
+	@override String get importProtected => 'Korumalı bir profil başka bir profile eklenemez.';
+	@override String imported({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count,
+		one: '${count} proxy eklendi',
+		other: '${count} proxy eklendi',
+	);
+	@override late final Translations$pages$configEditor$cleanUp$tr cleanUp = Translations$pages$configEditor$cleanUp$tr._(_root);
+	@override late final Translations$pages$configEditor$category$tr category = Translations$pages$configEditor$category$tr._(_root);
+	@override late final Translations$pages$configEditor$wizard$tr wizard = Translations$pages$configEditor$wizard$tr._(_root);
+	@override late final Translations$pages$configEditor$manual$tr manual = Translations$pages$configEditor$manual$tr._(_root);
+	@override late final Translations$pages$configEditor$jsonEditor$tr jsonEditor = Translations$pages$configEditor$jsonEditor$tr._(_root);
 }
 
 // Path: pages.logs
@@ -375,6 +529,7 @@ class Translations$pages$logs$tr extends Translations$pages$logs$en {
 	@override String get diagnostics => 'Tanılama raporu';
 	@override String get diagnosticsMsg => 'Çökme raporları, loglar ve sunucusuz, parolasız ayarlarınız, tek bir zip dosyası olarak';
 	@override String get fullReport => 'Tam rapor';
+	@override late final Translations$pages$logs$toPhone$tr toPhone = Translations$pages$logs$toPhone$tr._(_root);
 }
 
 // Path: pages.about
@@ -389,6 +544,8 @@ class Translations$pages$about$tr extends Translations$pages$about$en {
 	@override String get checkForUpdate => 'Güncellemeleri kontrol et';
 	@override String get betaUpdates => 'Beta güncellemeleri';
 	@override String get betaUpdatesMsg => 'Yeni sürümleri herkese sunulmadan önce edinin';
+	@override String get autoCheckUpdates => 'Güncellemeleri kontrol et';
+	@override String get autoCheckUpdatesMsg => 'Uygulama başlarken ve çalışırken yeni sürümü arar: günde bir kez veya beta güncellemeleriyle 6 saatte bir. Yeni sürümler genellikle yeni engellerin üstesinden gelir';
 	@override String get openWorkingDir => 'Çalışma dizinini aç';
 	@override String get sourceCode => 'Kaynak kodu';
 	@override String get telegramChannel => 'Telegram kanalı';
@@ -396,6 +553,8 @@ class Translations$pages$about$tr extends Translations$pages$about$en {
 	@override String get privacyPolicy => 'Gizlilik politikası';
 	@override String get reportProblem => 'Sorun bildir';
 	@override String get reportProblemMsg => 'Logları ve uygulama durumunu geliştiricilere gönderin';
+	@override String get appCommit => 'Uygulama commit\'i';
+	@override String get coreVersion => 'Çekirdek';
 }
 
 // Path: pages.settings
@@ -407,13 +566,173 @@ class Translations$pages$settings$tr extends Translations$pages$settings$en {
 	// Translations
 	@override String get title => 'Ayarlar';
 	@override String get resetTunnel => 'VPN profilini sıfırla';
+	@override late final Translations$pages$settings$hotkeys$tr hotkeys = Translations$pages$settings$hotkeys$tr._(_root);
 	@override late final Translations$pages$settings$options$tr options = Translations$pages$settings$options$tr._(_root);
+	@override late final Translations$pages$settings$subscription$tr subscription = Translations$pages$settings$subscription$tr._(_root);
 	@override late final Translations$pages$settings$general$tr general = Translations$pages$settings$general$tr._(_root);
+	@override late final Translations$pages$settings$autoSelect$tr autoSelect = Translations$pages$settings$autoSelect$tr._(_root);
 	@override late final Translations$pages$settings$routing$tr routing = Translations$pages$settings$routing$tr._(_root);
 	@override late final Translations$pages$settings$dns$tr dns = Translations$pages$settings$dns$tr._(_root);
 	@override late final Translations$pages$settings$inbound$tr inbound = Translations$pages$settings$inbound$tr._(_root);
+	@override late final Translations$pages$settings$advanced$tr advanced = Translations$pages$settings$advanced$tr._(_root);
 	@override late final Translations$pages$settings$tlsTricks$tr tlsTricks = Translations$pages$settings$tlsTricks$tr._(_root);
 	@override late final Translations$pages$settings$chain$tr chain = Translations$pages$settings$chain$tr._(_root);
+}
+
+// Path: pages.filternet
+class Translations$pages$filternet$tr extends Translations$pages$filternet$en {
+	Translations$pages$filternet$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Filternet\'i analiz et';
+	@override String get entrySubtitle => 'İnternetiniz ve filtrelenmesi hakkında, saklamak veya şikayet etmek için tam bir rapor';
+	@override String get intro => 'İnternetinizi bu cihazdan, VPN olmadan test eder ve bir tarayıcıda açabileceğiniz, PDF olarak saklayabileceğiniz ya da şikayetle gönderebileceğiniz bir rapor yazar. Bir iki dakika sürer ve hız testi için bazı test dosyaları indirir.';
+	@override String get checks => 'DNS\'i (ve yanıtların sahte olup olmadığını), DNS over HTTPS\'i, TLS\'i, QUIC ve DoQ\'u, hangi sitelerin adla (SNI) engellendiğini, Fastly ve bulut sağlayıcılarını denetler; ülkenizdeki sunucuların hızını yurt dışındakilerle karşılaştırır. Buradan zayıf bir anteni, modemi veya Wi-Fi\'yi operatörünüzün filtrelemesinden ayırır ve nelerin geçebileceğini önerir.';
+	@override String get privacy => 'IP adresiniz raporda gizlenir. Hiçbir yere bir şey gönderilmez: rapor, paylaşana kadar bu cihazda kalır.';
+	@override String get credit => 'FilterNet ile yapıldı';
+	@override String get creditSubtitle => 'Aiden Azad (V7lthronyx) tarafından, MIT lisansı altında açık kaynak. Projeyi görmek için dokunun.';
+	@override String get disconnectFirst => 'Önce bağlantıyı kesin: VPN açıkken testler onun üzerinden geçer ve internetiniz hakkında bir şey söylemez.';
+	@override String get start => 'Analiz et';
+	@override String get again => 'Yeniden analiz et';
+	@override String get stop => 'Durdur';
+	@override String running({required Object percent}) => 'Analiz ediliyor: ${percent}%';
+	@override late final Translations$pages$filternet$stages$tr stages = Translations$pages$filternet$stages$tr._(_root);
+	@override String get done => 'Rapor hazır.';
+	@override String get open => 'Raporu aç';
+	@override String get save => 'Kaydet';
+	@override String failed({required Object error}) => 'Analiz tamamlanmadı: ${error}';
+	@override String get noReport => 'çekirdek rapor olmadan sona erdi';
+}
+
+// Path: pages.networkCheck
+class Translations$pages$networkCheck$tr extends Translations$pages$networkCheck$en {
+	Translations$pages$networkCheck$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ağ kontrolü';
+	@override String get entry => 'Ağı kontrol et';
+	@override String get entryMsg => 'Ağınızın VPN olmadan nelere izin verdiğini görün';
+	@override String get intro => 'Ağınızın nelere izin verdiğini bu cihazdan, VPN olmadan test eder ve dışarı çıkabilecek proxy türünü önerir. Birkaç saniye sürer ve yaklaşık bir düzine bağlantı kurar.';
+	@override String get disconnectFirst => 'Önce bağlantıyı kesin: VPN açıkken kontroller onun üzerinden geçer ve ağınız hakkında bir şey söylemez.';
+	@override String get start => 'Kontrol et';
+	@override String get again => 'Yeniden kontrol et';
+	@override String failed({required Object error}) => 'Kontrol çalışmadı: ${error}';
+	@override String answered({required Object total, required Object ok}) => '${total} içinden ${ok} yanıt verdi';
+	@override String time({required Object ms}) => '${ms} ms';
+	@override late final Translations$pages$networkCheck$checks$tr checks = Translations$pages$networkCheck$checks$tr._(_root);
+	@override late final Translations$pages$networkCheck$status$tr status = Translations$pages$networkCheck$status$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$tr suggestion = Translations$pages$networkCheck$suggestion$tr._(_root);
+}
+
+// Path: pages.leakTest
+class Translations$pages$leakTest$tr extends Translations$pages$leakTest$en {
+	Translations$pages$leakTest$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sızıntı testi';
+	@override String get entry => 'Sızıntıları kontrol et';
+	@override String get again => 'Yeniden test et';
+	@override late final Translations$pages$leakTest$hero$tr hero = Translations$pages$leakTest$hero$tr._(_root);
+	@override late final Translations$pages$leakTest$route$tr route = Translations$pages$leakTest$route$tr._(_root);
+	@override late final Translations$pages$leakTest$identity$tr identity = Translations$pages$leakTest$identity$tr._(_root);
+	@override late final Translations$pages$leakTest$kind$tr kind = Translations$pages$leakTest$kind$tr._(_root);
+	@override late final Translations$pages$leakTest$source$tr source = Translations$pages$leakTest$source$tr._(_root);
+	@override late final Translations$pages$leakTest$dns$tr dns = Translations$pages$leakTest$dns$tr._(_root);
+	@override late final Translations$pages$leakTest$webrtc$tr webrtc = Translations$pages$leakTest$webrtc$tr._(_root);
+	@override late final Translations$pages$leakTest$routing$tr routing = Translations$pages$leakTest$routing$tr._(_root);
+	@override late final Translations$pages$leakTest$browser$tr browser = Translations$pages$leakTest$browser$tr._(_root);
+	@override late final Translations$pages$leakTest$action$tr action = Translations$pages$leakTest$action$tr._(_root);
+	@override late final Translations$pages$leakTest$details$tr details = Translations$pages$leakTest$details$tr._(_root);
+	@override late final Translations$pages$leakTest$ipv6$tr ipv6 = Translations$pages$leakTest$ipv6$tr._(_root);
+	@override late final Translations$pages$leakTest$torrent$tr torrent = Translations$pages$leakTest$torrent$tr._(_root);
+	@override late final Translations$pages$leakTest$services$tr services = Translations$pages$leakTest$services$tr._(_root);
+	@override late final Translations$pages$leakTest$more$tr more = Translations$pages$leakTest$more$tr._(_root);
+	@override String get copied => 'Kopyalandı';
+	@override String get privacy => 'Test; ipleak.net, bash.ws, ip.sb ile Google ve Cloudflare\'ın STUN sunucularına sorar. TipPro\'a hiçbir şey gitmez.';
+}
+
+// Path: pages.connections
+class Translations$pages$connections$tr extends Translations$pages$connections$en {
+	Translations$pages$connections$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bağlantılar';
+	@override String get notRunning => 'VPN\'den nelerin geçtiğini görmek için bağlanın.';
+	@override String get empty => 'Şu anda bağlantı yok.';
+	@override String error({required Object message}) => 'Bağlantılar okunamadı: ${message}';
+	@override String get filter => 'Ara veya test etmek için bir site yazın';
+	@override String noMatch({required Object query}) => 'Şu anda ${query} için bağlantı yok. Birinin nereye gideceğini test edin:';
+	@override String get testRoute => 'Rotayı test et';
+	@override String routeOf({required Object query}) => '${query} rotası';
+	@override String count({required Object n}) => '${n} bağlantı';
+	@override String get close => 'Bağlantıyı kapat';
+	@override String get closeAll => 'Tüm bağlantıları kapat';
+	@override String closeFailed({required Object message}) => 'Kapatılamadı: ${message}';
+	@override String get finalRule => 'Kural yok: son giden';
+	@override String get showPrograms => 'Program adlarını göster';
+	@override String get showProgramsMsg => 'Her bağlantıyı hangi programın açtığını sistemden sorar. Biraz daha fazla CPU kullanır ve yeniden bağlanır.';
+	@override late final Translations$pages$connections$routeTest$tr routeTest = Translations$pages$connections$routeTest$tr._(_root);
+}
+
+// Path: pages.killSwitch
+class Translations$pages$killSwitch$tr extends Translations$pages$killSwitch$en {
+	Translations$pages$killSwitch$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kill switch';
+	@override String get subtitle => 'VPN kopsa bile sızıntı yok';
+	@override String get on => 'Açık';
+	@override String get off => 'Kapalı';
+	@override String get modeLocked => 'Kill switch, VPN modunu açık tutar';
+	@override String get stopHint => 'Kill switch açık. Durdurmak için düğmeye basılı tutun veya kill switch\'i ayarlarından kapatın.';
+	@override String get holdToStop => 'Durdurmak için basılı tutun';
+	@override String get tipBlocks => 'Hiçbir şey VPN\'i atlayıp dışarı çıkmaz';
+	@override String get tipHold => 'Durdurmak için bağlan düğmesine basılı tutun';
+	@override String get tipStrict => 'VPN modu, katı yönlendirme, bölge bypass\'ı yok';
+	@override String get tipCustomRouting => 'VPN modu, katı yönlendirme, kendi yönlendirme kurallarınız';
+	@override String get heroOn => 'Trafiğiniz yalnızca VPN üzerinden çıkabilir';
+	@override String get heroOff => 'Hiçbir şey VPN dışına çıkmasın diye açın';
+	@override late final Translations$pages$killSwitch$how$tr how = Translations$pages$killSwitch$how$tr._(_root);
+	@override String get options => 'Seçenekler';
+	@override String get firewall => 'Güvenlik duvarı engeli';
+	@override String get firewallSubtitle => 'Bir sistem güvenlik duvarı kuralı, çekirdek çökse bile tünelin dışındaki her şeyi engeller.';
+	@override String get firewallStatus => 'Güvenlik duvarı';
+	@override String get firewallActive => 'Etkin: tünelin dışındaki trafik engelleniyor';
+	@override String get firewallInactive => 'Etkin değil';
+	@override String get firewallUnknown => 'Anlaşılamıyor: kontrol etmek için bir kez bağlanın';
+	@override String get firewallCheck => 'Kontrol et';
+	@override String get allowLan => 'Yerel ağa izin ver';
+	@override String get allowLanSubtitle => 'Trafik engellenirken yazıcılar, bir NAS ve yönlendiriciniz çalışmaya devam eder.';
+	@override String get applePush => 'Anlık bildirimler VPN üzerinden';
+	@override String get applePushSubtitle => 'Apple bildirimleri proxy\'yi kullanır ve proxy kapalıysa durur. iOS 16.4 veya üstü. Uygulamak için yeniden bağlanın.';
+	@override String get applePushTurnsOn => 'Kill switch\'i açar.';
+	@override String get customRouting => 'Özel yönlendirme';
+	@override String get customRoutingSubtitle => 'Bölgeniz ve yönlendirme kurallarınız kill switch olmadan olduğu gibi uygulanır. Doğrudan gönderilen siteler kendi IP\'nizi görür.';
+	@override late final Translations$pages$killSwitch$customRoutingWarning$tr customRoutingWarning = Translations$pages$killSwitch$customRoutingWarning$tr._(_root);
+	@override String get hold => 'Durdurmak için basılı tutun';
+	@override String get holdSubtitle => 'Bağlan düğmesine, tepsiye, bildirime veya karoya dokunmak VPN\'i durdurmaz.';
+	@override String get quick => 'Hızlı ayarlarda göster';
+	@override String get quickSubtitle => 'Kill switch açıkken orada her zaman gösterilir.';
+	@override String get exitTimeZone => 'Eşleşen bir saat dilimi öner';
+	@override String get exitTimeZoneSubtitle => 'Sızıntı testi, bu cihazın saat dilimini sunucunuzunkiyle karşılaştırır ve sunucu değiştiğinde yeniden kontrol eder. Saat dilimini asla kendisi değiştirmez.';
+	@override String get alwaysOn => 'Her zaman açık VPN';
+	@override String get alwaysOnSubtitle => 'TipPro çalışmıyorken de trafiğin engelli kalması için Android ayarlarında “VPN olmayan bağlantıları engelle” seçeneğini de açın.';
+	@override String get leakTest => 'Sızıntıları kontrol et';
+	@override String get leakTestSubtitle => 'Sitelerin sizin hakkınızda neler öğrenebileceğini görün';
+	@override late final Translations$pages$killSwitch$warning$tr warning = Translations$pages$killSwitch$warning$tr._(_root);
+	@override String get bySystem => 'Sistem tarafından sağlanır';
+	@override String get bySystemSubtitle => 'Apple\'ın VPN\'i tüm trafiği tünele gönderir ve tünel kapalıyken engeller. Güvenlik duvarı kuralı veya yönetici hakkı gerekmez.';
+	@override late final Translations$pages$killSwitch$releaseFailed$tr releaseFailed = Translations$pages$killSwitch$releaseFailed$tr._(_root);
 }
 
 // Path: components.stats
@@ -451,6 +770,20 @@ class Translations$components$subscriptionInfo$tr extends Translations$component
 		other: '${days} gün kaldı',
 	);
 	@override String get remainingUnlimited => 'Sınırsız';
+	@override String get updatedJustNow => 'Az önce güncellendi';
+	@override String updatedMinutesAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} dakika önce güncellendi',
+		other: '${n} dakika önce güncellendi',
+	);
+	@override String updatedHoursAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} saat önce güncellendi',
+		other: '${n} saat önce güncellendi',
+	);
+	@override String updatedDaysAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} gün önce güncellendi',
+		other: '${n} gün önce güncellendi',
+	);
+	@override late final Translations$components$subscriptionInfo$updatedShort$tr updatedShort = Translations$components$subscriptionInfo$updatedShort$tr._(_root);
 	@override String remainingTrafficSemanticLabel({required Object consumed, required Object total}) => '${consumed} / ${total} trafik kullanıldı';
 	@override String get remainingTraffic => 'Kalan trafik';
 	@override String get openWebPage => 'Web sayfasını aç';
@@ -521,12 +854,12 @@ class Translations$dialogs$newVersion$tr extends Translations$dialogs$newVersion
 	@override String get downloading => 'İndiriliyor…';
 	@override String get installing => 'Yükleyici başlatılıyor…';
 	@override String get allowInstall => 'Açılan ayarlarda TipPro\'ın uygulama yüklemesine izin verin, sonra tekrar deneyin.';
+	@override String get ready => 'Güncelleme indirildi ve yüklenmeye hazır.';
+	@override String get install => 'Yükle';
 	@override String get failed => 'Güncelleme yüklenemedi.';
 	@override String get openPage => 'Sürüm sayfasını aç';
 	@override String get tryAgain => 'Tekrar dene';
 	@override String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
-	@override String get ready => 'Güncelleme indirildi ve yüklenmeye hazır.';
-	@override String get install => 'Yükle';
 }
 
 // Path: dialogs.confirmation
@@ -541,6 +874,7 @@ class Translations$dialogs$confirmation$tr extends Translations$dialogs$confirma
 	@override late final Translations$dialogs$confirmation$appList$tr appList = Translations$dialogs$confirmation$appList$tr._(_root);
 	@override late final Translations$dialogs$confirmation$routeRule$tr routeRule = Translations$dialogs$confirmation$routeRule$tr._(_root);
 	@override late final Translations$dialogs$confirmation$addProfileByDeepLinkWarning$tr addProfileByDeepLinkWarning = Translations$dialogs$confirmation$addProfileByDeepLinkWarning$tr._(_root);
+	@override late final Translations$dialogs$confirmation$addProfileFromFilesWarning$tr addProfileFromFilesWarning = Translations$dialogs$confirmation$addProfileFromFilesWarning$tr._(_root);
 	@override late final Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$tr importRouteRuleByDeepLinkWarning = Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$tr._(_root);
 }
 
@@ -627,8 +961,35 @@ class Translations$dialogs$proxyInfo$tr extends Translations$dialogs$proxyInfo$e
 	@override String get country => 'Ülke';
 	@override String get tapToTest => 'Test için dokunun';
 	@override String get error => 'Neden başarısız oldu';
+	@override String get errors => 'Hatalar';
+	@override String get fieldNotRead => 'Okunamadı, bu yüzden kullanılmıyor';
+	@override String get realityRejected => 'Sunucu bu uygulamayı kabul etmedi: bağlantı büyük olasılıkla eski (anahtarı, short id\'si veya sunucu adı değişti). Bağlantıyı sağlayıcınızdan yeniden alın ve cihazın tarih ile saatinin doğru olduğunu kontrol edin.';
 	@override String get keepLoaded => 'Proxy\'yi sabitle';
 	@override String get keepLoadedBody => 'Pingi ne olursa olsun, en hızlıların yanında yüklü ve test edilmiş kalır.';
+	@override String get changeCountry => 'Ülkeyi değiştir';
+	@override String get services => 'Hizmetler';
+}
+
+// Path: dialogs.serviceCheck
+class Translations$dialogs$serviceCheck$tr extends Translations$dialogs$serviceCheck$en {
+	Translations$dialogs$serviceCheck$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hizmet kontrolü';
+	@override String get subtitle => 'Bu hizmetlerin bu proxy üzerinden çalışıp çalışmadığı ve onu nerede gösterdikleri';
+	@override String get checkAgain => 'Yeniden kontrol et';
+	@override String get request => 'Başka bir hizmet iste';
+	@override String failed({required Object error}) => 'Kontrol çalıştırılamadı: ${error}';
+	@override String seenAs({required Object ip}) => '${ip} olarak görünüyor';
+	@override late final Translations$dialogs$serviceCheck$categories$tr categories = Translations$dialogs$serviceCheck$categories$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$status$tr status = Translations$dialogs$serviceCheck$status$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$services$tr services = Translations$dialogs$serviceCheck$services$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$details$tr details = Translations$dialogs$serviceCheck$details$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$sheet$tr sheet = Translations$dialogs$serviceCheck$sheet$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$about$tr about = Translations$dialogs$serviceCheck$about$tr._(_root);
+	@override late final Translations$dialogs$serviceCheck$address$tr address = Translations$dialogs$serviceCheck$address$tr._(_root);
 }
 
 // Path: dialogs.windowClosing
@@ -670,6 +1031,7 @@ class Translations$dialogs$qrScanner$tr extends Translations$dialogs$qrScanner$e
 
 	// Translations
 	@override String get notFound => 'Bu görselde QR kod bulunamadı';
+	@override String get cameraFailed => 'Kamera başlamadı. Bunun yerine kodun bir görüntüsünü seçebilirsiniz.';
 }
 
 // Path: dialogs.crashReport
@@ -684,11 +1046,17 @@ class Translations$dialogs$crashReport$tr extends Translations$dialogs$crashRepo
 	@override String get localOnly => 'Yalnızca yerel';
 	@override String get localOnlyMsg => 'Hiçbir şey gönderilmez: saklayın, içine bakın ya da sonra kendiniz gönderin.';
 	@override String get scrubSecrets => 'IP\'ler, alan adları ve anahtarlar kaldırılıyor';
+	@override String get encryptingLogs => 'Günlükler şifreleniyor';
 	@override String get notEncrypted => 'Günlükler şifrelenmedi';
 	@override String get title => 'TipPro geçen sefer çöktü';
 	@override String get msg => 'Düzeltebilmemiz için rapor gönderin. Günlükler de eklenir.';
 	@override String get sendTipPro => 'TipPro\'a gönder';
 	@override String get sendTipProMsg => 'Uygulama raporu kendisi yükler';
+	@override String get outOfMemoryTitle => 'iOS VPN\'i kapattı';
+	@override String get outOfMemoryMsg => 'iOS\'un izin verdiğinden fazla bellek gerekti. Düzeltebilmemiz için rapor gönderin. Günlükler de eklenir.';
+	@override String get closedByDeviceTitle => 'Cihazınız TipPro’ı kapattı';
+	@override String get closedByDeviceMsg => 'VPN durdu, ancak bu bir çökme değildi. Açık kalması için TipPro’da pil tasarrufunu kapatın ve telefonunuzda varsa otomatik başlatmaya izin verin.';
+	@override late final Translations$dialogs$crashReport$closedByDeviceSteps$tr closedByDeviceSteps = Translations$dialogs$crashReport$closedByDeviceSteps$tr._(_root);
 	@override String get sent => 'Rapor gönderildi. Teşekkürler!';
 	@override String get sendFailed => 'Rapor gönderilemedi. Bunun yerine e-posta veya Telegram\'ı deneyin.';
 	@override String get subject => 'TipPro çökme raporu';
@@ -702,7 +1070,6 @@ class Translations$dialogs$crashReport$tr extends Translations$dialogs$crashRepo
 	@override late final Translations$dialogs$crashReport$steps$tr steps = Translations$dialogs$crashReport$steps$tr._(_root);
 	@override late final Translations$dialogs$crashReport$trace$tr trace = Translations$dialogs$crashReport$trace$tr._(_root);
 	@override String get send => 'Raporu gönder';
-	@override String get encryptingLogs => 'Günlükler şifreleniyor';
 }
 
 // Path: dialogs.keepTop
@@ -723,16 +1090,28 @@ class Translations$dialogs$keepTop$tr extends Translations$dialogs$keepTop$en {
 	@override String get pickByHand => 'Proxy\'leri kendiniz seçin';
 	@override String get region => 'Bölge';
 	@override String get anyRegion => 'Herhangi bir bölge';
+	@override String get sameCountry => 'Çıkış, sunucunun ülkesinde';
+	@override String get sameCountryHint => 'Sunucusu ve çıkışı farklı ülkelerde olan proxy\'leri ve CDN arkasındaki bazılarını dışarıda bırakır';
+	@override String get kind => 'Protokol';
+	@override String get anyKind => 'Herhangi bir protokol';
+	@override String get protocols => 'Protokoller';
+	@override String get transports => 'Aktarımlar';
 	@override String get keepAnswering => 'Çalışanları tut';
 	@override String get keepingAnswering => 'Yalnızca çalışanlar çalışır';
 	@override String get answering => 'Çalışan';
 	@override String get everyOne => 'Tümü';
+	@override String keepingFirst({required Object n}) => 'Çalışan ilk ${n} proxy açık kalır, diğerleri durur';
 	@override String get quick => 'Hızlı test';
 	@override String get quickHint => 'En hızlılar bulunur bulunmaz durur';
 	@override String get quickHelp => 'Ne yapar?';
 	@override String get quickFirst => 'Önce geçen seferin en hızlıları test edilir';
 	@override String get quickStop => 'Kalanlar daha önce daha yavaş olduysa test durur';
 	@override String get quickNew => 'Yeni proxy\'ler ve bir gündür test edilmeyenler her zaman test edilir';
+	@override String get firstFound => 'İlk çalışanda dur';
+	@override String firstFoundHint({required Object found, required Object keep}) => '${found} proxy çalışınca durur, en hızlı ${keep} tanesini tutar';
+	@override String firstFoundStop({required Object found, required Object keep}) => '${found} proxy yanıt verir vermez test durur; bunların en hızlı ${keep} tanesi kalır, geri kalanlar test edilmez';
+	@override String get firstFoundSaves => 'Az sayıda proxy\'nin çalıştığı büyük bir abonelikte veri, pil ve bellek tasarrufu sağlar';
+	@override String get firstFoundLater => 'Her saat diğerleri yeniden test edilir ve daha hızlı olan bir yer alır';
 }
 
 // Path: dialogs.keepTags
@@ -761,6 +1140,9 @@ class Translations$dialogs$keepTags$tr extends Translations$dialogs$keepTags$en 
 	@override String get wake => 'Test için hepsini çalıştır';
 	@override String get offline => 'Ping\'lerini görmek ve test etmek için bağlanın.';
 	@override String get offlineTitle => 'Bağlı değil';
+	@override String get otherProfileTitle => 'Etkin profil değil';
+	@override String get otherProfile => 'Başka bir profil etkin. Ping\'i görmek için buna geçip bağlanın.';
+	@override String get switchProfile => 'Geç';
 	@override String shown({required Object n}) => '${n} gösteriliyor';
 	@override String get noMatch => 'Eşleşen proxy yok';
 	@override String get chosenHint => 'Seçmek için yukarıdan bir proxy\'ye dokunun';
@@ -769,6 +1151,8 @@ class Translations$dialogs$keepTags$tr extends Translations$dialogs$keepTags$en 
 	@override String get protocol => 'Protokol';
 	@override String get country => 'Ülke';
 	@override String get anyProtocol => 'Herhangi bir protokol';
+	@override String get transport => 'Aktarım';
+	@override String get anyTransport => 'Herhangi bir aktarım';
 	@override String get anyCountry => 'Herhangi bir ülke';
 	@override String get otherCountries => 'Diğerleri';
 }
@@ -844,6 +1228,19 @@ class Translations$dialogs$telegramChannel$tr extends Translations$dialogs$teleg
 	@override String get join => 'Kanala katıl';
 }
 
+// Path: connection.forwarding
+class Translations$connection$forwarding$tr extends Translations$connection$forwarding$en {
+	Translations$connection$forwarding$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Windows’taki IP iletme VPN’i engelliyor';
+	@override String message({required Object adapter}) => '“${adapter}” için açık. Kapatırsanız bu bağdaştırıcıdaki mobil etkin nokta ve internet paylaşımı durur. Bağlantıyı kestiğinizde TipPro yeniden açar.';
+	@override String get turnOff => 'Kapat';
+	@override String get failed => 'IP iletme kapatılamadı. Windows Ayarları’nda mobil etkin noktayı kapatıp yeniden deneyin.';
+}
+
 // Path: connection.health
 class Translations$connection$health$tr extends Translations$connection$health$en {
 	Translations$connection$health$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -899,6 +1296,7 @@ class Translations$errors$profiles$tr extends Translations$errors$profiles$en {
 	@override String get invalidConfig => 'Geçersiz yapılandırma';
 	@override String get invalidUrl => 'Geçersiz URL';
 	@override String get canceledByUser => 'Kullanıcı tarafından iptal edildi';
+	@override late final Translations$errors$profiles$content$tr content = Translations$errors$profiles$content$tr._(_root);
 }
 
 // Path: errors.download
@@ -917,6 +1315,7 @@ class Translations$errors$download$tr extends Translations$errors$download$en {
 	@override late final Translations$errors$download$path$tr path = Translations$errors$download$path$tr._(_root);
 	@override late final Translations$errors$download$serverError$tr serverError = Translations$errors$download$serverError$tr._(_root);
 	@override late final Translations$errors$download$notFound$tr notFound = Translations$errors$download$notFound$tr._(_root);
+	@override late final Translations$errors$download$authRequired$tr authRequired = Translations$errors$download$authRequired$tr._(_root);
 	@override late final Translations$errors$download$denied$tr denied = Translations$errors$download$denied$tr._(_root);
 	@override late final Translations$errors$download$tooManyRequests$tr tooManyRequests = Translations$errors$download$tooManyRequests$tr._(_root);
 	@override late final Translations$errors$download$badStatus$tr badStatus = Translations$errors$download$badStatus$tr._(_root);
@@ -942,6 +1341,7 @@ class Translations$errors$connectivity$tr extends Translations$errors$connectivi
 	@override String get missingVpnPermission => 'VPN izni eksik';
 	@override String get missingNotificationPermission => 'Bildirim izni eksik';
 	@override String get core => 'Çekirdek hatası';
+	@override String get serviceLost => 'VPN servisi durdu';
 }
 
 // Path: errors.singbox
@@ -956,6 +1356,11 @@ class Translations$errors$singbox$tr extends Translations$errors$singbox$en {
 	@override String get missingPrivilegeMsg => 'VPN modu başlatılamıyor. Uygulamayı yönetici olarak yeniden başlatın veya servis modunu değiştirin.';
 	@override String get tunAddressInUse => 'Başka bir VPN etkin';
 	@override String get tunAddressInUseMsg => 'VPN modu başlatılamıyor. Diğer VPN\'i kapatın veya servis modunu değiştirin.';
+	@override String ruleDns({required Object rule}) => '“${rule}” kuralı nedeniyle bağlanılamıyor';
+	@override String portUnavailable({required Object port}) => '${port} numaralı bağlantı noktası kullanılamıyor';
+	@override String get portUnavailableMsg => 'Sistem veya başka bir uygulama onu kullanıyor. Ayarlardan başka bir bağlantı noktası seçin.';
+	@override String portUnavailableOffer({required Object newPort, required Object port}) => 'Sistem veya başka bir uygulama onu kullanıyor. TipPro bunun yerine ${newPort} numaralı bağlantı noktasını kullanabilir. ${port} ile ayarladığınız uygulama ve cihazlara yeni numarayı girmeniz gerekir.';
+	@override String usePort({required Object port}) => '${port} numarasını kullan';
 	@override String get invalidConfigOptions => 'Geçersiz yapılandırma seçenekleri';
 	@override String get invalidConfig => 'Geçersiz yapılandırma';
 	@override String get missingConfig => 'Bu profilin yapılandırması eksik. Profili güncelleyin veya yeniden ekleyin.';
@@ -1026,6 +1431,77 @@ class Translations$common$msg$autoSave$tr extends Translations$common$msg$autoSa
 	@override String get success => 'Değişiklikler otomatik olarak kaydedildi';
 }
 
+// Path: pages.homeWidget.actions
+class Translations$pages$homeWidget$actions$tr extends Translations$pages$homeWidget$actions$en {
+	Translations$pages$homeWidget$actions$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get update => 'Aboneliği güncelle';
+	@override String get profile => 'Profil seç';
+	@override String get extra => 'Ekstra güvenlik';
+	@override String get unblocker => 'Engel kaldırıcı';
+	@override String get ipv6 => 'IPv6';
+	@override String get apps => 'Uygulama bazlı yönlendirme';
+	@override String get lan => 'Bağlantı paylaşımı';
+	@override String get killswitch => 'Kill switch';
+	@override String get mode => 'Proxy modu';
+}
+
+// Path: pages.homeWidget.config
+class Translations$pages$homeWidget$config$tr extends Translations$pages$homeWidget$config$en {
+	Translations$pages$homeWidget$config$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Widget ayarları';
+	@override String get buttons => 'Düğmeler';
+	@override String get buttonsHint => 'Widget\'ın altında bir sırada gösterilir';
+	@override String get save => 'Kaydet';
+	@override String get noProfiles => 'Profillerinizi burada listelemek için TipPro\'ı bir kez açın.';
+}
+
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$tr extends Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Proxy\'leri filtrele';
+	@override String hopNote({required Object hop, required Object profile}) => 'Yalnızca ${hop} proxy\'lerini “${profile}” profilinden aldığında kullanılır.';
+	@override String get subtitle => 'Yalnızca eşleşen proxy\'ler çalışır. Yavaş olanlar dinlenir.';
+	@override String get maxPing => 'En yüksek ping (ms)';
+	@override String currentPing({required Object ping}) => 'Mevcut proxy: ${ping} ms';
+	@override String get more => 'Daha fazla seçenek';
+	@override String get protocol => 'Protokol';
+	@override String get any => 'Herhangi';
+	@override String get clear => 'Temizle';
+	@override String get noMatch => 'Filtreyle eşleşen proxy yok';
+	@override String get hide => 'Gizle';
+	@override String get insecure => 'Güvensiz';
+	@override String get invalid => 'Geçersiz';
+}
+
+// Path: pages.proxies.deepSearch
+class Translations$pages$proxies$deepSearch$tr extends Translations$pages$proxies$deepSearch$en {
+	Translations$pages$proxies$deepSearch$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aramaya devam edilsin mi?';
+	@override String message({required Object name}) => '${name} bir dakika boyunca bir geçiş yolu (bir WARP uç noktası veya bir Psiphon rotası) aradı ve bulamadı. Derin arama, süre sınırı olmadan aramaya devam eder. Saatler sürebilir ve çok fazla pil ile CPU kullanabilir.';
+	@override String get start => 'Derin arama';
+	@override String get notNow => 'Şimdi değil';
+	@override String get failed => 'Derin arama başlatılamadı.';
+	@override String regionTitle({required Object region}) => '${region} bölgesinde sunucu yok mu?';
+	@override String regionMessage({required Object name, required Object region}) => '${name} bir dakika boyunca ${region} bölgesinde bir Psiphon sunucusu aradı ve hiçbirine ulaşamadı: bu ağ oradaki tüm sunucuları engelliyor olabilir. Herhangi bir ülkeyle Psiphon çok daha fazla sunucu ve bir CDN üzerinden rotalar kullanabilir. Derin arama, süre sınırı olmadan yalnızca ${region} bölgesinde aramaya devam eder; saatler sürebilir ve çok fazla pil ile CPU kullanabilir.';
+	@override String get anyRegion => 'Herhangi bir ülkeyi kullan';
+}
+
 // Path: pages.proxies.sortOptions
 class Translations$pages$proxies$sortOptions$tr extends Translations$pages$proxies$sortOptions$en {
 	Translations$pages$proxies$sortOptions$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1039,6 +1515,7 @@ class Translations$pages$proxies$sortOptions$tr extends Translations$pages$proxi
 	@override String get usage => 'Kullanıma göre';
 	@override String get upload => 'Yükleme hızına göre';
 	@override String get download => 'İndirme hızına göre';
+	@override String get lastUse => 'Son kullanıma göre';
 }
 
 // Path: pages.proxies.ipInfo
@@ -1051,6 +1528,8 @@ class Translations$pages$proxies$ipInfo$tr extends Translations$pages$proxies$ip
 	@override String get address => 'IP adresi';
 	@override String get country => 'Ülke';
 	@override String get organization => 'Kuruluş';
+	@override String get serverCountry => 'Sunucu ülkesi';
+	@override String get exitCountry => 'Çıkış ülkesi';
 }
 
 // Path: pages.proxies.delay
@@ -1061,6 +1540,7 @@ class Translations$pages$proxies$delay$tr extends Translations$pages$proxies$del
 
 	// Translations
 	@override String result({required Object delay}) => 'Gecikme: ${delay}ms';
+	@override String ping({required Object ms}) => '${ms} ms';
 	@override String get timeout => 'Gecikme testi zaman aşımına uğradı';
 	@override String get unavailable => 'Kullanılamıyor';
 	@override String get testing => 'Gecikme: test ediliyor…';
@@ -1080,6 +1560,20 @@ class Translations$pages$proxies$status$tr extends Translations$pages$proxies$st
 	@override String get searching => 'Aranıyor';
 	@override String get reconnecting => 'Yeniden bağlanıyor';
 	@override String get resting => 'Uyuyor';
+}
+
+// Path: pages.proxies.flag
+class Translations$pages$proxies$flag$tr extends Translations$pages$proxies$flag$en {
+	Translations$pages$proxies$flag$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bayrak şunu gösterir';
+	@override String get bubble => 'Çıkış, sunucu balonda';
+	@override String get both => 'Sunucu ve çıkış, bölünmüş';
+	@override String get server => 'Sunucu ülkesi';
+	@override String get exit => 'Çıkış ülkesi';
 }
 
 // Path: pages.proxies.keepTop
@@ -1112,6 +1606,8 @@ class Translations$pages$proxies$keepTop$tr extends Translations$pages$proxies$k
 	@override String get restingHint => 'Uyuyan proxy yüklenmemiştir. Uyandırmak için birine dokunun: yüklenir ve test edilir. Sabitlemek için uzun basın.';
 	@override String restingTitle({required Object n}) => '${n} proxy şekerleme yapıyor';
 	@override String get restingWhy => 'Yalnızca en hızlılar uyanık kalır; böylece cihazınız hızlı kalır, pil ve veri tasarrufu sağlanır. Uyandırmak için herhangi birine dokunun.';
+	@override String get retest => 'Yeniden test et';
+	@override String retesting({required Object n}) => 'Test ediliyor… ${n} kaldı';
 	@override String fasterElsewhere({required Object n}) => 'Diğer bölgelerdeki ${n} proxy daha hızlı';
 	@override String get anyRegion => 'Tüm bölgeleri göster';
 	@override String get running => 'çalışıyor';
@@ -1119,6 +1615,7 @@ class Translations$pages$proxies$keepTop$tr extends Translations$pages$proxies$k
 	@override String get untested => 'test edilecek…';
 	@override String modeTop({required Object keep}) => 'İlk ${keep}';
 	@override String get modeWorking => 'Yalnızca çalışanlar';
+	@override String modeWorkingMax({required Object n}) => 'Çalışanlar · en fazla ${n}';
 	@override String get modeChosen => 'Seçimleriniz';
 	@override String onlyAnswer({required Object keep, required Object n}) => 'İlk ${keep} · yalnızca ${n} yanıt veriyor';
 	@override String get working => 'çalışıyor';
@@ -1136,6 +1633,19 @@ class Translations$pages$proxies$upload$tr extends Translations$pages$proxies$up
 	@override String get failed => 'Hız testi başlatılamadı';
 	@override String get hint => 'Dokun: yükleme hızı · Basılı tut: indirme hızı';
 	@override String get hintBoth => 'Dokun: iki hız · Basılı tut: indirme hızı';
+	@override String get queued => 'Test edilmek için sırasını bekliyor';
+}
+
+// Path: pages.proxies.speedCheck
+class Translations$pages$proxies$speedCheck$tr extends Translations$pages$proxies$speedCheck$en {
+	Translations$pages$proxies$speedCheck$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Otomatik hız denetimi';
+	@override String passed({required Object seconds}) => '${seconds} sn içinde geçti';
+	@override String get failed => 'Başarısız';
 }
 
 // Path: pages.proxies.speedTest
@@ -1168,6 +1678,9 @@ class Translations$pages$proxies$speedTest$tr extends Translations$pages$proxies
 	@override String get which => 'Hangi proxy\'ler';
 	@override String shown({required Object n}) => 'Gösterilen (${n})';
 	@override String chosen({required Object n}) => 'Seçilen (${n})';
+	@override String untested({required Object n}) => 'Test edilmeyen (${n})';
+	@override String get parallel => 'Aynı anda proxy sayısı';
+	@override String get parallelNote => 'Birkaçını aynı anda test etmek daha hızlıdır, ancak internetinizi paylaşırlar ve her biri daha düşük hız gösterir. En doğru sonuç tek tek testtedir.';
 }
 
 // Path: pages.proxies.single
@@ -1188,6 +1701,38 @@ class Translations$pages$proxies$single$tr extends Translations$pages$proxies$si
 	@override String get failed => 'Bu proxy\'nin yapılandırması okunamadı';
 }
 
+// Path: pages.proxies.insecure
+class Translations$pages$proxies$insecure$tr extends Translations$pages$proxies$insecure$en {
+	Translations$pages$proxies$insecure$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get badge => 'Güvensiz';
+	@override String get title => 'Bu proxy güvenli değil';
+	@override String get plaintext => 'Bu cihaz ile proxy sunucusu arasındaki trafiği hiçbir şey şifrelemiyor: TLS kullanmıyor ve kendi şifrelemesi yok. Ağınız, internet sağlayıcınız veya onu filtreleyen herkes gönderdiklerinizi ve aldıklarınızı okuyabilir ve değiştirebilir.';
+	@override String get noCipher => 'Bu proxy\'nin şifrelemesi kapalı (“none” yöntemi) ve yerine TLS de yok. Ağınız, internet sağlayıcınız veya onu filtreleyen herkes gönderdiklerinizi ve aldıklarınızı okuyabilir ve değiştirebilir.';
+	@override String get weakCipher => 'Bu proxy trafiği yalnızca zayıf bir yöntemle (table, rc4 veya xor gibi) karıştırıyor; yoldaki herkes bunu çözebilir, bu yüzden trafik okunabilir ve değiştirilebilir.';
+	@override String get tlsInsecure => 'Bu proxy TLS\'i sabitlenmiş sertifika olmadan güvensiz modda kullanıyor: her sertifikayı kabul ediyor, bu yüzden yoldaki herkes sunucunun yerine geçip trafiğinizi okuyabilir veya değiştirebilir.';
+	@override String unknown({required Object reason}) => 'Çekirdek bu proxy\'yi güvenli değil olarak işaretledi (${reason}).';
+	@override String get advice => 'HTTPS\'li siteler korunmaya devam eder, ancak DNS ve ziyaret ettiğiniz siteler dahil geri kalan her şey görülebilir. TLS, REALITY veya kendi şifrelemesi olan bir proxy tercih edin ya da sağlayıcınızdan güvenli bir yapılandırma isteyin.';
+}
+
+// Path: pages.proxies.serverUpgrade
+class Translations$pages$proxies$serverUpgrade$tr extends Translations$pages$proxies$serverUpgrade$en {
+	Translations$pages$proxies$serverUpgrade$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get badge => 'Sunucunun güncellenmesi gerekiyor';
+	@override String get title => 'Bu sunucunun güncellenmesi gerekiyor';
+	@override String realityClassicalKeyShare({required Object date}) => 'Bu REALITY sunucusu, güncel TipPro sürümlerinin el sıkışmasına yanıt vermedi; bu yüzden TipPro ona daha eski, daha küçük bir el sıkışmayla bağlanıyor. Bu yedek yöntem geçicidir ve ${date} tarihinde kaldırılacak: sonrasında sunucu güncellenmezse TipPro ile çalışmayı bırakır.';
+	@override String unknown({required Object date, required Object id}) => 'Bu sunucu, ${date} tarihinde kaldırılacak bir uyumluluk moduna (${id}) dayanıyor.';
+	@override String get advice => 'Bu sunucuyu siz işletiyorsanız Xray çekirdeğini en son sürüme güncelleyin (3x-ui, Marzban veya panelinizde). İşletmiyorsanız bu mesajı sağlayıcınıza iletin.';
+	@override String get profile => 'Bu profilin bir sunucusunun güncellenmesi gerekiyor';
+}
+
 // Path: pages.profiles.fromPhone
 class Translations$pages$profiles$fromPhone$tr extends Translations$pages$profiles$fromPhone$en {
 	Translations$pages$profiles$fromPhone$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1203,6 +1748,24 @@ class Translations$pages$profiles$fromPhone$tr extends Translations$pages$profil
 	@override String get received => 'Telefonundan alındı';
 	@override String from({required Object address}) => 'Gönderen: ${address}';
 	@override late final Translations$pages$profiles$fromPhone$page$tr page = Translations$pages$profiles$fromPhone$page$tr._(_root);
+}
+
+// Path: pages.profiles.fromDevice
+class Translations$pages$profiles$fromDevice$tr extends Translations$pages$profiles$fromDevice$en {
+	Translations$pages$profiles$fromDevice$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Başka cihaz';
+	@override String get title => 'Başka bir cihazdan ekle';
+	@override String get scan => 'TipPro yüklü bir telefonda Paylaş › Başka cihaza gönder bölümünden bu kodu tarayın. Ya da herhangi bir telefonun kamerasıyla tarayın veya aşağıdaki adresi diğer cihazda TipPro\'a ya da bir tarayıcıya yazın.';
+	@override String get sameNetwork => 'Her iki cihaz da aynı yerel ağda olmalı. Güvenlik duvarı sorarsa TipPro\'a özel ağlarda izin verin.';
+	@override String get noNetwork => 'Bu bilgisayar bir yerel ağa bağlı değil. Başka bir cihazdan bağlantı eklemek için Wi-Fi\'ye veya kabloya bağlayın.';
+	@override String get locked => 'Çok fazla yanlış kod denendi, bu yüzden kilitlendi. Yeni bir kod için bunu kapatıp yeniden açın.';
+	@override String get received => 'Başka bir cihazdan alındı';
+	@override String from({required Object address}) => 'Gönderen: ${address}';
+	@override late final Translations$pages$profiles$fromDevice$page$tr page = Translations$pages$profiles$fromDevice$page$tr._(_root);
 }
 
 // Path: pages.profiles.qrImage
@@ -1224,6 +1787,7 @@ class Translations$pages$profiles$qrImage$tr extends Translations$pages$profiles
 	@override String get noCode => 'QR kod bulunamadı';
 	@override String get unreadable => 'Görüntü okunamadı';
 	@override String get failed => 'Ekran görüntüsü alınamadı';
+	@override String get unsupported => 'Bu masaüstü, uygulamaların ekranı yakalamasına izin vermiyor. QR kodu görüntü olarak kaydedin ve Dosya ile ekleyin.';
 	@override late final Translations$pages$profiles$qrImage$permission$tr permission = Translations$pages$profiles$qrImage$permission$tr._(_root);
 }
 
@@ -1237,8 +1801,99 @@ class Translations$pages$profiles$addFrom$tr extends Translations$pages$profiles
 	@override String clipboardTip({required Object shortcut}) => 'Bağlantı, yapılandırma veya QR kod görüntüsü · ${shortcut}';
 	@override String get fileTip => 'Profil dosyası veya QR kod görüntüsü';
 	@override String get screenTip => 'Ekranda bir QR kod seçin';
+	@override String get clipboardNoText => 'Önce bir bağlantı veya yapılandırma kopyalayın';
 	@override String get clipboardEmpty => 'Önce bir bağlantı, yapılandırma veya QR kod görüntüsü kopyalayın';
 	@override String get fileEmpty => 'Bu dosyada profil veya QR kod yok';
+}
+
+// Path: pages.profiles.severalLinks
+class Translations$pages$profiles$severalLinks$tr extends Translations$pages$profiles$severalLinks$en {
+	Translations$pages$profiles$severalLinks$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String title({required Object n}) => '${n} profil eklensin mi?';
+	@override String message({required Object hosts}) => 'Metinde şu adreslere bağlantılar var:\n${hosts}';
+	@override String get all => 'Hepsini ekle';
+	@override String get one => 'Yalnızca ilkini';
+}
+
+// Path: pages.profiles.duplicate
+class Translations$pages$profiles$duplicate$tr extends Translations$pages$profiles$duplicate$en {
+	Translations$pages$profiles$duplicate$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Profil zaten eklenmiş';
+	@override String message({required Object name}) => '“${name}” zaten profillerinizde var. Mevcut profili kullanın ya da kopyasını yeni bir profil olarak ekleyin?';
+	@override String get useExisting => 'Mevcut olanı kullan';
+	@override String get addCopy => 'Kopya ekle';
+}
+
+// Path: pages.profiles.credentials
+class Translations$pages$profiles$credentials$tr extends Translations$pages$profiles$credentials$en {
+	Translations$pages$profiles$credentials$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get subscriptionTitle => 'Aboneliğe giriş yapın';
+	@override String get subscriptionMsg => 'Bu bağlantının sunucusu kullanıcı adı ve parola istiyor. Bunlar profilin bağlantısında saklanır.';
+	@override String get openvpnTitle => 'OpenVPN sunucusuna giriş yapın';
+	@override String openvpnMsg({required Object name}) => '“${name}” kullanıcı adı ve parola istiyor. Bunlar profilde saklanır.';
+	@override String get sstpTitle => 'SSTP sunucusuna giriş yapın';
+	@override String get openconnectTitle => 'OpenConnect sunucusuna giriş yapın';
+	@override String get wrong => 'Kullanıcı adı veya parola yanlış. Tekrar deneyin.';
+	@override String get username => 'Kullanıcı adı';
+	@override String get trustTitle => 'Bu sunucuya güvenilsin mi?';
+	@override String trustMsg({required Object name}) => '“${name}” sunucusunun sertifikası, profilindeki otorite tarafından imzalanmamış. Yalnızca bu sunucuyu tanıyorsanız güvenin; örneğin sağlayıcınız size bu parmak izini verdiyse. Profil o zaman yalnızca bu sertifikayı kabul eder.';
+	@override String trustChangedMsg({required Object name}) => '“${name}” sunucusunun sertifikası, güvendiğiniz sertifika değil. Biri bağlantıyı araya girerek dinliyor olabilir. Yenisine yalnızca sağlayıcınız değiştiğini söylediyse güvenin.';
+	@override String get fingerprint => 'SHA-256 parmak izi';
+	@override String get publicKeyFingerprint => 'Genel anahtarın SHA-256 parmak izi';
+	@override String get trust => 'Güven';
+	@override String get saved => 'Kaydedildi, yeniden bağlanılıyor';
+	@override String get saveFailed => 'Profile kaydedilemedi';
+	@override String challengeMsg({required Object name}) => '“${name}” için oturum açmak üzere bir adım daha gerekiyor. Yanıtınız kaydedilmez.';
+	@override String get challengeAnswer => 'Kod';
+	@override String get challengeFailed => 'Sunucu artık bu yanıtı beklemiyor. Tekrar denemek için yeniden bağlanın.';
+	@override String browserMsg({required Object name}) => 'Açılan tarayıcı penceresinde “${name}” için oturum açın.';
+	@override String get browserMissing => 'Oturum açmak için Chrome, Edge veya Chromium yükleyin, sonra yeniden bağlanın.';
+	@override String get browserFailed => 'Oturum açma sayfası açılmadı. Tekrar denemek için yeniden bağlanın.';
+	@override String browserOldSystem({required Object system}) => 'Bu sayfa yüklenmezse sisteminizi güncelleyin: VPN modunda oturum açmak için ${system} veya üstü gerekir.';
+}
+
+// Path: pages.profiles.protection
+class Translations$pages$profiles$protection$tr extends Translations$pages$profiles$protection$en {
+	Translations$pages$profiles$protection$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get fullMsg => 'Bu profil sağlayıcısı tarafından şifrelenmiş. Onunla bağlanabilirsiniz ancak yapılandırması görüntülenemez, düzenlenemez veya paylaşılamaz.';
+	@override String get fieldsMsg => 'Bu profilin sunucuları, adresleri ve gizli bilgileri şifrelenmiş. Diğer ayarlarını değiştirebilirsiniz.';
+	@override String get cannotUnderstand => 'Bu bağlantıyı anlamıyorum. Şifreli bir içerikse parolasını girin.';
+	@override String get subscriptionLocked => 'Bu abonelik kilitli görünüyor. Kilitliyse parolasını girin. Uygulama, sonraki güncellemeler için parolayı profille birlikte saklar.';
+	@override String get wrongPassword => 'Parola yanlış. Tekrar deneyin.';
+	@override String get password => 'Parola';
+	@override String get showPassword => 'Parolayı göster';
+	@override String get hidePassword => 'Parolayı gizle';
+	@override String get encryptedValue => 'Şifreli';
+	@override String get replace => 'Değiştir';
+	@override String get unlock => 'Parolayla kilidi aç';
+	@override String get unlockMsg => 'Bu profili normal bir profile dönüştürmek için sağlayıcınızın verdiği şifre çözme parolasını girin.';
+	@override String get unlocked => 'Profil artık normal bir profil';
+	@override String get cannotOpen => 'Bu TipPro sürümü, uygulama için şifrelenmiş yapılandırmaları açamıyor. Resmi bir sürüm kullanın.';
+	@override String notALinkOrConfig({required Object reason}) => 'Şifreli içerik açılamadı: ${reason}';
+	@override String get persian => 'Farsça';
+	@override String get english => 'İngilizce';
+	@override String get lockPassword => 'Parola (isteğe bağlı)';
+	@override String length({required Object chars, required Object sms}) => '${chars} karakter, ${sms} SMS';
+	@override String get decryptionPassword => 'Şifre çözme parolası (isteğe bağlı)';
+	@override String get decryptionPasswordHint => 'Yalnızca onunla, yapılandırma yeniden normal hale getirilebilir';
+	@override String get publicKey => 'Yapılandırma şifreleme genel anahtarı';
+	@override String get publicKeyMsg => 'Sağlayıcılar, yapılandırmaları TipPro için bu anahtarla şifreler (TipProCli config encrypt).';
 }
 
 // Path: pages.profiles.share
@@ -1258,6 +1913,8 @@ class Translations$pages$profiles$share$tr extends Translations$pages$profiles$s
 	@override String get shareFile => 'Paylaş';
 	@override String get saveFile => 'Kaydet';
 	@override String get tooLargeToCopy => 'Pano için çok büyük: dosya olarak paylaşın veya kaydedin';
+	@override late final Translations$pages$profiles$share$toDevice$tr toDevice = Translations$pages$profiles$share$toDevice$tr._(_root);
+	@override late final Translations$pages$profiles$share$mode$tr mode = Translations$pages$profiles$share$mode$tr._(_root);
 }
 
 // Path: pages.profiles.msg
@@ -1269,6 +1926,7 @@ class Translations$pages$profiles$msg$tr extends Translations$pages$profiles$msg
 	// Translations
 	@override late final Translations$pages$profiles$msg$save$tr save = Translations$pages$profiles$msg$save$tr._(_root);
 	@override String get invalidUrl => 'Geçersiz URL';
+	@override String skippedLinks({required Object count, required Object reason}) => 'Okunamayan yapılandırmalar: ${count}\n${reason}';
 	@override late final Translations$pages$profiles$msg$add$tr add = Translations$pages$profiles$msg$add$tr._(_root);
 	@override late final Translations$pages$profiles$msg$update$tr update = Translations$pages$profiles$msg$update$tr._(_root);
 	@override late final Translations$pages$profiles$msg$delete$tr delete = Translations$pages$profiles$msg$delete$tr._(_root);
@@ -1292,6 +1950,34 @@ class Translations$pages$profiles$removeInactive$tr extends Translations$pages$p
 	@override late final Translations$pages$profiles$removeInactive$reason$tr reason = Translations$pages$profiles$removeInactive$reason$tr._(_root);
 }
 
+// Path: pages.profiles.updateAll
+class Translations$pages$profiles$updateAll$tr extends Translations$pages$profiles$updateAll$en {
+	Translations$pages$profiles$updateAll$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Abonelikler güncelleniyor';
+	@override String get doneTitle => 'Güncelleme bitti';
+	@override String get preparing => 'Hazırlanıyor…';
+	@override String progress({required Object done, required Object total}) => '${done} / ${total}';
+	@override String get background => 'Arka planda devam et';
+	@override String pill({required Object done, required Object total}) => 'Güncelleniyor ${done}/${total}';
+	@override String get pillDone => 'Güncelleme bitti';
+	@override String get waiting => 'Bekliyor';
+	@override String get updating => 'Güncelleniyor…';
+	@override String get updated => 'Güncellendi';
+	@override String local({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count,
+		one: 'Dosyadan gelen ${count} profilin güncellenebileceği bir bağlantı yok',
+		other: 'Dosyalardan gelen ${count} profilin güncellenebileceği bir bağlantı yok',
+	);
+	@override late final Translations$pages$profiles$updateAll$stat$tr stat = Translations$pages$profiles$updateAll$stat$tr._(_root);
+	@override String get allGood => 'Tüm abonelikler güncel';
+	@override String get none => 'Güncellenecek abonelik yok';
+	@override late final Translations$pages$profiles$updateAll$gone$tr gone = Translations$pages$profiles$updateAll$gone$tr._(_root);
+	@override late final Translations$pages$profiles$updateAll$stale$tr stale = Translations$pages$profiles$updateAll$stale$tr._(_root);
+}
+
 // Path: pages.profileDetails.form
 class Translations$pages$profileDetails$form$tr extends Translations$pages$profileDetails$form$en {
 	Translations$pages$profileDetails$form$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1300,6 +1986,7 @@ class Translations$pages$profileDetails$form$tr extends Translations$pages$profi
 
 	// Translations
 	@override String get nameHint => 'Profil adı';
+	@override String get nameOptionalHint => 'İsteğe bağlı. Boş bırakılırsa abonelikten alınır';
 	@override String get emptyName => 'İsim gerekli';
 	@override String get invalidUrl => 'Geçersiz URL';
 	@override String get urlHint => 'Tam yapılandırma URL\'si';
@@ -1313,6 +2000,8 @@ class Translations$pages$profileDetails$form$tr extends Translations$pages$profi
 	@override String get adminPreferencePreferAdmin => 'Her zaman yönetici izni kullan';
 	@override String get adminPreferencePreferNoAdmin => 'Her zaman yönetici izni olmadan devam et';
 	@override String get adminPreferenceReset => 'Yönetici izni için her seferinde sor';
+	@override String chainAppSetting({required Object value}) => 'Uygulama ayarı (${value})';
+	@override String chainProfileDefault({required Object value}) => 'Profil varsayılanı (${value})';
 }
 
 // Path: pages.profileDetails.filter
@@ -1334,7 +2023,193 @@ class Translations$pages$profileDetails$filter$tr extends Translations$pages$pro
 	@override String get dropInsecure => 'Güvensiz proxy\'leri kaldır';
 	@override String get dropDuplicates => 'Yinelenenleri kaldır';
 	@override String get dropDuplicatesHint => 'Başka adla aynı proxy';
+	@override String get onlyTheseHint => 'Yalnızca işaretliler kalır. Diğer her şey kaldırılır.';
+	@override String get removeTheseHint => 'İşaretliler kaldırılır. Diğer her şey kalır.';
 	@override String get noneLeft => 'Filtre hiç proxy bırakmazsa hepsi kullanılır.';
+	@override String get noneLeftNow => 'Filtre hiç proxy bırakmıyor, bu yüzden hepsi kullanılıyor.';
+	@override String get filteredOut => 'Filtrelendi';
+	@override String filteredOutCount({required Object count, required Object total}) => 'Filtrelenen: ${count} / ${total}. Bunlar profilde kalır ama kullanılmaz.';
+}
+
+// Path: pages.configEditor.aether
+class Translations$pages$configEditor$aether$tr extends Translations$pages$configEditor$aether$en {
+	Translations$pages$configEditor$aether$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aether';
+	@override String get hint => 'Ücretsiz Cloudflare WARP, kendi tarzınızda';
+	@override String get protocol => 'Protokol';
+	@override String get protocolHint => 'Bu proxy\'nin Cloudflare\'e nasıl ulaştığı. İki tane seçilirse ikincisi birincinin içinde çalışır; bu daha çok gizler ama daha yavaştır.';
+	@override String get wireGuardHint => 'Hızlı. Bazı ağlar bunu tanıyıp engelliyor.';
+	@override String get masqueHint => 'Sıradan web trafiği gibi görünür.';
+	@override String get transportSubtitle => 'Trafiğin Cloudflare\'e nasıl iletildiği.';
+	@override String get http3Hint => 'Ağ UDP\'ye izin veriyorsa daha hızlı.';
+	@override String get http2Hint => 'UDP\'yi yavaşlatan veya engelleyen ağlar için.';
+	@override String get exitCountry => 'Çıkış ülkesi';
+	@override String get exitCountryPsiphonHint => 'Psiphon ilk teması bu ülkeden kurar, sonra trafik doğrudan gider.';
+	@override String get exitCountryNat64Hint => 'Trafik bu ülkedeki herkese açık bir ağ geçidinden geçer. Trafiğinizi okuyamaz.';
+	@override String get obfuscation => 'Gizleme';
+	@override String get obfuscationHint => 'Bağlantının başlangıcını gizleyen ek paketler. Otomatik, geçenleri arar.';
+	@override String get off => 'Kapalı';
+	@override String get endpointSubtitle => 'Bu proxy\'nin bağlandığı Cloudflare adresi.';
+	@override String get endpointHint => 'Tarama yapmak için boş bırakın veya `162.159.198.2:443` gibi bir adres girin.';
+	@override String get scan => 'Tarama derinliği';
+	@override String get scanHint => 'Kaç adres denenecek. Gizli mod, daha az dikkat çekmek için birkaç adresi yavaşça dener.';
+	@override String get scanFast => 'Hızlı';
+	@override String get scanBalanced => 'Dengeli';
+	@override String get scanThorough => 'Kapsamlı';
+	@override String get scanStealth => 'Gizli';
+	@override String get ipVersion => 'IP sürümü';
+	@override String get reviewTwoSubtitle => 'Bu, biri diğerinin içinde iki uç nokta ekler. Seçeneklerini değiştirmek için listeden birine dokunun.';
+	@override String get serverNameHint => 'Filtrelerin gördüğü site adı. Birden fazlasını virgülle ayırın.';
+}
+
+// Path: pages.configEditor.cleanUp
+class Translations$pages$configEditor$cleanUp$tr extends Translations$pages$configEditor$cleanUp$en {
+	Translations$pages$configEditor$cleanUp$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get duplicates => 'Yinelenenler';
+	@override String duplicateOf({required Object name}) => '“${name}” ile aynı';
+	@override String get unreadableHint => 'Protokol yok veya bu uygulamanın bilmediği bir protokol';
+}
+
+// Path: pages.configEditor.category
+class Translations$pages$configEditor$category$tr extends Translations$pages$configEditor$category$en {
+	Translations$pages$configEditor$category$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get popular => 'Popüler';
+	@override String get wireguard => 'WireGuard, WARP ve MASQUE';
+	@override String get unblock => 'Zorlu ağlar için';
+	@override String get dnsTunnel => 'DNS tünelleri';
+	@override String get other => 'Diğer';
+}
+
+// Path: pages.configEditor.wizard
+class Translations$pages$configEditor$wizard$tr extends Translations$pages$configEditor$wizard$en {
+	Translations$pages$configEditor$wizard$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get next => 'İleri';
+	@override String get back => 'Geri';
+	@override String get skip => 'Atla';
+	@override String get createDraft => 'Taslak oluştur';
+	@override String step({required Object n, required Object total}) => 'Adım ${n} / ${total}';
+	@override String get missing => 'Önce * ile işaretli alanları doldurun.';
+	@override String get basicsTitle => 'Sunucu';
+	@override String get basicsSubtitle => 'Bu proxy\'ye bir ad verin ve sunucusunun nerede olduğunu belirtin.';
+	@override String get nameLabel => 'İsim';
+	@override String get nameHint => 'Proxy listesinde gösterilir.';
+	@override String get credentialsTitle => 'Hesap';
+	@override String get credentialsSubtitle => 'Sunucunun sizi içeri alması için gerekenler. Bunları sağlayıcınız verir.';
+	@override String get transportTitle => 'Aktarım';
+	@override String get transportSubtitle => 'Trafiğin sunucuya nasıl iletildiği. Sunucunun ayarlandığı yöntemi seçin.';
+	@override String get transportNone => 'TCP';
+	@override String get transportNoneHint => 'Doğrudan TCP üzerinden, üstünde hiçbir şey olmadan. Ağ izin veriyorsa en hızlısı.';
+	@override String get transportWs => 'Bir web sitesinin WebSocket\'i gibi görünür. Cloudflare gibi CDN\'lerden geçer.';
+	@override String get transportGrpc => 'HTTP/2 üzerinden gRPC gibi görünür. gRPC\'yi geçiren CDN\'lerden geçer.';
+	@override String get transportHttpupgrade => 'Düz bir HTTP yükseltmesi, WebSocket\'ten daha hafif. Çoğu CDN\'den geçer.';
+	@override String get transportXhttp => 'Xray\'in XHTTP\'si: trafiği sıradan HTTP isteklerine böler. Gezintiden ayırt etmesi zor.';
+	@override String get transportHttp => 'Arada CDN olmadan HTTP/2 akışları.';
+	@override String get transportQuic => 'UDP üzerinden QUIC. Hızlı, ancak bazı ağlar UDP\'yi engeller.';
+	@override String get securityTitle => 'Güvenlik';
+	@override String get securitySubtitle => 'Bağlantının nasıl şifrelendiği ve ağda nasıl göründüğü.';
+	@override String get securityNone => 'Yok';
+	@override String get securityNoneHint => 'TLS yok. Protokol kendisi şifrelemiyorsa yoldaki herkes trafiği okuyabilir.';
+	@override String get securityTls => 'TLS';
+	@override String get securityTlsHint => 'Her HTTPS sitesi gibi şifrelenir ve sunucunun sertifikası denetlenir.';
+	@override String get securityReality => 'REALITY';
+	@override String get securityRealityHint => 'Gerçek bir sitenin kimliğini ödünç alan TLS. Sunucuda alan adı veya sertifika gerektirmez.';
+	@override String get reviewTitle => 'Gözden geçir';
+	@override String get reviewSubtitle => 'Taslak, eklemeden önce her seçeneği değiştirebileceğiniz düzenleyicide açılır.';
+}
+
+// Path: pages.configEditor.manual
+class Translations$pages$configEditor$manual$tr extends Translations$pages$configEditor$manual$en {
+	Translations$pages$configEditor$manual$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yeni profil';
+	@override String get entry => 'Proxy\'lerden profil oluştur';
+	@override String get entryHint => 'VLESS, WireGuard, WARP ve diğer proxy\'leri bir sihirbaz ve formla tek tek ekleyin.';
+	@override String get subscriptionTitle => 'Abonelik bağlantısı';
+	@override String get nameHint => 'Sunucularım gibi';
+	@override String get empty => 'Önce en az bir proxy ekleyin.';
+}
+
+// Path: pages.configEditor.jsonEditor
+class Translations$pages$configEditor$jsonEditor$tr extends Translations$pages$configEditor$jsonEditor$en {
+	Translations$pages$configEditor$jsonEditor$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yapılandırma düzenleyici:';
+	@override String results({required Object n}) => '${n} sonuç';
+	@override String get changeEditor => 'Düzenleyiciyi değiştir';
+	@override String get tree => 'Ağaç';
+	@override String get text => 'Metin';
+	@override String get expandAll => 'Tümünü genişlet';
+	@override String get collapseAll => 'Tümünü daralt';
+	@override String get format => 'Biçimlendir';
+	@override String get copy => 'Kopyala';
+	@override String select({required Object path}) => '${path} seç';
+	@override String get addObject => 'Yeni nesne ekle';
+	@override String get insert => 'Ekle';
+	@override String get append => 'Sona ekle';
+	@override String get string => 'Metin';
+	@override String get number => 'Sayı';
+	@override String get boolean => 'Mantıksal';
+	@override String get object => 'Nesne';
+	@override String get list => 'Liste';
+	@override String get delete => 'Sil';
+	@override String get search => 'Ara';
+	@override String get next => 'Sonraki';
+	@override String get previous => 'Önceki';
+}
+
+// Path: pages.logs.toPhone
+class Translations$pages$logs$toPhone$tr extends Translations$pages$logs$toPhone$en {
+	Translations$pages$logs$toPhone$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Telefonunuza indirin';
+	@override String scan({required Object name}) => '${name} dosyasını indirmek için bu kodu telefonunuzun kamerasıyla tarayın.';
+	@override String get sameNetwork => 'Telefonunuz ve bu TV aynı Wi-Fi ağında olmalı.';
+	@override String get noNetwork => 'Bu TV yerel bir ağa bağlı değil. Dosyayı telefonunuza indirmek için Wi-Fi\'ye bağlayın.';
+	@override String get downloaded => 'Telefonunuza indirildi';
+}
+
+// Path: pages.settings.hotkeys
+class Translations$pages$settings$hotkeys$tr extends Translations$pages$settings$hotkeys$en {
+	Translations$pages$settings$hotkeys$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Klavye kısayolları';
+	@override String get toggleConnection => 'Bağlan veya bağlantıyı kes';
+	@override String get cycleServiceMode => 'Sonraki servis moduna geç';
+	@override String get off => 'Kapalı';
+	@override String get failed => 'Kaydedilemedi: başka bir uygulama tarafından kullanılıyor veya burada desteklenmiyor';
+	@override String get failedLinux => 'Kaydedilemedi: başka bir uygulama tarafından kullanılıyor veya burada desteklenmiyor (Wayland). Bunun yerine masaüstünüzün klavye ayarlarında “TipProCli app toggle” komutunu bir kısayola atayabilirsiniz.';
+	@override String recordMsg({required Object meta}) => 'Ctrl, Alt, Shift veya ${meta} tuşuna basılı tutup bir harfe, rakama, F1-F12 tuşlarına veya Boşluk\'a basın. Esc iptal eder.';
+	@override String needModifier({required Object meta}) => 'Tuşla birlikte Ctrl, Alt, Shift veya ${meta} tuşunu basılı tutun';
+	@override String get unsupportedKey => 'Bu tuş kullanılamaz: bir harf, rakam, F1-F12 veya Boşluk seçin';
+	@override String get inUse => 'Bu kısayol zaten diğer eylem için ayarlı';
 }
 
 // Path: pages.settings.options
@@ -1347,6 +2222,17 @@ class Translations$pages$settings$options$tr extends Translations$pages$settings
 	@override late final Translations$pages$settings$options$import$tr import = Translations$pages$settings$options$import$tr._(_root);
 	@override late final Translations$pages$settings$options$export$tr export = Translations$pages$settings$options$export$tr._(_root);
 	@override String get reset => 'Seçenekleri sıfırla';
+}
+
+// Path: pages.settings.subscription
+class Translations$pages$settings$subscription$tr extends Translations$pages$settings$subscription$en {
+	Translations$pages$settings$subscription$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cihaz bilgisi';
+	@override String get subtitle => 'Kullanıcı aracısı, cihaz kimliği ve yapılandırma şifreleme anahtarı';
 }
 
 // Path: pages.settings.general
@@ -1365,11 +2251,19 @@ class Translations$pages$settings$general$tr extends Translations$pages$settings
 	@override String get reduceAnimations => 'Animasyonları azalt';
 	@override String get reduceAnimationsMsg => 'Bağlıyken bağlan düğmesinin etrafındaki ışığı sabit tutarak pil tasarrufu sağlar';
 	@override String get dynamicNotification => 'Hızı bildirimde göster';
+	@override String get externalControl => 'Diğer uygulamalardan kontrol';
+	@override String get externalControlMsg => 'Kısayollar, Tasker ve diğer uygulamalar VPN’i bağlayıp kesebilir. Kapalıyken yalnızca TipPro’ı açarlar.';
 	@override String get hapticFeedback => 'Dokunsal geri bildirim';
 	@override String get alwaysOnVpn => 'Her zaman açık VPN';
 	@override String get actionAtClosing => 'Pencere kapatılırken';
 	@override String get autoStart => 'Oturum açılışında başlat';
+	@override String get autoStartMsg => 'Çıktığınızda bağlıysa yeniden bağlanır';
 	@override String get silentStart => 'Simge durumunda başlat';
+	@override String get keepInDock => 'Dock\'ta tut';
+	@override String get keepInTaskbar => 'Görev çubuğunda tut';
+	@override String get keepInDockMsg => 'Pencere gizliyken simge kalır; pencereyi açmak için ona tıklayın';
+	@override String get trayModeLetter => 'Modu tepsi simgesinde göster';
+	@override String get trayModeLetterMsg => 'Bağlıyken küçük bir harf modu gösterir: VPN için V, proxy için P, sistem proxy\'si için S, yönlendirici için R';
 	@override String get ignoreBatteryOptimizations => 'Pil optimizasyonunu kapat';
 	@override String get ignoreBatteryOptimizationsMsg => 'Optimum VPN performansı için kısıtlamaları kaldırın';
 	@override String get memoryLimit => 'Bellek sınırı';
@@ -1378,9 +2272,64 @@ class Translations$pages$settings$general$tr extends Translations$pages$settings
 	@override String get clashApiPort => 'Clash API portu';
 	@override String get useSystemTlsEngine => 'Varsa sistemin TLS’ini kullan';
 	@override String get useSystemTlsEngineMsg => 'TLS parmak izi olmayan bağlantılar, bu cihazda bir denetimden geçtikten sonra macOS, iOS veya Windows’un TLS’ini kullanır; aksi hâlde Chrome gibi görünür.';
+	@override late final Translations$pages$settings$general$certificateStore$tr certificateStore = Translations$pages$settings$general$certificateStore$tr._(_root);
 	@override String get uploadTestSize => 'Yükleme testi boyutu';
 	@override String megabytes({required Object n}) => '${n} MB';
 	@override String get speedTest => 'Hız testi';
+	@override String get subscriptionUserAgent => 'Abonelik kullanıcı aracısı';
+	@override String subscriptionUserAgentDefault({required Object userAgent}) => 'Varsayılan: ${userAgent}';
+	@override String get sendHwid => 'Cihaz kimliğini (HWID) gönder';
+	@override String get sendHwidMsg => 'Sağlayıcınızın, cihaz sayısı sınırlı aboneliklerde cihazlarınızı saymasını sağlar';
+	@override String get hwid => 'Cihaz kimliği (HWID)';
+	@override String get hwidMsg => 'Her abonelik alan adı, bundan türetilen kendi kimliğini alır. Herhangi bir değer girin veya yeni rastgele bir tane için sıfırlayın.';
+	@override String get hwidAsIsMsg => 'Her aboneliğe olduğu gibi gönderilir. Başka bir uygulamanın HWID\'si gibi herhangi bir değer girin veya yeni rastgele bir tane için sıfırlayın.';
+	@override String get uniqueHwid => 'Her sağlayıcı için farklı cihaz kimliği';
+	@override String get uniqueHwidMsg => 'İki sağlayıcı aynı cihazı gördüğünü anlayamaz. Aşağıdaki cihaz kimliğini olduğu gibi göndermek için kapatın.';
+}
+
+// Path: pages.settings.autoSelect
+class Translations$pages$settings$autoSelect$tr extends Translations$pages$settings$autoSelect$en {
+	Translations$pages$settings$autoSelect$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Otomatik seçim';
+	@override String get subtitle => 'Sizin için sunucunun nasıl seçildiği';
+	@override String get goal => 'Hedef';
+	@override String get lowest => 'En hızlı';
+	@override String get lowestDescription => 'En düşük ping\'li sunucu; açıkça daha hızlı olana geçer';
+	@override String get stable => 'En kararlı';
+	@override String get stableDescription => 'Hızlı bir sunucuda başlar ve çalışmayı bırakana kadar onda kalır';
+	@override String get spread => 'Dağıt';
+	@override String get spreadDescription => 'Uygulamaları ve siteleri üç iyi sunucuya dağıtır; her site kendi sunucusunda kalır';
+	@override String get firstAlive => 'İlk çalışan';
+	@override String get firstAliveDescription => 'Profilin sırasına göre, profildeki çalışan ilk sunucu';
+	@override String get gaming => 'Oyun';
+	@override String get gamingDescription => 'Düşük ve kararlı ping: sunucular her dakika jitter için de test edilir';
+	@override String get streaming => 'Yayın';
+	@override String get streamingDescription => 'Hızlı ve kararlı, sunucuyu nadiren değiştirir: sunucular jitter için de test edilir';
+	@override String get speed => 'En yüksek hız';
+	@override String get speedDescription => 'En düşük ping\'li değil, en hızlı indiren sunucu: her testten sonra en hızlı sunucular tek tek 512 KB veya daha fazla indirir. Daha fazla veri kullanır';
+	@override String get checkInterval => 'Sunucuları şu aralıkla test et';
+	@override String checkIntervalDefault({required Object interval}) => '${interval}, bu hedef için varsayılan';
+	@override String checkIntervalMinutes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} dakika',
+		other: '${n} dakika',
+	);
+	@override String get jitterNote => 'Oyun ve yayın, her sunucunun jitter\'ını, yani ping\'inin ne kadar dalgalandığını da ölçer: test başına birkaç istek daha.';
+	@override String get realSpeedTest => 'Sunucuları gerçek aktarımla kontrol et';
+	@override String get realSpeedTestDescription => 'En hızlı sunucular ayrıca bir yükleme ve bir indirme yapmalı; başarısız olan, yalnızca başka hiçbir şey çalışmadığında kullanılır';
+	@override String get realSpeedTestWarning => 'Bu, çok fazla internet bant genişliği kullanır: sunucuların her testinden sonra seçtiğiniz boyutlar, bunlardan birkaçı üzerinden gönderilir ve alınır. Sınırlı veri paketinde kullanmayın.';
+	@override String get realSpeedTestNoSize => 'Bir yükleme veya indirme boyutu seçin: ikisi de yoksa hiçbir şey test edilmez.';
+	@override String get realSpeedTestUpload => 'Yükleme boyutu';
+	@override String get realSpeedTestDownload => 'İndirme boyutu';
+	@override String get realSpeedTestMark => 'Her testten sonra bu şekilde kontrol edilen sunucular proxy sayfasında hız göstergesi işareti alır: geçtiyse yeşil, başarısız olduysa kırmızı.';
+	@override String get realSpeedTestNone => 'Yok';
+	@override String realSpeedTestKb({required Object size}) => '${size} KB';
+	@override String get manualNote => 'Proxy sayfasında elle seçtiğiniz sunucu, burada yeniden bir hedef seçene kadar korunur.';
+	@override String get balanceGroup => 'Otomatik';
+	@override String get spreadNow => 'birkaç sunucu';
 }
 
 // Path: pages.settings.routing
@@ -1396,13 +2345,29 @@ class Translations$pages$settings$routing$tr extends Translations$pages$settings
 	@override late final Translations$pages$settings$routing$appBasedRouting$tr appBasedRouting = Translations$pages$settings$routing$appBasedRouting$tr._(_root);
 	@override String get region => 'Bölge';
 	@override late final Translations$pages$settings$routing$regions$tr regions = Translations$pages$settings$routing$regions$tr._(_root);
+	@override String get githubProxy => 'GitHub proxy\'si';
+	@override String get githubProxyNone => 'Yok: GitHub engelliyse uygulamanın listeleri ve güncellemeleri jsDelivr\'den gelir';
 	@override String get resolveDestination => 'Hedefi çözümle';
+	@override String get resolveDestinationHint => 'IP kuralları (bölge, LAN) onlara da uygulansın diye alan adlarını önce çözer; biraz daha yavaş';
 	@override String get ipv6Route => 'IPv6';
+	@override String get combineNetworks => 'İnternet bağlantılarını birleştir';
+	@override String get combineNetworksHint => 'Proxy\'lerinize ulaşmak için Wi-Fi, mobil veri ve Ethernet\'i aynı anda kullanır. Wi-Fi bağlıyken de mobil veri harcar.';
 	@override String get ipv6RouteHelpTitle => 'IPv6 neden kapalı?';
 	@override String get ipv6RouteTurnOnTitle => 'IPv6 açılsın mı?';
 	@override String get ipv6RouteTurnOn => 'Aç';
+	@override String get defaultOutbound => 'Diğer trafik';
+	@override String get defaultOutboundHelp => 'Yukarıdaki hiçbir kurala uymayan trafiğin nereye gideceği.\n\nProxy onu sunucunuz üzerinden gönderir. Doğrudan onu proxy olmadan gönderir; böylece proxy\'yi yalnızca kurallarınızın proxy\'ye gönderdiği trafik kullanır. Engelle onu reddeder; böylece yalnızca kurallarınızın proxy\'ye veya doğrudan gönderdiği trafik bağlanabilir.\n\nProxy\'yi yalnızca birkaç uygulama için kullanmak için "Eşleşirse giden" ayarı Proxy olan ve uygulamaların işlem adlarını içeren bir kural ekleyin, sonra bunu Doğrudan yapın. Adlar yine sunucunuz üzerinden çözülür.';
+	@override late final Translations$pages$settings$routing$defaultOutboundModes$tr defaultOutboundModes = Translations$pages$settings$routing$defaultOutboundModes$tr._(_root);
 	@override String get ipv6RouteHelp => 'Çoğu proxy\'nin çıkışında IPv6 yoktur.\n\nProxy\'nin taşıyamadığı bir bağlantı açıldıktan hemen sonra kopar ve tarayıcılar onu IPv4 ile yeniden denemez; bu yüzden Google ve YouTube yüklenmez.\n\nAçıkken her proxy, bağlantı testinde bir kez denetlenir. IPv6 yalnızca onu taşıyan bir proxy üzerinden kullanılır; geri kalan her şey fark edilmeden IPv4 ile gider.\n\nIPv6 her zaman VPN\'in içinden geçer, hiçbir zaman dışından değil.';
 	@override late final Translations$pages$settings$routing$ipv6Modes$tr ipv6Modes = Translations$pages$settings$routing$ipv6Modes$tr._(_root);
+	@override String get blockQuic => 'QUIC\'i engelle';
+	@override String get blockQuicHelp => 'QUIC (HTTP/3) UDP üzerinden çalışır. Sunucunuza bağlantı TCP üzerinden çalışırken (örneğin XHTTP, WebSocket veya gRPC), onun içindeki QUIC yavaştır ve uygulamalar TCP\'ye dönmeden önce bekler.\n\nQUIC\'i engellemek onu hemen reddeder, böylece uygulamalar hemen TCP kullanır. Doğrudan giden trafik QUIC\'ini korur.\n\nVarsayılan olarak açık. QUIC gerektiren bir abonelik, kendi sunucuları için bunu "block-quic: false" başlığıyla kapatabilir.';
+	@override String get blockQuicHint => 'Uygulamalar hemen TCP kullanır; bir abonelik bunu kendi sunucuları için kapatabilir';
+	@override String get strictProxyFilter => 'Eşleşen proxy\'si olmayan kuralları engelle';
+	@override String get strictProxyFilterHint => 'Bir kuralın filtresiyle hiçbir proxy eşleşmezse veya ekstra güvenlik açıksa trafiği ana proxy\'yi kullanmak yerine engellenir';
+	@override String get unownedTun => 'Uygulamasız bağlantılar';
+	@override String get unownedTunHelp => 'VPN dışında bırakılan bir uygulama, bağlantısını yine de bilerek VPN ağına bağlayabilir. Android o zaman bu bağlantı için uygulama bildirmez ve bağlantı sunucunuz üzerinden çıkar; bu da sunucu adresini o uygulamaya gösterir.\n\nEngelle bu tür bağlantıları reddeder. Bypass bunları proxy dışında doğrudan gönderir. Yalnızca Android 10 veya üstü; bazı trafik çalışmayı bırakırsa kapatın.';
+	@override late final Translations$pages$settings$routing$unownedTunModes$tr unownedTunModes = Translations$pages$settings$routing$unownedTunModes$tr._(_root);
 }
 
 // Path: pages.settings.dns
@@ -1414,10 +2379,13 @@ class Translations$pages$settings$dns$tr extends Translations$pages$settings$dns
 	// Translations
 	@override String get title => 'DNS';
 	@override String get remoteDns => 'Uzak DNS';
+	@override String get remoteDnsOnly => 'Yalnızca uzak DNS’inizi kullan';
+	@override String get remoteDnsOnlySubtitle => 'Proxy üzerinden açılan siteler için yedek DNS sunucusu kullanılmaz. Sizinki yanıt vermezse bu siteler açılmaz.';
 	@override String get remoteDnsDomainStrategy => 'Uzak DNS alan adı stratejisi';
 	@override String get directDns => 'Giden sunucu çözümleyicisi (doğrudan)';
 	@override String get directDnsDomainStrategy => 'Giden alan adı stratejisi';
 	@override String get enableFakeDns => 'Sahte DNS’i aç';
+	@override String fakeDnsRule({required Object rule}) => 'Açılamaz: “${rule}” kuralının kendi DNS sunucusu var';
 	@override late final Translations$pages$settings$dns$domainStrategy$tr domainStrategy = Translations$pages$settings$dns$domainStrategy$tr._(_root);
 }
 
@@ -1433,18 +2401,29 @@ class Translations$pages$settings$inbound$tr extends Translations$pages$settings
 	@override late final Translations$pages$settings$inbound$serviceModes$tr serviceModes = Translations$pages$settings$inbound$serviceModes$tr._(_root);
 	@override late final Translations$pages$settings$inbound$shortServiceModes$tr shortServiceModes = Translations$pages$settings$inbound$shortServiceModes$tr._(_root);
 	@override String get strictRoute => 'Katı yönlendirme';
+	@override String get autoRedirect => 'Otomatik yönlendirme (nftables)';
+	@override String get autoRedirectHint => 'Linux\'ta daha hızlı yönlendirme. Bu cihazdaki başka bir VPN (OpenVPN, WireGuard) kendi ağlarına ulaşamıyorsa kapatın.';
+	@override late final Translations$pages$settings$inbound$excludedRanges$tr excludedRanges = Translations$pages$settings$inbound$excludedRanges$tr._(_root);
 	@override String get tunImplementation => 'TUN uygulaması';
 	@override late final Translations$pages$settings$inbound$tunImplementations$tr tunImplementations = Translations$pages$settings$inbound$tunImplementations$tr._(_root);
+	@override String get tunNotWithKillSwitch => 'Sistem ve Karışık, kill switch ile çalışmaz';
 	@override String get mixedPort => 'Proxy portu (SOCKS5/4, HTTP)';
 	@override String get tproxyPort => 'Şeffaf proxy portu';
 	@override String get directPort => 'Direct portu';
 	@override String get redirectPort => 'Yönlendirme portu';
 	@override String get lanSharing => 'Güvenli VPN paylaşımı';
+	@override String get lanAllowedIps => 'İzin verilen cihazlar';
+	@override String get lanAllowedIpsAll => 'Ağdaki her cihaz. 192.168.1.20, 192.168.1.0/24 gibi IP adresleri veya aralıklarıyla sınırlayın';
+	@override String get lanTrustedWifi => 'Yalnızca bu Wi-Fi ağlarında paylaş';
+	@override String get lanTrustedWifiAll => 'Her ağ. Herkese açık Wi-Fi gibi başka yerlerde paylaşımı durdurmak için Wi-Fi adlarını ; ile ayırarak yazın';
+	@override String get lanTrustWired => 'Kablolu ağda da paylaş';
 	@override String get connectionSharing => 'Bağlantı paylaşımı';
 	@override String get qrCode => 'QR kod';
 	@override String get closedInVpn => 'VPN modunda kapalı, paylaşılmadıkça';
 	@override String get proxySecret => 'Proxy parolası';
 	@override String get noSecret => 'Parola yok: porta erişen her uygulama veya cihaz kullanabilir';
+	@override String get vpnNeedsSecret => 'VPN modunda paylaşmak için bir proxy parolası belirleyin';
+	@override String get killSwitchBlocksLan => 'Kill switch yerel ağı engelliyor. Paylaşmak için orada izin verin';
 	@override String get generateSecret => 'Yeni oluştur';
 	@override String get removeSecret => 'Parola kaldırılsın mı?';
 	@override String get removeSecretMsg => 'Parola olmadan bu cihazdaki her uygulama ve paylaşım açıkken ağdaki her cihaz proxy\'yi kullanıcı adı ve parola olmadan kullanabilir. Riski size aittir.';
@@ -1460,6 +2439,17 @@ class Translations$pages$settings$inbound$tr extends Translations$pages$settings
 	@override String get closedInVpnLocal => 'VPN modunda kapalı';
 }
 
+// Path: pages.settings.advanced
+class Translations$pages$settings$advanced$tr extends Translations$pages$settings$advanced$en {
+	Translations$pages$settings$advanced$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gelişmiş';
+	@override String get subtitle => 'Ağınızı analiz etme araçları';
+}
+
 // Path: pages.settings.tlsTricks
 class Translations$pages$settings$tlsTricks$tr extends Translations$pages$settings$tlsTricks$en {
 	Translations$pages$settings$tlsTricks$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1471,6 +2461,7 @@ class Translations$pages$settings$tlsTricks$tr extends Translations$pages$settin
 	@override String get enable => 'Fragment’ı aç';
 	@override String get packets => 'Fragmentation paketleri';
 	@override String get packetsTlsHello => 'TLS Hello';
+	@override String get packetsSni => 'TLS Hello, yalnızca sunucu adına kadar (SNI)';
 	@override String get packets1_1 => '1-1';
 	@override String get packets1_2 => '1-2';
 	@override String get packets1_3 => '1-3';
@@ -1480,6 +2471,7 @@ class Translations$pages$settings$tlsTricks$tr extends Translations$pages$settin
 	@override String get sleep => 'Fragment gecikmesi';
 	@override late final Translations$pages$settings$tlsTricks$mixedSniCase$tr mixedSniCase = Translations$pages$settings$tlsTricks$mixedSniCase$tr._(_root);
 	@override late final Translations$pages$settings$tlsTricks$padding$tr padding = Translations$pages$settings$tlsTricks$padding$tr._(_root);
+	@override late final Translations$pages$settings$tlsTricks$spoof$tr spoof = Translations$pages$settings$tlsTricks$spoof$tr._(_root);
 }
 
 // Path: pages.settings.chain
@@ -1500,6 +2492,449 @@ class Translations$pages$settings$chain$tr extends Translations$pages$settings$c
 	@override late final Translations$pages$settings$chain$profile$tr profile = Translations$pages$settings$chain$profile$tr._(_root);
 }
 
+// Path: pages.filternet.stages
+class Translations$pages$filternet$stages$tr extends Translations$pages$filternet$stages$en {
+	Translations$pages$filternet$stages$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get region => 'Hazırlanıyor';
+	@override String get probes => 'DNS, TLS, QUIC ve engellenen siteler test ediliyor';
+	@override String get speedtest => 'Yurt içi ve yurt dışı hız karşılaştırılıyor';
+	@override String get analyze => 'Rapor yazılıyor';
+}
+
+// Path: pages.networkCheck.checks
+class Translations$pages$networkCheck$checks$tr extends Translations$pages$networkCheck$checks$en {
+	Translations$pages$networkCheck$checks$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$networkCheck$checks$http$tr http = Translations$pages$networkCheck$checks$http$tr._(_root);
+	@override late final Translations$pages$networkCheck$checks$systemDns$tr systemDns = Translations$pages$networkCheck$checks$systemDns$tr._(_root);
+	@override late final Translations$pages$networkCheck$checks$udpDns$tr udpDns = Translations$pages$networkCheck$checks$udpDns$tr._(_root);
+	@override late final Translations$pages$networkCheck$checks$tls$tr tls = Translations$pages$networkCheck$checks$tls$tr._(_root);
+	@override late final Translations$pages$networkCheck$checks$quic$tr quic = Translations$pages$networkCheck$checks$quic$tr._(_root);
+	@override late final Translations$pages$networkCheck$checks$ipv6$tr ipv6 = Translations$pages$networkCheck$checks$ipv6$tr._(_root);
+}
+
+// Path: pages.networkCheck.status
+class Translations$pages$networkCheck$status$tr extends Translations$pages$networkCheck$status$en {
+	Translations$pages$networkCheck$status$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get checking => 'Kontrol ediliyor';
+	@override String get ok => 'Çalışıyor';
+	@override String get partial => 'Kısmen';
+	@override String get failed => 'Engelli';
+}
+
+// Path: pages.networkCheck.suggestion
+class Translations$pages$networkCheck$suggestion$tr extends Translations$pages$networkCheck$suggestion$en {
+	Translations$pages$networkCheck$suggestion$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$networkCheck$suggestion$open$tr open = Translations$pages$networkCheck$suggestion$open$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$openNoUdp$tr openNoUdp = Translations$pages$networkCheck$suggestion$openNoUdp$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$tls$tr tls = Translations$pages$networkCheck$suggestion$tls$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$udp$tr udp = Translations$pages$networkCheck$suggestion$udp$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$plain$tr plain = Translations$pages$networkCheck$suggestion$plain$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$dnsTunnel$tr dnsTunnel = Translations$pages$networkCheck$suggestion$dnsTunnel$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$captive$tr captive = Translations$pages$networkCheck$suggestion$captive$tr._(_root);
+	@override late final Translations$pages$networkCheck$suggestion$offline$tr offline = Translations$pages$networkCheck$suggestion$offline$tr._(_root);
+}
+
+// Path: pages.leakTest.hero
+class Translations$pages$leakTest$hero$tr extends Translations$pages$leakTest$hero$en {
+	Translations$pages$leakTest$hero$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get running => 'Bağlantınız kontrol ediliyor…';
+	@override String progress({required Object total, required Object done}) => '${total} kontrolden ${done} tanesi bitti';
+	@override String get safe => 'Sızıntı bulunamadı';
+	@override String get safeMsg => 'Siteler sizi değil, proxy\'nizi görür.';
+	@override String get unsure => 'Bir şeyi kontrol edin';
+	@override String get unsureMsg => 'Proxy\'nizin dışında bir sunucu görünüyor. Sizin olup olmadığını aşağıdan görün.';
+	@override String get leak => 'Bağlantınız sızdırıyor';
+	@override String get leakMsg => 'Siteler kendi ağınızı görebiliyor. Nasıl düzelteceğinizi aşağıdan görün.';
+	@override String get routing => 'Bazı siteler proxy\'nizi atlıyor';
+	@override String get routingMsg => 'Sızıntı bulunamadı, ancak yönlendirme ayarlarınız bazı siteleri doğrudan gönderiyor. Bunlar kendi adresinizi görür.';
+	@override String get unknown => 'Test tamamlanmadı';
+	@override String get unknownMsg => 'Bir test sunucusu yanıt vermedi. Biraz sonra tekrar deneyin.';
+	@override String get disconnected => 'Testi çalıştırmak için bağlanın';
+	@override String get disconnectedMsg => 'Test, bağlıyken sitelerin sizin hakkınızda neler öğrenebileceğini kontrol eder.';
+	@override String get waiting => 'Bağlantı bekleniyor…';
+	@override String get noTestPort => 'Test bağlantıya ulaşamıyor';
+	@override String get noTestPortMsg => 'Android, TipPro\'ın kendisini VPN dışında tutar; bu yüzden test bağlantının özel bir portundan geçer ve bu port açılmadı. Yeniden bağlanın, sonra tekrar test edin.';
+}
+
+// Path: pages.leakTest.route
+class Translations$pages$leakTest$route$tr extends Translations$pages$leakTest$route$en {
+	Translations$pages$leakTest$route$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get you => 'Siz';
+	@override String get proxy => 'Proxy';
+	@override String get sites => 'Siteler';
+}
+
+// Path: pages.leakTest.identity
+class Translations$pages$leakTest$identity$tr extends Translations$pages$leakTest$identity$en {
+	Translations$pages$leakTest$identity$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sitelerin gördükleri';
+	@override String get throughProxy => 'Proxy üzerinden adresiniz';
+	@override String get withoutProxy => 'Kendi adresiniz';
+	@override String get notFound => 'Öğrenilemedi';
+	@override String get hint => 'Göstermek için bir adrese dokunun, kopyalamak için basılı tutun.';
+	@override String get region => 'Bölgeniz';
+	@override String regionFrom({required Object sources}) => '${sources} kaynağından';
+}
+
+// Path: pages.leakTest.kind
+class Translations$pages$leakTest$kind$tr extends Translations$pages$leakTest$kind$en {
+	Translations$pages$leakTest$kind$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get proxy => 'Proxy\'niz';
+	@override String get publicDns => 'Herkese açık DNS';
+	@override String get yours => 'Ağınız';
+	@override String get other => 'Proxy\'niz değil';
+	@override String get yourCountry => 'Ülkeniz';
+	@override String get configuredDns => 'DNS\'iniz';
+}
+
+// Path: pages.leakTest.source
+class Translations$pages$leakTest$source$tr extends Translations$pages$leakTest$source$en {
+	Translations$pages$leakTest$source$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get network => 'mobil ağ';
+	@override String get sim => 'SIM kart';
+	@override String get timeZone => 'saat dilimi';
+	@override String get setting => 'bölge ayarı';
+	@override String get language => 'dil';
+}
+
+// Path: pages.leakTest.dns
+class Translations$pages$leakTest$dns$tr extends Translations$pages$leakTest$dns$en {
+	Translations$pages$leakTest$dns$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS';
+	@override String get about => 'DNS, sitelerin adlarını adreslere çevirir. Yanıtlayan, ziyaret ettiğiniz her siteyi görebilir.';
+	@override String get checking => 'Hangi sunucuların yanıt verdiği kontrol ediliyor…';
+	@override String get safe => 'Site adları proxy\'niz üzerinden sorgulanıyor';
+	@override String get unsure => 'Proxy\'nizin dışında bir DNS sunucusu yanıt veriyor';
+	@override String get leak => 'Kendi ağınız ziyaret ettiğiniz siteleri görüyor';
+	@override String get leakCountry => 'Ülkenizdeki bir DNS sunucusu ziyaret ettiğiniz siteleri görüyor';
+	@override String get unknown => 'DNS test sunucusu yanıt vermedi';
+	@override String get servers => 'Yanıt veren sunucular';
+	@override String unsureTip({required Object org}) => '${org} internet sağlayıcınızsa DNS\'iniz sızdırıyor. Değilse bu sunucuyu proxy\'niz seçmiştir ve sizi ele vermez.';
+	@override String get leakTipProxy => 'Proxy modunda, proxy kullanmaya ayarlanmamış uygulamalar adları kendileri sorgular. VPN modu her uygulamanın DNS\'ini proxy üzerinden gönderir.';
+	@override String get leakTipVpn => 'Adlar proxy\'nin dışında sorgulanıyor. Uzak DNS\'i 1.1.1.1 gibi herkese açık bir sunucuya ayarlayın.';
+	@override String get notAnswered => 'Yanıt veren sizin DNS sunucunuz değil';
+	@override String notAnsweredTip({required Object server}) => '${server}, proxy\'niz üzerinden yanıt vermedi, bu yüzden TipPro yedek bir DNS sunucusuna sordu. Sorgularınız yine proxy üzerinden gider. Adresi kontrol edin veya başka bir DNS sunucusu seçin.';
+	@override String get yourServer => 'DNS sunucunuz';
+	@override String get answered => 'Sorgularınızı proxy\'niz üzerinden yanıtlıyor';
+	@override String get notAnsweredShort => 'Yanıt vermedi: yedek bir sunucu verdi';
+	@override String get notFound => 'Adresi bulunamadı';
+}
+
+// Path: pages.leakTest.webrtc
+class Translations$pages$leakTest$webrtc$tr extends Translations$pages$leakTest$webrtc$en {
+	Translations$pages$leakTest$webrtc$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'WebRTC';
+	@override String get about => 'Tarayıcılar aramalar için WebRTC kullanır. Herhangi bir site, proxy üzerinden bile olsa ondan adresinizi isteyebilir.';
+	@override String get checking => 'STUN sunucularına adresiniz soruluyor…';
+	@override String get safe => 'WebRTC yalnızca proxy\'nizin adresini gösteriyor';
+	@override String get blocked => 'Hiçbir UDP dışarı çıkmıyor, bu yüzden WebRTC adres göstermiyor';
+	@override String get blockedTip => 'UDP engelliyken tarayıcıdaki aramalar çalışmayabilir.';
+	@override String get unsure => 'WebRTC, proxy\'nizin olmayan bir adres gösteriyor';
+	@override String get leak => 'WebRTC kendi adresinizi gösteriyor';
+	@override String get leakCountry => 'WebRTC ülkenizdeki bir adresi gösteriyor';
+	@override String get noAnswer => 'Yanıt yok';
+	@override String unsureTip({required Object org}) => '${org} internet sağlayıcınızsa WebRTC sizi ele verir.';
+	@override String get leakTipProxy => 'Proxy modunda UDP proxy\'den geçmez. VPN modunu kullanın veya tarayıcınızda WebRTC\'yi kapatın.';
+	@override String get leakTipV6 => 'IPv6 trafiğiniz proxy\'yi atlıyor. Yönlendirme ayarlarında IPv6\'yı açın veya bu cihazda IPv6\'yı kapatın.';
+	@override String get leakTipVpn => 'UDP proxy\'yi atlıyor. Tarayıcınızda WebRTC\'yi kapatın veya onu engelleyen bir eklenti kullanın.';
+}
+
+// Path: pages.leakTest.routing
+class Translations$pages$leakTest$routing$tr extends Translations$pages$leakTest$routing$en {
+	Translations$pages$leakTest$routing$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Yönlendirme';
+	@override String get about => 'Yönlendirme kuralları bazı siteleri veya uygulamaları proxy\'yi atlayarak doğrudan gönderebilir. Bu siteler kendi adresinizi görür, internet sağlayıcınız da hangilerini ziyaret ettiğinizi görür.';
+	@override String get safe => 'Her şey proxy\'nizden geçiyor';
+	@override String region({required Object region}) => '${region} siteleri proxy\'nizi atlıyor';
+	@override String get rules => 'Kendi kurallarınız bazı trafiği proxy\'nizi atlayarak gönderiyor';
+	@override String both({required Object region}) => '${region} siteleri ve kendi kurallarınız proxy\'nizi atlıyor';
+	@override String regionTip({required Object region}) => '${region} sitelerine doğrudan ulaşılıyor: kendi adresinizi görürler ve internet sağlayıcınız onları görür. Onların da proxy üzerinden gitmesini istiyorsanız yönlendirme ayarlarında bölge kuralını kapatın. Kill switch de onları proxy üzerinden gönderir.';
+	@override String get rulesTip => 'Bu kuralların eşleştiği her şeye kendi adresinizle doğrudan ulaşılır. Bunun istediğiniz şey olduğundan emin olun.';
+	@override String get yourRules => 'Doğrudan giden kurallarınız';
+}
+
+// Path: pages.leakTest.browser
+class Translations$pages$leakTest$browser$tr extends Translations$pages$leakTest$browser$en {
+	Translations$pages$leakTest$browser$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Çerezler ve parmak izi';
+	@override String get verdict => 'Proxy\'ye değil, tarayıcınıza bağlı';
+	@override String get about => 'Siteler, adresiniz ne olursa olsun sizi çerezlerle ve tarayıcınızın ayrıntılarıyla tanıyabilir. Bir proxy bunu değiştiremez, ancak tarayıcınız değiştirebilir.';
+	@override String get tipPrivate => 'Sizinle ilişkilendirilmesini istemediğiniz siteler için gizli pencere kullanın.';
+	@override String get tipCookies => 'Üçüncü taraf çerezlerini engelleyin ve izleme korumasını açın.';
+	@override String get browsers => 'Parmak izine direnen tarayıcılar';
+	@override String get browsersAbout => 'Bir site, tarayıcınızı pencere boyutundan, saat diliminden, işletim sisteminden, sürümünden, yazı tiplerinden ve canvas çizimi ile ses oynatma biçiminden ayırt edebilir. Bu tarayıcılar bunu iki yoldan biriyle gizler.';
+	@override String get randomOrder => 'Her seferinde yeni, rastgele bir sırayla listelenir: hiçbiri diğerlerinin üstünde sıralanmaz.';
+	@override String get uniform => 'Herkes gibi görünür';
+	@override String get randomized => 'Her site için değişir';
+	@override String get mullvad => 'Mullvad Browser: her kullanıcı aynı görünür; standart pencere boyutu (letterboxing), UTC saat dilimi, tek bir işletim sistemi ve sürüm dizesi vardır, canvas, ses veya yazı tipi izi yoktur. Tor Project ile yapıldı, Tor ağı olmadan; proxy\'nizle kullanın.';
+	@override String get tor => 'Tor Browser: Mullvad Browser ile aynı tek tip kalabalık, Tor ağı üzerinden.';
+	@override String get librewolf => 'LibreWolf: parmak izi direnci, letterboxing, UTC saat dilimi ve yerleşik uBlock Origin ile Firefox.';
+	@override String get brave => 'Brave: izleyicileri engeller ve bildirdiği canvas, ses ve yazı tipi değerlerini her site için değiştirir, böylece bir parmak izi sizi takip etmez. Gerçek pencere boyutunuzu bildirir.';
+	@override String get extensions => 'Eklentiler tehlikelidir. Her biri açtığınız sayfaları, çerezlerinizi ve yazdıklarınızı okuyup dışarı gönderebilir; eklediğiniz her biri de tarayıcınızı ayırt etmeyi kolaylaştırır. Tarayıcının yanında gelenleri tutun (Mullvad Browser ve LibreWolf\'ta uBlock Origin) ve tamamen güvenmediğiniz hiçbir şey yüklemeyin.';
+	@override String get tipTest => 'Tarayıcınızın sitelere ne kadar benzersiz göründüğünü görün.';
+	@override String get test => 'Tarayıcınızı test edin';
+}
+
+// Path: pages.leakTest.action
+class Translations$pages$leakTest$action$tr extends Translations$pages$leakTest$action$en {
+	Translations$pages$leakTest$action$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get useVpn => 'VPN modunu kullan';
+	@override String get dnsSettings => 'DNS ayarları';
+	@override String get routingSettings => 'Yönlendirme ayarları';
+}
+
+// Path: pages.leakTest.details
+class Translations$pages$leakTest$details$tr extends Translations$pages$leakTest$details$en {
+	Translations$pages$leakTest$details$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get network => 'Ağ';
+	@override String get range => 'Aralık';
+	@override String get place => 'Yer';
+	@override String get timeZone => 'Saat dilimi';
+	@override String registered({required Object country}) => '${country} içinde kayıtlı';
+}
+
+// Path: pages.leakTest.ipv6
+class Translations$pages$leakTest$ipv6$tr extends Translations$pages$leakTest$ipv6$en {
+	Translations$pages$leakTest$ipv6$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'IPv4 ve IPv6';
+	@override String get about => 'Birçok ağ IPv4\'ün yanında IPv6\'yı da taşır. Proxy yalnızca IPv4 taşıyorsa IPv6 trafiği onu atlayıp kendi adresinizi gösterebilir.';
+	@override String get checking => 'Adresiniz IPv4 ve IPv6 üzerinden kontrol ediliyor…';
+	@override String get safe => 'IPv6 proxy\'nizden geçiyor';
+	@override String get none => 'Hiç IPv6 dışarı çıkmıyor, bu yüzden sızdıramaz';
+	@override String get unsure => 'IPv6, proxy\'nizin olmayan bir ağdan çıkıyor';
+	@override String get leak => 'IPv6 proxy\'nizi atlıyor';
+	@override String get leakCountry => 'IPv6 ülkenizdeki bir adresi gösteriyor';
+	@override String get unknown => 'IPv4 ve IPv6 test sunucuları yanıt vermedi';
+	@override String unsureTip({required Object org}) => '${org} internet sağlayıcınızsa IPv6 trafiğiniz proxy\'yi atlıyor. Yönlendirme ayarlarında IPv6\'yı açın veya bu cihazda IPv6\'yı kapatın.';
+	@override String get leakTip => 'IPv6 trafiğiniz proxy\'yi atlıyor. Yönlendirme ayarlarında IPv6\'yı açın veya bu cihazda IPv6\'yı kapatın.';
+	@override String get noAnswer => 'Dışarı çıkmıyor';
+	@override String get preferred => 'İlk denenen';
+	@override String get fallback => 'Yedek';
+}
+
+// Path: pages.leakTest.torrent
+class Translations$pages$leakTest$torrent$tr extends Translations$pages$leakTest$torrent$en {
+	Translations$pages$leakTest$torrent$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Torrent';
+	@override String get about => 'Bir torrent istemcisi, izleyicilere ve eşlere kendisine ulaşılabilecek adresi bildirir. Tarayıcınız atlamasa bile proxy\'yi atlayabilir.';
+	@override String get idle => 'İsteğe bağlı: torrent istemcinizi test edin';
+	@override String get waiting => 'Torrent istemciniz bekleniyor…';
+	@override String get safe => 'Torrent istemciniz proxy\'nizin adresini gösteriyor';
+	@override String get unsure => 'Torrent istemciniz, proxy\'nizin olmayan bir adres gösteriyor';
+	@override String get leak => 'Torrent istemciniz kendi adresinizi gösteriyor';
+	@override String get leakCountry => 'Torrent istemciniz ülkenizdeki bir adresi gösteriyor';
+	@override String get howTo => 'Bu magnet bağlantısını torrent istemcinize ekleyin. Hiçbir şey indirmez: ipleak.net üzerindeki tek izleyicisi, istemcinizin duyurduğu adresi not eder. Sonuçlar birkaç saniye içinde burada görünür.';
+	@override String get start => 'Magnet bağlantısı al';
+	@override String get copy => 'Bağlantıyı kopyala';
+	@override String get open => 'Torrent uygulamasında aç';
+	@override String port({required Object port}) => 'Port ${port}';
+	@override String unsureTip({required Object org}) => '${org} internet sağlayıcınızsa torrent istemciniz proxy\'yi atlıyor.';
+	@override String get leakTip => 'Torrent istemciniz proxy\'yi atlıyor. VPN modunu kullanın veya istemcinin proxy\'sini TipPro\'ın yerel proxy\'sine ayarlayın.';
+	@override String get noAnswer => 'ipleak.net yanıt vermedi. Tekrar deneniyor…';
+}
+
+// Path: pages.leakTest.services
+class Translations$pages$leakTest$services$tr extends Translations$pages$leakTest$services$en {
+	Translations$pages$leakTest$services$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hizmetler';
+	@override String get about => 'Her hizmete, bir tarayıcının yapacağı gibi, kullanımdaki proxy üzerinden orada çalışıp çalışmadığını ve sizi hangi ülkede gösterdiğini sorar. Nasıl kontrol edildiğini görmek için bir hizmete dokunun.';
+	@override String running({required Object total, required Object done}) => '${total} hizmetten ${done} tanesi yanıt verdi';
+	@override String summary({required Object total, required Object available}) => '${total} hizmetten ${available} tanesi çalışıyor';
+}
+
+// Path: pages.leakTest.more
+class Translations$pages$leakTest$more$tr extends Translations$pages$leakTest$more$en {
+	Translations$pages$leakTest$more$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Siteler başka neler görür';
+	@override String get verdict => 'Tarayıcınıza ve cihazınıza bağlı';
+	@override String get about => 'Siteler adresinizin yanı sıra tarayıcınızdan saat diliminizi ve dillerinizi öğrenir, ayrıca konumunuzu isteyebilir. Proxy bunların hiçbirini değiştirmez.';
+	@override String get timeZone => 'Saat dilimi';
+	@override String get languages => 'Diller';
+	@override String get unknown => 'Bilinmiyor';
+	@override String mismatch({required Object country}) => 'Saat diliminiz ${country} içinde, ancak adresiniz başka bir yerde: siteler proxy kullandığınızı anlayabilir.';
+	@override String suggestZone({required Object zone}) => 'Adresiniz ${zone} saat diliminde görünüyor. Bu, IP\'nizden yapılan bir tahmindir. Eşleştirmek için bu cihazı o saat dilimine ayarlayın ve bağlantıyı kestiğinizde geri alın.';
+	@override String get dateSettings => 'Tarih ve saat ayarları';
+	@override String get tipLocation => 'Tarayıcıların konumunuzu kullanmasına izin vermeyin veya her seferinde sormalarını sağlayın.';
+	@override String get test => 'ipleak.net\'te tam kontrol';
+}
+
+// Path: pages.connections.routeTest
+class Translations$pages$connections$routeTest$tr extends Translations$pages$connections$routeTest$en {
+	Translations$pages$connections$routeTest$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Rotayı test et';
+	@override String get subtitle => 'Bir site nereye giderdi? Hiçbir şey açılmaz.';
+	@override String get hint => 'Alan adı, IP adresi veya bağlantı';
+	@override String get site => 'Site';
+	@override String get address => 'IP adresi (isteğe bağlı)';
+	@override String get addressHelp => 'DNS\'e sormak yerine kullanılır';
+	@override String get app => 'Uygulama (isteğe bağlı)';
+	@override String get chooseApp => 'Uygulama seç';
+	@override String get port => 'Port';
+	@override String get offlineNote => 'Bağlı değil, bu yüzden DNS\'e sorulmadı. Kuralları IP adresine göre de kontrol etmek için sitenin IP adresini girin.';
+	@override String missingRuleSets({required Object names}) => 'Bu kural listeleri indirilemedi, bu yüzden kontrol edilmedi: ${names}';
+	@override String get test => 'Test et';
+	@override String get dnsAnswer => 'DNS yanıtı';
+	@override String get dnsServers => 'DNS sunucuları';
+	@override String get dnsRules => 'DNS kuralları';
+	@override String get noDnsRule => 'Hiçbir DNS kuralı eşleşmedi: varsayılan sunucu';
+	@override String get rule => 'Rota kuralı';
+	@override String get noRule => 'Hiçbir kural eşleşmedi: son giden';
+	@override String get outbound => 'Şuradan geçer';
+	@override String get blocked => 'Engellendi';
+	@override String get dnsHijack => 'Uygulamanın kendi DNS\'i yanıtladı';
+	@override String error({required Object message}) => 'Test edilemedi: ${message}';
+	@override String get note => 'Sitenin adının istekte görüldüğünü varsayar. Gerçek bir bağlantı, örneğin uygulamanın okuyamadığı bir bağlantı, farklı olabilir.';
+}
+
+// Path: pages.killSwitch.how
+class Translations$pages$killSwitch$how$tr extends Translations$pages$killSwitch$how$en {
+	Translations$pages$killSwitch$how$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sizi nasıl korur';
+	@override String get vpn => 'Katı yönlendirmeyle VPN modunda çalışır, böylece her uygulama tünelden geçer.';
+	@override String get region => 'Bölgenizin siteleri de proxy\'yi atlamadan proxy üzerinden gider.';
+	@override String get customRouting => 'Özel yönlendirme açık: bölgenizin siteleri ve yönlendirme kurallarınızın doğrudan gönderdikleri proxy\'yi atlar ve kendi IP\'nizi görür.';
+	@override String get drop => 'VPN bağlanırken, koptuğunda veya TipPro kendiliğinden durduğunda trafik doğrudan çıkmak yerine engellenir.';
+}
+
+// Path: pages.killSwitch.customRoutingWarning
+class Translations$pages$killSwitch$customRoutingWarning$tr extends Translations$pages$killSwitch$customRoutingWarning$en {
+	Translations$pages$killSwitch$customRoutingWarning$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Özel yönlendirme açılsın mı?';
+	@override String get msg => 'Bölgenizin siteleri ve yönlendirme kurallarınızın doğrudan gönderdikleri proxy\'yi atlayacak. IP\'nizi sızdırabilirler: VPN\'in değil, kendi IP\'nizi ve ağınızı görürler.';
+	@override String get confirm => 'Aç';
+}
+
+// Path: pages.killSwitch.warning
+class Translations$pages$killSwitch$warning$tr extends Translations$pages$killSwitch$warning$en {
+	Translations$pages$killSwitch$warning$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kill switch açılsın mı?';
+	@override String get intro => 'TipPro her baytı VPN içinde tutacak. Bu aynı zamanda şu anlama gelir:';
+	@override String get noInternet => 'VPN koparsa veya bağlanamazsa, yeniden bağlanana veya kill switch\'i kapatana kadar internetiniz olmaz.';
+	@override String get vpnMode => 'VPN modu gereklidir ve kill switch açıkken değiştirilemez.';
+	@override String get admin => 'Bu bilgisayarda, bir güvenlik duvarı kuralını yerinde tutmak için yönetici haklarıyla çalışır.';
+	@override String get region => 'Bölgenizin siteleri de proxy üzerinden gider: daha yavaş olabilirler ve yalnızca ülkenizin içinden açılan siteler açılmayabilir. Kill switch seçeneklerindeki özel yönlendirme bunları doğrudan gönderir.';
+	@override String get hold => 'Bağlantıyı kesmek için bağlan düğmesine basılı tutun.';
+	@override String get confirm => 'Aç';
+	@override String get system => 'Apple\'ın VPN\'i tüm trafiği tünele gönderir ve tünel kapalıyken engeller. Güvenlik duvarı kuralı veya yönetici hakkı gerekmez.';
+}
+
+// Path: pages.killSwitch.releaseFailed
+class Translations$pages$killSwitch$releaseFailed$tr extends Translations$pages$killSwitch$releaseFailed$en {
+	Translations$pages$killSwitch$releaseFailed$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Güvenlik duvarı hâlâ açık';
+	@override String get msg => 'TipPro kill switch güvenlik duvarını kaldıramadı, bu yüzden internetiniz hâlâ engelli olabilir. TipPro arka planda denemeye devam ediyor. Şimdi tekrar denensin mi?';
+	@override String get retry => 'Tekrar dene';
+}
+
+// Path: components.subscriptionInfo.updatedShort
+class Translations$components$subscriptionInfo$updatedShort$tr extends Translations$components$subscriptionInfo$updatedShort$en {
+	Translations$components$subscriptionInfo$updatedShort$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get now => 'şimdi';
+	@override String minutes({required Object n}) => '${n}dk';
+	@override String hours({required Object n}) => '${n}sa';
+	@override String days({required Object n}) => '${n}g';
+}
+
 // Path: dialogs.sortProfiles.sort
 class Translations$dialogs$sortProfiles$sort$tr extends Translations$dialogs$sortProfiles$sort$en {
 	Translations$dialogs$sortProfiles$sort$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1509,6 +2944,7 @@ class Translations$dialogs$sortProfiles$sort$tr extends Translations$dialogs$sor
 	// Translations
 	@override String get name => 'Alfabetik';
 	@override String get lastUpdate => 'Son güncelleme';
+	@override String get manual => 'Benim sıram';
 }
 
 // Path: dialogs.sortProfiles.direction
@@ -1573,6 +3009,17 @@ class Translations$dialogs$confirmation$addProfileByDeepLinkWarning$tr extends T
 	@override String message({required Object host}) => '“${host}” adresinden bir dış bağlantı yeni bir profil eklemek istiyor. İçe aktarılsın mı?';
 }
 
+// Path: dialogs.confirmation.addProfileFromFilesWarning
+class Translations$dialogs$confirmation$addProfileFromFilesWarning$tr extends Translations$dialogs$confirmation$addProfileFromFilesWarning$en {
+	Translations$dialogs$confirmation$addProfileFromFilesWarning$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dosyalardan profil eklensin mi?';
+	@override String message({required Object names}) => 'Bu dosyalar TipPro ile açıldı:\n${names}\nProfil olarak eklensin mi?';
+}
+
 // Path: dialogs.confirmation.importRouteRuleByDeepLinkWarning
 class Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$tr extends Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$en {
 	Translations$dialogs$confirmation$importRouteRuleByDeepLinkWarning$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1617,6 +3064,10 @@ class Translations$dialogs$adminBgService$vpnNeedsAdmin$tr extends Translations$
 	@override String get helpConsTitle => 'Dikkat edin';
 	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpVpn$tr helpVpn = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpVpn$tr._(_root);
 	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$tr helpSystemProxy = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$tr._(_root);
+	@override String get routerMode => 'Yönlendirici modu';
+	@override String get routerCovers => 'Bu bilgisayar ve onu ağ geçidi olarak kullanan cihazlar';
+	@override String get useRouter => 'Yönlendirici modunu kullan';
+	@override late final Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$tr helpRouter = Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$tr._(_root);
 }
 
 // Path: dialogs.adminBgService.proxyNeedsAdmin
@@ -1649,6 +3100,167 @@ class Translations$dialogs$noActiveProfile$helpBtn$tr extends Translations$dialo
 	@override String get url => 'https://tipstopnetwork.ir/';
 }
 
+// Path: dialogs.serviceCheck.categories
+class Translations$dialogs$serviceCheck$categories$tr extends Translations$dialogs$serviceCheck$categories$en {
+	Translations$dialogs$serviceCheck$categories$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ai => 'Yapay zekâ';
+	@override String get streaming => 'Yayın';
+	@override String get social => 'Sosyal';
+	@override String get ipReputation => 'IP itibarı';
+}
+
+// Path: dialogs.serviceCheck.status
+class Translations$dialogs$serviceCheck$status$tr extends Translations$dialogs$serviceCheck$status$en {
+	Translations$dialogs$serviceCheck$status$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get checking => 'Kontrol ediliyor…';
+	@override String get available => 'Kullanılabilir';
+	@override String get partial => 'Kısmen';
+	@override String get blocked => 'Engelli';
+	@override String get unknown => 'Bilinmiyor';
+	@override String get failed => 'Yanıt yok';
+}
+
+// Path: dialogs.serviceCheck.services
+class Translations$dialogs$serviceCheck$services$tr extends Translations$dialogs$serviceCheck$services$en {
+	Translations$dialogs$serviceCheck$services$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get googleSearch => 'Google Arama';
+	@override String get wikipediaEditing => 'Wikipedia düzenleme';
+	@override String get steam => 'Steam mağazası';
+	@override String get ipType => 'Adres türü';
+}
+
+// Path: dialogs.serviceCheck.details
+class Translations$dialogs$serviceCheck$details$tr extends Translations$dialogs$serviceCheck$details$en {
+	Translations$dialogs$serviceCheck$details$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get originalsOnly => 'Yalnızca Netflix orijinalleri';
+	@override String get captcha => 'Google CAPTCHA istiyor';
+	@override String get editingBlocked => 'Bu adresten yapılan düzenlemeler engelleniyor';
+	@override String get notOffered => 'Bu bölgede sunulmuyor';
+	@override String get challenge => 'Site, tarayıcıdan bir insan olduğunu kanıtlamasını istiyor';
+	@override String googlePlaces({required Object country}) => 'Google bu adresi ${country} olarak görüyor ve o ülkeye göre davranabilir';
+	@override String offeredFrom({required Object price}) => '${price} fiyatından satışta';
+	@override String get noPlan => 'Sayfa hiçbir plan sunmuyor ve neden belirtmiyor';
+	@override String get addressCountry => 'Sayfa bölge belirtmiyor; adresin ülkesi belirler';
+	@override String get telegramAppsOnly => 'Uygulamalar bağlanıyor, ancak t.me açılmıyor';
+	@override String get telegramSiteOnly => 't.me açılıyor, ancak Telegram\'ın sunucusu uygulamalara yanıt vermiyor';
+	@override String get awsSiteOnly => 'aws.amazon.com açılıyor, ancak konsolun giriş sayfası açılmıyor';
+	@override String get awsConsoleOnly => 'Konsolun giriş sayfası açılıyor, ancak aws.amazon.com açılmıyor';
+}
+
+// Path: dialogs.serviceCheck.sheet
+class Translations$dialogs$serviceCheck$sheet$tr extends Translations$dialogs$serviceCheck$sheet$en {
+	Translations$dialogs$serviceCheck$sheet$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get howChecked => 'Nasıl kontrol edilir';
+	@override String get requests => 'Proxy üzerinden istekler';
+	@override String get noRequests => 'Kontrol hiçbir istek yapmadı';
+	@override String get noAnswer => 'Yanıt yok';
+	@override String time({required Object ms}) => '${ms} ms';
+	@override String error({required Object error}) => 'Yanıt yok: ${error}';
+	@override String get redirects => 'Şuradan yönlendirildi';
+	@override String get location => 'Şuraya yönlendirir';
+	@override String get found => 'Kararın dayandığı şey';
+	@override String get answer => 'Yanıt';
+	@override String get copy => 'Ayrıntıları kopyala';
+	@override String get copied => 'Kopyalandı';
+	@override String get report => 'Yanlış sonucu bildir';
+}
+
+// Path: dialogs.serviceCheck.about
+class Translations$dialogs$serviceCheck$about$tr extends Translations$dialogs$serviceCheck$about$en {
+	Translations$dialogs$serviceCheck$about$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get chatgpt => 'OpenAI\'ın API\'sine ülkenin desteklenip desteklenmediğini sorar: ChatGPT\'nin sunulmadığı yerde "unsupported_country" yanıtı verir. Ülke, chatgpt.com\'un önündeki Cloudflare\'in adresi yerleştirdiği yerdir.';
+	@override String get claude => 'claude.ai\'yi yönlendirmesini izlemeden açar: Claude\'un sunulmadığı yerde ziyaretçiyi “bölgede kullanılamıyor” sayfasına gönderir. Ülke, claude.ai\'nin önündeki Cloudflare\'in adresi yerleştirdiği yerdir.';
+	@override String get gemini => 'Bir CAPTCHA olmadan yanıt vermesi gereken gemini.google.com\'u açar, hizmetlerin gördüğü adresin ülkesine bakar ve onu Google\'ın Gemini\'nin sunulduğu ülkeler listesinde arar. Google\'ın kendi sayfası bazen VPN çıkışlarını kullanıcılarının geldiği ülkeler sanır. Gemini o ülkede sunulmuyorsa sonuç Bilinmiyor olur.';
+	@override String get grok => 'grok.com\'u açar ve xAI\'ın adresi yerleştirdiği ülkeyi, ayrıca sayfanın Grok\'un orada kullanılamadığını söyleyip söylemediğini okur.';
+	@override String get copilot => 'Yanıt vermesi gereken copilot.microsoft.com\'u açar ve Copilot\'ın hizmetlerini paylaştığı Bing\'in adresi yerleştirdiği bölgeyi okur.';
+	@override String get antigravity => 'Yanıt vermesi gereken antigravity.google\'ı açar, hizmetlerin gördüğü adresin ülkesine bakar ve onu Google\'ın Antigravity\'nin sunulduğu ülkeler listesinde arar. Google adresi listede olmayan bir ülke sanırsa sonuç Bilinmiyor olur. Antigravity ayrıca hiçbir kontrolün göremediği Google hesabınızın ülkesine de bakar.';
+	@override String get netflix => 'Netflix\'in bulunduğu her yerde sunulan bir Netflix orijinalini ve yalnızca Netflix\'in adresi bir ev olarak gördüğü yerde sunulan lisanslı bir yapımı açar. Ülke, Netflix\'in yönlendirdiği adreste yer alır. Yalnızca orijinal: yalnızca orijinaller.';
+	@override String get youtubePremium => 'youtube.com/premium\'u açar ve satıştaki bir plan arar (fiyatı, deneme düğmesi). YouTube, Premium\'u yalnızca adresi yerleştirdiği yerde satar ve başka yerlerde “Premium ülkenizde kullanılamıyor” der; “reklamsız” metni ve ülke her yerde sayfada bulunur, bu yüzden tek başlarına hiçbir şeyi belirlemez.';
+	@override String get spotify => 'spotify.com/premium\'u yönlendirmesini izlemeden açar ve ziyaretçiyi gönderdiği ülkeyi okur.';
+	@override String get primeVideo => 'primevideo.com\'u açar ve sayfanın bölgesini, ayrıca hizmetin orada kısıtlı olduğunu söyleyip söylemediğini okur.';
+	@override String get tiktok => 'tiktok.com\'u açar ve sayfanın bölgesini okur. Sayfa bölge belirtmediğinde, TikTok\'un bazı adreslere ilk sunduğu kısa sayfada olduğu gibi, adresin ülkesi belirler: TikTok Çin, Hong Kong ve Hindistan\'da sunulmuyor.';
+	@override String get discord => 'Discord\'un API\'sine uygulamalarının nereye bağlandığını sorar: hesap olmadan yanıt verir. Sesli ve görüntülü aramalar kontrol edilmez.';
+	@override String get telegram => 'Telegram uygulamalarının bağlandığı sunuculardan birine, hesap gerektirmeyen bir bağlantının ilk mesajını gönderir ve t.me\'yi açar. Yalnızca biri yanıt verirse sonuç Kısmen olur. Sesli ve görüntülü aramalar kontrol edilmez.';
+	@override String get linkedin => 'linkedin.com\'u açar; LinkedIn\'in kendi sayfasıyla yanıt vermesi gerekir. LinkedIn güvenmediği adresleri geri çevirir (HTTP 999). Gösterilen ülke adresin ülkesidir ve hiçbir şeyi belirlemez. LinkedIn oturum açarken yine de doğrulama isteyebilir; bunu hiçbir denetim göremez.';
+	@override String get googleSearch => 'Google\'da arama yapar: Google, bot sandığı bir adresi CAPTCHA sayfasına gönderir veya “çok fazla istek” diyerek reddeder.';
+	@override String get wikipediaEditing => 'Wikipedia kum havuzunun düzenleme sayfasını açar; Wikipedia açık proxy\'leri ve barındırma ağlarını engellediği için, adresten yapılan düzenlemeler engellendiğinde bunu söyler.';
+	@override String get steam => 'Steam mağazasını açar ve fiyatları hangi ülke için gösterdiğini okur.';
+	@override String get notebooklm => 'CAPTCHA olmadan yanıt vermesi gereken notebooklm.google.com\'u açar, hizmetlerin gördüğü adresin ülkesine bakar ve onu Google\'ın NotebookLM\'in sunulduğu ülkeler listesinde, yani Gemini web uygulamasının listesinde arar. Google adresi listede olmayan bir ülke sanırsa sonuç Bilinmiyor olur. NotebookLM ayrıca hiçbir kontrolün göremediği Google hesabınızın ülkesine de bakar.';
+	@override String get qwen => 'Adresi geri çevirmeden ve Qwen\'in bölgede kullanılamadığını söylemeden yanıt vermesi gereken chat.qwen.ai\'yi açar. Qwen bir ülke listesi yayımlamaz, bu yüzden başka hiçbir şey belirlemez; gösterilen ülke adresin ülkesidir.';
+	@override String get metaAi => 'Meta AI uygulamasının ve Muse modellerinin sitesi olan meta.ai\'yi açar; site adresi geri çevirmeden ve Meta AI\'ın bölgede kullanılamadığını söylemeden yanıt vermelidir. Meta, bunu yaptırım uygulanan ülkelerin, Rusya\'nın ve Çin\'in hiçbirinde sunmaz: orada adresin ülkesi belirler.';
+	@override String get perplexity => 'perplexity.ai\'yi açar. Site, birçok proxy için yaptığı gibi önce tarayıcıdan bir insan olduğunu kanıtlamasını isterse, bunun yerine hesap olmadan yanıt veren Perplexity\'nin API\'sine sorar. Gösterilen ülke, sitenin adresi yerleştirdiği ülkedir.';
+	@override String get youtubeMusic => 'youtube.com/musicpremium\'u açar ve YouTube Premium\'da olduğu gibi satıştaki bir plan arar (fiyatı, deneme düğmesi). YouTube, Music Premium\'u yalnızca adresi yerleştirdiği yerde satar ve başka yerlerde “Premium ülkenizde kullanılamıyor” der.';
+	@override String get playstation => 'playstation.com\'u yönlendirmesini izlemeden açar. Sony\'nin ağı güvenmediği adresleri geri çevirir (“Access Denied”) ve diğerlerini kendi ülkelerinin sitesine gönderir. PlayStation Network Rusya, Belarus ve yaptırım uygulanan ülkelerde sunulmuyor.';
+	@override String get aws => 'aws.amazon.com\'u ve AWS konsolunun giriş sayfasını açar. Yalnızca biri açılırsa sonuç Kısmen olur. AWS ayrıca hiçbir kontrolün göremediği hesabınızın ülkesine ve ödeme kartına da bakar.';
+	@override String get ipType => 'Hizmetlerin gördüğü adresin nerede olduğunu ve bir veri merkezine, VPN\'e, proxy\'ye veya Tor\'a ait olup olmadığını, yani sitelerin onu geri çevirmesine yol açan şeyi, risk puanı ve ağıyla birlikte ipquery.io\'ya sorar. ipquery.io yanıt vermezse ülkeyi Cloudflare söyler.';
+}
+
+// Path: dialogs.serviceCheck.address
+class Translations$dialogs$serviceCheck$address$tr extends Translations$dialogs$serviceCheck$address$en {
+	Translations$dialogs$serviceCheck$address$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hizmetlerin gördüğü adres';
+	@override String get network => 'Ağ';
+	@override String get isp => 'Sağlayıcı';
+	@override String get timeZone => 'Saat dilimi';
+	@override String get coordinates => 'Koordinatlar';
+	@override String get risk => 'Risk puanı';
+	@override String get riskLow => 'düşük';
+	@override String get riskMedium => 'orta';
+	@override String get riskHigh => 'yüksek';
+	@override late final Translations$dialogs$serviceCheck$address$kinds$tr kinds = Translations$dialogs$serviceCheck$address$kinds$tr._(_root);
+	@override String source({required Object source}) => '${source} kaynağına göre';
+	@override String get copy => 'Adresi kopyala';
+	@override String get copied => 'Adres kopyalandı';
+}
+
+// Path: dialogs.crashReport.closedByDeviceSteps
+class Translations$dialogs$crashReport$closedByDeviceSteps$tr extends Translations$dialogs$crashReport$closedByDeviceSteps$en {
+	Translations$dialogs$crashReport$closedByDeviceSteps$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get msg => 'VPN de durdu. Bu bir çökme değildi. Açık kalmasına yardımcı olmak için:';
+	@override String get recents => 'Son uygulamalarda tutun';
+	@override String get recentsMsg => 'TipPro’ı kaydırarak kapatmayın veya orada kilitleyin.';
+	@override String get battery => 'Pil';
+	@override String get batteryMsg => 'TipPro’ın sınırsız çalışmasına izin verin.';
+	@override String get batteryButton => 'Optimizasyonu kapat';
+	@override String get autostart => 'Otomatik başlatma';
+	@override String get autostartMsg => 'Telefonunuzda bu ayar varsa izin verin.';
+	@override String get appSettings => 'Uygulama ayarlarını aç';
+	@override String get sendReport => 'Rapor gönder';
+	@override String get dontShowAgain => 'Bir daha gösterme';
+}
+
 // Path: dialogs.crashReport.steps
 class Translations$dialogs$crashReport$steps$tr extends Translations$dialogs$crashReport$steps$en {
 	Translations$dialogs$crashReport$steps$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -1662,8 +3274,13 @@ class Translations$dialogs$crashReport$steps$tr extends Translations$dialogs$cra
 	@override String get save => 'Raporu kaydedin';
 	@override String get saveDesktopMsg => 'Nerede saklayacağınızı seçin';
 	@override String get saveMobileMsg => 'Menüden Save to Files veya Downloads\'u seçin';
+	@override String get saveMsg => 'Nerede saklayacağınızı seçin';
 	@override String get openBot => 'Destek botunu açıp Start\'a dokunun';
 	@override String get openBotButton => 'Botu aç';
+	@override String get sendToBot => 'Raporu bota gönderin';
+	@override String get sendToBotMsg => 'Menüden Telegram\'ı, ardından botu seçin';
+	@override String get sendTelegram => 'Telegram\'a gönder';
+	@override String get download => 'İndir';
 	@override String get openMail => 'E-posta uygulamanızı açın';
 	@override String openMailMsg({required Object address}) => 'Konusu doldurulmuş, ${address} adresine yeni bir ileti';
 	@override String get openMailButton => 'E-postayı aç';
@@ -1708,6 +3325,30 @@ class Translations$dialogs$crashReport$trace$tr extends Translations$dialogs$cra
 	@override String get bannerMsg => 'Ne olduğunu anlatın ve Devam et\'e basın';
 	@override String get stop => 'Durdur';
 	@override String get ended => 'Ayrıntılı günlükler bitti. Raporu “Sorun bildir” üzerinden gönderin.';
+}
+
+// Path: errors.profiles.content
+class Translations$errors$profiles$content$tr extends Translations$errors$profiles$content$en {
+	Translations$errors$profiles$content$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$errors$profiles$content$empty$tr empty = Translations$errors$profiles$content$empty$tr._(_root);
+	@override late final Translations$errors$profiles$content$html$tr html = Translations$errors$profiles$content$html$tr._(_root);
+	@override late final Translations$errors$profiles$content$text$tr text = Translations$errors$profiles$content$text$tr._(_root);
+	@override late final Translations$errors$profiles$content$unreadable$tr unreadable = Translations$errors$profiles$content$unreadable$tr._(_root);
+	@override List<String> get tips => [
+		'Bağlantıyı VPN sağlayıcınızdan yeniden alın ve tamamını kopyalayın',
+		'Bağlantı başka bir uygulama için hazırlanmış olabilir: VPN sağlayıcınızdan TipPro\'da çalışan bir bağlantı isteyin',
+	];
+	@override String get received => 'Alınan içerik';
+	@override String get headers => 'Başlıklar';
+	@override String get body => 'İçerik';
+	@override String get noHeaders => 'Başlık yok: içerik yapıştırıldı veya açıldı';
+	@override String truncated({required Object shown, required Object total}) => 'İlk ${shown} / ${total} bayt';
+	@override String get copy => 'Alınanı kopyala';
+	@override String get reason => 'Neden';
 }
 
 // Path: errors.download.side
@@ -1763,6 +3404,21 @@ class Translations$errors$download$notFound$tr extends Translations$errors$downl
 	@override List<String> get tips => [
 		'Bağlantının tamamını kopyaladığınızdan emin olun',
 		'VPN sağlayıcınızdan yeni bir bağlantı isteyin: abonelik kaldırılmış olabilir',
+	];
+}
+
+// Path: errors.download.authRequired
+class Translations$errors$download$authRequired$tr extends Translations$errors$download$authRequired$en {
+	Translations$errors$download$authRequired$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bu bağlantı kullanıcı adı ve parola gerektiriyor';
+	@override String get why => 'Bu aboneliğin sunucusu oturum açmanızı istiyor.';
+	@override List<String> get tips => [
+		'Bağlantıyı yeniden ekleyin ve VPN sağlayıcınızın verdiği kullanıcı adı ile parolayı girin',
+		'Bunlara sahip değilseniz VPN sağlayıcınızla iletişime geçin',
 	];
 }
 
@@ -1991,6 +3647,25 @@ class Translations$pages$profiles$fromPhone$page$tr extends Translations$pages$p
 	@override String get footer => 'Bu sayfa yalnızca TV\'de “Profil ekle” açıkken ve yalnızca yerel ağında çalışır.';
 }
 
+// Path: pages.profiles.fromDevice.page
+class Translations$pages$profiles$fromDevice$page$tr extends Translations$pages$profiles$fromDevice$page$en {
+	Translations$pages$profiles$fromDevice$page$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bilgisayarınızdaki TipPro\'a gönderin';
+	@override String get intro => 'Bilgisayarınıza dört kısa adımda abonelik ekleyin.';
+	@override late final Translations$pages$profiles$fromDevice$page$steps$tr steps = Translations$pages$profiles$fromDevice$page$steps$tr._(_root);
+	@override String get label => 'Abonelik bağlantısı';
+	@override String get hint => 'Abonelik bağlantısını veya yapılandırmayı yapıştırın';
+	@override String get send => 'Gönder';
+	@override String get sentTitle => 'Bilgisayarınıza gönderildi';
+	@override String get sent => 'Eklemek için şimdi bilgisayarda İçe aktar\'a tıklayın. Aşağıdan başka bir bağlantı da gönderebilirsiniz.';
+	@override String get empty => 'Önce bir bağlantı yapıştırın.';
+	@override String get footer => 'Bu sayfa yalnızca bilgisayardaki TipPro\'da “Başka cihaz” açıkken ve yalnızca yerel ağınızda çalışır.';
+}
+
 // Path: pages.profiles.qrImage.permission
 class Translations$pages$profiles$qrImage$permission$tr extends Translations$pages$profiles$qrImage$permission$en {
 	Translations$pages$profiles$qrImage$permission$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2001,6 +3676,88 @@ class Translations$pages$profiles$qrImage$permission$tr extends Translations$pag
 	@override String get title => 'Ekran kaydına izin ver';
 	@override String get message => 'Sistem Ayarları’nda TipPro’ı açın.';
 	@override String get openSettings => 'Ayarları aç';
+}
+
+// Path: pages.profiles.share.toDevice
+class Translations$pages$profiles$share$toDevice$tr extends Translations$pages$profiles$share$toDevice$en {
+	Translations$pages$profiles$share$toDevice$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => 'Başka cihaza gönder';
+	@override String get scanHint => 'Diğer cihazda TipPro\'ı açıp profil eklemek için + düğmesine dokunun: TV kodu orada gösterir, bilgisayar ise “Başka cihaz” altında gösterir. Sonra taratın. Her iki cihaz da aynı ağda olmalı.';
+	@override String get typeHint => 'Diğer cihazda TipPro\'ı açın, profil eklemek için + düğmesine dokunun ve “Başka cihaz”ı seçin (TV bunu kendiliğinden gösterir). Gösterdiği adresi yazın. Her iki cihaz da aynı ağda olmalı.';
+	@override String get typeLabel => 'Adres';
+	@override String get send => 'Gönder';
+	@override String get sent => 'Gönderildi. Eklemek için diğer cihazda İçe aktar\'a basın.';
+	@override String get notCode => 'Bu, TipPro\'ın bunun için gösterdiği bir adres değil. Göstermek için diğer cihazda profil eklemek üzere + düğmesine dokunun.';
+	@override String get expired => 'Diğer cihaz bu adreste bağlantı kabul etmiyor. Adresi kontrol edin veya orada yeniden açıp yeni adresi kullanın.';
+	@override String get busy => 'Diğer cihazda bekleyen çok fazla bağlantı var. Orada bunları içe aktarın veya vazgeçin, sonra tekrar deneyin.';
+	@override String get unreachable => 'Diğer cihaza ulaşılamadı. İkisinin de aynı ağda olduğundan ve güvenlik duvarının TipPro\'a izin verdiğinden emin olun.';
+}
+
+// Path: pages.profiles.share.mode
+class Translations$pages$profiles$share$mode$tr extends Translations$pages$profiles$share$mode$en {
+	Translations$pages$profiles$share$mode$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get lockStep => 'Kilit';
+	@override String get lockStepHint => 'TipPro uygulaması için şifrele';
+	@override String get lockNone => 'Yok';
+	@override String get lockNoneHint => 'Herkes okuyabilir';
+	@override String get lockFields => 'Önemli kısımlar';
+	@override String get lockFieldsHint => 'Sunucular, adresler ve anahtarlar şifrelenir; geri kalanı düzenlenebilir kalır';
+	@override String get lockWhole => 'Tümü';
+	@override String get lockWholeHint => 'Her şey şifrelenir; yalnızca TipPro çalıştırabilir';
+	@override String get linkOnly => 'Yalnızca bağlantı gizlenir: bir aboneliğin içeriği sunucusundan düz gelir';
+	@override String get noLockEncrypted => 'Zaten şifreli: yalnızca gizlenebilir';
+	@override String get disguiseStep => 'Gizle';
+	@override String get disguiseStepHint => 'Sıradan bir metin gibi görünsün';
+	@override String get disguiseNone => 'Normal';
+	@override String get disguiseNoneHint => 'Metin olduğu gibi';
+	@override late final Translations$pages$profiles$share$mode$methodNames$tr methodNames = Translations$pages$profiles$share$mode$methodNames$tr._(_root);
+	@override late final Translations$pages$profiles$share$mode$methodHints$tr methodHints = Translations$pages$profiles$share$mode$methodHints$tr._(_root);
+	@override String get addDecryptionPassword => 'Şifre çözme parolası ekle';
+	@override String get openStep => 'Açma parolası';
+	@override String get openStepHint => 'Metni açmak için gerekir';
+	@override String get openNone => 'Yok';
+	@override String get openDevice => 'Cihaz kimliği';
+	@override String get openPassword => 'Parola';
+	@override String get openNoneHint => 'TipPro\'ı olan herkes açabilir';
+	@override String get openNoneReadableHint => 'TipPro\'ı olan herkes açabilir ve metnin kendisi okunabilir';
+	@override String get openNoneDisguisedHint => 'Gizlenmiş metin her zaman TipPro uygulaması için şifrelenir: her TipPro onu açar';
+	@override String get openDeviceHint => 'TipPro onu kendiliğinden yalnızca bu kimliğe sahip cihazda açar; başka yerde kimlik onun parolasıdır. Alıcının kimliğini yapıştırarak onu ona özel yapın. Boş bırakılırsa yalnızca TipPro uygulaması yeter.';
+	@override String get openPasswordHint => 'TipPro onu yalnızca bu parolayla açar. Boş bırakılırsa yalnızca TipPro uygulaması yeter.';
+	@override String get deviceId => 'Cihaz kimliği (HWID)';
+	@override String get shareText => 'Metin gönder';
+	@override String get shareTextHint => 'Metnin kendisi, bir mesajlaşma uygulamasına veya SMS\'e';
+	@override String get shareFile => 'Dosya gönder';
+	@override String shareFileHint({required Object ext}) => 'Ek olarak bir .${ext} dosyası';
+	@override String get saveDevice => 'Kaydet';
+	@override String saveDeviceHint({required Object ext}) => 'Bu cihaza .${ext} dosyası olarak kaydedin';
+	@override String get tooLongForMethod => 'Bu metin bunun için çok uzun';
+	@override String get qrShortest => 'Olduğu gibi bir QR kod için çok uzun: kod, aynı içeriği en kısa biçiminde taşır';
+	@override String get miniBefore => 'Koddan önceki metin';
+	@override String get miniAfter => 'Koddan sonraki metin';
+	@override String get miniHint => 'Kod bunların arasına girer. Hazır bir cümle için boş bırakın.';
+	@override String get carrierTitle => 'Taşıyıcı metin';
+	@override String get carrierZwcHint => 'Görünen mesaj; veri bunun içinde görünmez biçimde saklanır. Hazır bir metin için boş bırakın.';
+	@override String get carrierStealthHint => 'Benzer görünen harfleri veriyi taşıyan sıradan metin; ne kadar uzunsa o kadar çok veri taşır. Hazır bir metin için boş bırakın.';
+	@override String get langTitle => 'Metnin dili';
+	@override String get langRu => 'Rusça';
+	@override String get langZh => 'Çince';
+	@override String get noGain => 'Kazanç yok';
+	@override String get result => 'Paylaşıma hazır';
+	@override String chars({required Object n}) => '${n} karakter';
+	@override String sms({required Object n}) => '${n} SMS';
+	@override String get smsUnsupported => 'SMS\'te desteklenmiyor: operatörler görünmez karakterleri siler. Bir mesajlaşma uygulamasından gönderin.';
+	@override String get showAll => 'Metnin tamamını görmek için dokunun';
+	@override String get fullText => 'Metnin tamamı';
+	@override String get viewQr => 'QR kod';
+	@override String get tooLongForQr => 'QR kod için çok uzun: kopyalayın, gönderin veya kaydedin';
 }
 
 // Path: pages.profiles.msg.save
@@ -2021,6 +3778,8 @@ class Translations$pages$profiles$msg$add$tr extends Translations$pages$profiles
 
 	// Translations
 	@override String get failure => 'Profil eklenemedi';
+	@override String filesPartial({required Object added, required Object failed, required Object names}) => '${added} eklendi\n${failed} başarısız: ${names}';
+	@override String tooManyLinks({required Object count, required Object max}) => 'Çok fazla bağlantı: ${count}\nTek seferde en fazla ${max} ekleyebilirsiniz.';
 }
 
 // Path: pages.profiles.msg.update
@@ -2069,6 +3828,45 @@ class Translations$pages$profiles$removeInactive$reason$tr extends Translations$
 	@override String updateFailingSince({required Object date}) => 'Güncellemeler ${date} tarihinden beri başarısız';
 }
 
+// Path: pages.profiles.updateAll.stat
+class Translations$pages$profiles$updateAll$stat$tr extends Translations$pages$profiles$updateAll$stat$en {
+	Translations$pages$profiles$updateAll$stat$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get updated => 'Güncellendi';
+	@override String get files => 'Dosyalar';
+	@override String get failed => 'Başarısız';
+}
+
+// Path: pages.profiles.updateAll.gone
+class Translations$pages$profiles$updateAll$gone$tr extends Translations$pages$profiles$updateAll$gone$en {
+	Translations$pages$profiles$updateAll$gone$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Artık yok';
+	@override String get hint => 'Sağlayıcının sunucusu bu aboneliklerin var olmadığını söylüyor. Silinsin mi?';
+}
+
+// Path: pages.profiles.updateAll.stale
+class Translations$pages$profiles$updateAll$stale$tr extends Translations$pages$profiles$updateAll$stale$en {
+	Translations$pages$profiles$updateAll$stale$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '3 günden uzun süredir başarısız';
+	@override String get hint => 'Bu abonelikler 3 günden uzun süredir güncellenmedi. Silinsin mi?';
+	@override String since({required Object date}) => '${date} tarihinden beri başarısız';
+	@override String delete({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count,
+		one: '${count} aboneliği sil',
+		other: '${count} aboneliği sil',
+	);
+}
+
 // Path: pages.settings.options.import
 class Translations$pages$settings$options$import$tr extends Translations$pages$settings$options$import$en {
 	Translations$pages$settings$options$import$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2104,6 +3902,19 @@ class Translations$pages$settings$general$themeModes$tr extends Translations$pag
 	@override String get dark => 'Karanlık mod';
 	@override String get light => 'Açık mod';
 	@override String get black => 'Siyah mod';
+}
+
+// Path: pages.settings.general.certificateStore
+class Translations$pages$settings$general$certificateStore$tr extends Translations$pages$settings$general$certificateStore$en {
+	Translations$pages$settings$general$certificateStore$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Güvenilen kök sertifikalar';
+	@override String get chrome => 'Chrome\'un listesi (önerilir)';
+	@override String get mozilla => 'Mozilla\'nın listesi';
+	@override String get system => 'Bu cihazın listesi';
 }
 
 // Path: pages.settings.routing.routeRule
@@ -2183,6 +3994,21 @@ class Translations$pages$settings$routing$regions$tr extends Translations$pages$
 	@override String get other => 'Diğer';
 }
 
+// Path: pages.settings.routing.defaultOutboundModes
+class Translations$pages$settings$routing$defaultOutboundModes$tr extends Translations$pages$settings$routing$defaultOutboundModes$en {
+	Translations$pages$settings$routing$defaultOutboundModes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get proxy => 'Proxy';
+	@override String get direct => 'Doğrudan';
+	@override String get block => 'Engelle';
+	@override String get proxyDescription => 'Hiçbir kurala uymayan trafik proxy\'den geçer';
+	@override String get directDescription => 'Proxy\'yi yalnızca kurallarınızın gönderdiği trafik kullanır';
+	@override String get blockDescription => 'Hiçbir kurala uymayan trafik engellenir';
+}
+
 // Path: pages.settings.routing.ipv6Modes
 class Translations$pages$settings$routing$ipv6Modes$tr extends Translations$pages$settings$routing$ipv6Modes$en {
 	Translations$pages$settings$routing$ipv6Modes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2196,6 +4022,21 @@ class Translations$pages$settings$routing$ipv6Modes$tr extends Translations$page
 	@override String get ipv4OnlyDescription => 'Uygulamalar yalnızca IPv4 kullanır. IPv6 hemen reddedilir.';
 	@override String get preferIpv4Description => 'Önce IPv4. IPv6 yalnızca onu taşıdığı doğrulanmış bir proxy üzerinden.';
 	@override String get preferIpv6Description => 'Önce IPv6, yalnızca onu taşıdığı doğrulanmış bir proxy üzerinden.';
+}
+
+// Path: pages.settings.routing.unownedTunModes
+class Translations$pages$settings$routing$unownedTunModes$tr extends Translations$pages$settings$routing$unownedTunModes$en {
+	Translations$pages$settings$routing$unownedTunModes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get off => 'Kapalı';
+	@override String get block => 'Engelle';
+	@override String get bypass => 'Bypass';
+	@override String get offDescription => 'Olağan kuralları izle.';
+	@override String get blockDescription => 'Android\'in bir uygulamaya bağlayamadığı bağlantıları reddet.';
+	@override String get bypassDescription => 'Android\'in bir uygulamaya bağlayamadığı bağlantıları proxy üzerinden değil, doğrudan gönder.';
 }
 
 // Path: pages.settings.dns.domainStrategy
@@ -2238,6 +4079,22 @@ class Translations$pages$settings$inbound$shortServiceModes$tr extends Translati
 	@override String get router => 'Yönlendirici';
 }
 
+// Path: pages.settings.inbound.excludedRanges
+class Translations$pages$settings$inbound$excludedRanges$tr extends Translations$pages$settings$inbound$excludedRanges$en {
+	Translations$pages$settings$inbound$excludedRanges$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hariç tutulan aralıklar';
+	@override String get none => 'Yok: her şey VPN\'den geçer';
+	@override String get offByKillSwitch => 'Kill switch açıkken kapalı';
+	@override String get hint => 'Bu adresler VPN kapalıymış gibi VPN dışında kalır: başka bir VPN\'in sunucusu, Tailscale\'in cihazları, kendi ağınız. Bunların içindeki bir proxy, site veya DNS sunucusu da VPN dışına çıkar.';
+	@override String get tailscale => 'Tailscale';
+	@override String get addHint => '10.8.0.0/24 gibi bir IP veya aralık';
+	@override String get invalid => 'IP adresi veya aralığı değil';
+}
+
 // Path: pages.settings.inbound.tunImplementations
 class Translations$pages$settings$inbound$tunImplementations$tr extends Translations$pages$settings$inbound$tunImplementations$en {
 	Translations$pages$settings$inbound$tunImplementations$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2270,6 +4127,26 @@ class Translations$pages$settings$tlsTricks$padding$tr extends Translations$page
 	// Translations
 	@override String get enable => 'Padding’i aç';
 	@override String get size => 'Padding boyutu';
+}
+
+// Path: pages.settings.tlsTricks.spoof
+class Translations$pages$settings$tlsTricks$spoof$tr extends Translations$pages$settings$tlsTricks$spoof$en {
+	Translations$pages$settings$tlsTricks$spoof$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get sni => 'SNI sahtekârlığı (deneysel)';
+	@override String get off => 'Kapalı';
+	@override String get method => 'SNI sahtekârlığı yöntemi';
+	@override String get needsAdmin => 'Yönetici (root) izni gerekir. TipPro bağlanırken bunu ister; izinsiz bağlanmayı seçtiyseniz istemez ve SNI sahtekârlığı kapalı kalır.';
+	@override String get needsRoot => 'TipPro\'ın bu cihazda sahip olmadığı root izni gerekir: SNI sahtekârlığı kapalı kalır.';
+	@override String get needsVpnMode => 'TipPro\'ın yalnızca VPN modunda sahip olduğu root izni gerekir: proxy modunda SNI sahtekârlığı kapalı kalır.';
+	@override String get ttl => 'SNI sahtekârlığı TTL\'si';
+	@override String get ttlDefault => 'Varsayılan (8)';
+	@override String get fakeTtlInfo => 'fake-ttl root izni gerektirmez. Sahte paket küçük bir TTL ile gönderilir, bu yüzden sunucuya hiç ulaşmaz: TTL\'yi sunucuya olan atlama sayısından düşük ayarlayın. Bağlantılar başarısız olursa düşürün.';
+	@override String get embedInfo => 'embed root izni gerektirmez. Bağlantılar başarısız olursa SNI sahtekârlığını kapatın.';
+	@override String get useFakeTtl => 'fake-ttl yöntemini seçin: burada root izni olmadan çalışır. Diğer yöntemler root gerektirir, bu yüzden onlarla SNI sahtekârlığı kapalı kalır.';
 }
 
 // Path: pages.settings.chain.quick
@@ -2329,6 +4206,13 @@ class Translations$pages$settings$chain$psiphon$tr extends Translations$pages$se
 
 	// Translations
 	@override String get selectServerRegion => 'Sunucu bölgesini seçin';
+	@override String get protocolMode => 'Protokol';
+	@override late final Translations$pages$settings$chain$psiphon$protocolModes$tr protocolModes = Translations$pages$settings$chain$psiphon$protocolModes$tr._(_root);
+	@override String get oslRootUrl => 'Gizlenmiş sunucu listesi (OSL) URL\'si';
+	@override String get beastMode => 'Beast modu';
+	@override String get beastModeMsg => 'Baştan sıkı arayın: her protokol ve aynı anda daha fazla sunucu. Daha fazla pil ve veri kullanır.';
+	@override String get keepServer => 'Aynı Psiphon çıkış IP\'sini koru';
+	@override String get keepServerMsg => 'Yeniden bağlanmadan sonra çıkış IP\'si aynı kalsın diye son Psiphon sunucusunu daha uzun bekler. Aboneliğinizdeki Psiphon için de geçerlidir. O sunucu artık çalışmıyorsa yeniden bağlanma daha yavaştır.';
 	@override late final Translations$pages$settings$chain$psiphon$regions$tr regions = Translations$pages$settings$chain$psiphon$regions$tr._(_root);
 }
 
@@ -2341,6 +4225,160 @@ class Translations$pages$settings$chain$profile$tr extends Translations$pages$se
 	// Translations
 	@override String get selectProfile => 'Profil seçin';
 	@override String get conduitPairingId => 'Conduit eşleşme ID\'si';
+}
+
+// Path: pages.networkCheck.checks.http
+class Translations$pages$networkCheck$checks$http$tr extends Translations$pages$networkCheck$checks$http$en {
+	Translations$pages$networkCheck$checks$http$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Düz HTTP';
+	@override String get about => 'Bağlantı denetimi sunucusuna bir istek. Yanıtı bir giriş sayfası veya filtre verebilir.';
+}
+
+// Path: pages.networkCheck.checks.systemDns
+class Translations$pages$networkCheck$checks$systemDns$tr extends Translations$pages$networkCheck$checks$systemDns$en {
+	Translations$pages$networkCheck$checks$systemDns$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS\'iniz';
+	@override String get about => 'Adlar, DNS tünellerinin sunucularına ulaştığı gibi, cihazın kendi DNS sunucularıyla sorgulanır.';
+}
+
+// Path: pages.networkCheck.checks.udpDns
+class Translations$pages$networkCheck$checks$udpDns$tr extends Translations$pages$networkCheck$checks$udpDns$en {
+	Translations$pages$networkCheck$checks$udpDns$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'UDP üzerinden herkese açık DNS';
+	@override String get about => 'Bir ad, herkese açık çözümleyicilerden sorgulanır. 10.10.34.x içindeki bir yanıt, bir filtre tarafından enjekte edilmiştir.';
+}
+
+// Path: pages.networkCheck.checks.tls
+class Translations$pages$networkCheck$checks$tls$tr extends Translations$pages$networkCheck$checks$tls$en {
+	Translations$pages$networkCheck$checks$tls$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TLS (HTTPS)';
+	@override String get about => 'Chrome\'un yaptığı gibi, tanınmış sitelerle bir el sıkışma. Çoğu proxy buna ihtiyaç duyar.';
+}
+
+// Path: pages.networkCheck.checks.quic
+class Translations$pages$networkCheck$checks$quic$tr extends Translations$pages$networkCheck$checks$quic$en {
+	Translations$pages$networkCheck$checks$quic$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'QUIC (UDP)';
+	@override String get about => 'Tanınmış sitelerle bir QUIC el sıkışması. UDP üzerindeki protokoller buna ihtiyaç duyar.';
+}
+
+// Path: pages.networkCheck.checks.ipv6
+class Translations$pages$networkCheck$checks$ipv6$tr extends Translations$pages$networkCheck$checks$ipv6$en {
+	Translations$pages$networkCheck$checks$ipv6$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'IPv6';
+	@override String get about => 'Herkese açık IPv6 adreslerine bir bağlantı.';
+}
+
+// Path: pages.networkCheck.suggestion.open
+class Translations$pages$networkCheck$suggestion$open$tr extends Translations$pages$networkCheck$suggestion$open$en {
+	Translations$pages$networkCheck$suggestion$open$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ağ açık görünüyor';
+	@override String get text => 'TLS test edilen her siteye ulaşıyor. Her protokol çalışmalı.';
+}
+
+// Path: pages.networkCheck.suggestion.openNoUdp
+class Translations$pages$networkCheck$suggestion$openNoUdp$tr extends Translations$pages$networkCheck$suggestion$openNoUdp$en {
+	Translations$pages$networkCheck$suggestion$openNoUdp$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Açık, ancak UDP engelli görünüyor';
+	@override String get text => 'TLS test edilen her siteye ulaşıyor, ancak QUIC yanıt almıyor. TLS üzerinden proxy\'ler kullanın: Hysteria2, TUIC, WireGuard ve UDP üzerindeki diğerleri çalışmayabilir.';
+}
+
+// Path: pages.networkCheck.suggestion.tls
+class Translations$pages$networkCheck$suggestion$tls$tr extends Translations$pages$networkCheck$suggestion$tls$en {
+	Translations$pages$networkCheck$suggestion$tls$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TLS üzerinden proxy\'ler kullanın';
+	@override String get text => 'TLS yalnızca bazı sitelere ulaşıyor. REALITY\'li, bir CDN arkasındaki veya TLS fragment\'lı proxy\'ler çalışmalı.';
+}
+
+// Path: pages.networkCheck.suggestion.udp
+class Translations$pages$networkCheck$suggestion$udp$tr extends Translations$pages$networkCheck$suggestion$udp$en {
+	Translations$pages$networkCheck$suggestion$udp$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'UDP üzerindeki protokolleri deneyin';
+	@override String get text => 'TLS engelli ama QUIC geçiyor. Hysteria2, TUIC, WireGuard veya WARP çalışabilir.';
+}
+
+// Path: pages.networkCheck.suggestion.plain
+class Translations$pages$networkCheck$suggestion$plain$tr extends Translations$pages$networkCheck$suggestion$plain$en {
+	Translations$pages$networkCheck$suggestion$plain$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'TLS\'siz proxy\'leri deneyin';
+	@override String get text => 'Yalnızca düz HTTP dışarı çıkıyor. 80 numaralı portta WebSocket veya HTTP üzerinden VMess ya da VLESS, belki bir CDN arkasında, çalışabilir.';
+}
+
+// Path: pages.networkCheck.suggestion.dnsTunnel
+class Translations$pages$networkCheck$suggestion$dnsTunnel$tr extends Translations$pages$networkCheck$suggestion$dnsTunnel$en {
+	Translations$pages$networkCheck$suggestion$dnsTunnel$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'DNS tüneli kullanın';
+	@override String get text => 'Yalnızca DNS dışarı çıkıyor. Geriye bir DNS tüneli (DNSTT, MasterDNS, Soar) kalıyor: yavaş, ancak çalışabilir.';
+}
+
+// Path: pages.networkCheck.suggestion.captive
+class Translations$pages$networkCheck$suggestion$captive$tr extends Translations$pages$networkCheck$suggestion$captive$en {
+	Translations$pages$networkCheck$suggestion$captive$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ağda oturum açın';
+	@override String get text => 'Sitelerin yerine ağın bir sayfası yanıt veriyor. Bir tarayıcı açın, oturum açın, sonra yeniden kontrol edin.';
+}
+
+// Path: pages.networkCheck.suggestion.offline
+class Translations$pages$networkCheck$suggestion$offline$tr extends Translations$pages$networkCheck$suggestion$offline$en {
+	Translations$pages$networkCheck$suggestion$offline$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hiçbir şey dışarı çıkmıyor';
+	@override String get text => 'Hiçbir kontrol yanıt almadı. Cihazın çevrimiçi olduğundan emin olun: ağ şu anda her şeyi engelliyor olabilir.';
 }
 
 // Path: dialogs.confirmation.settings.import
@@ -2423,6 +4461,83 @@ class Translations$dialogs$adminBgService$vpnNeedsAdmin$helpSystemProxy$tr exten
 	];
 }
 
+// Path: dialogs.adminBgService.vpnNeedsAdmin.helpRouter
+class Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$tr extends Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$en {
+	Translations$dialogs$adminBgService$vpnNeedsAdmin$helpRouter$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get what => 'Tüm ağ için VPN modu: TipPro, ağ geçidi bu bilgisayar olan telefonların, TV\'lerin ve bilgisayarların trafiğini de taşır; onlarda ayarlanacak bir şey yoktur.';
+	@override List<String> get pros => [
+		'Bu bilgisayarın arkasındaki her cihaz TipPro üzerinden geçer.',
+		'nftables kullanır, bu yüzden hızlıdır ve proxy\'leri yok sayan uygulamalar için de çalışmaya devam eder.',
+	];
+	@override List<String> get cons => [
+		'Tıpkı VPN modu gibi yönetici izni gerekir.',
+		'Diğer cihazlar bu bilgisayarı ağ geçidi olarak kullanmalı.',
+	];
+}
+
+// Path: dialogs.serviceCheck.address.kinds
+class Translations$dialogs$serviceCheck$address$kinds$tr extends Translations$dialogs$serviceCheck$address$kinds$en {
+	Translations$dialogs$serviceCheck$address$kinds$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get residential => 'Konut';
+	@override String get datacenter => 'Veri merkezi';
+	@override String get vpn => 'VPN';
+	@override String get proxy => 'Proxy';
+	@override String get tor => 'Tor';
+	@override String get mobile => 'Mobil';
+}
+
+// Path: errors.profiles.content.empty
+class Translations$errors$profiles$content$empty$tr extends Translations$errors$profiles$content$empty$en {
+	Translations$errors$profiles$content$empty$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Abonelik boş';
+	@override String get why => 'VPN sağlayıcının sunucusu bu bağlantıda hiçbir şey göndermedi.';
+}
+
+// Path: errors.profiles.content.html
+class Translations$errors$profiles$content$html$tr extends Translations$errors$profiles$content$html$en {
+	Translations$errors$profiles$content$html$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bağlantı bir web sayfası açtı';
+	@override String get why => 'VPN sağlayıcının sunucusu abonelik değil, bir web sayfası gönderdi. Bağlantı yanlış olabilir veya sayfa oturum açmanızı istiyor.';
+}
+
+// Path: errors.profiles.content.text
+class Translations$errors$profiles$content$text$tr extends Translations$errors$profiles$content$text$en {
+	Translations$errors$profiles$content$text$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bu düz bir metin';
+	@override String get why => 'İçinde bağlantı veya yapılandırma yok. Bağlantının veya yapılandırmanın tamamını kopyalayıp tekrar deneyin.';
+}
+
+// Path: errors.profiles.content.unreadable
+class Translations$errors$profiles$content$unreadable$tr extends Translations$errors$profiles$content$unreadable$en {
+	Translations$errors$profiles$content$unreadable$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Abonelikte sunucu bulunamadı';
+	@override String get why => 'TipPro, aldığı içerikte hiçbir sunucuyu okuyamadı.';
+}
+
 // Path: pages.profiles.fromPhone.page.steps
 class Translations$pages$profiles$fromPhone$page$steps$tr extends Translations$pages$profiles$fromPhone$page$steps$en {
 	Translations$pages$profiles$fromPhone$page$steps$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2434,6 +4549,51 @@ class Translations$pages$profiles$fromPhone$page$steps$tr extends Translations$p
 	@override late final Translations$pages$profiles$fromPhone$page$steps$copy$tr copy = Translations$pages$profiles$fromPhone$page$steps$copy$tr._(_root);
 	@override late final Translations$pages$profiles$fromPhone$page$steps$paste$tr paste = Translations$pages$profiles$fromPhone$page$steps$paste$tr._(_root);
 	@override late final Translations$pages$profiles$fromPhone$page$steps$confirm$tr confirm = Translations$pages$profiles$fromPhone$page$steps$confirm$tr._(_root);
+}
+
+// Path: pages.profiles.fromDevice.page.steps
+class Translations$pages$profiles$fromDevice$page$steps$tr extends Translations$pages$profiles$fromDevice$page$steps$en {
+	Translations$pages$profiles$fromDevice$page$steps$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$pages$profiles$fromDevice$page$steps$network$tr network = Translations$pages$profiles$fromDevice$page$steps$network$tr._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$copy$tr copy = Translations$pages$profiles$fromDevice$page$steps$copy$tr._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$paste$tr paste = Translations$pages$profiles$fromDevice$page$steps$paste$tr._(_root);
+	@override late final Translations$pages$profiles$fromDevice$page$steps$confirm$tr confirm = Translations$pages$profiles$fromDevice$page$steps$confirm$tr._(_root);
+}
+
+// Path: pages.profiles.share.mode.methodNames
+class Translations$pages$profiles$share$mode$methodNames$tr extends Translations$pages$profiles$share$mode$methodNames$en {
+	Translations$pages$profiles$share$mode$methodNames$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get letters => 'Harfler';
+	@override String get mini => 'Mini';
+	@override String get compact => 'Kelimeler';
+	@override String get sentence => 'Cümleler';
+	@override String get stealth => 'Gizli';
+	@override String get zwc => 'Görünmez';
+	@override String get compressed => 'Sıkıştırılmış';
+}
+
+// Path: pages.profiles.share.mode.methodHints
+class Translations$pages$profiles$share$mode$methodHints$tr extends Translations$pages$profiles$share$mode$methodHints$en {
+	Translations$pages$profiles$share$mode$methodHints$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get letters => 'Dilin harfleri ve rakamları, en kısası';
+	@override String get mini => 'Bir cümlenin içinde kısa bir kod';
+	@override String get compact => 'Sesli okumaya uygun bir kelime listesi';
+	@override String get sentence => 'Doğal görünen cümleler';
+	@override String get stealth => 'Sıradan metinde benzer görünen harfler, yalnızca birkaç bayt için';
+	@override String get zwc => 'Sıradan metinde görünmez karakterler: yalnızca mesajlaşma uygulamaları için, SMS bunları silebilir';
+	@override String get compressed => 'Standart gz:// veya zstd:// sıkıştırması; yalnızca uzun metinlerde kısalır, gizlenmez';
 }
 
 // Path: pages.settings.routing.routeRule.options
@@ -2474,6 +4634,30 @@ class Translations$pages$settings$routing$routeRule$rule$tr extends Translations
 	@override String get validDomainSuffixEx => '.com veya .tr';
 	@override String get validDomainSuffix => 'Geçerli “Alan adı son eki”, örn.\n${_root.pages.settings.routing.routeRule.rule.validDomainSuffixEx}';
 	@override String get builtinReadOnly => 'Yerleşik kural değiştirilemez. Kopyalayıp kopyayı düzenleyin.';
+	@override String get proxyFilterTitle => 'Hangi proxy\'ler';
+	@override late final Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$tr proxyFilterModes = Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$tr._(_root);
+	@override late final Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$tr proxyFilterExample = Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$tr._(_root);
+	@override String get proxyFilterAll => 'Bu kuralın trafiği, profilin her proxy\'sini kullanabilir.';
+	@override String proxyFilterContains({required Object text}) => 'Bu kuralın trafiği yalnızca adı “${text}” içeren proxy\'lerden geçer.';
+	@override String proxyFilterExact({required Object text}) => 'Bu kuralın trafiği yalnızca “${text}” adlı proxy\'den geçer.';
+	@override String proxyFilterRegex({required Object text}) => 'Bu kuralın trafiği yalnızca adı ${text} ile eşleşen proxy\'lerden geçer.';
+	@override String get proxyFilterGroup => 'Büyük ve küçük harf aynıdır. Bunlar proxy sayfasında kendi grubunu alır; yalnızca biri eşleşirse kural onu doğrudan kullanır; hiçbiri eşleşmezse ana proxy kullanılır.';
+	@override String get proxyFilterHint => 'Tüm proxy\'ler. Ya da yalnızca adı eşleşenler, örn. 🇩🇪|almanya: bunlar proxy sayfasında kendi grubunu alır; yalnızca biri eşleşirse kural onu doğrudan kullanır';
+	@override String get proxyFilterContainsAny => 'Bu kuralın trafiği yalnızca adı bunlardan herhangi birini içeren proxy\'lerden geçer.';
+	@override String get proxyFilterExactAny => 'Bu kuralın trafiği yalnızca bu adlara sahip proxy\'lerden geçer.';
+	@override String get proxyFilterChoose => 'Proxy seç';
+	@override String proxyFilterMissing({required Object names}) => 'Etkin profilin hiçbir proxy\'si eşleşmiyor: ${names}';
+	@override String get proxyFilterMissingAll => 'Etkin profilin hiçbir proxy\'si eşleşmiyor, bu yüzden bu kural ana proxy\'yi kullanıyor.';
+	@override String get proxyDnsTitle => 'Bu kuralın DNS sunucusu';
+	@override String get proxyDnsHint => 'İsteğe bağlı. Bu kuralın alan adlarını yalnızca bu sunucu, yukarıda seçilen proxy\'ler üzerinden arar. Hiçbiri kullanılamıyorsa veya ekstra güvenlik açıksa kural engellenir.';
+	@override String get proxyDnsInvalid => 'IP içeren bir adres girin, örneğin https://1.1.1.1/dns-query veya tls://8.8.8.8';
+	@override String get proxyDnsNeedsFilter => 'Önce bu kuralın proxy\'lerini ada göre seçin.';
+	@override String get proxyDnsNeedsDomain => 'Bu kurala bir alan adı ekleyin: DNS sunucusu yalnızca kuralın kendi alan adlarını arar.';
+	@override String proxyDnsOnlyDomains({required Object conditions}) => 'Kendi DNS sunucusu olan bir kuralda yalnızca alan adları olabilir. Kaldırın: ${conditions}';
+	@override String get proxyDnsFakeDns => 'Sahte DNS açıkken bir kuralın kendi DNS sunucusu olamaz. DNS ayarlarından sahte DNS\'i kapatın.';
+	@override String get proxyFilterGroupBlocked => 'Büyük ve küçük harf fark etmez. Hiçbiri eşleşmezse kural engellenir.';
+	@override String get proxyFilterMissingAllBlocked => 'Etkin profilin hiçbir proxy\'si eşleşmiyor, bu yüzden bu kural engelleniyor.';
+	@override String get validProxyFilter => 'Geçerli bir düzenli ifade, örn. 🇩🇪|almanya';
 	@override Map<String, String> get tileTitle => {
 		'name': 'İsim',
 		'outbound': 'Eşleşirse giden',
@@ -2491,6 +4675,8 @@ class Translations$pages$settings$routing$routeRule$rule$tr extends Translations
 		'domain_suffixe': 'Alan adı son eki',
 		'domain_keyword': 'Alan adı anahtar kelimesi',
 		'domain_regex': 'Alan adı regex',
+		'proxy_filter': 'Proxy filtresi',
+		'proxy_dns': 'DNS sunucusu',
 	};
 	@override Map<String, String> get outbound => {
 		'proxy': 'Proxy',
@@ -2568,6 +4754,7 @@ class Translations$pages$settings$routing$appBasedRouting$share$tr extends Trans
 		other: '${n} eklendi',
 	);
 	@override String get title => 'Değişikliklerinizi paylaşın';
+	@override late final Translations$pages$settings$routing$appBasedRouting$share$bot$tr bot = Translations$pages$settings$routing$appBasedRouting$share$bot$tr._(_root);
 	@override String get action => 'GitHub\'da devam et';
 }
 
@@ -2680,6 +4867,7 @@ class Translations$pages$settings$chain$levels$mainProfile$tr extends Translatio
 
 	// Translations
 	@override String get title => 'Ana profil';
+	@override String get ownChain => 'Bu profilin kendi ayarı var';
 }
 
 // Path: pages.settings.chain.levels.unblocker
@@ -2746,6 +4934,9 @@ class Translations$pages$settings$chain$warp$scanner$tr extends Translations$pag
 	@override String get concurrency => 'Paralel yoklama';
 	@override String get ports => 'Portlar';
 	@override String get cidrs => 'Aralıklar';
+	@override String get colos => 'Yalnızca bu veri merkezleri';
+	@override String get excludeColos => 'Hariç tutulan veri merkezleri';
+	@override String get colosHint => 'Havalimanı kodları, örneğin FRA, AMS';
 }
 
 // Path: pages.settings.chain.warp.masque
@@ -2763,6 +4954,7 @@ class Translations$pages$settings$chain$warp$masque$tr extends Translations$page
 	@override String get keepalive => 'UDP keepalive (sn)';
 	@override String get packetSize => 'İlk paket boyutu';
 	@override String get reconnectDelay => 'Yeniden bağlanma gecikmesi (sn)';
+	@override String get disableConnectionId => 'QUIC bağlantı kimliğini kapat';
 	@override String get tlsInsecure => 'TLS doğrulamasını atla';
 	@override String get fragment => 'TLS\'i parçala';
 	@override String get fragmentDelay => 'Fragment yedek gecikmesi (ms)';
@@ -2783,6 +4975,19 @@ class Translations$pages$settings$chain$warp$awg$tr extends Translations$pages$s
 	@override String get jc => 'Çöp paketler';
 	@override String get jmin => 'Min. çöp boyutu';
 	@override String get jmax => 'Maks. çöp boyutu';
+}
+
+// Path: pages.settings.chain.psiphon.protocolModes
+class Translations$pages$settings$chain$psiphon$protocolModes$tr extends Translations$pages$settings$chain$psiphon$protocolModes$en {
+	Translations$pages$settings$chain$psiphon$protocolModes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get auto => _root.common.auto;
+	@override String get direct => 'Psiphon sunucularına doğrudan';
+	@override String get cdn => 'CDN fronting';
+	@override String get inproxy => 'Conduit (in-proxy)';
 }
 
 // Path: pages.settings.chain.psiphon.regions
@@ -2870,6 +5075,50 @@ class Translations$pages$profiles$fromPhone$page$steps$confirm$tr extends Transl
 	@override String get body => 'Bağlantı TV\'de görünür. Kumandayla İçe aktar\'a bas. Sen basmadan hiçbir şey eklenmez.';
 }
 
+// Path: pages.profiles.fromDevice.page.steps.network
+class Translations$pages$profiles$fromDevice$page$steps$network$tr extends Translations$pages$profiles$fromDevice$page$steps$network$en {
+	Translations$pages$profiles$fromDevice$page$steps$network$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aynı ağa bağlanın';
+	@override String get body => 'Bu cihaz ve bilgisayar aynı yerel ağda olmalı, yoksa bu sayfa bilgisayara ulaşamaz.';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.copy
+class Translations$pages$profiles$fromDevice$page$steps$copy$tr extends Translations$pages$profiles$fromDevice$page$steps$copy$en {
+	Translations$pages$profiles$fromDevice$page$steps$copy$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bağlantıyı kopyalayın';
+	@override String get body => 'Sağlayıcınızdan abonelik bağlantısını ya da herhangi bir proxy bağlantısını veya yapılandırmayı kopyalayın.';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.paste
+class Translations$pages$profiles$fromDevice$page$steps$paste$tr extends Translations$pages$profiles$fromDevice$page$steps$paste$en {
+	Translations$pages$profiles$fromDevice$page$steps$paste$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Buraya yapıştırın';
+	@override String get body => 'Aşağıdaki kutuya dokunun, bağlantıyı yapıştırın, sonra “Gönder”e dokunun.';
+}
+
+// Path: pages.profiles.fromDevice.page.steps.confirm
+class Translations$pages$profiles$fromDevice$page$steps$confirm$tr extends Translations$pages$profiles$fromDevice$page$steps$confirm$en {
+	Translations$pages$profiles$fromDevice$page$steps$confirm$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bilgisayarda onaylayın';
+	@override String get body => 'Bağlantı, bilgisayardaki TipPro\'da görünür. Orada İçe aktar\'a tıklayın. Siz tıklamadan hiçbir şey eklenmez.';
+}
+
 // Path: pages.settings.routing.routeRule.options.import
 class Translations$pages$settings$routing$routeRule$options$import$tr extends Translations$pages$settings$routing$routeRule$options$import$en {
 	Translations$pages$settings$routing$routeRule$options$import$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2890,6 +5139,43 @@ class Translations$pages$settings$routing$routeRule$options$export$tr extends Tr
 	// Translations
 	@override String get clipboard => 'Kuralları panoya kopyala';
 	@override String get file => 'Kuralları dosyaya kaydet';
+}
+
+// Path: pages.settings.routing.routeRule.rule.proxyFilterModes
+class Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$tr extends Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$en {
+	Translations$pages$settings$routing$routeRule$rule$proxyFilterModes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get all => 'Tüm proxy\'ler';
+	@override String get contains => 'Ad şunu içerir';
+	@override String get exact => 'Ad şudur';
+	@override String get regex => 'Regex';
+}
+
+// Path: pages.settings.routing.routeRule.rule.proxyFilterExample
+class Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$tr extends Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$en {
+	Translations$pages$settings$routing$routeRule$rule$proxyFilterExample$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get contains => 'almanya';
+	@override String get exact => 'Almanya 1';
+	@override String get regex => '🇩🇪|almanya';
+}
+
+// Path: pages.settings.routing.appBasedRouting.share.bot
+class Translations$pages$settings$routing$appBasedRouting$share$bot$tr extends Translations$pages$settings$routing$appBasedRouting$share$bot$en {
+	Translations$pages$settings$routing$appBasedRouting$share$bot$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String where({required Object bot}) => 'Bu uygulama adlarını tek dosya olarak Telegram botumuza, ${bot}, gönderir. GitHub hesabı gerekmez. Önce botu açın, sonra dosyayı gönderin ve Telegram\'da botu seçin.';
+	@override String get open => 'Botu aç';
+	@override String get send => 'Dosyayı gönder';
 }
 
 // Path: pages.settings.routing.appBasedRouting.options.import
@@ -2984,6 +5270,7 @@ extension on TranslationsTr {
 			'common.hide' => 'Gizle',
 			'common.exit' => 'Çıkış',
 			'common.reset' => 'Sıfırla',
+			'common.invalidValue' => 'Geçerli bir değer değil',
 			'common.done' => 'Bitti',
 			'common.decline' => 'Reddet',
 			'common.agree' => 'Kabul et',
@@ -3015,8 +5302,42 @@ extension on TranslationsTr {
 			'intro.info' => ({required InlineSpanBuilder tap_source, required InlineSpanBuilder tap_license}) => TextSpan(children: [ const TextSpan(text: 'TipPro tarafından ❤️ ile yapıldı. '), tap_source('Açık kaynak'), const TextSpan(text: ' ve '), tap_license('Lisans'), ]), 
 			'pages.home.title' => 'Ana sayfa',
 			'pages.home.quickSettings' => 'Hızlı ayarlar',
+			'pages.home.quickSettingsEdit' => 'Bu sayfanın göstereceği ayarları seçin',
+			'pages.home.quickSettingsCustomize' => 'Özelleştir',
+			'pages.home.quickSettingsEditDone' => 'Bitti',
+			'pages.home.tapProfileToSwitch' => 'Profil değiştirmek için profile dokunun',
+			'pages.homeWidget.openApp' => 'TipPro\'ı aç',
+			'pages.homeWidget.tapAgainToStop' => 'Durdurmak için tekrar dokunun',
+			'pages.homeWidget.actions.update' => 'Aboneliği güncelle',
+			'pages.homeWidget.actions.profile' => 'Profil seç',
+			'pages.homeWidget.actions.extra' => 'Ekstra güvenlik',
+			'pages.homeWidget.actions.unblocker' => 'Engel kaldırıcı',
+			'pages.homeWidget.actions.ipv6' => 'IPv6',
+			'pages.homeWidget.actions.apps' => 'Uygulama bazlı yönlendirme',
+			'pages.homeWidget.actions.lan' => 'Bağlantı paylaşımı',
+			'pages.homeWidget.actions.killswitch' => 'Kill switch',
+			'pages.homeWidget.actions.mode' => 'Proxy modu',
+			'pages.homeWidget.config.title' => 'Widget ayarları',
+			'pages.homeWidget.config.buttons' => 'Düğmeler',
+			'pages.homeWidget.config.buttonsHint' => 'Widget\'ın altında bir sırada gösterilir',
+			'pages.homeWidget.config.save' => 'Kaydet',
+			'pages.homeWidget.config.noProfiles' => 'Profillerinizi burada listelemek için TipPro\'ı bir kez açın.',
 			'pages.proxies.title' => 'Proxy\'ler',
 			'pages.proxies.sort' => 'Proxy\'leri sırala',
+			'pages.proxies.filter.title' => 'Proxy\'leri filtrele',
+			'pages.proxies.filter.hopNote' => ({required Object hop, required Object profile}) => 'Yalnızca ${hop} proxy\'lerini “${profile}” profilinden aldığında kullanılır.',
+			'pages.proxies.filter.subtitle' => 'Yalnızca eşleşen proxy\'ler çalışır. Yavaş olanlar dinlenir.',
+			'pages.proxies.filter.maxPing' => 'En yüksek ping (ms)',
+			'pages.proxies.filter.currentPing' => ({required Object ping}) => 'Mevcut proxy: ${ping} ms',
+			'pages.proxies.filter.more' => 'Daha fazla seçenek',
+			'pages.proxies.filter.protocol' => 'Protokol',
+			'pages.proxies.filter.any' => 'Herhangi',
+			'pages.proxies.filter.clear' => 'Temizle',
+			'pages.proxies.filter.noMatch' => 'Filtreyle eşleşen proxy yok',
+			'pages.proxies.filter.hide' => 'Gizle',
+			'pages.proxies.filter.insecure' => 'Güvensiz',
+			'pages.proxies.filter.invalid' => 'Geçersiz',
+			'pages.proxies.invalidConfig' => 'Bu yapılandırmada hata var, bu yüzden bağlanamıyor',
 			'pages.proxies.testDelay' => 'Gecikmeyi test et',
 			'pages.proxies.empty' => 'Kullanılabilir proxy yok',
 			'pages.proxies.connectToSeeProxies' => 'Proxy’leri görmek için bağlanın',
@@ -3025,18 +5346,33 @@ extension on TranslationsTr {
 			'pages.proxies.unknownIp' => 'Bilinmeyen IP',
 			'pages.proxies.checkingIp' => 'IP kontrol ediliyor…',
 			'pages.proxies.switchFailed' => 'Bu proxy\'ye geçilemedi. Tekrar deneyin.',
+			'pages.proxies.testFailed' => 'Proxy\'ler test edilemedi. Tekrar deneyin.',
 			'pages.proxies.notResponding' => 'Yanıt vermiyor',
 			'pages.proxies.noneResponding' => 'Hiçbir proxy yanıt vermiyor',
+			'pages.proxies.mainGroup' => 'Ana',
+			'pages.proxies.ruleGroupNote' => ({required Object filter}) => 'Bir yönlendirme kuralı, sitelerini bu grup üzerinden gönderir: adı “${filter}” ile eşleşen proxy\'ler. Bunlardan birini seçin ya da “En hızlı”nın seçmesine izin verin.',
+			'pages.proxies.deepSearch.title' => 'Aramaya devam edilsin mi?',
+			'pages.proxies.deepSearch.message' => ({required Object name}) => '${name} bir dakika boyunca bir geçiş yolu (bir WARP uç noktası veya bir Psiphon rotası) aradı ve bulamadı. Derin arama, süre sınırı olmadan aramaya devam eder. Saatler sürebilir ve çok fazla pil ile CPU kullanabilir.',
+			'pages.proxies.deepSearch.start' => 'Derin arama',
+			'pages.proxies.deepSearch.notNow' => 'Şimdi değil',
+			'pages.proxies.deepSearch.failed' => 'Derin arama başlatılamadı.',
+			'pages.proxies.deepSearch.regionTitle' => ({required Object region}) => '${region} bölgesinde sunucu yok mu?',
+			'pages.proxies.deepSearch.regionMessage' => ({required Object name, required Object region}) => '${name} bir dakika boyunca ${region} bölgesinde bir Psiphon sunucusu aradı ve hiçbirine ulaşamadı: bu ağ oradaki tüm sunucuları engelliyor olabilir. Herhangi bir ülkeyle Psiphon çok daha fazla sunucu ve bir CDN üzerinden rotalar kullanabilir. Derin arama, süre sınırı olmadan yalnızca ${region} bölgesinde aramaya devam eder; saatler sürebilir ve çok fazla pil ile CPU kullanabilir.',
+			'pages.proxies.deepSearch.anyRegion' => 'Herhangi bir ülkeyi kullan',
 			'pages.proxies.sortOptions.unsorted' => 'Varsayılan',
 			'pages.proxies.sortOptions.name' => 'Alfabetik',
 			'pages.proxies.sortOptions.delay' => 'Gecikmeye göre',
 			'pages.proxies.sortOptions.usage' => 'Kullanıma göre',
 			'pages.proxies.sortOptions.upload' => 'Yükleme hızına göre',
 			'pages.proxies.sortOptions.download' => 'İndirme hızına göre',
+			'pages.proxies.sortOptions.lastUse' => 'Son kullanıma göre',
 			'pages.proxies.ipInfo.address' => 'IP adresi',
 			'pages.proxies.ipInfo.country' => 'Ülke',
 			'pages.proxies.ipInfo.organization' => 'Kuruluş',
+			'pages.proxies.ipInfo.serverCountry' => 'Sunucu ülkesi',
+			'pages.proxies.ipInfo.exitCountry' => 'Çıkış ülkesi',
 			'pages.proxies.delay.result' => ({required Object delay}) => 'Gecikme: ${delay}ms',
+			'pages.proxies.delay.ping' => ({required Object ms}) => '${ms} ms',
 			'pages.proxies.delay.timeout' => 'Gecikme testi zaman aşımına uğradı',
 			'pages.proxies.delay.unavailable' => 'Kullanılamıyor',
 			'pages.proxies.delay.testing' => 'Gecikme: test ediliyor…',
@@ -3048,6 +5384,14 @@ extension on TranslationsTr {
 			'pages.proxies.status.reconnecting' => 'Yeniden bağlanıyor',
 			'pages.proxies.status.resting' => 'Uyuyor',
 			'pages.proxies.signalStyle' => 'Sinyal stili',
+			'pages.proxies.usedBefore' => 'Daha önce kullanıldı',
+			'pages.proxies.clearUsedMarks' => 'Kullanıldı işaretlerini temizle',
+			'pages.proxies.clearUsedMarksFailed' => 'Kullanıldı işaretleri temizlenemedi. Tekrar deneyin.',
+			'pages.proxies.flag.title' => 'Bayrak şunu gösterir',
+			'pages.proxies.flag.bubble' => 'Çıkış, sunucu balonda',
+			'pages.proxies.flag.both' => 'Sunucu ve çıkış, bölünmüş',
+			'pages.proxies.flag.server' => 'Sunucu ülkesi',
+			'pages.proxies.flag.exit' => 'Çıkış ülkesi',
 			'pages.proxies.keepTop.picking' => ({required Object count, required Object keep}) => '${count} proxy içinden en hızlı ${keep} tanesi aranıyor…',
 			'pages.proxies.keepTop.pickingBody' => 'Tüm proxy\'ler bir kez test edilir; sonra yalnızca en hızlılar çalışmaya devam eder.',
 			'pages.proxies.keepTop.thenFastest' => ({required Object keep, required Object where}) => 'Testten sonra yalnızca en hızlı ${keep} proxy${where} çalışmaya devam eder.',
@@ -3071,6 +5415,8 @@ extension on TranslationsTr {
 			'pages.proxies.keepTop.restingHint' => 'Uyuyan proxy yüklenmemiştir. Uyandırmak için birine dokunun: yüklenir ve test edilir. Sabitlemek için uzun basın.',
 			'pages.proxies.keepTop.restingTitle' => ({required Object n}) => '${n} proxy şekerleme yapıyor',
 			'pages.proxies.keepTop.restingWhy' => 'Yalnızca en hızlılar uyanık kalır; böylece cihazınız hızlı kalır, pil ve veri tasarrufu sağlanır. Uyandırmak için herhangi birine dokunun.',
+			'pages.proxies.keepTop.retest' => 'Yeniden test et',
+			'pages.proxies.keepTop.retesting' => ({required Object n}) => 'Test ediliyor… ${n} kaldı',
 			'pages.proxies.keepTop.fasterElsewhere' => ({required Object n}) => 'Diğer bölgelerdeki ${n} proxy daha hızlı',
 			'pages.proxies.keepTop.anyRegion' => 'Tüm bölgeleri göster',
 			'pages.proxies.keepTop.running' => 'çalışıyor',
@@ -3078,6 +5424,7 @@ extension on TranslationsTr {
 			'pages.proxies.keepTop.untested' => 'test edilecek…',
 			'pages.proxies.keepTop.modeTop' => ({required Object keep}) => 'İlk ${keep}',
 			'pages.proxies.keepTop.modeWorking' => 'Yalnızca çalışanlar',
+			'pages.proxies.keepTop.modeWorkingMax' => ({required Object n}) => 'Çalışanlar · en fazla ${n}',
 			'pages.proxies.keepTop.modeChosen' => 'Seçimleriniz',
 			'pages.proxies.keepTop.onlyAnswer' => ({required Object keep, required Object n}) => 'İlk ${keep} · yalnızca ${n} yanıt veriyor',
 			'pages.proxies.keepTop.working' => 'çalışıyor',
@@ -3086,6 +5433,10 @@ extension on TranslationsTr {
 			'pages.proxies.upload.failed' => 'Hız testi başlatılamadı',
 			'pages.proxies.upload.hint' => 'Dokun: yükleme hızı · Basılı tut: indirme hızı',
 			'pages.proxies.upload.hintBoth' => 'Dokun: iki hız · Basılı tut: indirme hızı',
+			'pages.proxies.upload.queued' => 'Test edilmek için sırasını bekliyor',
+			'pages.proxies.speedCheck.title' => 'Otomatik hız denetimi',
+			'pages.proxies.speedCheck.passed' => ({required Object seconds}) => '${seconds} sn içinde geçti',
+			'pages.proxies.speedCheck.failed' => 'Başarısız',
 			'pages.proxies.speedTest.title' => 'Hız testi',
 			'pages.proxies.speedTest.what' => 'Ne test edilsin',
 			'pages.proxies.speedTest.download' => 'İndirme',
@@ -3109,6 +5460,9 @@ extension on TranslationsTr {
 			'pages.proxies.speedTest.which' => 'Hangi proxy\'ler',
 			'pages.proxies.speedTest.shown' => ({required Object n}) => 'Gösterilen (${n})',
 			'pages.proxies.speedTest.chosen' => ({required Object n}) => 'Seçilen (${n})',
+			'pages.proxies.speedTest.untested' => ({required Object n}) => 'Test edilmeyen (${n})',
+			'pages.proxies.speedTest.parallel' => 'Aynı anda proxy sayısı',
+			'pages.proxies.speedTest.parallelNote' => 'Birkaçını aynı anda test etmek daha hızlıdır, ancak internetinizi paylaşırlar ve her biri daha düşük hız gösterir. En doğru sonuç tek tek testtedir.',
 			'pages.proxies.single.share' => 'Paylaş',
 			'pages.proxies.single.edit' => 'Düzenle',
 			'pages.proxies.single.shareTitle' => 'Proxy\'yi paylaş',
@@ -3118,6 +5472,20 @@ extension on TranslationsTr {
 			'pages.proxies.single.editConfirm' => 'Kopyala ve düzenle',
 			'pages.proxies.single.savedAsProfile' => ({required Object name}) => 'Yeni “${name}” profiline kopyalandı',
 			'pages.proxies.single.failed' => 'Bu proxy\'nin yapılandırması okunamadı',
+			'pages.proxies.insecure.badge' => 'Güvensiz',
+			'pages.proxies.insecure.title' => 'Bu proxy güvenli değil',
+			'pages.proxies.insecure.plaintext' => 'Bu cihaz ile proxy sunucusu arasındaki trafiği hiçbir şey şifrelemiyor: TLS kullanmıyor ve kendi şifrelemesi yok. Ağınız, internet sağlayıcınız veya onu filtreleyen herkes gönderdiklerinizi ve aldıklarınızı okuyabilir ve değiştirebilir.',
+			'pages.proxies.insecure.noCipher' => 'Bu proxy\'nin şifrelemesi kapalı (“none” yöntemi) ve yerine TLS de yok. Ağınız, internet sağlayıcınız veya onu filtreleyen herkes gönderdiklerinizi ve aldıklarınızı okuyabilir ve değiştirebilir.',
+			'pages.proxies.insecure.weakCipher' => 'Bu proxy trafiği yalnızca zayıf bir yöntemle (table, rc4 veya xor gibi) karıştırıyor; yoldaki herkes bunu çözebilir, bu yüzden trafik okunabilir ve değiştirilebilir.',
+			'pages.proxies.insecure.tlsInsecure' => 'Bu proxy TLS\'i sabitlenmiş sertifika olmadan güvensiz modda kullanıyor: her sertifikayı kabul ediyor, bu yüzden yoldaki herkes sunucunun yerine geçip trafiğinizi okuyabilir veya değiştirebilir.',
+			'pages.proxies.insecure.unknown' => ({required Object reason}) => 'Çekirdek bu proxy\'yi güvenli değil olarak işaretledi (${reason}).',
+			'pages.proxies.insecure.advice' => 'HTTPS\'li siteler korunmaya devam eder, ancak DNS ve ziyaret ettiğiniz siteler dahil geri kalan her şey görülebilir. TLS, REALITY veya kendi şifrelemesi olan bir proxy tercih edin ya da sağlayıcınızdan güvenli bir yapılandırma isteyin.',
+			'pages.proxies.serverUpgrade.badge' => 'Sunucunun güncellenmesi gerekiyor',
+			'pages.proxies.serverUpgrade.title' => 'Bu sunucunun güncellenmesi gerekiyor',
+			'pages.proxies.serverUpgrade.realityClassicalKeyShare' => ({required Object date}) => 'Bu REALITY sunucusu, güncel TipPro sürümlerinin el sıkışmasına yanıt vermedi; bu yüzden TipPro ona daha eski, daha küçük bir el sıkışmayla bağlanıyor. Bu yedek yöntem geçicidir ve ${date} tarihinde kaldırılacak: sonrasında sunucu güncellenmezse TipPro ile çalışmayı bırakır.',
+			'pages.proxies.serverUpgrade.unknown' => ({required Object date, required Object id}) => 'Bu sunucu, ${date} tarihinde kaldırılacak bir uyumluluk moduna (${id}) dayanıyor.',
+			'pages.proxies.serverUpgrade.advice' => 'Bu sunucuyu siz işletiyorsanız Xray çekirdeğini en son sürüme güncelleyin (3x-ui, Marzban veya panelinizde). İşletmiyorsanız bu mesajı sağlayıcınıza iletin.',
+			'pages.proxies.serverUpgrade.profile' => 'Bu profilin bir sunucusunun güncellenmesi gerekiyor',
 			'pages.profiles.title' => 'Profiller',
 			'pages.profiles.add' => 'Profil ekle',
 			'pages.profiles.fromPhone.title' => 'Telefonundan ekle',
@@ -3144,28 +5512,112 @@ extension on TranslationsTr {
 			'pages.profiles.fromPhone.page.sent' => 'Eklemek için şimdi TV\'de İçe aktar\'a bas. Aşağıdan başka bir bağlantı da gönderebilirsin.',
 			'pages.profiles.fromPhone.page.empty' => 'Önce bir bağlantı yapıştır.',
 			'pages.profiles.fromPhone.page.footer' => 'Bu sayfa yalnızca TV\'de “Profil ekle” açıkken ve yalnızca yerel ağında çalışır.',
+			'pages.profiles.fromDevice.button' => 'Başka cihaz',
+			'pages.profiles.fromDevice.title' => 'Başka bir cihazdan ekle',
+			'pages.profiles.fromDevice.scan' => 'TipPro yüklü bir telefonda Paylaş › Başka cihaza gönder bölümünden bu kodu tarayın. Ya da herhangi bir telefonun kamerasıyla tarayın veya aşağıdaki adresi diğer cihazda TipPro\'a ya da bir tarayıcıya yazın.',
+			'pages.profiles.fromDevice.sameNetwork' => 'Her iki cihaz da aynı yerel ağda olmalı. Güvenlik duvarı sorarsa TipPro\'a özel ağlarda izin verin.',
+			'pages.profiles.fromDevice.noNetwork' => 'Bu bilgisayar bir yerel ağa bağlı değil. Başka bir cihazdan bağlantı eklemek için Wi-Fi\'ye veya kabloya bağlayın.',
+			'pages.profiles.fromDevice.locked' => 'Çok fazla yanlış kod denendi, bu yüzden kilitlendi. Yeni bir kod için bunu kapatıp yeniden açın.',
+			'pages.profiles.fromDevice.received' => 'Başka bir cihazdan alındı',
+			'pages.profiles.fromDevice.from' => ({required Object address}) => 'Gönderen: ${address}',
+			'pages.profiles.fromDevice.page.title' => 'Bilgisayarınızdaki TipPro\'a gönderin',
+			'pages.profiles.fromDevice.page.intro' => 'Bilgisayarınıza dört kısa adımda abonelik ekleyin.',
+			'pages.profiles.fromDevice.page.steps.network.title' => 'Aynı ağa bağlanın',
+			'pages.profiles.fromDevice.page.steps.network.body' => 'Bu cihaz ve bilgisayar aynı yerel ağda olmalı, yoksa bu sayfa bilgisayara ulaşamaz.',
+			'pages.profiles.fromDevice.page.steps.copy.title' => 'Bağlantıyı kopyalayın',
+			'pages.profiles.fromDevice.page.steps.copy.body' => 'Sağlayıcınızdan abonelik bağlantısını ya da herhangi bir proxy bağlantısını veya yapılandırmayı kopyalayın.',
+			'pages.profiles.fromDevice.page.steps.paste.title' => 'Buraya yapıştırın',
+			'pages.profiles.fromDevice.page.steps.paste.body' => 'Aşağıdaki kutuya dokunun, bağlantıyı yapıştırın, sonra “Gönder”e dokunun.',
+			'pages.profiles.fromDevice.page.steps.confirm.title' => 'Bilgisayarda onaylayın',
+			'pages.profiles.fromDevice.page.steps.confirm.body' => 'Bağlantı, bilgisayardaki TipPro\'da görünür. Orada İçe aktar\'a tıklayın. Siz tıklamadan hiçbir şey eklenmez.',
+			'pages.profiles.fromDevice.page.label' => 'Abonelik bağlantısı',
+			'pages.profiles.fromDevice.page.hint' => 'Abonelik bağlantısını veya yapılandırmayı yapıştırın',
+			'pages.profiles.fromDevice.page.send' => 'Gönder',
+			'pages.profiles.fromDevice.page.sentTitle' => 'Bilgisayarınıza gönderildi',
+			'pages.profiles.fromDevice.page.sent' => 'Eklemek için şimdi bilgisayarda İçe aktar\'a tıklayın. Aşağıdan başka bir bağlantı da gönderebilirsiniz.',
+			'pages.profiles.fromDevice.page.empty' => 'Önce bir bağlantı yapıştırın.',
+			'pages.profiles.fromDevice.page.footer' => 'Bu sayfa yalnızca bilgisayardaki TipPro\'da “Başka cihaz” açıkken ve yalnızca yerel ağınızda çalışır.',
 			'pages.profiles.qrImage.button' => 'Ekrandaki QR',
 			'pages.profiles.qrImage.found' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} QR kod bulundu', other: '${n} QR kod bulundu', ), 
 			'pages.profiles.qrImage.add' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} profil ekle', other: '${n} profil ekle', ), 
 			'pages.profiles.qrImage.noCode' => 'QR kod bulunamadı',
 			'pages.profiles.qrImage.unreadable' => 'Görüntü okunamadı',
 			'pages.profiles.qrImage.failed' => 'Ekran görüntüsü alınamadı',
+			'pages.profiles.qrImage.unsupported' => 'Bu masaüstü, uygulamaların ekranı yakalamasına izin vermiyor. QR kodu görüntü olarak kaydedin ve Dosya ile ekleyin.',
 			'pages.profiles.qrImage.permission.title' => 'Ekran kaydına izin ver',
 			'pages.profiles.qrImage.permission.message' => 'Sistem Ayarları’nda TipPro’ı açın.',
 			'pages.profiles.qrImage.permission.openSettings' => 'Ayarları aç',
 			'pages.profiles.addFrom.clipboardTip' => ({required Object shortcut}) => 'Bağlantı, yapılandırma veya QR kod görüntüsü · ${shortcut}',
 			'pages.profiles.addFrom.fileTip' => 'Profil dosyası veya QR kod görüntüsü',
 			'pages.profiles.addFrom.screenTip' => 'Ekranda bir QR kod seçin',
+			'pages.profiles.addFrom.clipboardNoText' => 'Önce bir bağlantı veya yapılandırma kopyalayın',
 			'pages.profiles.addFrom.clipboardEmpty' => 'Önce bir bağlantı, yapılandırma veya QR kod görüntüsü kopyalayın',
 			'pages.profiles.addFrom.fileEmpty' => 'Bu dosyada profil veya QR kod yok',
+			'pages.profiles.severalLinks.title' => ({required Object n}) => '${n} profil eklensin mi?',
+			'pages.profiles.severalLinks.message' => ({required Object hosts}) => 'Metinde şu adreslere bağlantılar var:\n${hosts}',
+			'pages.profiles.severalLinks.all' => 'Hepsini ekle',
+			'pages.profiles.severalLinks.one' => 'Yalnızca ilkini',
+			'pages.profiles.duplicate.title' => 'Profil zaten eklenmiş',
+			'pages.profiles.duplicate.message' => ({required Object name}) => '“${name}” zaten profillerinizde var. Mevcut profili kullanın ya da kopyasını yeni bir profil olarak ekleyin?',
+			'pages.profiles.duplicate.useExisting' => 'Mevcut olanı kullan',
+			'pages.profiles.duplicate.addCopy' => 'Kopya ekle',
 			'pages.profiles.update' => 'Profili güncelle',
 			'pages.profiles.viewAllProfiles' => 'Tüm profilleri görüntüle',
 			'pages.profiles.activeProfileName' => ({required Object name}) => 'Aktif profil adı: “${name}”',
 			'pages.profiles.nonActiveProfileName' => ({required Object name}) => 'Aktif profil olarak “${name}” seçin',
+			'pages.profiles.serverless' => 'Sunucusuz',
+			'pages.profiles.serverlessHint' => 'Yalnızca sunucusuz: proxy\'leri arada sunucu olmadan doğrudan sitelere bağlanır. IP\'ye göre engellenen siteler erişilemez kalır.',
 			'pages.profiles.freeSubNotFound' => 'Ücretsiz abonelik bulunamadı',
 			'pages.profiles.freeSubNotFoundForRegion' => ({required Object region}) => '“${region}” bölgesi için ücretsiz abonelik bulunamadı',
 			'pages.profiles.failedToLoad' => 'Yüklenemedi',
 			'pages.profiles.updateSubscriptions' => 'Abonelikleri güncelle',
+			'pages.profiles.credentials.subscriptionTitle' => 'Aboneliğe giriş yapın',
+			'pages.profiles.credentials.subscriptionMsg' => 'Bu bağlantının sunucusu kullanıcı adı ve parola istiyor. Bunlar profilin bağlantısında saklanır.',
+			'pages.profiles.credentials.openvpnTitle' => 'OpenVPN sunucusuna giriş yapın',
+			'pages.profiles.credentials.openvpnMsg' => ({required Object name}) => '“${name}” kullanıcı adı ve parola istiyor. Bunlar profilde saklanır.',
+			'pages.profiles.credentials.sstpTitle' => 'SSTP sunucusuna giriş yapın',
+			'pages.profiles.credentials.openconnectTitle' => 'OpenConnect sunucusuna giriş yapın',
+			'pages.profiles.credentials.wrong' => 'Kullanıcı adı veya parola yanlış. Tekrar deneyin.',
+			'pages.profiles.credentials.username' => 'Kullanıcı adı',
+			'pages.profiles.credentials.trustTitle' => 'Bu sunucuya güvenilsin mi?',
+			'pages.profiles.credentials.trustMsg' => ({required Object name}) => '“${name}” sunucusunun sertifikası, profilindeki otorite tarafından imzalanmamış. Yalnızca bu sunucuyu tanıyorsanız güvenin; örneğin sağlayıcınız size bu parmak izini verdiyse. Profil o zaman yalnızca bu sertifikayı kabul eder.',
+			'pages.profiles.credentials.trustChangedMsg' => ({required Object name}) => '“${name}” sunucusunun sertifikası, güvendiğiniz sertifika değil. Biri bağlantıyı araya girerek dinliyor olabilir. Yenisine yalnızca sağlayıcınız değiştiğini söylediyse güvenin.',
+			'pages.profiles.credentials.fingerprint' => 'SHA-256 parmak izi',
+			'pages.profiles.credentials.publicKeyFingerprint' => 'Genel anahtarın SHA-256 parmak izi',
+			'pages.profiles.credentials.trust' => 'Güven',
+			'pages.profiles.credentials.saved' => 'Kaydedildi, yeniden bağlanılıyor',
+			'pages.profiles.credentials.saveFailed' => 'Profile kaydedilemedi',
+			'pages.profiles.credentials.challengeMsg' => ({required Object name}) => '“${name}” için oturum açmak üzere bir adım daha gerekiyor. Yanıtınız kaydedilmez.',
+			'pages.profiles.credentials.challengeAnswer' => 'Kod',
+			'pages.profiles.credentials.challengeFailed' => 'Sunucu artık bu yanıtı beklemiyor. Tekrar denemek için yeniden bağlanın.',
+			'pages.profiles.credentials.browserMsg' => ({required Object name}) => 'Açılan tarayıcı penceresinde “${name}” için oturum açın.',
+			'pages.profiles.credentials.browserMissing' => 'Oturum açmak için Chrome, Edge veya Chromium yükleyin, sonra yeniden bağlanın.',
+			'pages.profiles.credentials.browserFailed' => 'Oturum açma sayfası açılmadı. Tekrar denemek için yeniden bağlanın.',
+			'pages.profiles.credentials.browserOldSystem' => ({required Object system}) => 'Bu sayfa yüklenmezse sisteminizi güncelleyin: VPN modunda oturum açmak için ${system} veya üstü gerekir.',
+			'pages.profiles.protection.fullMsg' => 'Bu profil sağlayıcısı tarafından şifrelenmiş. Onunla bağlanabilirsiniz ancak yapılandırması görüntülenemez, düzenlenemez veya paylaşılamaz.',
+			'pages.profiles.protection.fieldsMsg' => 'Bu profilin sunucuları, adresleri ve gizli bilgileri şifrelenmiş. Diğer ayarlarını değiştirebilirsiniz.',
+			'pages.profiles.protection.cannotUnderstand' => 'Bu bağlantıyı anlamıyorum. Şifreli bir içerikse parolasını girin.',
+			'pages.profiles.protection.subscriptionLocked' => 'Bu abonelik kilitli görünüyor. Kilitliyse parolasını girin. Uygulama, sonraki güncellemeler için parolayı profille birlikte saklar.',
+			'pages.profiles.protection.wrongPassword' => 'Parola yanlış. Tekrar deneyin.',
+			'pages.profiles.protection.password' => 'Parola',
+			'pages.profiles.protection.showPassword' => 'Parolayı göster',
+			'pages.profiles.protection.hidePassword' => 'Parolayı gizle',
+			'pages.profiles.protection.encryptedValue' => 'Şifreli',
+			'pages.profiles.protection.replace' => 'Değiştir',
+			'pages.profiles.protection.unlock' => 'Parolayla kilidi aç',
+			'pages.profiles.protection.unlockMsg' => 'Bu profili normal bir profile dönüştürmek için sağlayıcınızın verdiği şifre çözme parolasını girin.',
+			'pages.profiles.protection.unlocked' => 'Profil artık normal bir profil',
+			'pages.profiles.protection.cannotOpen' => 'Bu TipPro sürümü, uygulama için şifrelenmiş yapılandırmaları açamıyor. Resmi bir sürüm kullanın.',
+			'pages.profiles.protection.notALinkOrConfig' => ({required Object reason}) => 'Şifreli içerik açılamadı: ${reason}',
+			'pages.profiles.protection.persian' => 'Farsça',
+			'pages.profiles.protection.english' => 'İngilizce',
+			'pages.profiles.protection.lockPassword' => 'Parola (isteğe bağlı)',
+			'pages.profiles.protection.length' => ({required Object chars, required Object sms}) => '${chars} karakter, ${sms} SMS',
+			'pages.profiles.protection.decryptionPassword' => 'Şifre çözme parolası (isteğe bağlı)',
+			'pages.profiles.protection.decryptionPasswordHint' => 'Yalnızca onunla, yapılandırma yeniden normal hale getirilebilir',
+			'pages.profiles.protection.publicKey' => 'Yapılandırma şifreleme genel anahtarı',
+			'pages.profiles.protection.publicKeyMsg' => 'Sağlayıcılar, yapılandırmaları TipPro için bu anahtarla şifreler (TipProCli config encrypt).',
+			'pages.profiles.reorder' => 'Sıralamak için sürükleyin',
 			'pages.profiles.share.title' => 'Profili paylaş',
 			'pages.profiles.share.scanHint' => 'Bu profili eklemek için başka bir cihazda TipPro ile tarayın',
 			'pages.profiles.share.link' => 'Abonelik bağlantısı',
@@ -3176,9 +5628,88 @@ extension on TranslationsTr {
 			'pages.profiles.share.shareFile' => 'Paylaş',
 			'pages.profiles.share.saveFile' => 'Kaydet',
 			'pages.profiles.share.tooLargeToCopy' => 'Pano için çok büyük: dosya olarak paylaşın veya kaydedin',
+			'pages.profiles.share.toDevice.button' => 'Başka cihaza gönder',
+			'pages.profiles.share.toDevice.scanHint' => 'Diğer cihazda TipPro\'ı açıp profil eklemek için + düğmesine dokunun: TV kodu orada gösterir, bilgisayar ise “Başka cihaz” altında gösterir. Sonra taratın. Her iki cihaz da aynı ağda olmalı.',
+			'pages.profiles.share.toDevice.typeHint' => 'Diğer cihazda TipPro\'ı açın, profil eklemek için + düğmesine dokunun ve “Başka cihaz”ı seçin (TV bunu kendiliğinden gösterir). Gösterdiği adresi yazın. Her iki cihaz da aynı ağda olmalı.',
+			'pages.profiles.share.toDevice.typeLabel' => 'Adres',
+			'pages.profiles.share.toDevice.send' => 'Gönder',
+			'pages.profiles.share.toDevice.sent' => 'Gönderildi. Eklemek için diğer cihazda İçe aktar\'a basın.',
+			'pages.profiles.share.toDevice.notCode' => 'Bu, TipPro\'ın bunun için gösterdiği bir adres değil. Göstermek için diğer cihazda profil eklemek üzere + düğmesine dokunun.',
+			'pages.profiles.share.toDevice.expired' => 'Diğer cihaz bu adreste bağlantı kabul etmiyor. Adresi kontrol edin veya orada yeniden açıp yeni adresi kullanın.',
+			'pages.profiles.share.toDevice.busy' => 'Diğer cihazda bekleyen çok fazla bağlantı var. Orada bunları içe aktarın veya vazgeçin, sonra tekrar deneyin.',
+			'pages.profiles.share.toDevice.unreachable' => 'Diğer cihaza ulaşılamadı. İkisinin de aynı ağda olduğundan ve güvenlik duvarının TipPro\'a izin verdiğinden emin olun.',
+			'pages.profiles.share.mode.lockStep' => 'Kilit',
+			'pages.profiles.share.mode.lockStepHint' => 'TipPro uygulaması için şifrele',
+			'pages.profiles.share.mode.lockNone' => 'Yok',
+			'pages.profiles.share.mode.lockNoneHint' => 'Herkes okuyabilir',
+			'pages.profiles.share.mode.lockFields' => 'Önemli kısımlar',
+			'pages.profiles.share.mode.lockFieldsHint' => 'Sunucular, adresler ve anahtarlar şifrelenir; geri kalanı düzenlenebilir kalır',
+			'pages.profiles.share.mode.lockWhole' => 'Tümü',
+			'pages.profiles.share.mode.lockWholeHint' => 'Her şey şifrelenir; yalnızca TipPro çalıştırabilir',
+			'pages.profiles.share.mode.linkOnly' => 'Yalnızca bağlantı gizlenir: bir aboneliğin içeriği sunucusundan düz gelir',
+			'pages.profiles.share.mode.noLockEncrypted' => 'Zaten şifreli: yalnızca gizlenebilir',
+			'pages.profiles.share.mode.disguiseStep' => 'Gizle',
+			'pages.profiles.share.mode.disguiseStepHint' => 'Sıradan bir metin gibi görünsün',
+			'pages.profiles.share.mode.disguiseNone' => 'Normal',
+			'pages.profiles.share.mode.disguiseNoneHint' => 'Metin olduğu gibi',
+			'pages.profiles.share.mode.methodNames.letters' => 'Harfler',
+			'pages.profiles.share.mode.methodNames.mini' => 'Mini',
+			'pages.profiles.share.mode.methodNames.compact' => 'Kelimeler',
+			'pages.profiles.share.mode.methodNames.sentence' => 'Cümleler',
+			'pages.profiles.share.mode.methodNames.stealth' => 'Gizli',
+			'pages.profiles.share.mode.methodNames.zwc' => 'Görünmez',
+			'pages.profiles.share.mode.methodNames.compressed' => 'Sıkıştırılmış',
+			'pages.profiles.share.mode.methodHints.letters' => 'Dilin harfleri ve rakamları, en kısası',
+			'pages.profiles.share.mode.methodHints.mini' => 'Bir cümlenin içinde kısa bir kod',
+			'pages.profiles.share.mode.methodHints.compact' => 'Sesli okumaya uygun bir kelime listesi',
+			'pages.profiles.share.mode.methodHints.sentence' => 'Doğal görünen cümleler',
+			'pages.profiles.share.mode.methodHints.stealth' => 'Sıradan metinde benzer görünen harfler, yalnızca birkaç bayt için',
+			'pages.profiles.share.mode.methodHints.zwc' => 'Sıradan metinde görünmez karakterler: yalnızca mesajlaşma uygulamaları için, SMS bunları silebilir',
+			'pages.profiles.share.mode.methodHints.compressed' => 'Standart gz:// veya zstd:// sıkıştırması; yalnızca uzun metinlerde kısalır, gizlenmez',
+			'pages.profiles.share.mode.addDecryptionPassword' => 'Şifre çözme parolası ekle',
+			'pages.profiles.share.mode.openStep' => 'Açma parolası',
+			'pages.profiles.share.mode.openStepHint' => 'Metni açmak için gerekir',
+			'pages.profiles.share.mode.openNone' => 'Yok',
+			'pages.profiles.share.mode.openDevice' => 'Cihaz kimliği',
+			'pages.profiles.share.mode.openPassword' => 'Parola',
+			'pages.profiles.share.mode.openNoneHint' => 'TipPro\'ı olan herkes açabilir',
+			'pages.profiles.share.mode.openNoneReadableHint' => 'TipPro\'ı olan herkes açabilir ve metnin kendisi okunabilir',
+			'pages.profiles.share.mode.openNoneDisguisedHint' => 'Gizlenmiş metin her zaman TipPro uygulaması için şifrelenir: her TipPro onu açar',
+			'pages.profiles.share.mode.openDeviceHint' => 'TipPro onu kendiliğinden yalnızca bu kimliğe sahip cihazda açar; başka yerde kimlik onun parolasıdır. Alıcının kimliğini yapıştırarak onu ona özel yapın. Boş bırakılırsa yalnızca TipPro uygulaması yeter.',
+			'pages.profiles.share.mode.openPasswordHint' => 'TipPro onu yalnızca bu parolayla açar. Boş bırakılırsa yalnızca TipPro uygulaması yeter.',
+			'pages.profiles.share.mode.deviceId' => 'Cihaz kimliği (HWID)',
+			'pages.profiles.share.mode.shareText' => 'Metin gönder',
+			'pages.profiles.share.mode.shareTextHint' => 'Metnin kendisi, bir mesajlaşma uygulamasına veya SMS\'e',
+			'pages.profiles.share.mode.shareFile' => 'Dosya gönder',
+			'pages.profiles.share.mode.shareFileHint' => ({required Object ext}) => 'Ek olarak bir .${ext} dosyası',
+			'pages.profiles.share.mode.saveDevice' => 'Kaydet',
+			'pages.profiles.share.mode.saveDeviceHint' => ({required Object ext}) => 'Bu cihaza .${ext} dosyası olarak kaydedin',
+			'pages.profiles.share.mode.tooLongForMethod' => 'Bu metin bunun için çok uzun',
+			'pages.profiles.share.mode.qrShortest' => 'Olduğu gibi bir QR kod için çok uzun: kod, aynı içeriği en kısa biçiminde taşır',
+			'pages.profiles.share.mode.miniBefore' => 'Koddan önceki metin',
+			'pages.profiles.share.mode.miniAfter' => 'Koddan sonraki metin',
+			'pages.profiles.share.mode.miniHint' => 'Kod bunların arasına girer. Hazır bir cümle için boş bırakın.',
+			'pages.profiles.share.mode.carrierTitle' => 'Taşıyıcı metin',
+			'pages.profiles.share.mode.carrierZwcHint' => 'Görünen mesaj; veri bunun içinde görünmez biçimde saklanır. Hazır bir metin için boş bırakın.',
+			'pages.profiles.share.mode.carrierStealthHint' => 'Benzer görünen harfleri veriyi taşıyan sıradan metin; ne kadar uzunsa o kadar çok veri taşır. Hazır bir metin için boş bırakın.',
+			'pages.profiles.share.mode.langTitle' => 'Metnin dili',
+			'pages.profiles.share.mode.langRu' => 'Rusça',
+			'pages.profiles.share.mode.langZh' => 'Çince',
+			'pages.profiles.share.mode.noGain' => 'Kazanç yok',
+			'pages.profiles.share.mode.result' => 'Paylaşıma hazır',
+			'pages.profiles.share.mode.chars' => ({required Object n}) => '${n} karakter',
+			'pages.profiles.share.mode.sms' => ({required Object n}) => '${n} SMS',
+			'pages.profiles.share.mode.smsUnsupported' => 'SMS\'te desteklenmiyor: operatörler görünmez karakterleri siler. Bir mesajlaşma uygulamasından gönderin.',
+			'pages.profiles.share.mode.showAll' => 'Metnin tamamını görmek için dokunun',
+			'pages.profiles.share.mode.fullText' => 'Metnin tamamı',
+			'pages.profiles.share.mode.viewQr' => 'QR kod',
+			'pages.profiles.share.mode.tooLongForQr' => 'QR kod için çok uzun: kopyalayın, gönderin veya kaydedin',
 			'pages.profiles.msg.save.success' => 'Profil kaydedildi',
 			'pages.profiles.msg.invalidUrl' => 'Geçersiz URL',
+			'pages.profiles.msg.skippedLinks' => ({required Object count, required Object reason}) => 'Okunamayan yapılandırmalar: ${count}\n${reason}',
 			'pages.profiles.msg.add.failure' => 'Profil eklenemedi',
+			'pages.profiles.msg.add.filesPartial' => ({required Object added, required Object failed, required Object names}) => '${added} eklendi\n${failed} başarısız: ${names}',
+			'pages.profiles.msg.add.tooManyLinks' => ({required Object count, required Object max}) => 'Çok fazla bağlantı: ${count}\nTek seferde en fazla ${max} ekleyebilirsiniz.',
 			'pages.profiles.msg.update.success' => 'Profil güncellendi',
 			'pages.profiles.msg.update.failure' => 'Profil güncellenemedi',
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => '“${name}” güncellenemedi',
@@ -3197,9 +5728,34 @@ extension on TranslationsTr {
 			'pages.profiles.removeInactive.reason.noTraffic' => 'Kota doldu',
 			'pages.profiles.removeInactive.reason.updateFailing' => 'Güncellemeler sürekli başarısız',
 			'pages.profiles.removeInactive.reason.updateFailingSince' => ({required Object date}) => 'Güncellemeler ${date} tarihinden beri başarısız',
+			'pages.profiles.updateAll.title' => 'Abonelikler güncelleniyor',
+			'pages.profiles.updateAll.doneTitle' => 'Güncelleme bitti',
+			'pages.profiles.updateAll.preparing' => 'Hazırlanıyor…',
+			'pages.profiles.updateAll.progress' => ({required Object done, required Object total}) => '${done} / ${total}',
+			'pages.profiles.updateAll.background' => 'Arka planda devam et',
+			'pages.profiles.updateAll.pill' => ({required Object done, required Object total}) => 'Güncelleniyor ${done}/${total}',
+			'pages.profiles.updateAll.pillDone' => 'Güncelleme bitti',
+			'pages.profiles.updateAll.waiting' => 'Bekliyor',
+			'pages.profiles.updateAll.updating' => 'Güncelleniyor…',
+			'pages.profiles.updateAll.updated' => 'Güncellendi',
+			_ => null,
+		} ?? switch (path) {
+			'pages.profiles.updateAll.local' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count, one: 'Dosyadan gelen ${count} profilin güncellenebileceği bir bağlantı yok', other: 'Dosyalardan gelen ${count} profilin güncellenebileceği bir bağlantı yok', ), 
+			'pages.profiles.updateAll.stat.updated' => 'Güncellendi',
+			'pages.profiles.updateAll.stat.files' => 'Dosyalar',
+			'pages.profiles.updateAll.stat.failed' => 'Başarısız',
+			'pages.profiles.updateAll.allGood' => 'Tüm abonelikler güncel',
+			'pages.profiles.updateAll.none' => 'Güncellenecek abonelik yok',
+			'pages.profiles.updateAll.gone.title' => 'Artık yok',
+			'pages.profiles.updateAll.gone.hint' => 'Sağlayıcının sunucusu bu aboneliklerin var olmadığını söylüyor. Silinsin mi?',
+			'pages.profiles.updateAll.stale.title' => '3 günden uzun süredir başarısız',
+			'pages.profiles.updateAll.stale.hint' => 'Bu abonelikler 3 günden uzun süredir güncellenmedi. Silinsin mi?',
+			'pages.profiles.updateAll.stale.since' => ({required Object date}) => '${date} tarihinden beri başarısız',
+			'pages.profiles.updateAll.stale.delete' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count, one: '${count} aboneliği sil', other: '${count} aboneliği sil', ), 
 			'pages.profileDetails.title' => 'Profil',
 			'pages.profileDetails.lastUpdate' => 'Son güncelleme',
 			'pages.profileDetails.form.nameHint' => 'Profil adı',
+			'pages.profileDetails.form.nameOptionalHint' => 'İsteğe bağlı. Boş bırakılırsa abonelikten alınır',
 			'pages.profileDetails.form.emptyName' => 'İsim gerekli',
 			'pages.profileDetails.form.invalidUrl' => 'Geçersiz URL',
 			'pages.profileDetails.form.urlHint' => 'Tam yapılandırma URL\'si',
@@ -3213,6 +5769,8 @@ extension on TranslationsTr {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Her zaman yönetici izni kullan',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Her zaman yönetici izni olmadan devam et',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Yönetici izni için her seferinde sor',
+			'pages.profileDetails.form.chainAppSetting' => ({required Object value}) => 'Uygulama ayarı (${value})',
+			'pages.profileDetails.form.chainProfileDefault' => ({required Object value}) => 'Profil varsayılanı (${value})',
 			'pages.profileDetails.filter.title' => 'Filtre',
 			'pages.profileDetails.filter.subtitle' => 'Her abonelik güncellemesinden sonra uygulanır',
 			'pages.profileDetails.filter.keepNames' => 'Yalnızca eşleşen adlar',
@@ -3225,7 +5783,168 @@ extension on TranslationsTr {
 			'pages.profileDetails.filter.dropInsecure' => 'Güvensiz proxy\'leri kaldır',
 			'pages.profileDetails.filter.dropDuplicates' => 'Yinelenenleri kaldır',
 			'pages.profileDetails.filter.dropDuplicatesHint' => 'Başka adla aynı proxy',
+			'pages.profileDetails.filter.onlyTheseHint' => 'Yalnızca işaretliler kalır. Diğer her şey kaldırılır.',
+			'pages.profileDetails.filter.removeTheseHint' => 'İşaretliler kaldırılır. Diğer her şey kalır.',
 			'pages.profileDetails.filter.noneLeft' => 'Filtre hiç proxy bırakmazsa hepsi kullanılır.',
+			'pages.profileDetails.filter.noneLeftNow' => 'Filtre hiç proxy bırakmıyor, bu yüzden hepsi kullanılıyor.',
+			'pages.profileDetails.filter.filteredOut' => 'Filtrelendi',
+			'pages.profileDetails.filter.filteredOutCount' => ({required Object count, required Object total}) => 'Filtrelenen: ${count} / ${total}. Bunlar profilde kalır ama kullanılmaz.',
+			'pages.configEditor.aether.title' => 'Aether',
+			'pages.configEditor.aether.hint' => 'Ücretsiz Cloudflare WARP, kendi tarzınızda',
+			'pages.configEditor.aether.protocol' => 'Protokol',
+			'pages.configEditor.aether.protocolHint' => 'Bu proxy\'nin Cloudflare\'e nasıl ulaştığı. İki tane seçilirse ikincisi birincinin içinde çalışır; bu daha çok gizler ama daha yavaştır.',
+			'pages.configEditor.aether.wireGuardHint' => 'Hızlı. Bazı ağlar bunu tanıyıp engelliyor.',
+			'pages.configEditor.aether.masqueHint' => 'Sıradan web trafiği gibi görünür.',
+			'pages.configEditor.aether.transportSubtitle' => 'Trafiğin Cloudflare\'e nasıl iletildiği.',
+			'pages.configEditor.aether.http3Hint' => 'Ağ UDP\'ye izin veriyorsa daha hızlı.',
+			'pages.configEditor.aether.http2Hint' => 'UDP\'yi yavaşlatan veya engelleyen ağlar için.',
+			'pages.configEditor.aether.exitCountry' => 'Çıkış ülkesi',
+			'pages.configEditor.aether.exitCountryPsiphonHint' => 'Psiphon ilk teması bu ülkeden kurar, sonra trafik doğrudan gider.',
+			'pages.configEditor.aether.exitCountryNat64Hint' => 'Trafik bu ülkedeki herkese açık bir ağ geçidinden geçer. Trafiğinizi okuyamaz.',
+			'pages.configEditor.aether.obfuscation' => 'Gizleme',
+			'pages.configEditor.aether.obfuscationHint' => 'Bağlantının başlangıcını gizleyen ek paketler. Otomatik, geçenleri arar.',
+			'pages.configEditor.aether.off' => 'Kapalı',
+			'pages.configEditor.aether.endpointSubtitle' => 'Bu proxy\'nin bağlandığı Cloudflare adresi.',
+			'pages.configEditor.aether.endpointHint' => 'Tarama yapmak için boş bırakın veya `162.159.198.2:443` gibi bir adres girin.',
+			'pages.configEditor.aether.scan' => 'Tarama derinliği',
+			'pages.configEditor.aether.scanHint' => 'Kaç adres denenecek. Gizli mod, daha az dikkat çekmek için birkaç adresi yavaşça dener.',
+			'pages.configEditor.aether.scanFast' => 'Hızlı',
+			'pages.configEditor.aether.scanBalanced' => 'Dengeli',
+			'pages.configEditor.aether.scanThorough' => 'Kapsamlı',
+			'pages.configEditor.aether.scanStealth' => 'Gizli',
+			'pages.configEditor.aether.ipVersion' => 'IP sürümü',
+			'pages.configEditor.aether.reviewTwoSubtitle' => 'Bu, biri diğerinin içinde iki uç nokta ekler. Seçeneklerini değiştirmek için listeden birine dokunun.',
+			'pages.configEditor.aether.serverNameHint' => 'Filtrelerin gördüğü site adı. Birden fazlasını virgülle ayırın.',
+			'pages.configEditor.proxies' => 'Proxy\'ler',
+			'pages.configEditor.endpoints' => 'Uç noktalar',
+			'pages.configEditor.addProxy' => 'Proxy ekle',
+			'pages.configEditor.search' => 'Proxy ara',
+			'pages.configEditor.editAsJson' => 'JSON olarak düzenle',
+			'pages.configEditor.jsonTitle' => 'JSON olarak yapılandırma',
+			'pages.configEditor.emptyTitle' => 'Henüz proxy yok',
+			'pages.configEditor.emptyBody' => 'Bir protokol seçin; kısa bir sihirbaz sunucuyu, aktarımı ve güvenliği ayarlasın. Sonra her seçeneği değiştirebilirsiniz.',
+			'pages.configEditor.noMatch' => ({required Object query}) => '“${query}” ile eşleşen proxy yok.',
+			'pages.configEditor.duplicate' => 'Çoğalt',
+			'pages.configEditor.remove' => 'Kaldır',
+			'pages.configEditor.removed' => ({required Object name}) => '${name} kaldırıldı',
+			'pages.configEditor.removedDetour' => ({required Object name}) => '${name} kaldırıldı. Üzerinden bağlanan proxy\'ler artık doğrudan bağlanıyor.',
+			'pages.configEditor.invalidJson' => ({required Object error}) => 'Geçerli JSON değil: ${error}',
+			'pages.configEditor.notAnObject' => 'Yapılandırma bir JSON nesnesi olmalı.',
+			'pages.configEditor.unparsable' => 'Bu yapılandırma JSON değil, bu yüzden metin olarak gösteriliyor.',
+			'pages.configEditor.learnMore' => 'Daha fazla bilgi',
+			'pages.configEditor.docs' => 'Belgeler',
+			'pages.configEditor.newItem' => ({required Object protocol}) => 'Yeni ${protocol}',
+			'pages.configEditor.editItem' => 'Proxy\'yi düzenle',
+			'pages.configEditor.discardTitle' => 'Değişikliklerden vazgeçilsin mi?',
+			'pages.configEditor.discardBody' => 'Bu proxy\'de yaptığınız değişiklikler kaybolacak.',
+			'pages.configEditor.general' => 'Genel',
+			'pages.configEditor.security' => 'Güvenlik',
+			'pages.configEditor.transport' => 'Aktarım',
+			'pages.configEditor.multiplex' => 'Multiplex',
+			'pages.configEditor.otherOptions' => 'Diğer seçenekler',
+			'pages.configEditor.connectionOptions' => 'Bağlantı seçenekleri',
+			'pages.configEditor.connectionOptionsHint' => 'Çekirdeğin sunucuya nasıl ulaştığı: başka bir proxy üzerinden, bir arayüzle, zaman aşımları ve paket hileleriyle.',
+			'pages.configEditor.addOption' => 'Seçenek ekle',
+			'pages.configEditor.searchOptions' => 'Seçeneklerde ara',
+			'pages.configEditor.required' => 'Gerekli',
+			'pages.configEditor.invalidNumber' => 'Bir sayı girin',
+			'pages.configEditor.outOfRange' => ({required Object min, required Object max}) => '${min} ile ${max} arasında',
+			'pages.configEditor.invalidFormat' => 'Geçerli bir değer değil.',
+			'pages.configEditor.durationHint' => '30s, 5m veya 1h gibi',
+			'pages.configEditor.defaultValue' => 'Varsayılan',
+			'pages.configEditor.none' => 'Yok',
+			'pages.configEditor.kind' => 'Tür',
+			'pages.configEditor.addItem' => 'Ekle',
+			'pages.configEditor.addEntry' => 'Girdi ekle',
+			'pages.configEditor.addValueHint' => 'Bir değer ekle',
+			'pages.configEditor.entryName' => 'İsim',
+			'pages.configEditor.entryValue' => 'Değer',
+			'pages.configEditor.unknownProtocol' => ({required Object type}) => 'Çekirdek “${type}” protokolünü tanımıyor, bu yüzden JSON olarak düzenleniyor.',
+			'pages.configEditor.formView' => 'Form',
+			'pages.configEditor.jsonView' => 'JSON',
+			'pages.configEditor.tagTaken' => 'Başka bir proxy zaten bu ada sahip.',
+			'pages.configEditor.loadFailed' => ({required Object error}) => 'Yapılandırma düzenleyicisi yüklenemedi: ${error}',
+			'pages.configEditor.pickTitle' => 'Proxy ekle',
+			'pages.configEditor.pickSubtitle' => 'Sunucunuzun kullandığı protokolü seçin.',
+			'pages.configEditor.pickSearch' => 'Protokollerde ara',
+			'pages.configEditor.endpointBadge' => 'Uç nokta',
+			'pages.configEditor.addFromQr' => 'QR kod tara',
+			'pages.configEditor.addFromClipboard' => 'Bağlantıları panodan yapıştır',
+			'pages.configEditor.addManually' => 'Elle ayarla',
+			'pages.configEditor.addManuallyHint' => 'Bir protokol seçin ve sunucuyu doldurun',
+			'pages.configEditor.importEmpty' => 'Proxy bağlantısı bulunamadı.',
+			'pages.configEditor.importFailed' => ({required Object error}) => 'Bağlantılar okunamadı: ${error}',
+			'pages.configEditor.deviceFields' => ({required Object fields}) => 'Bu cihazın dosyaları ve ağ arayüzleri kullanılmaz: ${fields}. Sertifikaları ve anahtarları yapılandırmanın içine koyun.',
+			'pages.configEditor.importProtected' => 'Korumalı bir profil başka bir profile eklenemez.',
+			'pages.configEditor.imported' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count, one: '${count} proxy eklendi', other: '${count} proxy eklendi', ), 
+			'pages.configEditor.cleanUp.duplicates' => 'Yinelenenler',
+			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => '“${name}” ile aynı',
+			'pages.configEditor.cleanUp.unreadableHint' => 'Protokol yok veya bu uygulamanın bilmediği bir protokol',
+			'pages.configEditor.category.popular' => 'Popüler',
+			'pages.configEditor.category.wireguard' => 'WireGuard, WARP ve MASQUE',
+			'pages.configEditor.category.unblock' => 'Zorlu ağlar için',
+			'pages.configEditor.category.dnsTunnel' => 'DNS tünelleri',
+			'pages.configEditor.category.other' => 'Diğer',
+			'pages.configEditor.wizard.next' => 'İleri',
+			'pages.configEditor.wizard.back' => 'Geri',
+			'pages.configEditor.wizard.skip' => 'Atla',
+			'pages.configEditor.wizard.createDraft' => 'Taslak oluştur',
+			'pages.configEditor.wizard.step' => ({required Object n, required Object total}) => 'Adım ${n} / ${total}',
+			'pages.configEditor.wizard.missing' => 'Önce * ile işaretli alanları doldurun.',
+			'pages.configEditor.wizard.basicsTitle' => 'Sunucu',
+			'pages.configEditor.wizard.basicsSubtitle' => 'Bu proxy\'ye bir ad verin ve sunucusunun nerede olduğunu belirtin.',
+			'pages.configEditor.wizard.nameLabel' => 'İsim',
+			'pages.configEditor.wizard.nameHint' => 'Proxy listesinde gösterilir.',
+			'pages.configEditor.wizard.credentialsTitle' => 'Hesap',
+			'pages.configEditor.wizard.credentialsSubtitle' => 'Sunucunun sizi içeri alması için gerekenler. Bunları sağlayıcınız verir.',
+			'pages.configEditor.wizard.transportTitle' => 'Aktarım',
+			'pages.configEditor.wizard.transportSubtitle' => 'Trafiğin sunucuya nasıl iletildiği. Sunucunun ayarlandığı yöntemi seçin.',
+			'pages.configEditor.wizard.transportNone' => 'TCP',
+			'pages.configEditor.wizard.transportNoneHint' => 'Doğrudan TCP üzerinden, üstünde hiçbir şey olmadan. Ağ izin veriyorsa en hızlısı.',
+			'pages.configEditor.wizard.transportWs' => 'Bir web sitesinin WebSocket\'i gibi görünür. Cloudflare gibi CDN\'lerden geçer.',
+			'pages.configEditor.wizard.transportGrpc' => 'HTTP/2 üzerinden gRPC gibi görünür. gRPC\'yi geçiren CDN\'lerden geçer.',
+			'pages.configEditor.wizard.transportHttpupgrade' => 'Düz bir HTTP yükseltmesi, WebSocket\'ten daha hafif. Çoğu CDN\'den geçer.',
+			'pages.configEditor.wizard.transportXhttp' => 'Xray\'in XHTTP\'si: trafiği sıradan HTTP isteklerine böler. Gezintiden ayırt etmesi zor.',
+			'pages.configEditor.wizard.transportHttp' => 'Arada CDN olmadan HTTP/2 akışları.',
+			'pages.configEditor.wizard.transportQuic' => 'UDP üzerinden QUIC. Hızlı, ancak bazı ağlar UDP\'yi engeller.',
+			'pages.configEditor.wizard.securityTitle' => 'Güvenlik',
+			'pages.configEditor.wizard.securitySubtitle' => 'Bağlantının nasıl şifrelendiği ve ağda nasıl göründüğü.',
+			'pages.configEditor.wizard.securityNone' => 'Yok',
+			'pages.configEditor.wizard.securityNoneHint' => 'TLS yok. Protokol kendisi şifrelemiyorsa yoldaki herkes trafiği okuyabilir.',
+			'pages.configEditor.wizard.securityTls' => 'TLS',
+			'pages.configEditor.wizard.securityTlsHint' => 'Her HTTPS sitesi gibi şifrelenir ve sunucunun sertifikası denetlenir.',
+			'pages.configEditor.wizard.securityReality' => 'REALITY',
+			'pages.configEditor.wizard.securityRealityHint' => 'Gerçek bir sitenin kimliğini ödünç alan TLS. Sunucuda alan adı veya sertifika gerektirmez.',
+			'pages.configEditor.wizard.reviewTitle' => 'Gözden geçir',
+			'pages.configEditor.wizard.reviewSubtitle' => 'Taslak, eklemeden önce her seçeneği değiştirebileceğiniz düzenleyicide açılır.',
+			'pages.configEditor.manual.title' => 'Yeni profil',
+			'pages.configEditor.manual.entry' => 'Proxy\'lerden profil oluştur',
+			'pages.configEditor.manual.entryHint' => 'VLESS, WireGuard, WARP ve diğer proxy\'leri bir sihirbaz ve formla tek tek ekleyin.',
+			'pages.configEditor.manual.subscriptionTitle' => 'Abonelik bağlantısı',
+			'pages.configEditor.manual.nameHint' => 'Sunucularım gibi',
+			'pages.configEditor.manual.empty' => 'Önce en az bir proxy ekleyin.',
+			'pages.configEditor.jsonEditor.title' => 'Yapılandırma düzenleyici:',
+			'pages.configEditor.jsonEditor.results' => ({required Object n}) => '${n} sonuç',
+			'pages.configEditor.jsonEditor.changeEditor' => 'Düzenleyiciyi değiştir',
+			'pages.configEditor.jsonEditor.tree' => 'Ağaç',
+			'pages.configEditor.jsonEditor.text' => 'Metin',
+			'pages.configEditor.jsonEditor.expandAll' => 'Tümünü genişlet',
+			'pages.configEditor.jsonEditor.collapseAll' => 'Tümünü daralt',
+			'pages.configEditor.jsonEditor.format' => 'Biçimlendir',
+			'pages.configEditor.jsonEditor.copy' => 'Kopyala',
+			'pages.configEditor.jsonEditor.select' => ({required Object path}) => '${path} seç',
+			'pages.configEditor.jsonEditor.addObject' => 'Yeni nesne ekle',
+			'pages.configEditor.jsonEditor.insert' => 'Ekle',
+			'pages.configEditor.jsonEditor.append' => 'Sona ekle',
+			'pages.configEditor.jsonEditor.string' => 'Metin',
+			'pages.configEditor.jsonEditor.number' => 'Sayı',
+			'pages.configEditor.jsonEditor.boolean' => 'Mantıksal',
+			'pages.configEditor.jsonEditor.object' => 'Nesne',
+			'pages.configEditor.jsonEditor.list' => 'Liste',
+			'pages.configEditor.jsonEditor.delete' => 'Sil',
+			'pages.configEditor.jsonEditor.search' => 'Ara',
+			'pages.configEditor.jsonEditor.next' => 'Sonraki',
+			'pages.configEditor.jsonEditor.previous' => 'Önceki',
 			'pages.logs.title' => 'Loglar',
 			'pages.logs.category' => 'Kategori',
 			'pages.logs.level' => 'Seviye',
@@ -3247,11 +5966,18 @@ extension on TranslationsTr {
 			'pages.logs.diagnostics' => 'Tanılama raporu',
 			'pages.logs.diagnosticsMsg' => 'Çökme raporları, loglar ve sunucusuz, parolasız ayarlarınız, tek bir zip dosyası olarak',
 			'pages.logs.fullReport' => 'Tam rapor',
+			'pages.logs.toPhone.title' => 'Telefonunuza indirin',
+			'pages.logs.toPhone.scan' => ({required Object name}) => '${name} dosyasını indirmek için bu kodu telefonunuzun kamerasıyla tarayın.',
+			'pages.logs.toPhone.sameNetwork' => 'Telefonunuz ve bu TV aynı Wi-Fi ağında olmalı.',
+			'pages.logs.toPhone.noNetwork' => 'Bu TV yerel bir ağa bağlı değil. Dosyayı telefonunuza indirmek için Wi-Fi\'ye bağlayın.',
+			'pages.logs.toPhone.downloaded' => 'Telefonunuza indirildi',
 			'pages.about.title' => 'Hakkında',
 			'pages.about.notAvailableMsg' => 'En son sürümü kullanıyorsunuz',
 			'pages.about.checkForUpdate' => 'Güncellemeleri kontrol et',
 			'pages.about.betaUpdates' => 'Beta güncellemeleri',
 			'pages.about.betaUpdatesMsg' => 'Yeni sürümleri herkese sunulmadan önce edinin',
+			'pages.about.autoCheckUpdates' => 'Güncellemeleri kontrol et',
+			'pages.about.autoCheckUpdatesMsg' => 'Uygulama başlarken ve çalışırken yeni sürümü arar: günde bir kez veya beta güncellemeleriyle 6 saatte bir. Yeni sürümler genellikle yeni engellerin üstesinden gelir',
 			'pages.about.openWorkingDir' => 'Çalışma dizinini aç',
 			'pages.about.sourceCode' => 'Kaynak kodu',
 			'pages.about.telegramChannel' => 'Telegram kanalı',
@@ -3259,8 +5985,20 @@ extension on TranslationsTr {
 			'pages.about.privacyPolicy' => 'Gizlilik politikası',
 			'pages.about.reportProblem' => 'Sorun bildir',
 			'pages.about.reportProblemMsg' => 'Logları ve uygulama durumunu geliştiricilere gönderin',
+			'pages.about.appCommit' => 'Uygulama commit\'i',
+			'pages.about.coreVersion' => 'Çekirdek',
 			'pages.settings.title' => 'Ayarlar',
 			'pages.settings.resetTunnel' => 'VPN profilini sıfırla',
+			'pages.settings.hotkeys.title' => 'Klavye kısayolları',
+			'pages.settings.hotkeys.toggleConnection' => 'Bağlan veya bağlantıyı kes',
+			'pages.settings.hotkeys.cycleServiceMode' => 'Sonraki servis moduna geç',
+			'pages.settings.hotkeys.off' => 'Kapalı',
+			'pages.settings.hotkeys.failed' => 'Kaydedilemedi: başka bir uygulama tarafından kullanılıyor veya burada desteklenmiyor',
+			'pages.settings.hotkeys.failedLinux' => 'Kaydedilemedi: başka bir uygulama tarafından kullanılıyor veya burada desteklenmiyor (Wayland). Bunun yerine masaüstünüzün klavye ayarlarında “TipProCli app toggle” komutunu bir kısayola atayabilirsiniz.',
+			'pages.settings.hotkeys.recordMsg' => ({required Object meta}) => 'Ctrl, Alt, Shift veya ${meta} tuşuna basılı tutup bir harfe, rakama, F1-F12 tuşlarına veya Boşluk\'a basın. Esc iptal eder.',
+			'pages.settings.hotkeys.needModifier' => ({required Object meta}) => 'Tuşla birlikte Ctrl, Alt, Shift veya ${meta} tuşunu basılı tutun',
+			'pages.settings.hotkeys.unsupportedKey' => 'Bu tuş kullanılamaz: bir harf, rakam, F1-F12 veya Boşluk seçin',
+			'pages.settings.hotkeys.inUse' => 'Bu kısayol zaten diğer eylem için ayarlı',
 			'pages.settings.options.import.clipboard' => 'Seçenekleri panodan içe aktar',
 			'pages.settings.options.import.file' => 'Seçenekleri dosyadan içe aktar',
 			'pages.settings.options.export.anonymousToClipboard' => 'Anonim seçenekleri panoya kopyala',
@@ -3268,6 +6006,8 @@ extension on TranslationsTr {
 			'pages.settings.options.export.allToClipboard' => 'Tüm seçenekleri panoya kopyala',
 			'pages.settings.options.export.allToFile' => 'Tüm seçenekleri dosyaya aktar',
 			'pages.settings.options.reset' => 'Seçenekleri sıfırla',
+			'pages.settings.subscription.title' => 'Cihaz bilgisi',
+			'pages.settings.subscription.subtitle' => 'Kullanıcı aracısı, cihaz kimliği ve yapılandırma şifreleme anahtarı',
 			'pages.settings.general.title' => 'Genel',
 			'pages.settings.general.locale' => 'Dil',
 			'pages.settings.general.themeMode' => 'Tema modu',
@@ -3280,11 +6020,19 @@ extension on TranslationsTr {
 			'pages.settings.general.reduceAnimations' => 'Animasyonları azalt',
 			'pages.settings.general.reduceAnimationsMsg' => 'Bağlıyken bağlan düğmesinin etrafındaki ışığı sabit tutarak pil tasarrufu sağlar',
 			'pages.settings.general.dynamicNotification' => 'Hızı bildirimde göster',
+			'pages.settings.general.externalControl' => 'Diğer uygulamalardan kontrol',
+			'pages.settings.general.externalControlMsg' => 'Kısayollar, Tasker ve diğer uygulamalar VPN’i bağlayıp kesebilir. Kapalıyken yalnızca TipPro’ı açarlar.',
 			'pages.settings.general.hapticFeedback' => 'Dokunsal geri bildirim',
 			'pages.settings.general.alwaysOnVpn' => 'Her zaman açık VPN',
 			'pages.settings.general.actionAtClosing' => 'Pencere kapatılırken',
 			'pages.settings.general.autoStart' => 'Oturum açılışında başlat',
+			'pages.settings.general.autoStartMsg' => 'Çıktığınızda bağlıysa yeniden bağlanır',
 			'pages.settings.general.silentStart' => 'Simge durumunda başlat',
+			'pages.settings.general.keepInDock' => 'Dock\'ta tut',
+			'pages.settings.general.keepInTaskbar' => 'Görev çubuğunda tut',
+			'pages.settings.general.keepInDockMsg' => 'Pencere gizliyken simge kalır; pencereyi açmak için ona tıklayın',
+			'pages.settings.general.trayModeLetter' => 'Modu tepsi simgesinde göster',
+			'pages.settings.general.trayModeLetterMsg' => 'Bağlıyken küçük bir harf modu gösterir: VPN için V, proxy için P, sistem proxy\'si için S, yönlendirici için R',
 			'pages.settings.general.ignoreBatteryOptimizations' => 'Pil optimizasyonunu kapat',
 			'pages.settings.general.ignoreBatteryOptimizationsMsg' => 'Optimum VPN performansı için kısıtlamaları kaldırın',
 			'pages.settings.general.memoryLimit' => 'Bellek sınırı',
@@ -3293,9 +6041,55 @@ extension on TranslationsTr {
 			'pages.settings.general.clashApiPort' => 'Clash API portu',
 			'pages.settings.general.useSystemTlsEngine' => 'Varsa sistemin TLS’ini kullan',
 			'pages.settings.general.useSystemTlsEngineMsg' => 'TLS parmak izi olmayan bağlantılar, bu cihazda bir denetimden geçtikten sonra macOS, iOS veya Windows’un TLS’ini kullanır; aksi hâlde Chrome gibi görünür.',
+			'pages.settings.general.certificateStore.title' => 'Güvenilen kök sertifikalar',
+			'pages.settings.general.certificateStore.chrome' => 'Chrome\'un listesi (önerilir)',
+			'pages.settings.general.certificateStore.mozilla' => 'Mozilla\'nın listesi',
+			'pages.settings.general.certificateStore.system' => 'Bu cihazın listesi',
 			'pages.settings.general.uploadTestSize' => 'Yükleme testi boyutu',
 			'pages.settings.general.megabytes' => ({required Object n}) => '${n} MB',
 			'pages.settings.general.speedTest' => 'Hız testi',
+			'pages.settings.general.subscriptionUserAgent' => 'Abonelik kullanıcı aracısı',
+			'pages.settings.general.subscriptionUserAgentDefault' => ({required Object userAgent}) => 'Varsayılan: ${userAgent}',
+			'pages.settings.general.sendHwid' => 'Cihaz kimliğini (HWID) gönder',
+			'pages.settings.general.sendHwidMsg' => 'Sağlayıcınızın, cihaz sayısı sınırlı aboneliklerde cihazlarınızı saymasını sağlar',
+			'pages.settings.general.hwid' => 'Cihaz kimliği (HWID)',
+			'pages.settings.general.hwidMsg' => 'Her abonelik alan adı, bundan türetilen kendi kimliğini alır. Herhangi bir değer girin veya yeni rastgele bir tane için sıfırlayın.',
+			'pages.settings.general.hwidAsIsMsg' => 'Her aboneliğe olduğu gibi gönderilir. Başka bir uygulamanın HWID\'si gibi herhangi bir değer girin veya yeni rastgele bir tane için sıfırlayın.',
+			'pages.settings.general.uniqueHwid' => 'Her sağlayıcı için farklı cihaz kimliği',
+			'pages.settings.general.uniqueHwidMsg' => 'İki sağlayıcı aynı cihazı gördüğünü anlayamaz. Aşağıdaki cihaz kimliğini olduğu gibi göndermek için kapatın.',
+			'pages.settings.autoSelect.title' => 'Otomatik seçim',
+			'pages.settings.autoSelect.subtitle' => 'Sizin için sunucunun nasıl seçildiği',
+			'pages.settings.autoSelect.goal' => 'Hedef',
+			'pages.settings.autoSelect.lowest' => 'En hızlı',
+			'pages.settings.autoSelect.lowestDescription' => 'En düşük ping\'li sunucu; açıkça daha hızlı olana geçer',
+			'pages.settings.autoSelect.stable' => 'En kararlı',
+			'pages.settings.autoSelect.stableDescription' => 'Hızlı bir sunucuda başlar ve çalışmayı bırakana kadar onda kalır',
+			'pages.settings.autoSelect.spread' => 'Dağıt',
+			'pages.settings.autoSelect.spreadDescription' => 'Uygulamaları ve siteleri üç iyi sunucuya dağıtır; her site kendi sunucusunda kalır',
+			'pages.settings.autoSelect.firstAlive' => 'İlk çalışan',
+			'pages.settings.autoSelect.firstAliveDescription' => 'Profilin sırasına göre, profildeki çalışan ilk sunucu',
+			'pages.settings.autoSelect.gaming' => 'Oyun',
+			'pages.settings.autoSelect.gamingDescription' => 'Düşük ve kararlı ping: sunucular her dakika jitter için de test edilir',
+			'pages.settings.autoSelect.streaming' => 'Yayın',
+			'pages.settings.autoSelect.streamingDescription' => 'Hızlı ve kararlı, sunucuyu nadiren değiştirir: sunucular jitter için de test edilir',
+			'pages.settings.autoSelect.speed' => 'En yüksek hız',
+			'pages.settings.autoSelect.speedDescription' => 'En düşük ping\'li değil, en hızlı indiren sunucu: her testten sonra en hızlı sunucular tek tek 512 KB veya daha fazla indirir. Daha fazla veri kullanır',
+			'pages.settings.autoSelect.checkInterval' => 'Sunucuları şu aralıkla test et',
+			'pages.settings.autoSelect.checkIntervalDefault' => ({required Object interval}) => '${interval}, bu hedef için varsayılan',
+			'pages.settings.autoSelect.checkIntervalMinutes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} dakika', other: '${n} dakika', ), 
+			'pages.settings.autoSelect.jitterNote' => 'Oyun ve yayın, her sunucunun jitter\'ını, yani ping\'inin ne kadar dalgalandığını da ölçer: test başına birkaç istek daha.',
+			'pages.settings.autoSelect.realSpeedTest' => 'Sunucuları gerçek aktarımla kontrol et',
+			'pages.settings.autoSelect.realSpeedTestDescription' => 'En hızlı sunucular ayrıca bir yükleme ve bir indirme yapmalı; başarısız olan, yalnızca başka hiçbir şey çalışmadığında kullanılır',
+			'pages.settings.autoSelect.realSpeedTestWarning' => 'Bu, çok fazla internet bant genişliği kullanır: sunucuların her testinden sonra seçtiğiniz boyutlar, bunlardan birkaçı üzerinden gönderilir ve alınır. Sınırlı veri paketinde kullanmayın.',
+			'pages.settings.autoSelect.realSpeedTestNoSize' => 'Bir yükleme veya indirme boyutu seçin: ikisi de yoksa hiçbir şey test edilmez.',
+			'pages.settings.autoSelect.realSpeedTestUpload' => 'Yükleme boyutu',
+			'pages.settings.autoSelect.realSpeedTestDownload' => 'İndirme boyutu',
+			'pages.settings.autoSelect.realSpeedTestMark' => 'Her testten sonra bu şekilde kontrol edilen sunucular proxy sayfasında hız göstergesi işareti alır: geçtiyse yeşil, başarısız olduysa kırmızı.',
+			'pages.settings.autoSelect.realSpeedTestNone' => 'Yok',
+			'pages.settings.autoSelect.realSpeedTestKb' => ({required Object size}) => '${size} KB',
+			'pages.settings.autoSelect.manualNote' => 'Proxy sayfasında elle seçtiğiniz sunucu, burada yeniden bir hedef seçene kadar korunur.',
+			'pages.settings.autoSelect.balanceGroup' => 'Otomatik',
+			'pages.settings.autoSelect.spreadNow' => 'birkaç sunucu',
 			'pages.settings.routing.title' => 'Yönlendirme',
 			'pages.settings.routing.routeRule.add' => 'Kural ekle',
 			'pages.settings.routing.routeRule.delete' => 'Kuralı sil',
@@ -3326,6 +6120,35 @@ extension on TranslationsTr {
 			'pages.settings.routing.routeRule.rule.validDomainSuffixEx' => '.com veya .tr',
 			'pages.settings.routing.routeRule.rule.validDomainSuffix' => 'Geçerli “Alan adı son eki”, örn.\n${_root.pages.settings.routing.routeRule.rule.validDomainSuffixEx}',
 			'pages.settings.routing.routeRule.rule.builtinReadOnly' => 'Yerleşik kural değiştirilemez. Kopyalayıp kopyayı düzenleyin.',
+			'pages.settings.routing.routeRule.rule.proxyFilterTitle' => 'Hangi proxy\'ler',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.all' => 'Tüm proxy\'ler',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.contains' => 'Ad şunu içerir',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.exact' => 'Ad şudur',
+			'pages.settings.routing.routeRule.rule.proxyFilterModes.regex' => 'Regex',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.contains' => 'almanya',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.exact' => 'Almanya 1',
+			'pages.settings.routing.routeRule.rule.proxyFilterExample.regex' => '🇩🇪|almanya',
+			'pages.settings.routing.routeRule.rule.proxyFilterAll' => 'Bu kuralın trafiği, profilin her proxy\'sini kullanabilir.',
+			'pages.settings.routing.routeRule.rule.proxyFilterContains' => ({required Object text}) => 'Bu kuralın trafiği yalnızca adı “${text}” içeren proxy\'lerden geçer.',
+			'pages.settings.routing.routeRule.rule.proxyFilterExact' => ({required Object text}) => 'Bu kuralın trafiği yalnızca “${text}” adlı proxy\'den geçer.',
+			'pages.settings.routing.routeRule.rule.proxyFilterRegex' => ({required Object text}) => 'Bu kuralın trafiği yalnızca adı ${text} ile eşleşen proxy\'lerden geçer.',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroup' => 'Büyük ve küçük harf aynıdır. Bunlar proxy sayfasında kendi grubunu alır; yalnızca biri eşleşirse kural onu doğrudan kullanır; hiçbiri eşleşmezse ana proxy kullanılır.',
+			'pages.settings.routing.routeRule.rule.proxyFilterHint' => 'Tüm proxy\'ler. Ya da yalnızca adı eşleşenler, örn. 🇩🇪|almanya: bunlar proxy sayfasında kendi grubunu alır; yalnızca biri eşleşirse kural onu doğrudan kullanır',
+			'pages.settings.routing.routeRule.rule.proxyFilterContainsAny' => 'Bu kuralın trafiği yalnızca adı bunlardan herhangi birini içeren proxy\'lerden geçer.',
+			'pages.settings.routing.routeRule.rule.proxyFilterExactAny' => 'Bu kuralın trafiği yalnızca bu adlara sahip proxy\'lerden geçer.',
+			'pages.settings.routing.routeRule.rule.proxyFilterChoose' => 'Proxy seç',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissing' => ({required Object names}) => 'Etkin profilin hiçbir proxy\'si eşleşmiyor: ${names}',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAll' => 'Etkin profilin hiçbir proxy\'si eşleşmiyor, bu yüzden bu kural ana proxy\'yi kullanıyor.',
+			'pages.settings.routing.routeRule.rule.proxyDnsTitle' => 'Bu kuralın DNS sunucusu',
+			'pages.settings.routing.routeRule.rule.proxyDnsHint' => 'İsteğe bağlı. Bu kuralın alan adlarını yalnızca bu sunucu, yukarıda seçilen proxy\'ler üzerinden arar. Hiçbiri kullanılamıyorsa veya ekstra güvenlik açıksa kural engellenir.',
+			'pages.settings.routing.routeRule.rule.proxyDnsInvalid' => 'IP içeren bir adres girin, örneğin https://1.1.1.1/dns-query veya tls://8.8.8.8',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsFilter' => 'Önce bu kuralın proxy\'lerini ada göre seçin.',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsDomain' => 'Bu kurala bir alan adı ekleyin: DNS sunucusu yalnızca kuralın kendi alan adlarını arar.',
+			'pages.settings.routing.routeRule.rule.proxyDnsOnlyDomains' => ({required Object conditions}) => 'Kendi DNS sunucusu olan bir kuralda yalnızca alan adları olabilir. Kaldırın: ${conditions}',
+			'pages.settings.routing.routeRule.rule.proxyDnsFakeDns' => 'Sahte DNS açıkken bir kuralın kendi DNS sunucusu olamaz. DNS ayarlarından sahte DNS\'i kapatın.',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroupBlocked' => 'Büyük ve küçük harf fark etmez. Hiçbiri eşleşmezse kural engellenir.',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAllBlocked' => 'Etkin profilin hiçbir proxy\'si eşleşmiyor, bu yüzden bu kural engelleniyor.',
+			'pages.settings.routing.routeRule.rule.validProxyFilter' => 'Geçerli bir düzenli ifade, örn. 🇩🇪|almanya',
 			'pages.settings.routing.routeRule.rule.tileTitle.name' => 'İsim',
 			'pages.settings.routing.routeRule.rule.tileTitle.outbound' => 'Eşleşirse giden',
 			'pages.settings.routing.routeRule.rule.tileTitle.rule_set' => 'Kural seti URL\'si',
@@ -3342,6 +6165,8 @@ extension on TranslationsTr {
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_suffixe' => 'Alan adı son eki',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_keyword' => 'Alan adı anahtar kelimesi',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_regex' => 'Alan adı regex',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_filter' => 'Proxy filtresi',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_dns' => 'DNS sunucusu',
 			'pages.settings.routing.routeRule.rule.outbound.proxy' => 'Proxy',
 			'pages.settings.routing.routeRule.rule.outbound.direct' => 'Doğrudan',
 			'pages.settings.routing.routeRule.rule.outbound.direct_with_fragment' => 'Doğrudan (fragment ile)',
@@ -3383,6 +6208,9 @@ extension on TranslationsTr {
 			'pages.settings.routing.appBasedRouting.share.removed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kaldırıldı', other: '${n} kaldırıldı', ), 
 			'pages.settings.routing.appBasedRouting.share.added' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} eklendi', other: '${n} eklendi', ), 
 			'pages.settings.routing.appBasedRouting.share.title' => 'Değişikliklerinizi paylaşın',
+			'pages.settings.routing.appBasedRouting.share.bot.where' => ({required Object bot}) => 'Bu uygulama adlarını tek dosya olarak Telegram botumuza, ${bot}, gönderir. GitHub hesabı gerekmez. Önce botu açın, sonra dosyayı gönderin ve Telegram\'da botu seçin.',
+			'pages.settings.routing.appBasedRouting.share.bot.open' => 'Botu aç',
+			'pages.settings.routing.appBasedRouting.share.bot.send' => 'Dosyayı gönder',
 			'pages.settings.routing.appBasedRouting.share.action' => 'GitHub\'da devam et',
 			'pages.settings.routing.appBasedRouting.options.import.clipboard' => 'Seçimi panodan içe aktar',
 			'pages.settings.routing.appBasedRouting.options.import.file' => 'Seçimi dosyadan içe aktar',
@@ -3408,11 +6236,26 @@ extension on TranslationsTr {
 			'pages.settings.routing.regions.tr' => 'Türkiye (tr)',
 			'pages.settings.routing.regions.br' => 'Brezilya (br)',
 			'pages.settings.routing.regions.other' => 'Diğer',
+			'pages.settings.routing.githubProxy' => 'GitHub proxy\'si',
+			'pages.settings.routing.githubProxyNone' => 'Yok: GitHub engelliyse uygulamanın listeleri ve güncellemeleri jsDelivr\'den gelir',
 			'pages.settings.routing.resolveDestination' => 'Hedefi çözümle',
+			'pages.settings.routing.resolveDestinationHint' => 'IP kuralları (bölge, LAN) onlara da uygulansın diye alan adlarını önce çözer; biraz daha yavaş',
 			'pages.settings.routing.ipv6Route' => 'IPv6',
+			'pages.settings.routing.combineNetworks' => 'İnternet bağlantılarını birleştir',
+			'pages.settings.routing.combineNetworksHint' => 'Proxy\'lerinize ulaşmak için Wi-Fi, mobil veri ve Ethernet\'i aynı anda kullanır. Wi-Fi bağlıyken de mobil veri harcar.',
 			'pages.settings.routing.ipv6RouteHelpTitle' => 'IPv6 neden kapalı?',
 			'pages.settings.routing.ipv6RouteTurnOnTitle' => 'IPv6 açılsın mı?',
 			'pages.settings.routing.ipv6RouteTurnOn' => 'Aç',
+			'pages.settings.routing.defaultOutbound' => 'Diğer trafik',
+			'pages.settings.routing.defaultOutboundHelp' => 'Yukarıdaki hiçbir kurala uymayan trafiğin nereye gideceği.\n\nProxy onu sunucunuz üzerinden gönderir. Doğrudan onu proxy olmadan gönderir; böylece proxy\'yi yalnızca kurallarınızın proxy\'ye gönderdiği trafik kullanır. Engelle onu reddeder; böylece yalnızca kurallarınızın proxy\'ye veya doğrudan gönderdiği trafik bağlanabilir.\n\nProxy\'yi yalnızca birkaç uygulama için kullanmak için "Eşleşirse giden" ayarı Proxy olan ve uygulamaların işlem adlarını içeren bir kural ekleyin, sonra bunu Doğrudan yapın. Adlar yine sunucunuz üzerinden çözülür.',
+			'pages.settings.routing.defaultOutboundModes.proxy' => 'Proxy',
+			'pages.settings.routing.defaultOutboundModes.direct' => 'Doğrudan',
+			'pages.settings.routing.defaultOutboundModes.block' => 'Engelle',
+			'pages.settings.routing.defaultOutboundModes.proxyDescription' => 'Hiçbir kurala uymayan trafik proxy\'den geçer',
+			_ => null,
+		} ?? switch (path) {
+			'pages.settings.routing.defaultOutboundModes.directDescription' => 'Proxy\'yi yalnızca kurallarınızın gönderdiği trafik kullanır',
+			'pages.settings.routing.defaultOutboundModes.blockDescription' => 'Hiçbir kurala uymayan trafik engellenir',
 			'pages.settings.routing.ipv6RouteHelp' => 'Çoğu proxy\'nin çıkışında IPv6 yoktur.\n\nProxy\'nin taşıyamadığı bir bağlantı açıldıktan hemen sonra kopar ve tarayıcılar onu IPv4 ile yeniden denemez; bu yüzden Google ve YouTube yüklenmez.\n\nAçıkken her proxy, bağlantı testinde bir kez denetlenir. IPv6 yalnızca onu taşıyan bir proxy üzerinden kullanılır; geri kalan her şey fark edilmeden IPv4 ile gider.\n\nIPv6 her zaman VPN\'in içinden geçer, hiçbir zaman dışından değil.',
 			'pages.settings.routing.ipv6Modes.ipv4Only' => 'Kapalı (yalnızca IPv4)',
 			'pages.settings.routing.ipv6Modes.preferIpv4' => 'Önce IPv4',
@@ -3420,12 +6263,28 @@ extension on TranslationsTr {
 			'pages.settings.routing.ipv6Modes.ipv4OnlyDescription' => 'Uygulamalar yalnızca IPv4 kullanır. IPv6 hemen reddedilir.',
 			'pages.settings.routing.ipv6Modes.preferIpv4Description' => 'Önce IPv4. IPv6 yalnızca onu taşıdığı doğrulanmış bir proxy üzerinden.',
 			'pages.settings.routing.ipv6Modes.preferIpv6Description' => 'Önce IPv6, yalnızca onu taşıdığı doğrulanmış bir proxy üzerinden.',
+			'pages.settings.routing.blockQuic' => 'QUIC\'i engelle',
+			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) UDP üzerinden çalışır. Sunucunuza bağlantı TCP üzerinden çalışırken (örneğin XHTTP, WebSocket veya gRPC), onun içindeki QUIC yavaştır ve uygulamalar TCP\'ye dönmeden önce bekler.\n\nQUIC\'i engellemek onu hemen reddeder, böylece uygulamalar hemen TCP kullanır. Doğrudan giden trafik QUIC\'ini korur.\n\nVarsayılan olarak açık. QUIC gerektiren bir abonelik, kendi sunucuları için bunu "block-quic: false" başlığıyla kapatabilir.',
+			'pages.settings.routing.blockQuicHint' => 'Uygulamalar hemen TCP kullanır; bir abonelik bunu kendi sunucuları için kapatabilir',
+			'pages.settings.routing.strictProxyFilter' => 'Eşleşen proxy\'si olmayan kuralları engelle',
+			'pages.settings.routing.strictProxyFilterHint' => 'Bir kuralın filtresiyle hiçbir proxy eşleşmezse veya ekstra güvenlik açıksa trafiği ana proxy\'yi kullanmak yerine engellenir',
+			'pages.settings.routing.unownedTun' => 'Uygulamasız bağlantılar',
+			'pages.settings.routing.unownedTunHelp' => 'VPN dışında bırakılan bir uygulama, bağlantısını yine de bilerek VPN ağına bağlayabilir. Android o zaman bu bağlantı için uygulama bildirmez ve bağlantı sunucunuz üzerinden çıkar; bu da sunucu adresini o uygulamaya gösterir.\n\nEngelle bu tür bağlantıları reddeder. Bypass bunları proxy dışında doğrudan gönderir. Yalnızca Android 10 veya üstü; bazı trafik çalışmayı bırakırsa kapatın.',
+			'pages.settings.routing.unownedTunModes.off' => 'Kapalı',
+			'pages.settings.routing.unownedTunModes.block' => 'Engelle',
+			'pages.settings.routing.unownedTunModes.bypass' => 'Bypass',
+			'pages.settings.routing.unownedTunModes.offDescription' => 'Olağan kuralları izle.',
+			'pages.settings.routing.unownedTunModes.blockDescription' => 'Android\'in bir uygulamaya bağlayamadığı bağlantıları reddet.',
+			'pages.settings.routing.unownedTunModes.bypassDescription' => 'Android\'in bir uygulamaya bağlayamadığı bağlantıları proxy üzerinden değil, doğrudan gönder.',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'Uzak DNS',
+			'pages.settings.dns.remoteDnsOnly' => 'Yalnızca uzak DNS’inizi kullan',
+			'pages.settings.dns.remoteDnsOnlySubtitle' => 'Proxy üzerinden açılan siteler için yedek DNS sunucusu kullanılmaz. Sizinki yanıt vermezse bu siteler açılmaz.',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Uzak DNS alan adı stratejisi',
 			'pages.settings.dns.directDns' => 'Giden sunucu çözümleyicisi (doğrudan)',
 			'pages.settings.dns.directDnsDomainStrategy' => 'Giden alan adı stratejisi',
 			'pages.settings.dns.enableFakeDns' => 'Sahte DNS’i aç',
+			'pages.settings.dns.fakeDnsRule' => ({required Object rule}) => 'Açılamaz: “${rule}” kuralının kendi DNS sunucusu var',
 			'pages.settings.dns.domainStrategy.auto' => 'Otomatik',
 			'pages.settings.dns.domainStrategy.preferIpv6' => 'IPv6 tercih et',
 			'pages.settings.dns.domainStrategy.preferIpv4' => 'IPv4 tercih et',
@@ -3442,23 +6301,38 @@ extension on TranslationsTr {
 			'pages.settings.inbound.shortServiceModes.tun' => 'VPN',
 			'pages.settings.inbound.shortServiceModes.router' => 'Yönlendirici',
 			'pages.settings.inbound.strictRoute' => 'Katı yönlendirme',
+			'pages.settings.inbound.autoRedirect' => 'Otomatik yönlendirme (nftables)',
+			'pages.settings.inbound.autoRedirectHint' => 'Linux\'ta daha hızlı yönlendirme. Bu cihazdaki başka bir VPN (OpenVPN, WireGuard) kendi ağlarına ulaşamıyorsa kapatın.',
+			'pages.settings.inbound.excludedRanges.title' => 'Hariç tutulan aralıklar',
+			'pages.settings.inbound.excludedRanges.none' => 'Yok: her şey VPN\'den geçer',
+			'pages.settings.inbound.excludedRanges.offByKillSwitch' => 'Kill switch açıkken kapalı',
+			'pages.settings.inbound.excludedRanges.hint' => 'Bu adresler VPN kapalıymış gibi VPN dışında kalır: başka bir VPN\'in sunucusu, Tailscale\'in cihazları, kendi ağınız. Bunların içindeki bir proxy, site veya DNS sunucusu da VPN dışına çıkar.',
+			'pages.settings.inbound.excludedRanges.tailscale' => 'Tailscale',
+			'pages.settings.inbound.excludedRanges.addHint' => '10.8.0.0/24 gibi bir IP veya aralık',
+			'pages.settings.inbound.excludedRanges.invalid' => 'IP adresi veya aralığı değil',
 			'pages.settings.inbound.tunImplementation' => 'TUN uygulaması',
 			'pages.settings.inbound.tunImplementations.sing15' => 'Sing 15',
 			'pages.settings.inbound.tunImplementations.mixed' => 'Karışık',
 			'pages.settings.inbound.tunImplementations.system' => 'Sistem',
 			'pages.settings.inbound.tunImplementations.gvisor' => 'gVisor',
+			'pages.settings.inbound.tunNotWithKillSwitch' => 'Sistem ve Karışık, kill switch ile çalışmaz',
 			'pages.settings.inbound.mixedPort' => 'Proxy portu (SOCKS5/4, HTTP)',
 			'pages.settings.inbound.tproxyPort' => 'Şeffaf proxy portu',
 			'pages.settings.inbound.directPort' => 'Direct portu',
 			'pages.settings.inbound.redirectPort' => 'Yönlendirme portu',
 			'pages.settings.inbound.lanSharing' => 'Güvenli VPN paylaşımı',
-			_ => null,
-		} ?? switch (path) {
+			'pages.settings.inbound.lanAllowedIps' => 'İzin verilen cihazlar',
+			'pages.settings.inbound.lanAllowedIpsAll' => 'Ağdaki her cihaz. 192.168.1.20, 192.168.1.0/24 gibi IP adresleri veya aralıklarıyla sınırlayın',
+			'pages.settings.inbound.lanTrustedWifi' => 'Yalnızca bu Wi-Fi ağlarında paylaş',
+			'pages.settings.inbound.lanTrustedWifiAll' => 'Her ağ. Herkese açık Wi-Fi gibi başka yerlerde paylaşımı durdurmak için Wi-Fi adlarını ; ile ayırarak yazın',
+			'pages.settings.inbound.lanTrustWired' => 'Kablolu ağda da paylaş',
 			'pages.settings.inbound.connectionSharing' => 'Bağlantı paylaşımı',
 			'pages.settings.inbound.qrCode' => 'QR kod',
 			'pages.settings.inbound.closedInVpn' => 'VPN modunda kapalı, paylaşılmadıkça',
 			'pages.settings.inbound.proxySecret' => 'Proxy parolası',
 			'pages.settings.inbound.noSecret' => 'Parola yok: porta erişen her uygulama veya cihaz kullanabilir',
+			'pages.settings.inbound.vpnNeedsSecret' => 'VPN modunda paylaşmak için bir proxy parolası belirleyin',
+			'pages.settings.inbound.killSwitchBlocksLan' => 'Kill switch yerel ağı engelliyor. Paylaşmak için orada izin verin',
 			'pages.settings.inbound.generateSecret' => 'Yeni oluştur',
 			'pages.settings.inbound.removeSecret' => 'Parola kaldırılsın mı?',
 			'pages.settings.inbound.removeSecretMsg' => 'Parola olmadan bu cihazdaki her uygulama ve paylaşım açıkken ağdaki her cihaz proxy\'yi kullanıcı adı ve parola olmadan kullanabilir. Riski size aittir.',
@@ -3472,10 +6346,13 @@ extension on TranslationsTr {
 			'pages.settings.inbound.lanSharingPort' => 'Paylaşım portu',
 			'pages.settings.inbound.otherPorts' => 'Diğer portlar',
 			'pages.settings.inbound.closedInVpnLocal' => 'VPN modunda kapalı',
+			'pages.settings.advanced.title' => 'Gelişmiş',
+			'pages.settings.advanced.subtitle' => 'Ağınızı analiz etme araçları',
 			'pages.settings.tlsTricks.title' => 'TLS hileleri',
 			'pages.settings.tlsTricks.enable' => 'Fragment’ı aç',
 			'pages.settings.tlsTricks.packets' => 'Fragmentation paketleri',
 			'pages.settings.tlsTricks.packetsTlsHello' => 'TLS Hello',
+			'pages.settings.tlsTricks.packetsSni' => 'TLS Hello, yalnızca sunucu adına kadar (SNI)',
 			'pages.settings.tlsTricks.packets1_1' => '1-1',
 			'pages.settings.tlsTricks.packets1_2' => '1-2',
 			'pages.settings.tlsTricks.packets1_3' => '1-3',
@@ -3486,6 +6363,17 @@ extension on TranslationsTr {
 			'pages.settings.tlsTricks.mixedSniCase.enable' => 'Karışık SNI harf durumunu aç',
 			'pages.settings.tlsTricks.padding.enable' => 'Padding’i aç',
 			'pages.settings.tlsTricks.padding.size' => 'Padding boyutu',
+			'pages.settings.tlsTricks.spoof.sni' => 'SNI sahtekârlığı (deneysel)',
+			'pages.settings.tlsTricks.spoof.off' => 'Kapalı',
+			'pages.settings.tlsTricks.spoof.method' => 'SNI sahtekârlığı yöntemi',
+			'pages.settings.tlsTricks.spoof.needsAdmin' => 'Yönetici (root) izni gerekir. TipPro bağlanırken bunu ister; izinsiz bağlanmayı seçtiyseniz istemez ve SNI sahtekârlığı kapalı kalır.',
+			'pages.settings.tlsTricks.spoof.needsRoot' => 'TipPro\'ın bu cihazda sahip olmadığı root izni gerekir: SNI sahtekârlığı kapalı kalır.',
+			'pages.settings.tlsTricks.spoof.needsVpnMode' => 'TipPro\'ın yalnızca VPN modunda sahip olduğu root izni gerekir: proxy modunda SNI sahtekârlığı kapalı kalır.',
+			'pages.settings.tlsTricks.spoof.ttl' => 'SNI sahtekârlığı TTL\'si',
+			'pages.settings.tlsTricks.spoof.ttlDefault' => 'Varsayılan (8)',
+			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'fake-ttl root izni gerektirmez. Sahte paket küçük bir TTL ile gönderilir, bu yüzden sunucuya hiç ulaşmaz: TTL\'yi sunucuya olan atlama sayısından düşük ayarlayın. Bağlantılar başarısız olursa düşürün.',
+			'pages.settings.tlsTricks.spoof.embedInfo' => 'embed root izni gerektirmez. Bağlantılar başarısız olursa SNI sahtekârlığını kapatın.',
+			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'fake-ttl yöntemini seçin: burada root izni olmadan çalışır. Diğer yöntemler root gerektirir, bu yüzden onlarla SNI sahtekârlığı kapalı kalır.',
 			'pages.settings.chain.quick.off' => 'Kapalı',
 			'pages.settings.chain.quick.extraSecurity.title' => 'Ekstra güvenlik',
 			'pages.settings.chain.quick.extraSecurity.subtitle' => 'Proxy\'ye güvenmediğinizde',
@@ -3508,6 +6396,7 @@ extension on TranslationsTr {
 			'pages.settings.chain.levels.extraSecurity.title' => 'Ekstra güvenlik',
 			'pages.settings.chain.levels.extraSecurity.msg' => 'Ana profiliniz güvenilir olmasa bile verilerinizi gizli tutmak için ekstra bir kalkan ekler',
 			'pages.settings.chain.levels.mainProfile.title' => 'Ana profil',
+			'pages.settings.chain.levels.mainProfile.ownChain' => 'Bu profilin kendi ayarı var',
 			'pages.settings.chain.levels.unblocker.title' => 'Engel kaldırıcı',
 			'pages.settings.chain.levels.unblocker.msg' => 'Ağ kısıtlamalarını aşmaya yardımcı olur. Yardımcı bağlanırsa, ana profiliniz şu anda engellenmiş olsa bile çalışmaya devam edebilir.',
 			'pages.settings.chain.levels.filtering.title' => 'Filtreleme',
@@ -3545,6 +6434,9 @@ extension on TranslationsTr {
 			'pages.settings.chain.warp.scanner.concurrency' => 'Paralel yoklama',
 			'pages.settings.chain.warp.scanner.ports' => 'Portlar',
 			'pages.settings.chain.warp.scanner.cidrs' => 'Aralıklar',
+			'pages.settings.chain.warp.scanner.colos' => 'Yalnızca bu veri merkezleri',
+			'pages.settings.chain.warp.scanner.excludeColos' => 'Hariç tutulan veri merkezleri',
+			'pages.settings.chain.warp.scanner.colosHint' => 'Havalimanı kodları, örneğin FRA, AMS',
 			'pages.settings.chain.warp.masque.title' => 'MASQUE',
 			'pages.settings.chain.warp.masque.vhttp' => 'HTTP sürümü',
 			'pages.settings.chain.warp.masque.serverName' => 'Sunucu adı',
@@ -3553,6 +6445,7 @@ extension on TranslationsTr {
 			'pages.settings.chain.warp.masque.keepalive' => 'UDP keepalive (sn)',
 			'pages.settings.chain.warp.masque.packetSize' => 'İlk paket boyutu',
 			'pages.settings.chain.warp.masque.reconnectDelay' => 'Yeniden bağlanma gecikmesi (sn)',
+			'pages.settings.chain.warp.masque.disableConnectionId' => 'QUIC bağlantı kimliğini kapat',
 			'pages.settings.chain.warp.masque.tlsInsecure' => 'TLS doğrulamasını atla',
 			'pages.settings.chain.warp.masque.fragment' => 'TLS\'i parçala',
 			'pages.settings.chain.warp.masque.fragmentDelay' => 'Fragment yedek gecikmesi (ms)',
@@ -3565,6 +6458,16 @@ extension on TranslationsTr {
 			'pages.settings.chain.warp.awg.jmin' => 'Min. çöp boyutu',
 			'pages.settings.chain.warp.awg.jmax' => 'Maks. çöp boyutu',
 			'pages.settings.chain.psiphon.selectServerRegion' => 'Sunucu bölgesini seçin',
+			'pages.settings.chain.psiphon.protocolMode' => 'Protokol',
+			'pages.settings.chain.psiphon.protocolModes.auto' => _root.common.auto,
+			'pages.settings.chain.psiphon.protocolModes.direct' => 'Psiphon sunucularına doğrudan',
+			'pages.settings.chain.psiphon.protocolModes.cdn' => 'CDN fronting',
+			'pages.settings.chain.psiphon.protocolModes.inproxy' => 'Conduit (in-proxy)',
+			'pages.settings.chain.psiphon.oslRootUrl' => 'Gizlenmiş sunucu listesi (OSL) URL\'si',
+			'pages.settings.chain.psiphon.beastMode' => 'Beast modu',
+			'pages.settings.chain.psiphon.beastModeMsg' => 'Baştan sıkı arayın: her protokol ve aynı anda daha fazla sunucu. Daha fazla pil ve veri kullanır.',
+			'pages.settings.chain.psiphon.keepServer' => 'Aynı Psiphon çıkış IP\'sini koru',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'Yeniden bağlanmadan sonra çıkış IP\'si aynı kalsın diye son Psiphon sunucusunu daha uzun bekler. Aboneliğinizdeki Psiphon için de geçerlidir. O sunucu artık çalışmıyorsa yeniden bağlanma daha yavaştır.',
 			'pages.settings.chain.psiphon.regions.auto' => _root.common.auto,
 			'pages.settings.chain.psiphon.regions.at' => 'Avusturya (at)',
 			'pages.settings.chain.psiphon.regions.au' => 'Avustralya (au)',
@@ -3599,6 +6502,323 @@ extension on TranslationsTr {
 			'pages.settings.chain.psiphon.regions.us' => 'Amerika Birleşik Devletleri (us)',
 			'pages.settings.chain.profile.selectProfile' => 'Profil seçin',
 			'pages.settings.chain.profile.conduitPairingId' => 'Conduit eşleşme ID\'si',
+			'pages.filternet.title' => 'Filternet\'i analiz et',
+			'pages.filternet.entrySubtitle' => 'İnternetiniz ve filtrelenmesi hakkında, saklamak veya şikayet etmek için tam bir rapor',
+			'pages.filternet.intro' => 'İnternetinizi bu cihazdan, VPN olmadan test eder ve bir tarayıcıda açabileceğiniz, PDF olarak saklayabileceğiniz ya da şikayetle gönderebileceğiniz bir rapor yazar. Bir iki dakika sürer ve hız testi için bazı test dosyaları indirir.',
+			'pages.filternet.checks' => 'DNS\'i (ve yanıtların sahte olup olmadığını), DNS over HTTPS\'i, TLS\'i, QUIC ve DoQ\'u, hangi sitelerin adla (SNI) engellendiğini, Fastly ve bulut sağlayıcılarını denetler; ülkenizdeki sunucuların hızını yurt dışındakilerle karşılaştırır. Buradan zayıf bir anteni, modemi veya Wi-Fi\'yi operatörünüzün filtrelemesinden ayırır ve nelerin geçebileceğini önerir.',
+			'pages.filternet.privacy' => 'IP adresiniz raporda gizlenir. Hiçbir yere bir şey gönderilmez: rapor, paylaşana kadar bu cihazda kalır.',
+			'pages.filternet.credit' => 'FilterNet ile yapıldı',
+			'pages.filternet.creditSubtitle' => 'Aiden Azad (V7lthronyx) tarafından, MIT lisansı altında açık kaynak. Projeyi görmek için dokunun.',
+			'pages.filternet.disconnectFirst' => 'Önce bağlantıyı kesin: VPN açıkken testler onun üzerinden geçer ve internetiniz hakkında bir şey söylemez.',
+			'pages.filternet.start' => 'Analiz et',
+			'pages.filternet.again' => 'Yeniden analiz et',
+			'pages.filternet.stop' => 'Durdur',
+			'pages.filternet.running' => ({required Object percent}) => 'Analiz ediliyor: ${percent}%',
+			'pages.filternet.stages.region' => 'Hazırlanıyor',
+			'pages.filternet.stages.probes' => 'DNS, TLS, QUIC ve engellenen siteler test ediliyor',
+			'pages.filternet.stages.speedtest' => 'Yurt içi ve yurt dışı hız karşılaştırılıyor',
+			'pages.filternet.stages.analyze' => 'Rapor yazılıyor',
+			'pages.filternet.done' => 'Rapor hazır.',
+			'pages.filternet.open' => 'Raporu aç',
+			'pages.filternet.save' => 'Kaydet',
+			'pages.filternet.failed' => ({required Object error}) => 'Analiz tamamlanmadı: ${error}',
+			'pages.filternet.noReport' => 'çekirdek rapor olmadan sona erdi',
+			'pages.networkCheck.title' => 'Ağ kontrolü',
+			'pages.networkCheck.entry' => 'Ağı kontrol et',
+			'pages.networkCheck.entryMsg' => 'Ağınızın VPN olmadan nelere izin verdiğini görün',
+			'pages.networkCheck.intro' => 'Ağınızın nelere izin verdiğini bu cihazdan, VPN olmadan test eder ve dışarı çıkabilecek proxy türünü önerir. Birkaç saniye sürer ve yaklaşık bir düzine bağlantı kurar.',
+			'pages.networkCheck.disconnectFirst' => 'Önce bağlantıyı kesin: VPN açıkken kontroller onun üzerinden geçer ve ağınız hakkında bir şey söylemez.',
+			'pages.networkCheck.start' => 'Kontrol et',
+			'pages.networkCheck.again' => 'Yeniden kontrol et',
+			'pages.networkCheck.failed' => ({required Object error}) => 'Kontrol çalışmadı: ${error}',
+			'pages.networkCheck.answered' => ({required Object total, required Object ok}) => '${total} içinden ${ok} yanıt verdi',
+			'pages.networkCheck.time' => ({required Object ms}) => '${ms} ms',
+			'pages.networkCheck.checks.http.title' => 'Düz HTTP',
+			'pages.networkCheck.checks.http.about' => 'Bağlantı denetimi sunucusuna bir istek. Yanıtı bir giriş sayfası veya filtre verebilir.',
+			'pages.networkCheck.checks.systemDns.title' => 'DNS\'iniz',
+			'pages.networkCheck.checks.systemDns.about' => 'Adlar, DNS tünellerinin sunucularına ulaştığı gibi, cihazın kendi DNS sunucularıyla sorgulanır.',
+			'pages.networkCheck.checks.udpDns.title' => 'UDP üzerinden herkese açık DNS',
+			'pages.networkCheck.checks.udpDns.about' => 'Bir ad, herkese açık çözümleyicilerden sorgulanır. 10.10.34.x içindeki bir yanıt, bir filtre tarafından enjekte edilmiştir.',
+			'pages.networkCheck.checks.tls.title' => 'TLS (HTTPS)',
+			'pages.networkCheck.checks.tls.about' => 'Chrome\'un yaptığı gibi, tanınmış sitelerle bir el sıkışma. Çoğu proxy buna ihtiyaç duyar.',
+			'pages.networkCheck.checks.quic.title' => 'QUIC (UDP)',
+			'pages.networkCheck.checks.quic.about' => 'Tanınmış sitelerle bir QUIC el sıkışması. UDP üzerindeki protokoller buna ihtiyaç duyar.',
+			'pages.networkCheck.checks.ipv6.title' => 'IPv6',
+			'pages.networkCheck.checks.ipv6.about' => 'Herkese açık IPv6 adreslerine bir bağlantı.',
+			'pages.networkCheck.status.checking' => 'Kontrol ediliyor',
+			'pages.networkCheck.status.ok' => 'Çalışıyor',
+			'pages.networkCheck.status.partial' => 'Kısmen',
+			'pages.networkCheck.status.failed' => 'Engelli',
+			'pages.networkCheck.suggestion.open.title' => 'Ağ açık görünüyor',
+			'pages.networkCheck.suggestion.open.text' => 'TLS test edilen her siteye ulaşıyor. Her protokol çalışmalı.',
+			'pages.networkCheck.suggestion.openNoUdp.title' => 'Açık, ancak UDP engelli görünüyor',
+			'pages.networkCheck.suggestion.openNoUdp.text' => 'TLS test edilen her siteye ulaşıyor, ancak QUIC yanıt almıyor. TLS üzerinden proxy\'ler kullanın: Hysteria2, TUIC, WireGuard ve UDP üzerindeki diğerleri çalışmayabilir.',
+			'pages.networkCheck.suggestion.tls.title' => 'TLS üzerinden proxy\'ler kullanın',
+			'pages.networkCheck.suggestion.tls.text' => 'TLS yalnızca bazı sitelere ulaşıyor. REALITY\'li, bir CDN arkasındaki veya TLS fragment\'lı proxy\'ler çalışmalı.',
+			'pages.networkCheck.suggestion.udp.title' => 'UDP üzerindeki protokolleri deneyin',
+			'pages.networkCheck.suggestion.udp.text' => 'TLS engelli ama QUIC geçiyor. Hysteria2, TUIC, WireGuard veya WARP çalışabilir.',
+			'pages.networkCheck.suggestion.plain.title' => 'TLS\'siz proxy\'leri deneyin',
+			'pages.networkCheck.suggestion.plain.text' => 'Yalnızca düz HTTP dışarı çıkıyor. 80 numaralı portta WebSocket veya HTTP üzerinden VMess ya da VLESS, belki bir CDN arkasında, çalışabilir.',
+			'pages.networkCheck.suggestion.dnsTunnel.title' => 'DNS tüneli kullanın',
+			'pages.networkCheck.suggestion.dnsTunnel.text' => 'Yalnızca DNS dışarı çıkıyor. Geriye bir DNS tüneli (DNSTT, MasterDNS, Soar) kalıyor: yavaş, ancak çalışabilir.',
+			'pages.networkCheck.suggestion.captive.title' => 'Ağda oturum açın',
+			'pages.networkCheck.suggestion.captive.text' => 'Sitelerin yerine ağın bir sayfası yanıt veriyor. Bir tarayıcı açın, oturum açın, sonra yeniden kontrol edin.',
+			'pages.networkCheck.suggestion.offline.title' => 'Hiçbir şey dışarı çıkmıyor',
+			'pages.networkCheck.suggestion.offline.text' => 'Hiçbir kontrol yanıt almadı. Cihazın çevrimiçi olduğundan emin olun: ağ şu anda her şeyi engelliyor olabilir.',
+			'pages.leakTest.title' => 'Sızıntı testi',
+			'pages.leakTest.entry' => 'Sızıntıları kontrol et',
+			'pages.leakTest.again' => 'Yeniden test et',
+			'pages.leakTest.hero.running' => 'Bağlantınız kontrol ediliyor…',
+			'pages.leakTest.hero.progress' => ({required Object total, required Object done}) => '${total} kontrolden ${done} tanesi bitti',
+			'pages.leakTest.hero.safe' => 'Sızıntı bulunamadı',
+			'pages.leakTest.hero.safeMsg' => 'Siteler sizi değil, proxy\'nizi görür.',
+			'pages.leakTest.hero.unsure' => 'Bir şeyi kontrol edin',
+			'pages.leakTest.hero.unsureMsg' => 'Proxy\'nizin dışında bir sunucu görünüyor. Sizin olup olmadığını aşağıdan görün.',
+			'pages.leakTest.hero.leak' => 'Bağlantınız sızdırıyor',
+			'pages.leakTest.hero.leakMsg' => 'Siteler kendi ağınızı görebiliyor. Nasıl düzelteceğinizi aşağıdan görün.',
+			'pages.leakTest.hero.routing' => 'Bazı siteler proxy\'nizi atlıyor',
+			'pages.leakTest.hero.routingMsg' => 'Sızıntı bulunamadı, ancak yönlendirme ayarlarınız bazı siteleri doğrudan gönderiyor. Bunlar kendi adresinizi görür.',
+			'pages.leakTest.hero.unknown' => 'Test tamamlanmadı',
+			'pages.leakTest.hero.unknownMsg' => 'Bir test sunucusu yanıt vermedi. Biraz sonra tekrar deneyin.',
+			'pages.leakTest.hero.disconnected' => 'Testi çalıştırmak için bağlanın',
+			'pages.leakTest.hero.disconnectedMsg' => 'Test, bağlıyken sitelerin sizin hakkınızda neler öğrenebileceğini kontrol eder.',
+			'pages.leakTest.hero.waiting' => 'Bağlantı bekleniyor…',
+			'pages.leakTest.hero.noTestPort' => 'Test bağlantıya ulaşamıyor',
+			'pages.leakTest.hero.noTestPortMsg' => 'Android, TipPro\'ın kendisini VPN dışında tutar; bu yüzden test bağlantının özel bir portundan geçer ve bu port açılmadı. Yeniden bağlanın, sonra tekrar test edin.',
+			'pages.leakTest.route.you' => 'Siz',
+			'pages.leakTest.route.proxy' => 'Proxy',
+			'pages.leakTest.route.sites' => 'Siteler',
+			'pages.leakTest.identity.title' => 'Sitelerin gördükleri',
+			'pages.leakTest.identity.throughProxy' => 'Proxy üzerinden adresiniz',
+			'pages.leakTest.identity.withoutProxy' => 'Kendi adresiniz',
+			'pages.leakTest.identity.notFound' => 'Öğrenilemedi',
+			'pages.leakTest.identity.hint' => 'Göstermek için bir adrese dokunun, kopyalamak için basılı tutun.',
+			'pages.leakTest.identity.region' => 'Bölgeniz',
+			'pages.leakTest.identity.regionFrom' => ({required Object sources}) => '${sources} kaynağından',
+			'pages.leakTest.kind.proxy' => 'Proxy\'niz',
+			'pages.leakTest.kind.publicDns' => 'Herkese açık DNS',
+			'pages.leakTest.kind.yours' => 'Ağınız',
+			'pages.leakTest.kind.other' => 'Proxy\'niz değil',
+			'pages.leakTest.kind.yourCountry' => 'Ülkeniz',
+			'pages.leakTest.kind.configuredDns' => 'DNS\'iniz',
+			'pages.leakTest.source.network' => 'mobil ağ',
+			'pages.leakTest.source.sim' => 'SIM kart',
+			'pages.leakTest.source.timeZone' => 'saat dilimi',
+			'pages.leakTest.source.setting' => 'bölge ayarı',
+			'pages.leakTest.source.language' => 'dil',
+			'pages.leakTest.dns.title' => 'DNS',
+			'pages.leakTest.dns.about' => 'DNS, sitelerin adlarını adreslere çevirir. Yanıtlayan, ziyaret ettiğiniz her siteyi görebilir.',
+			'pages.leakTest.dns.checking' => 'Hangi sunucuların yanıt verdiği kontrol ediliyor…',
+			'pages.leakTest.dns.safe' => 'Site adları proxy\'niz üzerinden sorgulanıyor',
+			'pages.leakTest.dns.unsure' => 'Proxy\'nizin dışında bir DNS sunucusu yanıt veriyor',
+			'pages.leakTest.dns.leak' => 'Kendi ağınız ziyaret ettiğiniz siteleri görüyor',
+			'pages.leakTest.dns.leakCountry' => 'Ülkenizdeki bir DNS sunucusu ziyaret ettiğiniz siteleri görüyor',
+			'pages.leakTest.dns.unknown' => 'DNS test sunucusu yanıt vermedi',
+			'pages.leakTest.dns.servers' => 'Yanıt veren sunucular',
+			'pages.leakTest.dns.unsureTip' => ({required Object org}) => '${org} internet sağlayıcınızsa DNS\'iniz sızdırıyor. Değilse bu sunucuyu proxy\'niz seçmiştir ve sizi ele vermez.',
+			'pages.leakTest.dns.leakTipProxy' => 'Proxy modunda, proxy kullanmaya ayarlanmamış uygulamalar adları kendileri sorgular. VPN modu her uygulamanın DNS\'ini proxy üzerinden gönderir.',
+			'pages.leakTest.dns.leakTipVpn' => 'Adlar proxy\'nin dışında sorgulanıyor. Uzak DNS\'i 1.1.1.1 gibi herkese açık bir sunucuya ayarlayın.',
+			'pages.leakTest.dns.notAnswered' => 'Yanıt veren sizin DNS sunucunuz değil',
+			'pages.leakTest.dns.notAnsweredTip' => ({required Object server}) => '${server}, proxy\'niz üzerinden yanıt vermedi, bu yüzden TipPro yedek bir DNS sunucusuna sordu. Sorgularınız yine proxy üzerinden gider. Adresi kontrol edin veya başka bir DNS sunucusu seçin.',
+			'pages.leakTest.dns.yourServer' => 'DNS sunucunuz',
+			'pages.leakTest.dns.answered' => 'Sorgularınızı proxy\'niz üzerinden yanıtlıyor',
+			'pages.leakTest.dns.notAnsweredShort' => 'Yanıt vermedi: yedek bir sunucu verdi',
+			'pages.leakTest.dns.notFound' => 'Adresi bulunamadı',
+			'pages.leakTest.webrtc.title' => 'WebRTC',
+			'pages.leakTest.webrtc.about' => 'Tarayıcılar aramalar için WebRTC kullanır. Herhangi bir site, proxy üzerinden bile olsa ondan adresinizi isteyebilir.',
+			'pages.leakTest.webrtc.checking' => 'STUN sunucularına adresiniz soruluyor…',
+			'pages.leakTest.webrtc.safe' => 'WebRTC yalnızca proxy\'nizin adresini gösteriyor',
+			'pages.leakTest.webrtc.blocked' => 'Hiçbir UDP dışarı çıkmıyor, bu yüzden WebRTC adres göstermiyor',
+			'pages.leakTest.webrtc.blockedTip' => 'UDP engelliyken tarayıcıdaki aramalar çalışmayabilir.',
+			'pages.leakTest.webrtc.unsure' => 'WebRTC, proxy\'nizin olmayan bir adres gösteriyor',
+			'pages.leakTest.webrtc.leak' => 'WebRTC kendi adresinizi gösteriyor',
+			'pages.leakTest.webrtc.leakCountry' => 'WebRTC ülkenizdeki bir adresi gösteriyor',
+			'pages.leakTest.webrtc.noAnswer' => 'Yanıt yok',
+			'pages.leakTest.webrtc.unsureTip' => ({required Object org}) => '${org} internet sağlayıcınızsa WebRTC sizi ele verir.',
+			'pages.leakTest.webrtc.leakTipProxy' => 'Proxy modunda UDP proxy\'den geçmez. VPN modunu kullanın veya tarayıcınızda WebRTC\'yi kapatın.',
+			'pages.leakTest.webrtc.leakTipV6' => 'IPv6 trafiğiniz proxy\'yi atlıyor. Yönlendirme ayarlarında IPv6\'yı açın veya bu cihazda IPv6\'yı kapatın.',
+			'pages.leakTest.webrtc.leakTipVpn' => 'UDP proxy\'yi atlıyor. Tarayıcınızda WebRTC\'yi kapatın veya onu engelleyen bir eklenti kullanın.',
+			'pages.leakTest.routing.title' => 'Yönlendirme',
+			'pages.leakTest.routing.about' => 'Yönlendirme kuralları bazı siteleri veya uygulamaları proxy\'yi atlayarak doğrudan gönderebilir. Bu siteler kendi adresinizi görür, internet sağlayıcınız da hangilerini ziyaret ettiğinizi görür.',
+			'pages.leakTest.routing.safe' => 'Her şey proxy\'nizden geçiyor',
+			'pages.leakTest.routing.region' => ({required Object region}) => '${region} siteleri proxy\'nizi atlıyor',
+			'pages.leakTest.routing.rules' => 'Kendi kurallarınız bazı trafiği proxy\'nizi atlayarak gönderiyor',
+			'pages.leakTest.routing.both' => ({required Object region}) => '${region} siteleri ve kendi kurallarınız proxy\'nizi atlıyor',
+			'pages.leakTest.routing.regionTip' => ({required Object region}) => '${region} sitelerine doğrudan ulaşılıyor: kendi adresinizi görürler ve internet sağlayıcınız onları görür. Onların da proxy üzerinden gitmesini istiyorsanız yönlendirme ayarlarında bölge kuralını kapatın. Kill switch de onları proxy üzerinden gönderir.',
+			'pages.leakTest.routing.rulesTip' => 'Bu kuralların eşleştiği her şeye kendi adresinizle doğrudan ulaşılır. Bunun istediğiniz şey olduğundan emin olun.',
+			'pages.leakTest.routing.yourRules' => 'Doğrudan giden kurallarınız',
+			'pages.leakTest.browser.title' => 'Çerezler ve parmak izi',
+			'pages.leakTest.browser.verdict' => 'Proxy\'ye değil, tarayıcınıza bağlı',
+			'pages.leakTest.browser.about' => 'Siteler, adresiniz ne olursa olsun sizi çerezlerle ve tarayıcınızın ayrıntılarıyla tanıyabilir. Bir proxy bunu değiştiremez, ancak tarayıcınız değiştirebilir.',
+			'pages.leakTest.browser.tipPrivate' => 'Sizinle ilişkilendirilmesini istemediğiniz siteler için gizli pencere kullanın.',
+			'pages.leakTest.browser.tipCookies' => 'Üçüncü taraf çerezlerini engelleyin ve izleme korumasını açın.',
+			'pages.leakTest.browser.browsers' => 'Parmak izine direnen tarayıcılar',
+			'pages.leakTest.browser.browsersAbout' => 'Bir site, tarayıcınızı pencere boyutundan, saat diliminden, işletim sisteminden, sürümünden, yazı tiplerinden ve canvas çizimi ile ses oynatma biçiminden ayırt edebilir. Bu tarayıcılar bunu iki yoldan biriyle gizler.',
+			'pages.leakTest.browser.randomOrder' => 'Her seferinde yeni, rastgele bir sırayla listelenir: hiçbiri diğerlerinin üstünde sıralanmaz.',
+			'pages.leakTest.browser.uniform' => 'Herkes gibi görünür',
+			'pages.leakTest.browser.randomized' => 'Her site için değişir',
+			'pages.leakTest.browser.mullvad' => 'Mullvad Browser: her kullanıcı aynı görünür; standart pencere boyutu (letterboxing), UTC saat dilimi, tek bir işletim sistemi ve sürüm dizesi vardır, canvas, ses veya yazı tipi izi yoktur. Tor Project ile yapıldı, Tor ağı olmadan; proxy\'nizle kullanın.',
+			'pages.leakTest.browser.tor' => 'Tor Browser: Mullvad Browser ile aynı tek tip kalabalık, Tor ağı üzerinden.',
+			'pages.leakTest.browser.librewolf' => 'LibreWolf: parmak izi direnci, letterboxing, UTC saat dilimi ve yerleşik uBlock Origin ile Firefox.',
+			'pages.leakTest.browser.brave' => 'Brave: izleyicileri engeller ve bildirdiği canvas, ses ve yazı tipi değerlerini her site için değiştirir, böylece bir parmak izi sizi takip etmez. Gerçek pencere boyutunuzu bildirir.',
+			'pages.leakTest.browser.extensions' => 'Eklentiler tehlikelidir. Her biri açtığınız sayfaları, çerezlerinizi ve yazdıklarınızı okuyup dışarı gönderebilir; eklediğiniz her biri de tarayıcınızı ayırt etmeyi kolaylaştırır. Tarayıcının yanında gelenleri tutun (Mullvad Browser ve LibreWolf\'ta uBlock Origin) ve tamamen güvenmediğiniz hiçbir şey yüklemeyin.',
+			'pages.leakTest.browser.tipTest' => 'Tarayıcınızın sitelere ne kadar benzersiz göründüğünü görün.',
+			'pages.leakTest.browser.test' => 'Tarayıcınızı test edin',
+			'pages.leakTest.action.useVpn' => 'VPN modunu kullan',
+			'pages.leakTest.action.dnsSettings' => 'DNS ayarları',
+			'pages.leakTest.action.routingSettings' => 'Yönlendirme ayarları',
+			'pages.leakTest.details.network' => 'Ağ',
+			'pages.leakTest.details.range' => 'Aralık',
+			'pages.leakTest.details.place' => 'Yer',
+			'pages.leakTest.details.timeZone' => 'Saat dilimi',
+			'pages.leakTest.details.registered' => ({required Object country}) => '${country} içinde kayıtlı',
+			'pages.leakTest.ipv6.title' => 'IPv4 ve IPv6',
+			'pages.leakTest.ipv6.about' => 'Birçok ağ IPv4\'ün yanında IPv6\'yı da taşır. Proxy yalnızca IPv4 taşıyorsa IPv6 trafiği onu atlayıp kendi adresinizi gösterebilir.',
+			'pages.leakTest.ipv6.checking' => 'Adresiniz IPv4 ve IPv6 üzerinden kontrol ediliyor…',
+			'pages.leakTest.ipv6.safe' => 'IPv6 proxy\'nizden geçiyor',
+			'pages.leakTest.ipv6.none' => 'Hiç IPv6 dışarı çıkmıyor, bu yüzden sızdıramaz',
+			'pages.leakTest.ipv6.unsure' => 'IPv6, proxy\'nizin olmayan bir ağdan çıkıyor',
+			'pages.leakTest.ipv6.leak' => 'IPv6 proxy\'nizi atlıyor',
+			'pages.leakTest.ipv6.leakCountry' => 'IPv6 ülkenizdeki bir adresi gösteriyor',
+			'pages.leakTest.ipv6.unknown' => 'IPv4 ve IPv6 test sunucuları yanıt vermedi',
+			'pages.leakTest.ipv6.unsureTip' => ({required Object org}) => '${org} internet sağlayıcınızsa IPv6 trafiğiniz proxy\'yi atlıyor. Yönlendirme ayarlarında IPv6\'yı açın veya bu cihazda IPv6\'yı kapatın.',
+			'pages.leakTest.ipv6.leakTip' => 'IPv6 trafiğiniz proxy\'yi atlıyor. Yönlendirme ayarlarında IPv6\'yı açın veya bu cihazda IPv6\'yı kapatın.',
+			'pages.leakTest.ipv6.noAnswer' => 'Dışarı çıkmıyor',
+			'pages.leakTest.ipv6.preferred' => 'İlk denenen',
+			'pages.leakTest.ipv6.fallback' => 'Yedek',
+			'pages.leakTest.torrent.title' => 'Torrent',
+			'pages.leakTest.torrent.about' => 'Bir torrent istemcisi, izleyicilere ve eşlere kendisine ulaşılabilecek adresi bildirir. Tarayıcınız atlamasa bile proxy\'yi atlayabilir.',
+			'pages.leakTest.torrent.idle' => 'İsteğe bağlı: torrent istemcinizi test edin',
+			'pages.leakTest.torrent.waiting' => 'Torrent istemciniz bekleniyor…',
+			'pages.leakTest.torrent.safe' => 'Torrent istemciniz proxy\'nizin adresini gösteriyor',
+			'pages.leakTest.torrent.unsure' => 'Torrent istemciniz, proxy\'nizin olmayan bir adres gösteriyor',
+			'pages.leakTest.torrent.leak' => 'Torrent istemciniz kendi adresinizi gösteriyor',
+			'pages.leakTest.torrent.leakCountry' => 'Torrent istemciniz ülkenizdeki bir adresi gösteriyor',
+			'pages.leakTest.torrent.howTo' => 'Bu magnet bağlantısını torrent istemcinize ekleyin. Hiçbir şey indirmez: ipleak.net üzerindeki tek izleyicisi, istemcinizin duyurduğu adresi not eder. Sonuçlar birkaç saniye içinde burada görünür.',
+			'pages.leakTest.torrent.start' => 'Magnet bağlantısı al',
+			'pages.leakTest.torrent.copy' => 'Bağlantıyı kopyala',
+			'pages.leakTest.torrent.open' => 'Torrent uygulamasında aç',
+			'pages.leakTest.torrent.port' => ({required Object port}) => 'Port ${port}',
+			'pages.leakTest.torrent.unsureTip' => ({required Object org}) => '${org} internet sağlayıcınızsa torrent istemciniz proxy\'yi atlıyor.',
+			'pages.leakTest.torrent.leakTip' => 'Torrent istemciniz proxy\'yi atlıyor. VPN modunu kullanın veya istemcinin proxy\'sini TipPro\'ın yerel proxy\'sine ayarlayın.',
+			'pages.leakTest.torrent.noAnswer' => 'ipleak.net yanıt vermedi. Tekrar deneniyor…',
+			'pages.leakTest.services.title' => 'Hizmetler',
+			'pages.leakTest.services.about' => 'Her hizmete, bir tarayıcının yapacağı gibi, kullanımdaki proxy üzerinden orada çalışıp çalışmadığını ve sizi hangi ülkede gösterdiğini sorar. Nasıl kontrol edildiğini görmek için bir hizmete dokunun.',
+			'pages.leakTest.services.running' => ({required Object total, required Object done}) => '${total} hizmetten ${done} tanesi yanıt verdi',
+			'pages.leakTest.services.summary' => ({required Object total, required Object available}) => '${total} hizmetten ${available} tanesi çalışıyor',
+			'pages.leakTest.more.title' => 'Siteler başka neler görür',
+			'pages.leakTest.more.verdict' => 'Tarayıcınıza ve cihazınıza bağlı',
+			'pages.leakTest.more.about' => 'Siteler adresinizin yanı sıra tarayıcınızdan saat diliminizi ve dillerinizi öğrenir, ayrıca konumunuzu isteyebilir. Proxy bunların hiçbirini değiştirmez.',
+			'pages.leakTest.more.timeZone' => 'Saat dilimi',
+			'pages.leakTest.more.languages' => 'Diller',
+			'pages.leakTest.more.unknown' => 'Bilinmiyor',
+			'pages.leakTest.more.mismatch' => ({required Object country}) => 'Saat diliminiz ${country} içinde, ancak adresiniz başka bir yerde: siteler proxy kullandığınızı anlayabilir.',
+			'pages.leakTest.more.suggestZone' => ({required Object zone}) => 'Adresiniz ${zone} saat diliminde görünüyor. Bu, IP\'nizden yapılan bir tahmindir. Eşleştirmek için bu cihazı o saat dilimine ayarlayın ve bağlantıyı kestiğinizde geri alın.',
+			'pages.leakTest.more.dateSettings' => 'Tarih ve saat ayarları',
+			'pages.leakTest.more.tipLocation' => 'Tarayıcıların konumunuzu kullanmasına izin vermeyin veya her seferinde sormalarını sağlayın.',
+			'pages.leakTest.more.test' => 'ipleak.net\'te tam kontrol',
+			'pages.leakTest.copied' => 'Kopyalandı',
+			'pages.leakTest.privacy' => 'Test; ipleak.net, bash.ws, ip.sb ile Google ve Cloudflare\'ın STUN sunucularına sorar. TipPro\'a hiçbir şey gitmez.',
+			'pages.connections.title' => 'Bağlantılar',
+			'pages.connections.notRunning' => 'VPN\'den nelerin geçtiğini görmek için bağlanın.',
+			'pages.connections.empty' => 'Şu anda bağlantı yok.',
+			'pages.connections.error' => ({required Object message}) => 'Bağlantılar okunamadı: ${message}',
+			'pages.connections.filter' => 'Ara veya test etmek için bir site yazın',
+			'pages.connections.noMatch' => ({required Object query}) => 'Şu anda ${query} için bağlantı yok. Birinin nereye gideceğini test edin:',
+			'pages.connections.testRoute' => 'Rotayı test et',
+			'pages.connections.routeOf' => ({required Object query}) => '${query} rotası',
+			'pages.connections.count' => ({required Object n}) => '${n} bağlantı',
+			'pages.connections.close' => 'Bağlantıyı kapat',
+			'pages.connections.closeAll' => 'Tüm bağlantıları kapat',
+			'pages.connections.closeFailed' => ({required Object message}) => 'Kapatılamadı: ${message}',
+			'pages.connections.finalRule' => 'Kural yok: son giden',
+			'pages.connections.showPrograms' => 'Program adlarını göster',
+			'pages.connections.showProgramsMsg' => 'Her bağlantıyı hangi programın açtığını sistemden sorar. Biraz daha fazla CPU kullanır ve yeniden bağlanır.',
+			'pages.connections.routeTest.title' => 'Rotayı test et',
+			'pages.connections.routeTest.subtitle' => 'Bir site nereye giderdi? Hiçbir şey açılmaz.',
+			'pages.connections.routeTest.hint' => 'Alan adı, IP adresi veya bağlantı',
+			'pages.connections.routeTest.site' => 'Site',
+			'pages.connections.routeTest.address' => 'IP adresi (isteğe bağlı)',
+			'pages.connections.routeTest.addressHelp' => 'DNS\'e sormak yerine kullanılır',
+			'pages.connections.routeTest.app' => 'Uygulama (isteğe bağlı)',
+			'pages.connections.routeTest.chooseApp' => 'Uygulama seç',
+			'pages.connections.routeTest.port' => 'Port',
+			'pages.connections.routeTest.offlineNote' => 'Bağlı değil, bu yüzden DNS\'e sorulmadı. Kuralları IP adresine göre de kontrol etmek için sitenin IP adresini girin.',
+			'pages.connections.routeTest.missingRuleSets' => ({required Object names}) => 'Bu kural listeleri indirilemedi, bu yüzden kontrol edilmedi: ${names}',
+			'pages.connections.routeTest.test' => 'Test et',
+			'pages.connections.routeTest.dnsAnswer' => 'DNS yanıtı',
+			'pages.connections.routeTest.dnsServers' => 'DNS sunucuları',
+			'pages.connections.routeTest.dnsRules' => 'DNS kuralları',
+			'pages.connections.routeTest.noDnsRule' => 'Hiçbir DNS kuralı eşleşmedi: varsayılan sunucu',
+			'pages.connections.routeTest.rule' => 'Rota kuralı',
+			'pages.connections.routeTest.noRule' => 'Hiçbir kural eşleşmedi: son giden',
+			'pages.connections.routeTest.outbound' => 'Şuradan geçer',
+			'pages.connections.routeTest.blocked' => 'Engellendi',
+			'pages.connections.routeTest.dnsHijack' => 'Uygulamanın kendi DNS\'i yanıtladı',
+			'pages.connections.routeTest.error' => ({required Object message}) => 'Test edilemedi: ${message}',
+			'pages.connections.routeTest.note' => 'Sitenin adının istekte görüldüğünü varsayar. Gerçek bir bağlantı, örneğin uygulamanın okuyamadığı bir bağlantı, farklı olabilir.',
+			'pages.killSwitch.title' => 'Kill switch',
+			'pages.killSwitch.subtitle' => 'VPN kopsa bile sızıntı yok',
+			'pages.killSwitch.on' => 'Açık',
+			'pages.killSwitch.off' => 'Kapalı',
+			'pages.killSwitch.modeLocked' => 'Kill switch, VPN modunu açık tutar',
+			'pages.killSwitch.stopHint' => 'Kill switch açık. Durdurmak için düğmeye basılı tutun veya kill switch\'i ayarlarından kapatın.',
+			'pages.killSwitch.holdToStop' => 'Durdurmak için basılı tutun',
+			'pages.killSwitch.tipBlocks' => 'Hiçbir şey VPN\'i atlayıp dışarı çıkmaz',
+			'pages.killSwitch.tipHold' => 'Durdurmak için bağlan düğmesine basılı tutun',
+			_ => null,
+		} ?? switch (path) {
+			'pages.killSwitch.tipStrict' => 'VPN modu, katı yönlendirme, bölge bypass\'ı yok',
+			'pages.killSwitch.tipCustomRouting' => 'VPN modu, katı yönlendirme, kendi yönlendirme kurallarınız',
+			'pages.killSwitch.heroOn' => 'Trafiğiniz yalnızca VPN üzerinden çıkabilir',
+			'pages.killSwitch.heroOff' => 'Hiçbir şey VPN dışına çıkmasın diye açın',
+			'pages.killSwitch.how.title' => 'Sizi nasıl korur',
+			'pages.killSwitch.how.vpn' => 'Katı yönlendirmeyle VPN modunda çalışır, böylece her uygulama tünelden geçer.',
+			'pages.killSwitch.how.region' => 'Bölgenizin siteleri de proxy\'yi atlamadan proxy üzerinden gider.',
+			'pages.killSwitch.how.customRouting' => 'Özel yönlendirme açık: bölgenizin siteleri ve yönlendirme kurallarınızın doğrudan gönderdikleri proxy\'yi atlar ve kendi IP\'nizi görür.',
+			'pages.killSwitch.how.drop' => 'VPN bağlanırken, koptuğunda veya TipPro kendiliğinden durduğunda trafik doğrudan çıkmak yerine engellenir.',
+			'pages.killSwitch.options' => 'Seçenekler',
+			'pages.killSwitch.firewall' => 'Güvenlik duvarı engeli',
+			'pages.killSwitch.firewallSubtitle' => 'Bir sistem güvenlik duvarı kuralı, çekirdek çökse bile tünelin dışındaki her şeyi engeller.',
+			'pages.killSwitch.firewallStatus' => 'Güvenlik duvarı',
+			'pages.killSwitch.firewallActive' => 'Etkin: tünelin dışındaki trafik engelleniyor',
+			'pages.killSwitch.firewallInactive' => 'Etkin değil',
+			'pages.killSwitch.firewallUnknown' => 'Anlaşılamıyor: kontrol etmek için bir kez bağlanın',
+			'pages.killSwitch.firewallCheck' => 'Kontrol et',
+			'pages.killSwitch.allowLan' => 'Yerel ağa izin ver',
+			'pages.killSwitch.allowLanSubtitle' => 'Trafik engellenirken yazıcılar, bir NAS ve yönlendiriciniz çalışmaya devam eder.',
+			'pages.killSwitch.applePush' => 'Anlık bildirimler VPN üzerinden',
+			'pages.killSwitch.applePushSubtitle' => 'Apple bildirimleri proxy\'yi kullanır ve proxy kapalıysa durur. iOS 16.4 veya üstü. Uygulamak için yeniden bağlanın.',
+			'pages.killSwitch.applePushTurnsOn' => 'Kill switch\'i açar.',
+			'pages.killSwitch.customRouting' => 'Özel yönlendirme',
+			'pages.killSwitch.customRoutingSubtitle' => 'Bölgeniz ve yönlendirme kurallarınız kill switch olmadan olduğu gibi uygulanır. Doğrudan gönderilen siteler kendi IP\'nizi görür.',
+			'pages.killSwitch.customRoutingWarning.title' => 'Özel yönlendirme açılsın mı?',
+			'pages.killSwitch.customRoutingWarning.msg' => 'Bölgenizin siteleri ve yönlendirme kurallarınızın doğrudan gönderdikleri proxy\'yi atlayacak. IP\'nizi sızdırabilirler: VPN\'in değil, kendi IP\'nizi ve ağınızı görürler.',
+			'pages.killSwitch.customRoutingWarning.confirm' => 'Aç',
+			'pages.killSwitch.hold' => 'Durdurmak için basılı tutun',
+			'pages.killSwitch.holdSubtitle' => 'Bağlan düğmesine, tepsiye, bildirime veya karoya dokunmak VPN\'i durdurmaz.',
+			'pages.killSwitch.quick' => 'Hızlı ayarlarda göster',
+			'pages.killSwitch.quickSubtitle' => 'Kill switch açıkken orada her zaman gösterilir.',
+			'pages.killSwitch.exitTimeZone' => 'Eşleşen bir saat dilimi öner',
+			'pages.killSwitch.exitTimeZoneSubtitle' => 'Sızıntı testi, bu cihazın saat dilimini sunucunuzunkiyle karşılaştırır ve sunucu değiştiğinde yeniden kontrol eder. Saat dilimini asla kendisi değiştirmez.',
+			'pages.killSwitch.alwaysOn' => 'Her zaman açık VPN',
+			'pages.killSwitch.alwaysOnSubtitle' => 'TipPro çalışmıyorken de trafiğin engelli kalması için Android ayarlarında “VPN olmayan bağlantıları engelle” seçeneğini de açın.',
+			'pages.killSwitch.leakTest' => 'Sızıntıları kontrol et',
+			'pages.killSwitch.leakTestSubtitle' => 'Sitelerin sizin hakkınızda neler öğrenebileceğini görün',
+			'pages.killSwitch.warning.title' => 'Kill switch açılsın mı?',
+			'pages.killSwitch.warning.intro' => 'TipPro her baytı VPN içinde tutacak. Bu aynı zamanda şu anlama gelir:',
+			'pages.killSwitch.warning.noInternet' => 'VPN koparsa veya bağlanamazsa, yeniden bağlanana veya kill switch\'i kapatana kadar internetiniz olmaz.',
+			'pages.killSwitch.warning.vpnMode' => 'VPN modu gereklidir ve kill switch açıkken değiştirilemez.',
+			'pages.killSwitch.warning.admin' => 'Bu bilgisayarda, bir güvenlik duvarı kuralını yerinde tutmak için yönetici haklarıyla çalışır.',
+			'pages.killSwitch.warning.region' => 'Bölgenizin siteleri de proxy üzerinden gider: daha yavaş olabilirler ve yalnızca ülkenizin içinden açılan siteler açılmayabilir. Kill switch seçeneklerindeki özel yönlendirme bunları doğrudan gönderir.',
+			'pages.killSwitch.warning.hold' => 'Bağlantıyı kesmek için bağlan düğmesine basılı tutun.',
+			'pages.killSwitch.warning.confirm' => 'Aç',
+			'pages.killSwitch.warning.system' => 'Apple\'ın VPN\'i tüm trafiği tünele gönderir ve tünel kapalıyken engeller. Güvenlik duvarı kuralı veya yönetici hakkı gerekmez.',
+			'pages.killSwitch.bySystem' => 'Sistem tarafından sağlanır',
+			'pages.killSwitch.bySystemSubtitle' => 'Apple\'ın VPN\'i tüm trafiği tünele gönderir ve tünel kapalıyken engeller. Güvenlik duvarı kuralı veya yönetici hakkı gerekmez.',
+			'pages.killSwitch.releaseFailed.title' => 'Güvenlik duvarı hâlâ açık',
+			'pages.killSwitch.releaseFailed.msg' => 'TipPro kill switch güvenlik duvarını kaldıramadı, bu yüzden internetiniz hâlâ engelli olabilir. TipPro arka planda denemeye devam ediyor. Şimdi tekrar denensin mi?',
+			'pages.killSwitch.releaseFailed.retry' => 'Tekrar dene',
 			'components.stats.connection' => 'Bağlantı',
 			'components.stats.traffic' => 'Trafik',
 			'components.stats.trafficLive' => 'Canlı trafik',
@@ -3615,6 +6835,14 @@ extension on TranslationsTr {
 			'components.subscriptionInfo.noTraffic' => 'Kota doldu',
 			'components.subscriptionInfo.remainingDuration' => ({required num days}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(days, one: '${days} gün kaldı', other: '${days} gün kaldı', ), 
 			'components.subscriptionInfo.remainingUnlimited' => 'Sınırsız',
+			'components.subscriptionInfo.updatedJustNow' => 'Az önce güncellendi',
+			'components.subscriptionInfo.updatedMinutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} dakika önce güncellendi', other: '${n} dakika önce güncellendi', ), 
+			'components.subscriptionInfo.updatedHoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} saat önce güncellendi', other: '${n} saat önce güncellendi', ), 
+			'components.subscriptionInfo.updatedDaysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} gün önce güncellendi', other: '${n} gün önce güncellendi', ), 
+			'components.subscriptionInfo.updatedShort.now' => 'şimdi',
+			'components.subscriptionInfo.updatedShort.minutes' => ({required Object n}) => '${n}dk',
+			'components.subscriptionInfo.updatedShort.hours' => ({required Object n}) => '${n}sa',
+			'components.subscriptionInfo.updatedShort.days' => ({required Object n}) => '${n}g',
 			'components.subscriptionInfo.remainingTrafficSemanticLabel' => ({required Object consumed, required Object total}) => '${consumed} / ${total} trafik kullanıldı',
 			'components.subscriptionInfo.remainingTraffic' => 'Kalan trafik',
 			'components.subscriptionInfo.openWebPage' => 'Web sayfasını aç',
@@ -3624,6 +6852,7 @@ extension on TranslationsTr {
 			'dialogs.sortProfiles.title' => 'Sıralama ölçütü',
 			'dialogs.sortProfiles.sort.name' => 'Alfabetik',
 			'dialogs.sortProfiles.sort.lastUpdate' => 'Son güncelleme',
+			'dialogs.sortProfiles.sort.manual' => 'Benim sıram',
 			'dialogs.sortProfiles.direction.newestFirst' => 'Önce en yeni',
 			'dialogs.sortProfiles.direction.oldestFirst' => 'Önce en eski',
 			'dialogs.warpLicense.title' => 'Cloudflare WARP onayı',
@@ -3639,12 +6868,12 @@ extension on TranslationsTr {
 			'dialogs.newVersion.downloading' => 'İndiriliyor…',
 			'dialogs.newVersion.installing' => 'Yükleyici başlatılıyor…',
 			'dialogs.newVersion.allowInstall' => 'Açılan ayarlarda TipPro\'ın uygulama yüklemesine izin verin, sonra tekrar deneyin.',
+			'dialogs.newVersion.ready' => 'Güncelleme indirildi ve yüklenmeye hazır.',
+			'dialogs.newVersion.install' => 'Yükle',
 			'dialogs.newVersion.failed' => 'Güncelleme yüklenemedi.',
 			'dialogs.newVersion.openPage' => 'Sürüm sayfasını aç',
 			'dialogs.newVersion.tryAgain' => 'Tekrar dene',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
-			'dialogs.newVersion.ready' => 'Güncelleme indirildi ve yüklenmeye hazır.',
-			'dialogs.newVersion.install' => 'Yükle',
 			'dialogs.confirmation.settings.import.msg' => 'Bu işlem tüm yapılandırma seçeneklerinin üzerine içe aktarılan değerleri yazar. Devam edilsin mi?',
 			'dialogs.confirmation.profile.delete.title' => 'Profili sil',
 			'dialogs.confirmation.profile.delete.msg' => 'Bu profil silinsin mi? Bu işlem geri alınamaz.',
@@ -3653,6 +6882,8 @@ extension on TranslationsTr {
 			'dialogs.confirmation.routeRule.delete.msg' => ({required Object rulename}) => '“${rulename}” kuralı silinsin mi? Bu işlem geri alınamaz.',
 			'dialogs.confirmation.addProfileByDeepLinkWarning.title' => 'Profil ekle?',
 			'dialogs.confirmation.addProfileByDeepLinkWarning.message' => ({required Object host}) => '“${host}” adresinden bir dış bağlantı yeni bir profil eklemek istiyor. İçe aktarılsın mı?',
+			'dialogs.confirmation.addProfileFromFilesWarning.title' => 'Dosyalardan profil eklensin mi?',
+			'dialogs.confirmation.addProfileFromFilesWarning.message' => ({required Object names}) => 'Bu dosyalar TipPro ile açıldı:\n${names}\nProfil olarak eklensin mi?',
 			'dialogs.confirmation.importRouteRuleByDeepLinkWarning.title' => 'Rota kuralını içe aktar?',
 			'dialogs.confirmation.importRouteRuleByDeepLinkWarning.message' => 'Rota kuralları trafiğinizin nereye gideceğini belirler.\nYalnızca güvendiğiniz bir kaynaktan içe aktarın.',
 			'dialogs.adminBgService.vpnNeedsAdmin.title' => 'Yönetici izni gerekli',
@@ -3691,6 +6922,14 @@ extension on TranslationsTr {
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.pros.2' => 'Bilgisayarınızdaki diğer ağ araçlarıyla birlikte çalışır.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.0' => 'Telegram, birçok oyun ve bazı güncelleme araçları gibi sistem proxy\'sini yok sayan uygulamalar korunmaz.',
 			'dialogs.adminBgService.vpnNeedsAdmin.helpSystemProxy.cons.1' => 'Çalışmazlarsa bunun yerine VPN modunu seçin.',
+			'dialogs.adminBgService.vpnNeedsAdmin.routerMode' => 'Yönlendirici modu',
+			'dialogs.adminBgService.vpnNeedsAdmin.routerCovers' => 'Bu bilgisayar ve onu ağ geçidi olarak kullanan cihazlar',
+			'dialogs.adminBgService.vpnNeedsAdmin.useRouter' => 'Yönlendirici modunu kullan',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.what' => 'Tüm ağ için VPN modu: TipPro, ağ geçidi bu bilgisayar olan telefonların, TV\'lerin ve bilgisayarların trafiğini de taşır; onlarda ayarlanacak bir şey yoktur.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.pros.0' => 'Bu bilgisayarın arkasındaki her cihaz TipPro üzerinden geçer.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.pros.1' => 'nftables kullanır, bu yüzden hızlıdır ve proxy\'leri yok sayan uygulamalar için de çalışmaya devam eder.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.0' => 'Tıpkı VPN modu gibi yönetici izni gerekir.',
+			'dialogs.adminBgService.vpnNeedsAdmin.helpRouter.cons.1' => 'Diğer cihazlar bu bilgisayarı ağ geçidi olarak kullanmalı.',
 			'dialogs.adminBgService.proxyNeedsAdmin.title' => 'Yönetici izni önerilir',
 			'dialogs.adminBgService.proxyNeedsAdmin.msg' => 'Bu profildeki bazı ayarlar yönetici izniyle daha iyi çalışır. Yönetici izniyle çalıştırabilir veya izin olmadan devam edip bu ayarları bu bağlantı için kapatabilirsiniz.',
 			'dialogs.adminBgService.proxyNeedsAdmin.seeConfigs' => 'Yapılandırmaları göster',
@@ -3740,8 +6979,102 @@ extension on TranslationsTr {
 			'dialogs.proxyInfo.country' => 'Ülke',
 			'dialogs.proxyInfo.tapToTest' => 'Test için dokunun',
 			'dialogs.proxyInfo.error' => 'Neden başarısız oldu',
+			'dialogs.proxyInfo.errors' => 'Hatalar',
+			'dialogs.proxyInfo.fieldNotRead' => 'Okunamadı, bu yüzden kullanılmıyor',
+			'dialogs.proxyInfo.realityRejected' => 'Sunucu bu uygulamayı kabul etmedi: bağlantı büyük olasılıkla eski (anahtarı, short id\'si veya sunucu adı değişti). Bağlantıyı sağlayıcınızdan yeniden alın ve cihazın tarih ile saatinin doğru olduğunu kontrol edin.',
 			'dialogs.proxyInfo.keepLoaded' => 'Proxy\'yi sabitle',
 			'dialogs.proxyInfo.keepLoadedBody' => 'Pingi ne olursa olsun, en hızlıların yanında yüklü ve test edilmiş kalır.',
+			'dialogs.proxyInfo.changeCountry' => 'Ülkeyi değiştir',
+			'dialogs.proxyInfo.services' => 'Hizmetler',
+			'dialogs.serviceCheck.title' => 'Hizmet kontrolü',
+			'dialogs.serviceCheck.subtitle' => 'Bu hizmetlerin bu proxy üzerinden çalışıp çalışmadığı ve onu nerede gösterdikleri',
+			'dialogs.serviceCheck.checkAgain' => 'Yeniden kontrol et',
+			'dialogs.serviceCheck.request' => 'Başka bir hizmet iste',
+			'dialogs.serviceCheck.failed' => ({required Object error}) => 'Kontrol çalıştırılamadı: ${error}',
+			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => '${ip} olarak görünüyor',
+			'dialogs.serviceCheck.categories.ai' => 'Yapay zekâ',
+			'dialogs.serviceCheck.categories.streaming' => 'Yayın',
+			'dialogs.serviceCheck.categories.social' => 'Sosyal',
+			'dialogs.serviceCheck.categories.ipReputation' => 'IP itibarı',
+			'dialogs.serviceCheck.status.checking' => 'Kontrol ediliyor…',
+			'dialogs.serviceCheck.status.available' => 'Kullanılabilir',
+			'dialogs.serviceCheck.status.partial' => 'Kısmen',
+			'dialogs.serviceCheck.status.blocked' => 'Engelli',
+			'dialogs.serviceCheck.status.unknown' => 'Bilinmiyor',
+			'dialogs.serviceCheck.status.failed' => 'Yanıt yok',
+			'dialogs.serviceCheck.services.googleSearch' => 'Google Arama',
+			'dialogs.serviceCheck.services.wikipediaEditing' => 'Wikipedia düzenleme',
+			'dialogs.serviceCheck.services.steam' => 'Steam mağazası',
+			'dialogs.serviceCheck.services.ipType' => 'Adres türü',
+			'dialogs.serviceCheck.details.originalsOnly' => 'Yalnızca Netflix orijinalleri',
+			'dialogs.serviceCheck.details.captcha' => 'Google CAPTCHA istiyor',
+			'dialogs.serviceCheck.details.editingBlocked' => 'Bu adresten yapılan düzenlemeler engelleniyor',
+			'dialogs.serviceCheck.details.notOffered' => 'Bu bölgede sunulmuyor',
+			'dialogs.serviceCheck.details.challenge' => 'Site, tarayıcıdan bir insan olduğunu kanıtlamasını istiyor',
+			'dialogs.serviceCheck.details.googlePlaces' => ({required Object country}) => 'Google bu adresi ${country} olarak görüyor ve o ülkeye göre davranabilir',
+			'dialogs.serviceCheck.details.offeredFrom' => ({required Object price}) => '${price} fiyatından satışta',
+			'dialogs.serviceCheck.details.noPlan' => 'Sayfa hiçbir plan sunmuyor ve neden belirtmiyor',
+			'dialogs.serviceCheck.details.addressCountry' => 'Sayfa bölge belirtmiyor; adresin ülkesi belirler',
+			'dialogs.serviceCheck.details.telegramAppsOnly' => 'Uygulamalar bağlanıyor, ancak t.me açılmıyor',
+			'dialogs.serviceCheck.details.telegramSiteOnly' => 't.me açılıyor, ancak Telegram\'ın sunucusu uygulamalara yanıt vermiyor',
+			'dialogs.serviceCheck.details.awsSiteOnly' => 'aws.amazon.com açılıyor, ancak konsolun giriş sayfası açılmıyor',
+			'dialogs.serviceCheck.details.awsConsoleOnly' => 'Konsolun giriş sayfası açılıyor, ancak aws.amazon.com açılmıyor',
+			'dialogs.serviceCheck.sheet.howChecked' => 'Nasıl kontrol edilir',
+			'dialogs.serviceCheck.sheet.requests' => 'Proxy üzerinden istekler',
+			'dialogs.serviceCheck.sheet.noRequests' => 'Kontrol hiçbir istek yapmadı',
+			'dialogs.serviceCheck.sheet.noAnswer' => 'Yanıt yok',
+			'dialogs.serviceCheck.sheet.time' => ({required Object ms}) => '${ms} ms',
+			'dialogs.serviceCheck.sheet.error' => ({required Object error}) => 'Yanıt yok: ${error}',
+			'dialogs.serviceCheck.sheet.redirects' => 'Şuradan yönlendirildi',
+			'dialogs.serviceCheck.sheet.location' => 'Şuraya yönlendirir',
+			'dialogs.serviceCheck.sheet.found' => 'Kararın dayandığı şey',
+			'dialogs.serviceCheck.sheet.answer' => 'Yanıt',
+			'dialogs.serviceCheck.sheet.copy' => 'Ayrıntıları kopyala',
+			'dialogs.serviceCheck.sheet.copied' => 'Kopyalandı',
+			'dialogs.serviceCheck.sheet.report' => 'Yanlış sonucu bildir',
+			'dialogs.serviceCheck.about.chatgpt' => 'OpenAI\'ın API\'sine ülkenin desteklenip desteklenmediğini sorar: ChatGPT\'nin sunulmadığı yerde "unsupported_country" yanıtı verir. Ülke, chatgpt.com\'un önündeki Cloudflare\'in adresi yerleştirdiği yerdir.',
+			'dialogs.serviceCheck.about.claude' => 'claude.ai\'yi yönlendirmesini izlemeden açar: Claude\'un sunulmadığı yerde ziyaretçiyi “bölgede kullanılamıyor” sayfasına gönderir. Ülke, claude.ai\'nin önündeki Cloudflare\'in adresi yerleştirdiği yerdir.',
+			'dialogs.serviceCheck.about.gemini' => 'Bir CAPTCHA olmadan yanıt vermesi gereken gemini.google.com\'u açar, hizmetlerin gördüğü adresin ülkesine bakar ve onu Google\'ın Gemini\'nin sunulduğu ülkeler listesinde arar. Google\'ın kendi sayfası bazen VPN çıkışlarını kullanıcılarının geldiği ülkeler sanır. Gemini o ülkede sunulmuyorsa sonuç Bilinmiyor olur.',
+			'dialogs.serviceCheck.about.grok' => 'grok.com\'u açar ve xAI\'ın adresi yerleştirdiği ülkeyi, ayrıca sayfanın Grok\'un orada kullanılamadığını söyleyip söylemediğini okur.',
+			'dialogs.serviceCheck.about.copilot' => 'Yanıt vermesi gereken copilot.microsoft.com\'u açar ve Copilot\'ın hizmetlerini paylaştığı Bing\'in adresi yerleştirdiği bölgeyi okur.',
+			'dialogs.serviceCheck.about.antigravity' => 'Yanıt vermesi gereken antigravity.google\'ı açar, hizmetlerin gördüğü adresin ülkesine bakar ve onu Google\'ın Antigravity\'nin sunulduğu ülkeler listesinde arar. Google adresi listede olmayan bir ülke sanırsa sonuç Bilinmiyor olur. Antigravity ayrıca hiçbir kontrolün göremediği Google hesabınızın ülkesine de bakar.',
+			'dialogs.serviceCheck.about.netflix' => 'Netflix\'in bulunduğu her yerde sunulan bir Netflix orijinalini ve yalnızca Netflix\'in adresi bir ev olarak gördüğü yerde sunulan lisanslı bir yapımı açar. Ülke, Netflix\'in yönlendirdiği adreste yer alır. Yalnızca orijinal: yalnızca orijinaller.',
+			'dialogs.serviceCheck.about.youtubePremium' => 'youtube.com/premium\'u açar ve satıştaki bir plan arar (fiyatı, deneme düğmesi). YouTube, Premium\'u yalnızca adresi yerleştirdiği yerde satar ve başka yerlerde “Premium ülkenizde kullanılamıyor” der; “reklamsız” metni ve ülke her yerde sayfada bulunur, bu yüzden tek başlarına hiçbir şeyi belirlemez.',
+			'dialogs.serviceCheck.about.spotify' => 'spotify.com/premium\'u yönlendirmesini izlemeden açar ve ziyaretçiyi gönderdiği ülkeyi okur.',
+			'dialogs.serviceCheck.about.primeVideo' => 'primevideo.com\'u açar ve sayfanın bölgesini, ayrıca hizmetin orada kısıtlı olduğunu söyleyip söylemediğini okur.',
+			'dialogs.serviceCheck.about.tiktok' => 'tiktok.com\'u açar ve sayfanın bölgesini okur. Sayfa bölge belirtmediğinde, TikTok\'un bazı adreslere ilk sunduğu kısa sayfada olduğu gibi, adresin ülkesi belirler: TikTok Çin, Hong Kong ve Hindistan\'da sunulmuyor.',
+			'dialogs.serviceCheck.about.discord' => 'Discord\'un API\'sine uygulamalarının nereye bağlandığını sorar: hesap olmadan yanıt verir. Sesli ve görüntülü aramalar kontrol edilmez.',
+			'dialogs.serviceCheck.about.telegram' => 'Telegram uygulamalarının bağlandığı sunuculardan birine, hesap gerektirmeyen bir bağlantının ilk mesajını gönderir ve t.me\'yi açar. Yalnızca biri yanıt verirse sonuç Kısmen olur. Sesli ve görüntülü aramalar kontrol edilmez.',
+			'dialogs.serviceCheck.about.linkedin' => 'linkedin.com\'u açar; LinkedIn\'in kendi sayfasıyla yanıt vermesi gerekir. LinkedIn güvenmediği adresleri geri çevirir (HTTP 999). Gösterilen ülke adresin ülkesidir ve hiçbir şeyi belirlemez. LinkedIn oturum açarken yine de doğrulama isteyebilir; bunu hiçbir denetim göremez.',
+			'dialogs.serviceCheck.about.googleSearch' => 'Google\'da arama yapar: Google, bot sandığı bir adresi CAPTCHA sayfasına gönderir veya “çok fazla istek” diyerek reddeder.',
+			'dialogs.serviceCheck.about.wikipediaEditing' => 'Wikipedia kum havuzunun düzenleme sayfasını açar; Wikipedia açık proxy\'leri ve barındırma ağlarını engellediği için, adresten yapılan düzenlemeler engellendiğinde bunu söyler.',
+			'dialogs.serviceCheck.about.steam' => 'Steam mağazasını açar ve fiyatları hangi ülke için gösterdiğini okur.',
+			'dialogs.serviceCheck.about.notebooklm' => 'CAPTCHA olmadan yanıt vermesi gereken notebooklm.google.com\'u açar, hizmetlerin gördüğü adresin ülkesine bakar ve onu Google\'ın NotebookLM\'in sunulduğu ülkeler listesinde, yani Gemini web uygulamasının listesinde arar. Google adresi listede olmayan bir ülke sanırsa sonuç Bilinmiyor olur. NotebookLM ayrıca hiçbir kontrolün göremediği Google hesabınızın ülkesine de bakar.',
+			'dialogs.serviceCheck.about.qwen' => 'Adresi geri çevirmeden ve Qwen\'in bölgede kullanılamadığını söylemeden yanıt vermesi gereken chat.qwen.ai\'yi açar. Qwen bir ülke listesi yayımlamaz, bu yüzden başka hiçbir şey belirlemez; gösterilen ülke adresin ülkesidir.',
+			'dialogs.serviceCheck.about.metaAi' => 'Meta AI uygulamasının ve Muse modellerinin sitesi olan meta.ai\'yi açar; site adresi geri çevirmeden ve Meta AI\'ın bölgede kullanılamadığını söylemeden yanıt vermelidir. Meta, bunu yaptırım uygulanan ülkelerin, Rusya\'nın ve Çin\'in hiçbirinde sunmaz: orada adresin ülkesi belirler.',
+			'dialogs.serviceCheck.about.perplexity' => 'perplexity.ai\'yi açar. Site, birçok proxy için yaptığı gibi önce tarayıcıdan bir insan olduğunu kanıtlamasını isterse, bunun yerine hesap olmadan yanıt veren Perplexity\'nin API\'sine sorar. Gösterilen ülke, sitenin adresi yerleştirdiği ülkedir.',
+			'dialogs.serviceCheck.about.youtubeMusic' => 'youtube.com/musicpremium\'u açar ve YouTube Premium\'da olduğu gibi satıştaki bir plan arar (fiyatı, deneme düğmesi). YouTube, Music Premium\'u yalnızca adresi yerleştirdiği yerde satar ve başka yerlerde “Premium ülkenizde kullanılamıyor” der.',
+			'dialogs.serviceCheck.about.playstation' => 'playstation.com\'u yönlendirmesini izlemeden açar. Sony\'nin ağı güvenmediği adresleri geri çevirir (“Access Denied”) ve diğerlerini kendi ülkelerinin sitesine gönderir. PlayStation Network Rusya, Belarus ve yaptırım uygulanan ülkelerde sunulmuyor.',
+			'dialogs.serviceCheck.about.aws' => 'aws.amazon.com\'u ve AWS konsolunun giriş sayfasını açar. Yalnızca biri açılırsa sonuç Kısmen olur. AWS ayrıca hiçbir kontrolün göremediği hesabınızın ülkesine ve ödeme kartına da bakar.',
+			'dialogs.serviceCheck.about.ipType' => 'Hizmetlerin gördüğü adresin nerede olduğunu ve bir veri merkezine, VPN\'e, proxy\'ye veya Tor\'a ait olup olmadığını, yani sitelerin onu geri çevirmesine yol açan şeyi, risk puanı ve ağıyla birlikte ipquery.io\'ya sorar. ipquery.io yanıt vermezse ülkeyi Cloudflare söyler.',
+			'dialogs.serviceCheck.address.title' => 'Hizmetlerin gördüğü adres',
+			'dialogs.serviceCheck.address.network' => 'Ağ',
+			'dialogs.serviceCheck.address.isp' => 'Sağlayıcı',
+			'dialogs.serviceCheck.address.timeZone' => 'Saat dilimi',
+			'dialogs.serviceCheck.address.coordinates' => 'Koordinatlar',
+			'dialogs.serviceCheck.address.risk' => 'Risk puanı',
+			'dialogs.serviceCheck.address.riskLow' => 'düşük',
+			'dialogs.serviceCheck.address.riskMedium' => 'orta',
+			'dialogs.serviceCheck.address.riskHigh' => 'yüksek',
+			'dialogs.serviceCheck.address.kinds.residential' => 'Konut',
+			'dialogs.serviceCheck.address.kinds.datacenter' => 'Veri merkezi',
+			'dialogs.serviceCheck.address.kinds.vpn' => 'VPN',
+			'dialogs.serviceCheck.address.kinds.proxy' => 'Proxy',
+			'dialogs.serviceCheck.address.kinds.tor' => 'Tor',
+			'dialogs.serviceCheck.address.kinds.mobile' => 'Mobil',
+			'dialogs.serviceCheck.address.source' => ({required Object source}) => '${source} kaynağına göre',
+			'dialogs.serviceCheck.address.copy' => 'Adresi kopyala',
+			'dialogs.serviceCheck.address.copied' => 'Adres kopyalandı',
 			'dialogs.windowClosing.askEachTime' => 'Her seferinde sor',
 			'dialogs.windowClosing.alertMessage' => 'Uygulama gizlensin mi, kapatılsın mı?',
 			'dialogs.windowClosing.remember' => 'Seçimimi hatırla',
@@ -3756,16 +7089,33 @@ extension on TranslationsTr {
 			'dialogs.qrCode.showPassword' => 'Şifreyi göster',
 			'dialogs.qrCode.hidePassword' => 'Şifreyi gizle',
 			'dialogs.qrScanner.notFound' => 'Bu görselde QR kod bulunamadı',
+			'dialogs.qrScanner.cameraFailed' => 'Kamera başlamadı. Bunun yerine kodun bir görüntüsünü seçebilirsiniz.',
 			'dialogs.crashReport.recommended' => 'Önerilen',
 			'dialogs.crashReport.email' => 'E-posta',
 			'dialogs.crashReport.localOnly' => 'Yalnızca yerel',
 			'dialogs.crashReport.localOnlyMsg' => 'Hiçbir şey gönderilmez: saklayın, içine bakın ya da sonra kendiniz gönderin.',
 			'dialogs.crashReport.scrubSecrets' => 'IP\'ler, alan adları ve anahtarlar kaldırılıyor',
+			'dialogs.crashReport.encryptingLogs' => 'Günlükler şifreleniyor',
 			'dialogs.crashReport.notEncrypted' => 'Günlükler şifrelenmedi',
 			'dialogs.crashReport.title' => 'TipPro geçen sefer çöktü',
 			'dialogs.crashReport.msg' => 'Düzeltebilmemiz için rapor gönderin. Günlükler de eklenir.',
 			'dialogs.crashReport.sendTipPro' => 'TipPro\'a gönder',
 			'dialogs.crashReport.sendTipProMsg' => 'Uygulama raporu kendisi yükler',
+			'dialogs.crashReport.outOfMemoryTitle' => 'iOS VPN\'i kapattı',
+			'dialogs.crashReport.outOfMemoryMsg' => 'iOS\'un izin verdiğinden fazla bellek gerekti. Düzeltebilmemiz için rapor gönderin. Günlükler de eklenir.',
+			'dialogs.crashReport.closedByDeviceTitle' => 'Cihazınız TipPro’ı kapattı',
+			'dialogs.crashReport.closedByDeviceMsg' => 'VPN durdu, ancak bu bir çökme değildi. Açık kalması için TipPro’da pil tasarrufunu kapatın ve telefonunuzda varsa otomatik başlatmaya izin verin.',
+			'dialogs.crashReport.closedByDeviceSteps.msg' => 'VPN de durdu. Bu bir çökme değildi. Açık kalmasına yardımcı olmak için:',
+			'dialogs.crashReport.closedByDeviceSteps.recents' => 'Son uygulamalarda tutun',
+			'dialogs.crashReport.closedByDeviceSteps.recentsMsg' => 'TipPro’ı kaydırarak kapatmayın veya orada kilitleyin.',
+			'dialogs.crashReport.closedByDeviceSteps.battery' => 'Pil',
+			'dialogs.crashReport.closedByDeviceSteps.batteryMsg' => 'TipPro’ın sınırsız çalışmasına izin verin.',
+			'dialogs.crashReport.closedByDeviceSteps.batteryButton' => 'Optimizasyonu kapat',
+			'dialogs.crashReport.closedByDeviceSteps.autostart' => 'Otomatik başlatma',
+			'dialogs.crashReport.closedByDeviceSteps.autostartMsg' => 'Telefonunuzda bu ayar varsa izin verin.',
+			'dialogs.crashReport.closedByDeviceSteps.appSettings' => 'Uygulama ayarlarını aç',
+			'dialogs.crashReport.closedByDeviceSteps.sendReport' => 'Rapor gönder',
+			'dialogs.crashReport.closedByDeviceSteps.dontShowAgain' => 'Bir daha gösterme',
 			'dialogs.crashReport.sent' => 'Rapor gönderildi. Teşekkürler!',
 			'dialogs.crashReport.sendFailed' => 'Rapor gönderilemedi. Bunun yerine e-posta veya Telegram\'ı deneyin.',
 			'dialogs.crashReport.subject' => 'TipPro çökme raporu',
@@ -3782,8 +7132,13 @@ extension on TranslationsTr {
 			'dialogs.crashReport.steps.save' => 'Raporu kaydedin',
 			'dialogs.crashReport.steps.saveDesktopMsg' => 'Nerede saklayacağınızı seçin',
 			'dialogs.crashReport.steps.saveMobileMsg' => 'Menüden Save to Files veya Downloads\'u seçin',
+			'dialogs.crashReport.steps.saveMsg' => 'Nerede saklayacağınızı seçin',
 			'dialogs.crashReport.steps.openBot' => 'Destek botunu açıp Start\'a dokunun',
 			'dialogs.crashReport.steps.openBotButton' => 'Botu aç',
+			'dialogs.crashReport.steps.sendToBot' => 'Raporu bota gönderin',
+			'dialogs.crashReport.steps.sendToBotMsg' => 'Menüden Telegram\'ı, ardından botu seçin',
+			'dialogs.crashReport.steps.sendTelegram' => 'Telegram\'a gönder',
+			'dialogs.crashReport.steps.download' => 'İndir',
 			'dialogs.crashReport.steps.openMail' => 'E-posta uygulamanızı açın',
 			'dialogs.crashReport.steps.openMailMsg' => ({required Object address}) => 'Konusu doldurulmuş, ${address} adresine yeni bir ileti',
 			'dialogs.crashReport.steps.openMailButton' => 'E-postayı aç',
@@ -3820,7 +7175,6 @@ extension on TranslationsTr {
 			'dialogs.crashReport.trace.stop' => 'Durdur',
 			'dialogs.crashReport.trace.ended' => 'Ayrıntılı günlükler bitti. Raporu “Sorun bildir” üzerinden gönderin.',
 			'dialogs.crashReport.send' => 'Raporu gönder',
-			'dialogs.crashReport.encryptingLogs' => 'Günlükler şifreleniyor',
 			'dialogs.keepTop.title' => 'Büyük bir abonelik',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxy · hepsini çalıştırmak pil, veri ve bellek harcar',
 			'dialogs.keepTop.hint' => 'İstediğiniz zaman proxy listesinin sonundan hepsini yeniden çalıştırabilirsiniz.',
@@ -3832,16 +7186,28 @@ extension on TranslationsTr {
 			'dialogs.keepTop.pickByHand' => 'Proxy\'leri kendiniz seçin',
 			'dialogs.keepTop.region' => 'Bölge',
 			'dialogs.keepTop.anyRegion' => 'Herhangi bir bölge',
+			'dialogs.keepTop.sameCountry' => 'Çıkış, sunucunun ülkesinde',
+			'dialogs.keepTop.sameCountryHint' => 'Sunucusu ve çıkışı farklı ülkelerde olan proxy\'leri ve CDN arkasındaki bazılarını dışarıda bırakır',
+			'dialogs.keepTop.kind' => 'Protokol',
+			'dialogs.keepTop.anyKind' => 'Herhangi bir protokol',
+			'dialogs.keepTop.protocols' => 'Protokoller',
+			'dialogs.keepTop.transports' => 'Aktarımlar',
 			'dialogs.keepTop.keepAnswering' => 'Çalışanları tut',
 			'dialogs.keepTop.keepingAnswering' => 'Yalnızca çalışanlar çalışır',
 			'dialogs.keepTop.answering' => 'Çalışan',
 			'dialogs.keepTop.everyOne' => 'Tümü',
+			'dialogs.keepTop.keepingFirst' => ({required Object n}) => 'Çalışan ilk ${n} proxy açık kalır, diğerleri durur',
 			'dialogs.keepTop.quick' => 'Hızlı test',
 			'dialogs.keepTop.quickHint' => 'En hızlılar bulunur bulunmaz durur',
 			'dialogs.keepTop.quickHelp' => 'Ne yapar?',
 			'dialogs.keepTop.quickFirst' => 'Önce geçen seferin en hızlıları test edilir',
 			'dialogs.keepTop.quickStop' => 'Kalanlar daha önce daha yavaş olduysa test durur',
 			'dialogs.keepTop.quickNew' => 'Yeni proxy\'ler ve bir gündür test edilmeyenler her zaman test edilir',
+			'dialogs.keepTop.firstFound' => 'İlk çalışanda dur',
+			'dialogs.keepTop.firstFoundHint' => ({required Object found, required Object keep}) => '${found} proxy çalışınca durur, en hızlı ${keep} tanesini tutar',
+			'dialogs.keepTop.firstFoundStop' => ({required Object found, required Object keep}) => '${found} proxy yanıt verir vermez test durur; bunların en hızlı ${keep} tanesi kalır, geri kalanlar test edilmez',
+			'dialogs.keepTop.firstFoundSaves' => 'Az sayıda proxy\'nin çalıştığı büyük bir abonelikte veri, pil ve bellek tasarrufu sağlar',
+			'dialogs.keepTop.firstFoundLater' => 'Her saat diğerleri yeniden test edilir ve daha hızlı olan bir yer alır',
 			'dialogs.keepTags.title' => 'Proxy seç',
 			'dialogs.keepTags.hint' => 'Her bağlandığınızda yalnızca bunlar çalışır.',
 			'dialogs.keepTags.search' => 'Ara',
@@ -3861,6 +7227,9 @@ extension on TranslationsTr {
 			'dialogs.keepTags.wake' => 'Test için hepsini çalıştır',
 			'dialogs.keepTags.offline' => 'Ping\'lerini görmek ve test etmek için bağlanın.',
 			'dialogs.keepTags.offlineTitle' => 'Bağlı değil',
+			'dialogs.keepTags.otherProfileTitle' => 'Etkin profil değil',
+			'dialogs.keepTags.otherProfile' => 'Başka bir profil etkin. Ping\'i görmek için buna geçip bağlanın.',
+			'dialogs.keepTags.switchProfile' => 'Geç',
 			'dialogs.keepTags.shown' => ({required Object n}) => '${n} gösteriliyor',
 			'dialogs.keepTags.noMatch' => 'Eşleşen proxy yok',
 			'dialogs.keepTags.chosenHint' => 'Seçmek için yukarıdan bir proxy\'ye dokunun',
@@ -3869,6 +7238,8 @@ extension on TranslationsTr {
 			'dialogs.keepTags.protocol' => 'Protokol',
 			'dialogs.keepTags.country' => 'Ülke',
 			'dialogs.keepTags.anyProtocol' => 'Herhangi bir protokol',
+			'dialogs.keepTags.transport' => 'Aktarım',
+			'dialogs.keepTags.anyTransport' => 'Herhangi bir aktarım',
 			'dialogs.keepTags.anyCountry' => 'Herhangi bir ülke',
 			'dialogs.keepTags.otherCountries' => 'Diğerleri',
 			'dialogs.localProxy.steps.0' => 'Uygulamanın proxy ayarlarını açın',
@@ -3904,6 +7275,19 @@ extension on TranslationsTr {
 			'dialogs.telegramChannel.title' => 'Telegram\'da TipPro\'a katılın',
 			'dialogs.telegramChannel.msg' => 'Haberler, yeni sürümler ve bağlı kalma ipuçları için resmi TipPro kanalını takip edin.',
 			'dialogs.telegramChannel.join' => 'Kanala katıl',
+			'desktopControl.profiles' => 'Profil',
+			'desktopControl.proxies' => 'Proxy',
+			'desktopControl.moreProxies' => 'Tüm proxy\'ler…',
+			'desktopControl.copyProxyCommand' => 'Terminal proxy komutunu kopyala',
+			'desktopControl.shellPosix' => 'Bash / Zsh',
+			_ => null,
+		} ?? switch (path) {
+			'desktopControl.shellPowershell' => 'PowerShell',
+			'desktopControl.shellCmd' => 'Komut İstemi',
+			'desktopControl.proxyCommandCopied' => 'Proxy komutu kopyalandı: bir terminale yapıştırın',
+			'desktopControl.localPortClosed' => 'Yerel proxy VPN modunda kapalı. Terminalden kullanmak için Yerel proxy altında “VPN modunda açık tut”u açın.',
+			'desktopControl.killSwitchKeepsVpn' => 'Kill switch VPN modunu korur',
+			'desktopControl.noOtherMode' => 'Geçilecek başka mod yok',
 			'connection.tapToConnect' => 'Bağlanmak için dokunun',
 			'connection.connect' => 'Bağlan',
 			'connection.connecting' => 'Bağlanıyor…',
@@ -3919,6 +7303,12 @@ extension on TranslationsTr {
 			'connection.errorDetails' => 'Hata ayrıntıları',
 			'connection.reconnect' => 'Yeniden bağlan',
 			'connection.reconnectMsg' => 'Değişiklikleri uygulamak için yeniden bağlanılıyor…',
+			'connection.linkConnectAsk' => 'Bir bağlantı TipPro\'dan bağlanmasını istiyor. Şimdi bağlanılsın mı?',
+			'connection.linkDisconnectAsk' => 'Bir bağlantı TipPro\'dan bağlantıyı kesmesini istiyor. Şimdi kesilsin mi?',
+			'connection.forwarding.title' => 'Windows’taki IP iletme VPN’i engelliyor',
+			'connection.forwarding.message' => ({required Object adapter}) => '“${adapter}” için açık. Kapatırsanız bu bağdaştırıcıdaki mobil etkin nokta ve internet paylaşımı durur. Bağlantıyı kestiğinizde TipPro yeniden açar.',
+			'connection.forwarding.turnOff' => 'Kapat',
+			'connection.forwarding.failed' => 'IP iletme kapatılamadı. Windows Ayarları’nda mobil etkin noktayı kapatıp yeniden deneyin.',
 			'connection.health.title' => 'Bağlantı kontrolü',
 			'connection.health.allGood' => 'Trafiğiniz geçiyor',
 			'connection.health.pickDead' => 'Seçilen proxy yanıt vermiyor',
@@ -3939,6 +7329,8 @@ extension on TranslationsTr {
 			'connection.health.retry' => 'Yeniden test et',
 			'connection.health.change' => 'Değiştir',
 			'connection.health.turnOff' => 'Kapat',
+			'errors.githubUnreachable' => 'GitHub\'dan indirilemedi; bu ağda engelli olabilir. Bir proxy\'ye bağlanıp tekrar deneyin veya Ayarlar › Yönlendirme bölümünde bir GitHub proxy\'si ayarlayın.',
+			'errors.tryAgain' => 'Tekrar dene',
 			'errors.unexpected' => 'Beklenmeyen hata',
 			'errors.connection.unexpected' => 'Beklenmeyen bağlantı hatası',
 			'errors.connection.timeout' => 'Bağlantı zaman aşımına uğradı',
@@ -3950,6 +7342,23 @@ extension on TranslationsTr {
 			'errors.profiles.invalidConfig' => 'Geçersiz yapılandırma',
 			'errors.profiles.invalidUrl' => 'Geçersiz URL',
 			'errors.profiles.canceledByUser' => 'Kullanıcı tarafından iptal edildi',
+			'errors.profiles.content.empty.title' => 'Abonelik boş',
+			'errors.profiles.content.empty.why' => 'VPN sağlayıcının sunucusu bu bağlantıda hiçbir şey göndermedi.',
+			'errors.profiles.content.html.title' => 'Bağlantı bir web sayfası açtı',
+			'errors.profiles.content.html.why' => 'VPN sağlayıcının sunucusu abonelik değil, bir web sayfası gönderdi. Bağlantı yanlış olabilir veya sayfa oturum açmanızı istiyor.',
+			'errors.profiles.content.text.title' => 'Bu düz bir metin',
+			'errors.profiles.content.text.why' => 'İçinde bağlantı veya yapılandırma yok. Bağlantının veya yapılandırmanın tamamını kopyalayıp tekrar deneyin.',
+			'errors.profiles.content.unreadable.title' => 'Abonelikte sunucu bulunamadı',
+			'errors.profiles.content.unreadable.why' => 'TipPro, aldığı içerikte hiçbir sunucuyu okuyamadı.',
+			'errors.profiles.content.tips.0' => 'Bağlantıyı VPN sağlayıcınızdan yeniden alın ve tamamını kopyalayın',
+			'errors.profiles.content.tips.1' => 'Bağlantı başka bir uygulama için hazırlanmış olabilir: VPN sağlayıcınızdan TipPro\'da çalışan bir bağlantı isteyin',
+			'errors.profiles.content.received' => 'Alınan içerik',
+			'errors.profiles.content.headers' => 'Başlıklar',
+			'errors.profiles.content.body' => 'İçerik',
+			'errors.profiles.content.noHeaders' => 'Başlık yok: içerik yapıştırıldı veya açıldı',
+			'errors.profiles.content.truncated' => ({required Object shown, required Object total}) => 'İlk ${shown} / ${total} bayt',
+			'errors.profiles.content.copy' => 'Alınanı kopyala',
+			'errors.profiles.content.reason' => 'Neden',
 			'errors.download.details' => 'Ayrıntılar',
 			'errors.download.errorCode' => 'Hata kodu',
 			'errors.download.technicalDetails' => 'Teknik ayrıntılar',
@@ -3966,13 +7375,15 @@ extension on TranslationsTr {
 			'errors.download.serverError.title' => 'VPN sağlayıcının sunucusunda bir sorun var',
 			'errors.download.serverError.why' => ({required Object code}) => 'VPN sağlayıcınızın sunucusu bir hatayla yanıt verdi (kod ${code}). Cihazınızda ve uygulamada sorun yok.',
 			'errors.download.serverError.tips.0' => 'Birkaç dakika sonra tekrar deneyin',
-			_ => null,
-		} ?? switch (path) {
 			'errors.download.serverError.tips.1' => 'Sorun devam ederse VPN sağlayıcınızla iletişime geçin',
 			'errors.download.notFound.title' => 'Abonelik bulunamadı',
 			'errors.download.notFound.why' => 'Bu bağlantıda abonelik yok.',
 			'errors.download.notFound.tips.0' => 'Bağlantının tamamını kopyaladığınızdan emin olun',
 			'errors.download.notFound.tips.1' => 'VPN sağlayıcınızdan yeni bir bağlantı isteyin: abonelik kaldırılmış olabilir',
+			'errors.download.authRequired.title' => 'Bu bağlantı kullanıcı adı ve parola gerektiriyor',
+			'errors.download.authRequired.why' => 'Bu aboneliğin sunucusu oturum açmanızı istiyor.',
+			'errors.download.authRequired.tips.0' => 'Bağlantıyı yeniden ekleyin ve VPN sağlayıcınızın verdiği kullanıcı adı ile parolayı girin',
+			'errors.download.authRequired.tips.1' => 'Bunlara sahip değilseniz VPN sağlayıcınızla iletişime geçin',
 			'errors.download.denied.title' => 'VPN sağlayıcı bu bağlantıyı reddetti',
 			'errors.download.denied.why' => 'VPN sağlayıcının sunucusu bu aboneliği kabul etmedi.',
 			'errors.download.denied.tips.0' => 'Aboneliğinizin süresi dolmuş, kapatılmış veya verisi bitmiş olabilir',
@@ -4028,11 +7439,17 @@ extension on TranslationsTr {
 			'errors.connectivity.missingVpnPermission' => 'VPN izni eksik',
 			'errors.connectivity.missingNotificationPermission' => 'Bildirim izni eksik',
 			'errors.connectivity.core' => 'Çekirdek hatası',
+			'errors.connectivity.serviceLost' => 'VPN servisi durdu',
 			'errors.singbox.serviceNotRunning' => 'Servis çalışmıyor',
 			'errors.singbox.missingPrivilege' => 'Eksik yetki',
 			'errors.singbox.missingPrivilegeMsg' => 'VPN modu başlatılamıyor. Uygulamayı yönetici olarak yeniden başlatın veya servis modunu değiştirin.',
 			'errors.singbox.tunAddressInUse' => 'Başka bir VPN etkin',
 			'errors.singbox.tunAddressInUseMsg' => 'VPN modu başlatılamıyor. Diğer VPN\'i kapatın veya servis modunu değiştirin.',
+			'errors.singbox.ruleDns' => ({required Object rule}) => '“${rule}” kuralı nedeniyle bağlanılamıyor',
+			'errors.singbox.portUnavailable' => ({required Object port}) => '${port} numaralı bağlantı noktası kullanılamıyor',
+			'errors.singbox.portUnavailableMsg' => 'Sistem veya başka bir uygulama onu kullanıyor. Ayarlardan başka bir bağlantı noktası seçin.',
+			'errors.singbox.portUnavailableOffer' => ({required Object newPort, required Object port}) => 'Sistem veya başka bir uygulama onu kullanıyor. TipPro bunun yerine ${newPort} numaralı bağlantı noktasını kullanabilir. ${port} ile ayarladığınız uygulama ve cihazlara yeni numarayı girmeniz gerekir.',
+			'errors.singbox.usePort' => ({required Object port}) => '${port} numarasını kullan',
 			'errors.singbox.invalidConfigOptions' => 'Geçersiz yapılandırma seçenekleri',
 			'errors.singbox.invalidConfig' => 'Geçersiz yapılandırma',
 			'errors.singbox.missingConfig' => 'Bu profilin yapılandırması eksik. Profili güncelleyin veya yeniden ekleyin.',

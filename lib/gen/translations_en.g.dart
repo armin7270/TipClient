@@ -422,13 +422,14 @@ class Translations$connection$en {
 	/// en: 'Reconnecting to apply changes…'
 	String get reconnectMsg => 'Reconnecting to apply changes…';
 
-	late final Translations$connection$health$en health = Translations$connection$health$en.internal(_root);
-
 	/// en: 'A link asks TipPro to connect. Connect now?'
 	String get linkConnectAsk => 'A link asks TipPro to connect. Connect now?';
 
 	/// en: 'A link asks TipPro to disconnect. Disconnect now?'
 	String get linkDisconnectAsk => 'A link asks TipPro to disconnect. Disconnect now?';
+
+	late final Translations$connection$forwarding$en forwarding = Translations$connection$forwarding$en.internal(_root);
+	late final Translations$connection$health$en health = Translations$connection$health$en.internal(_root);
 }
 
 // Path: errors
@@ -569,6 +570,11 @@ class Translations$pages$proxies$en {
 	/// en: 'Sort proxies'
 	String get sort => 'Sort proxies';
 
+	late final Translations$pages$proxies$filter$en filter = Translations$pages$proxies$filter$en.internal(_root);
+
+	/// en: 'This config has an error, so it can’t connect'
+	String get invalidConfig => 'This config has an error, so it can’t connect';
+
 	/// en: 'Test delay'
 	String get testDelay => 'Test delay';
 
@@ -631,14 +637,11 @@ class Translations$pages$proxies$en {
 	late final Translations$pages$proxies$flag$en flag = Translations$pages$proxies$flag$en.internal(_root);
 	late final Translations$pages$proxies$keepTop$en keepTop = Translations$pages$proxies$keepTop$en.internal(_root);
 	late final Translations$pages$proxies$upload$en upload = Translations$pages$proxies$upload$en.internal(_root);
+	late final Translations$pages$proxies$speedCheck$en speedCheck = Translations$pages$proxies$speedCheck$en.internal(_root);
 	late final Translations$pages$proxies$speedTest$en speedTest = Translations$pages$proxies$speedTest$en.internal(_root);
 	late final Translations$pages$proxies$single$en single = Translations$pages$proxies$single$en.internal(_root);
 	late final Translations$pages$proxies$insecure$en insecure = Translations$pages$proxies$insecure$en.internal(_root);
 	late final Translations$pages$proxies$serverUpgrade$en serverUpgrade = Translations$pages$proxies$serverUpgrade$en.internal(_root);
-	late final Translations$pages$proxies$filter$en filter = Translations$pages$proxies$filter$en.internal(_root);
-
-	/// en: 'This config has an error, so it can’t connect'
-	String get invalidConfig => 'This config has an error, so it can’t connect';
 }
 
 // Path: pages.profiles
@@ -659,6 +662,7 @@ class Translations$pages$profiles$en {
 	late final Translations$pages$profiles$fromDevice$en fromDevice = Translations$pages$profiles$fromDevice$en.internal(_root);
 	late final Translations$pages$profiles$qrImage$en qrImage = Translations$pages$profiles$qrImage$en.internal(_root);
 	late final Translations$pages$profiles$addFrom$en addFrom = Translations$pages$profiles$addFrom$en.internal(_root);
+	late final Translations$pages$profiles$severalLinks$en severalLinks = Translations$pages$profiles$severalLinks$en.internal(_root);
 	late final Translations$pages$profiles$duplicate$en duplicate = Translations$pages$profiles$duplicate$en.internal(_root);
 
 	/// en: 'Update profile'
@@ -800,6 +804,7 @@ class Translations$pages$configEditor$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+	late final Translations$pages$configEditor$aether$en aether = Translations$pages$configEditor$aether$en.internal(_root);
 
 	/// en: 'Proxies'
 	String get proxies => 'Proxies';
@@ -836,6 +841,9 @@ class Translations$pages$configEditor$en {
 
 	/// en: 'Removed $name'
 	String removed({required Object name}) => 'Removed ${name}';
+
+	/// en: 'Removed $name. Proxies that connected through it now connect directly.'
+	String removedDetour({required Object name}) => 'Removed ${name}. Proxies that connected through it now connect directly.';
 
 	/// en: 'Not valid JSON: $error'
 	String invalidJson({required Object error}) => 'Not valid JSON: ${error}';
@@ -975,6 +983,9 @@ class Translations$pages$configEditor$en {
 	/// en: 'Could not read the links: $error'
 	String importFailed({required Object error}) => 'Could not read the links: ${error}';
 
+	/// en: 'Files and network interfaces of this device aren’t used: ${fields}. Put certificates and keys in the config itself.'
+	String deviceFields({required Object fields}) => 'Files and network interfaces of this device aren’t used: ${fields}. Put certificates and keys in the config itself.';
+
 	/// en: 'A protected profile cannot be added to another profile.'
 	String get importProtected => 'A protected profile cannot be added to another profile.';
 
@@ -984,10 +995,11 @@ class Translations$pages$configEditor$en {
 		other: '${count} proxies added',
 	);
 
+	late final Translations$pages$configEditor$cleanUp$en cleanUp = Translations$pages$configEditor$cleanUp$en.internal(_root);
 	late final Translations$pages$configEditor$category$en category = Translations$pages$configEditor$category$en.internal(_root);
 	late final Translations$pages$configEditor$wizard$en wizard = Translations$pages$configEditor$wizard$en.internal(_root);
 	late final Translations$pages$configEditor$manual$en manual = Translations$pages$configEditor$manual$en.internal(_root);
-	late final Translations$pages$configEditor$cleanUp$en cleanUp = Translations$pages$configEditor$cleanUp$en.internal(_root);
+	late final Translations$pages$configEditor$jsonEditor$en jsonEditor = Translations$pages$configEditor$jsonEditor$en.internal(_root);
 }
 
 // Path: pages.logs
@@ -1177,8 +1189,8 @@ class Translations$pages$about$en {
 	/// en: 'Check for updates'
 	String get autoCheckUpdates => 'Check for updates';
 
-	/// en: 'Look for a new version when the app starts, at most every 6 hours. New versions often get past new blocks'
-	String get autoCheckUpdatesMsg => 'Look for a new version when the app starts, at most every 6 hours. New versions often get past new blocks';
+	/// en: 'Look for a new version when the app starts and while it runs: once a day, or every 6 hours with beta updates. New versions often get past new blocks'
+	String get autoCheckUpdatesMsg => 'Look for a new version when the app starts and while it runs: once a day, or every 6 hours with beta updates. New versions often get past new blocks';
 
 	/// en: 'Open working directory'
 	String get openWorkingDir => 'Open working directory';
@@ -1311,6 +1323,9 @@ class Translations$pages$networkCheck$en {
 	/// en: 'Check the network'
 	String get entry => 'Check the network';
 
+	/// en: 'See what your network lets through without the VPN'
+	String get entryMsg => 'See what your network lets through without the VPN';
+
 	/// en: 'Tests from this device, without the VPN, what your network lets through, and suggests the kind of proxy that can get out. It takes a few seconds and makes about a dozen connections.'
 	String get intro => 'Tests from this device, without the VPN, what your network lets through, and suggests the kind of proxy that can get out. It takes a few seconds and makes about a dozen connections.';
 
@@ -1397,8 +1412,17 @@ class Translations$pages$connections$en {
 	/// en: 'Could not read the connections: ${message}'
 	String error({required Object message}) => 'Could not read the connections: ${message}';
 
-	/// en: 'Filter by site, program, rule or proxy'
-	String get filter => 'Filter by site, program, rule or proxy';
+	/// en: 'Search, or type a site to test'
+	String get filter => 'Search, or type a site to test';
+
+	/// en: 'No connection to ${query} right now. Test where one would go:'
+	String noMatch({required Object query}) => 'No connection to ${query} right now. Test where one would go:';
+
+	/// en: 'Test route'
+	String get testRoute => 'Test route';
+
+	/// en: 'Route of ${query}'
+	String routeOf({required Object query}) => 'Route of ${query}';
 
 	/// en: '${n} connections'
 	String count({required Object n}) => '${n} connections';
@@ -1422,15 +1446,6 @@ class Translations$pages$connections$en {
 	String get showProgramsMsg => 'Asks the system which program opened each connection. Uses a little more CPU, and reconnects.';
 
 	late final Translations$pages$connections$routeTest$en routeTest = Translations$pages$connections$routeTest$en.internal(_root);
-
-	/// en: 'No connection to ${query} right now. Test where one would go:'
-	String noMatch({required Object query}) => 'No connection to ${query} right now. Test where one would go:';
-
-	/// en: 'Test route'
-	String get testRoute => 'Test route';
-
-	/// en: 'Route of ${query}'
-	String routeOf({required Object query}) => 'Route of ${query}';
 }
 
 // Path: pages.killSwitch
@@ -1512,6 +1527,15 @@ class Translations$pages$killSwitch$en {
 	/// en: 'Printers, a NAS and your router still work while traffic is blocked.'
 	String get allowLanSubtitle => 'Printers, a NAS and your router still work while traffic is blocked.';
 
+	/// en: 'Push notifications through the VPN'
+	String get applePush => 'Push notifications through the VPN';
+
+	/// en: 'Apple notifications use the proxy and stop if it's down. iOS 16.4 or later. Reconnect to apply.'
+	String get applePushSubtitle => 'Apple notifications use the proxy and stop if it\'s down. iOS 16.4 or later. Reconnect to apply.';
+
+	/// en: 'Turns on the kill switch.'
+	String get applePushTurnsOn => 'Turns on the kill switch.';
+
 	/// en: 'Custom routing'
 	String get customRouting => 'Custom routing';
 
@@ -1529,8 +1553,14 @@ class Translations$pages$killSwitch$en {
 	/// en: 'Show in quick settings'
 	String get quick => 'Show in quick settings';
 
-	/// en: 'Always shown there while it's on.'
-	String get quickSubtitle => 'Always shown there while it\'s on.';
+	/// en: 'While the kill switch is on, it's always shown there.'
+	String get quickSubtitle => 'While the kill switch is on, it\'s always shown there.';
+
+	/// en: 'Suggest a matching time zone'
+	String get exitTimeZone => 'Suggest a matching time zone';
+
+	/// en: 'The leak test compares this device’s time zone with your server’s, and checks again when the server changes. It never changes the time zone itself.'
+	String get exitTimeZoneSubtitle => 'The leak test compares this device’s time zone with your server’s, and checks again when the server changes. It never changes the time zone itself.';
 
 	/// en: 'Always-on VPN'
 	String get alwaysOn => 'Always-on VPN';
@@ -2237,6 +2267,12 @@ class Translations$dialogs$newVersion$en {
 	/// en: 'Allow TipPro to install apps in the settings that opened, then try again.'
 	String get allowInstall => 'Allow TipPro to install apps in the settings that opened, then try again.';
 
+	/// en: 'The update is downloaded and ready to install.'
+	String get ready => 'The update is downloaded and ready to install.';
+
+	/// en: 'Install'
+	String get install => 'Install';
+
 	/// en: 'The update could not be installed.'
 	String get failed => 'The update could not be installed.';
 
@@ -2248,12 +2284,6 @@ class Translations$dialogs$newVersion$en {
 
 	/// en: 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.'
 	String get portableReady => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.';
-
-	/// en: 'The update is downloaded and ready to install.'
-	String get ready => 'The update is downloaded and ready to install.';
-
-	/// en: 'Install'
-	String get install => 'Install';
 }
 
 // Path: dialogs.confirmation
@@ -2431,6 +2461,12 @@ class Translations$dialogs$proxyInfo$en {
 	/// en: 'Why it failed'
 	String get error => 'Why it failed';
 
+	/// en: 'Errors'
+	String get errors => 'Errors';
+
+	/// en: 'Couldn’t be read, so it isn’t used'
+	String get fieldNotRead => 'Couldn’t be read, so it isn’t used';
+
 	/// en: 'The server did not accept this app: the link is likely out of date (its key, short id or server name changed). Get the link again from your provider, and check that the device date and time are correct.'
 	String get realityRejected => 'The server did not accept this app: the link is likely out of date (its key, short id or server name changed). Get the link again from your provider, and check that the device date and time are correct.';
 
@@ -2549,6 +2585,9 @@ class Translations$dialogs$qrScanner$en {
 
 	/// en: 'No QR code found in this image'
 	String get notFound => 'No QR code found in this image';
+
+	/// en: 'The camera didn’t start. You can choose an image of the code instead.'
+	String get cameraFailed => 'The camera didn’t start. You can choose an image of the code instead.';
 }
 
 // Path: dialogs.crashReport
@@ -2574,6 +2613,9 @@ class Translations$dialogs$crashReport$en {
 	/// en: 'Removing IPs, domains and keys'
 	String get scrubSecrets => 'Removing IPs, domains and keys';
 
+	/// en: 'Encrypting logs'
+	String get encryptingLogs => 'Encrypting logs';
+
 	/// en: 'Report is not encrypted'
 	String get notEncrypted => 'Report is not encrypted';
 
@@ -2588,6 +2630,20 @@ class Translations$dialogs$crashReport$en {
 
 	/// en: 'The app uploads the report itself'
 	String get sendTipProMsg => 'The app uploads the report itself';
+
+	/// en: 'iOS closed the VPN'
+	String get outOfMemoryTitle => 'iOS closed the VPN';
+
+	/// en: 'It needed more memory than iOS allows. Send a report so we can fix it. The logs come along.'
+	String get outOfMemoryMsg => 'It needed more memory than iOS allows. Send a report so we can fix it. The logs come along.';
+
+	/// en: 'Your device closed TipPro'
+	String get closedByDeviceTitle => 'Your device closed TipPro';
+
+	/// en: 'The VPN stopped, but this was not a crash. To keep it on, turn off battery saving for TipPro, and allow autostart if your phone has that setting.'
+	String get closedByDeviceMsg => 'The VPN stopped, but this was not a crash. To keep it on, turn off battery saving for TipPro, and allow autostart if your phone has that setting.';
+
+	late final Translations$dialogs$crashReport$closedByDeviceSteps$en closedByDeviceSteps = Translations$dialogs$crashReport$closedByDeviceSteps$en.internal(_root);
 
 	/// en: 'Report sent. Thank you!'
 	String get sent => 'Report sent. Thank you!';
@@ -2624,9 +2680,6 @@ class Translations$dialogs$crashReport$en {
 
 	/// en: 'Report encrypted for TipPro support'
 	String get encrypted => 'Report encrypted for TipPro support';
-
-	/// en: 'Encrypting logs'
-	String get encryptingLogs => 'Encrypting logs';
 }
 
 // Path: dialogs.keepTop
@@ -2670,6 +2723,12 @@ class Translations$dialogs$keepTop$en {
 	/// en: 'Any region'
 	String get anyRegion => 'Any region';
 
+	/// en: 'Exit in the server's country'
+	String get sameCountry => 'Exit in the server\'s country';
+
+	/// en: 'Leaves out proxies whose server and exit are in different countries, and some behind a CDN'
+	String get sameCountryHint => 'Leaves out proxies whose server and exit are in different countries, and some behind a CDN';
+
 	/// en: 'Protocol'
 	String get kind => 'Protocol';
 
@@ -2693,6 +2752,9 @@ class Translations$dialogs$keepTop$en {
 
 	/// en: 'All'
 	String get everyOne => 'All';
+
+	/// en: 'The first $n that work stay awake, the others sleep'
+	String keepingFirst({required Object n}) => 'The first ${n} that work stay awake, the others sleep';
 
 	/// en: 'Quick test'
 	String get quick => 'Quick test';
@@ -2792,6 +2854,15 @@ class Translations$dialogs$keepTags$en {
 
 	/// en: 'Not connected'
 	String get offlineTitle => 'Not connected';
+
+	/// en: 'Not the active profile'
+	String get otherProfileTitle => 'Not the active profile';
+
+	/// en: 'Another profile is active. Switch to this one and connect to see its ping.'
+	String get otherProfile => 'Another profile is active. Switch to this one and connect to see its ping.';
+
+	/// en: 'Switch'
+	String get switchProfile => 'Switch';
 
 	/// en: '$n shown'
 	String shown({required Object n}) => '${n} shown';
@@ -2957,6 +3028,27 @@ class Translations$dialogs$telegramChannel$en {
 
 	/// en: 'Join channel'
 	String get join => 'Join channel';
+}
+
+// Path: connection.forwarding
+class Translations$connection$forwarding$en {
+	Translations$connection$forwarding$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'IP forwarding in Windows blocks the VPN'
+	String get title => 'IP forwarding in Windows blocks the VPN';
+
+	/// en: 'It is on for “${adapter}”. Turning it off stops Mobile hotspot and internet sharing on it. TipPro turns it back on when you disconnect.'
+	String message({required Object adapter}) => 'It is on for “${adapter}”. Turning it off stops Mobile hotspot and internet sharing on it. TipPro turns it back on when you disconnect.';
+
+	/// en: 'Turn off'
+	String get turnOff => 'Turn off';
+
+	/// en: 'Couldn’t turn off IP forwarding. Turn off Mobile hotspot in Windows Settings, then try again.'
+	String get failed => 'Couldn’t turn off IP forwarding. Turn off Mobile hotspot in Windows Settings, then try again.';
 }
 
 // Path: connection.health
@@ -3166,6 +3258,21 @@ class Translations$errors$singbox$en {
 
 	/// en: 'VPN mode can’t start. Turn off the other VPN or change service mode.'
 	String get tunAddressInUseMsg => 'VPN mode can’t start. Turn off the other VPN or change service mode.';
+
+	/// en: 'Can’t connect because of the rule “${rule}”'
+	String ruleDns({required Object rule}) => 'Can’t connect because of the rule “${rule}”';
+
+	/// en: 'Port ${port} is unavailable'
+	String portUnavailable({required Object port}) => 'Port ${port} is unavailable';
+
+	/// en: 'The system or another app is using it. Choose another port in the settings.'
+	String get portUnavailableMsg => 'The system or another app is using it. Choose another port in the settings.';
+
+	/// en: 'The system or another app is using it. TipPro can use port ${newPort} instead. Apps and devices you set up with port ${port} need the new one.'
+	String portUnavailableOffer({required Object newPort, required Object port}) => 'The system or another app is using it. TipPro can use port ${newPort} instead. Apps and devices you set up with port ${port} need the new one.';
+
+	/// en: 'Use port ${port}'
+	String usePort({required Object port}) => 'Use port ${port}';
 
 	/// en: 'Invalid configuration options'
 	String get invalidConfigOptions => 'Invalid configuration options';
@@ -3479,6 +3586,54 @@ class Translations$pages$homeWidget$config$en {
 	String get noProfiles => 'Open TipPro once to list your profiles here.';
 }
 
+// Path: pages.proxies.filter
+class Translations$pages$proxies$filter$en {
+	Translations$pages$proxies$filter$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Filter proxies'
+	String get title => 'Filter proxies';
+
+	/// en: 'Used only when $hop takes its proxies from “$profile”.'
+	String hopNote({required Object hop, required Object profile}) => 'Used only when ${hop} takes its proxies from “${profile}”.';
+
+	/// en: 'Only matching proxies run. Slower ones rest.'
+	String get subtitle => 'Only matching proxies run. Slower ones rest.';
+
+	/// en: 'Highest ping (ms)'
+	String get maxPing => 'Highest ping (ms)';
+
+	/// en: 'Current proxy: $ping ms'
+	String currentPing({required Object ping}) => 'Current proxy: ${ping} ms';
+
+	/// en: 'More options'
+	String get more => 'More options';
+
+	/// en: 'Protocol'
+	String get protocol => 'Protocol';
+
+	/// en: 'Any'
+	String get any => 'Any';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'No proxy matches the filter'
+	String get noMatch => 'No proxy matches the filter';
+
+	/// en: 'Hide'
+	String get hide => 'Hide';
+
+	/// en: 'Insecure'
+	String get insecure => 'Insecure';
+
+	/// en: 'Invalid'
+	String get invalid => 'Invalid';
+}
+
 // Path: pages.proxies.protocolGroups
 class Translations$pages$proxies$protocolGroups$en {
 	Translations$pages$proxies$protocolGroups$en.internal(this._root);
@@ -3594,6 +3749,9 @@ class Translations$pages$proxies$delay$en {
 
 	/// en: 'Delay: ${delay}ms'
 	String result({required Object delay}) => 'Delay: ${delay}ms';
+
+	/// en: '${ms} ms'
+	String ping({required Object ms}) => '${ms} ms';
 
 	/// en: 'Delay test timeout'
 	String get timeout => 'Delay test timeout';
@@ -3763,6 +3921,9 @@ class Translations$pages$proxies$keepTop$en {
 	/// en: 'Working only'
 	String get modeWorking => 'Working only';
 
+	/// en: 'Working · up to $n'
+	String modeWorkingMax({required Object n}) => 'Working · up to ${n}';
+
 	/// en: 'Your picks'
 	String get modeChosen => 'Your picks';
 
@@ -3798,6 +3959,24 @@ class Translations$pages$proxies$upload$en {
 
 	/// en: 'Waiting for its turn to be tested'
 	String get queued => 'Waiting for its turn to be tested';
+}
+
+// Path: pages.proxies.speedCheck
+class Translations$pages$proxies$speedCheck$en {
+	Translations$pages$proxies$speedCheck$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Automatic speed check'
+	String get title => 'Automatic speed check';
+
+	/// en: 'Passed in ${seconds} s'
+	String passed({required Object seconds}) => 'Passed in ${seconds} s';
+
+	/// en: 'Failed'
+	String get failed => 'Failed';
 }
 
 // Path: pages.proxies.speedTest
@@ -3876,6 +4055,15 @@ class Translations$pages$proxies$speedTest$en {
 
 	/// en: 'Chosen ($n)'
 	String chosen({required Object n}) => 'Chosen (${n})';
+
+	/// en: 'Not tested ($n)'
+	String untested({required Object n}) => 'Not tested (${n})';
+
+	/// en: 'Proxies at once'
+	String get parallel => 'Proxies at once';
+
+	/// en: 'Testing several at once is faster, but they share your internet, so each shows a lower speed. One at a time is the most accurate.'
+	String get parallelNote => 'Testing several at once is faster, but they share your internet, so each shows a lower speed. One at a time is the most accurate.';
 }
 
 // Path: pages.proxies.single
@@ -3972,45 +4160,6 @@ class Translations$pages$proxies$serverUpgrade$en {
 
 	/// en: 'A server of this profile needs an update'
 	String get profile => 'A server of this profile needs an update';
-}
-
-// Path: pages.proxies.filter
-class Translations$pages$proxies$filter$en {
-	Translations$pages$proxies$filter$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Filter proxies'
-	String get title => 'Filter proxies';
-
-	/// en: 'Only matching proxies run. Slower ones rest.'
-	String get subtitle => 'Only matching proxies run. Slower ones rest.';
-
-	/// en: 'Highest ping (ms)'
-	String get maxPing => 'Highest ping (ms)';
-
-	/// en: 'Protocol'
-	String get protocol => 'Protocol';
-
-	/// en: 'Any'
-	String get any => 'Any';
-
-	/// en: 'Clear'
-	String get clear => 'Clear';
-
-	/// en: 'No proxy matches the filter'
-	String get noMatch => 'No proxy matches the filter';
-
-	/// en: 'Hide'
-	String get hide => 'Hide';
-
-	/// en: 'Insecure'
-	String get insecure => 'Insecure';
-
-	/// en: 'Invalid'
-	String get invalid => 'Invalid';
 }
 
 // Path: pages.profiles.fromPhone
@@ -4135,11 +4284,35 @@ class Translations$pages$profiles$addFrom$en {
 	/// en: 'Pick a QR code on the screen'
 	String get screenTip => 'Pick a QR code on the screen';
 
+	/// en: 'Copy a link or a config first'
+	String get clipboardNoText => 'Copy a link or a config first';
+
 	/// en: 'Copy a link, a config or a QR code image first'
 	String get clipboardEmpty => 'Copy a link, a config or a QR code image first';
 
 	/// en: 'No profile or QR code in this file'
 	String get fileEmpty => 'No profile or QR code in this file';
+}
+
+// Path: pages.profiles.severalLinks
+class Translations$pages$profiles$severalLinks$en {
+	Translations$pages$profiles$severalLinks$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Add ${n} profiles?'
+	String title({required Object n}) => 'Add ${n} profiles?';
+
+	/// en: 'The text has links to: ${hosts}'
+	String message({required Object hosts}) => 'The text has links to:\n${hosts}';
+
+	/// en: 'Add all'
+	String get all => 'Add all';
+
+	/// en: 'Only the first'
+	String get one => 'Only the first';
 }
 
 // Path: pages.profiles.duplicate
@@ -4183,6 +4356,12 @@ class Translations$pages$profiles$credentials$en {
 	/// en: '“${name}” asks for a user name and password. They are kept in the profile.'
 	String openvpnMsg({required Object name}) => '“${name}” asks for a user name and password. They are kept in the profile.';
 
+	/// en: 'Sign in to the SSTP server'
+	String get sstpTitle => 'Sign in to the SSTP server';
+
+	/// en: 'Sign in to the OpenConnect server'
+	String get openconnectTitle => 'Sign in to the OpenConnect server';
+
 	/// en: 'The user name or password is wrong. Try again.'
 	String get wrong => 'The user name or password is wrong. Try again.';
 
@@ -4201,6 +4380,9 @@ class Translations$pages$profiles$credentials$en {
 	/// en: 'SHA-256 fingerprint'
 	String get fingerprint => 'SHA-256 fingerprint';
 
+	/// en: 'SHA-256 fingerprint of the public key'
+	String get publicKeyFingerprint => 'SHA-256 fingerprint of the public key';
+
 	/// en: 'Trust'
 	String get trust => 'Trust';
 
@@ -4210,8 +4392,26 @@ class Translations$pages$profiles$credentials$en {
 	/// en: 'Could not save it in the profile'
 	String get saveFailed => 'Could not save it in the profile';
 
-	/// en: 'Sign in to the SSTP server'
-	String get sstpTitle => 'Sign in to the SSTP server';
+	/// en: '“${name}” needs one more step to sign in. Your answer is not saved.'
+	String challengeMsg({required Object name}) => '“${name}” needs one more step to sign in. Your answer is not saved.';
+
+	/// en: 'Code'
+	String get challengeAnswer => 'Code';
+
+	/// en: 'The server no longer waits for this answer. Reconnect to try again.'
+	String get challengeFailed => 'The server no longer waits for this answer. Reconnect to try again.';
+
+	/// en: 'Sign in to “${name}” in the browser window that opened.'
+	String browserMsg({required Object name}) => 'Sign in to “${name}” in the browser window that opened.';
+
+	/// en: 'To sign in, install Chrome, Edge, or Chromium, then reconnect.'
+	String get browserMissing => 'To sign in, install Chrome, Edge, or Chromium, then reconnect.';
+
+	/// en: 'The sign-in page did not open. Reconnect to try again.'
+	String get browserFailed => 'The sign-in page did not open. Reconnect to try again.';
+
+	/// en: 'If this page does not load, update your system: in VPN mode, signing in needs ${system} or later.'
+	String browserOldSystem({required Object system}) => 'If this page does not load, update your system: in VPN mode, signing in needs ${system} or later.';
 }
 
 // Path: pages.profiles.protection
@@ -4230,6 +4430,9 @@ class Translations$pages$profiles$protection$en {
 
 	/// en: 'I do not understand this link. If it is encrypted content, enter its password.'
 	String get cannotUnderstand => 'I do not understand this link. If it is encrypted content, enter its password.';
+
+	/// en: 'This subscription looks locked. If it is, enter its password. The app keeps the password with the profile, for its next updates.'
+	String get subscriptionLocked => 'This subscription looks locked. If it is, enter its password. The app keeps the password with the profile, for its next updates.';
 
 	/// en: 'The password is wrong. Try again.'
 	String get wrongPassword => 'The password is wrong. Try again.';
@@ -4325,6 +4528,9 @@ class Translations$pages$profiles$msg$en {
 	/// en: 'Invalid URL'
 	String get invalidUrl => 'Invalid URL';
 
+	/// en: 'Configs that couldn’t be read: ${count} ${reason}'
+	String skippedLinks({required Object count, required Object reason}) => 'Configs that couldn’t be read: ${count}\n${reason}';
+
 	late final Translations$pages$profiles$msg$add$en add = Translations$pages$profiles$msg$add$en.internal(_root);
 	late final Translations$pages$profiles$msg$update$en update = Translations$pages$profiles$msg$update$en.internal(_root);
 	late final Translations$pages$profiles$msg$delete$en delete = Translations$pages$profiles$msg$delete$en.internal(_root);
@@ -4411,6 +4617,7 @@ class Translations$pages$profiles$updateAll$en {
 	/// en: 'There are no subscriptions to update'
 	String get none => 'There are no subscriptions to update';
 
+	late final Translations$pages$profiles$updateAll$gone$en gone = Translations$pages$profiles$updateAll$gone$en.internal(_root);
 	late final Translations$pages$profiles$updateAll$stale$en stale = Translations$pages$profiles$updateAll$stale$en.internal(_root);
 }
 
@@ -4424,6 +4631,9 @@ class Translations$pages$profileDetails$form$en {
 
 	/// en: 'Profile name'
 	String get nameHint => 'Profile name';
+
+	/// en: 'Optional. Taken from the subscription if empty'
+	String get nameOptionalHint => 'Optional. Taken from the subscription if empty';
 
 	/// en: 'Name is required'
 	String get emptyName => 'Name is required';
@@ -4463,6 +4673,12 @@ class Translations$pages$profileDetails$form$en {
 
 	/// en: 'Ask each time about administrator permission'
 	String get adminPreferenceReset => 'Ask each time about administrator permission';
+
+	/// en: 'App setting ($value)'
+	String chainAppSetting({required Object value}) => 'App setting (${value})';
+
+	/// en: 'Profile default ($value)'
+	String chainProfileDefault({required Object value}) => 'Profile default (${value})';
 }
 
 // Path: pages.profileDetails.filter
@@ -4509,8 +4725,158 @@ class Translations$pages$profileDetails$filter$en {
 	/// en: 'The same proxy under another name'
 	String get dropDuplicatesHint => 'The same proxy under another name';
 
+	/// en: 'Only the ticked ones stay. Everything else is removed.'
+	String get onlyTheseHint => 'Only the ticked ones stay. Everything else is removed.';
+
+	/// en: 'The ticked ones are removed. Everything else stays.'
+	String get removeTheseHint => 'The ticked ones are removed. Everything else stays.';
+
 	/// en: 'If the filter leaves no proxy, all of them are used.'
 	String get noneLeft => 'If the filter leaves no proxy, all of them are used.';
+
+	/// en: 'The filter leaves no proxy, so all of them are used.'
+	String get noneLeftNow => 'The filter leaves no proxy, so all of them are used.';
+
+	/// en: 'Filtered out'
+	String get filteredOut => 'Filtered out';
+
+	/// en: 'Filtered out: $count of $total. These stay in the profile but aren’t used.'
+	String filteredOutCount({required Object count, required Object total}) => 'Filtered out: ${count} of ${total}. These stay in the profile but aren’t used.';
+}
+
+// Path: pages.configEditor.aether
+class Translations$pages$configEditor$aether$en {
+	Translations$pages$configEditor$aether$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Aether'
+	String get title => 'Aether';
+
+	/// en: 'Free Cloudflare WARP, set up your way'
+	String get hint => 'Free Cloudflare WARP, set up your way';
+
+	/// en: 'Protocol'
+	String get protocol => 'Protocol';
+
+	/// en: 'How this proxy reaches Cloudflare. With two, the second runs inside the first, which hides more but is slower.'
+	String get protocolHint => 'How this proxy reaches Cloudflare. With two, the second runs inside the first, which hides more but is slower.';
+
+	/// en: 'Fast. Some networks recognize and block it.'
+	String get wireGuardHint => 'Fast. Some networks recognize and block it.';
+
+	/// en: 'Looks like ordinary web traffic.'
+	String get masqueHint => 'Looks like ordinary web traffic.';
+
+	/// en: 'How the traffic travels to Cloudflare.'
+	String get transportSubtitle => 'How the traffic travels to Cloudflare.';
+
+	/// en: 'Faster, when the network lets UDP through.'
+	String get http3Hint => 'Faster, when the network lets UDP through.';
+
+	/// en: 'For networks that slow down or block UDP.'
+	String get http2Hint => 'For networks that slow down or block UDP.';
+
+	/// en: 'Exit country'
+	String get exitCountry => 'Exit country';
+
+	/// en: 'Psiphon makes the first contact from this country, then traffic goes direct.'
+	String get exitCountryPsiphonHint => 'Psiphon makes the first contact from this country, then traffic goes direct.';
+
+	/// en: 'Traffic goes through a public gateway in this country. It can’t read your traffic.'
+	String get exitCountryNat64Hint => 'Traffic goes through a public gateway in this country. It can’t read your traffic.';
+
+	/// en: 'Obfuscation'
+	String get obfuscation => 'Obfuscation';
+
+	/// en: 'Extra packets that hide the start of the connection. Auto looks for what gets through.'
+	String get obfuscationHint => 'Extra packets that hide the start of the connection. Auto looks for what gets through.';
+
+	/// en: 'Off'
+	String get off => 'Off';
+
+	/// en: 'The Cloudflare address this proxy connects to.'
+	String get endpointSubtitle => 'The Cloudflare address this proxy connects to.';
+
+	/// en: 'Leave it empty to scan for one, or enter one such as `162.159.198.2:443`.'
+	String get endpointHint => 'Leave it empty to scan for one, or enter one such as `162.159.198.2:443`.';
+
+	/// en: 'Scan depth'
+	String get scan => 'Scan depth';
+
+	/// en: 'How many addresses to try. Stealth tries a few, slowly, to draw less attention.'
+	String get scanHint => 'How many addresses to try. Stealth tries a few, slowly, to draw less attention.';
+
+	/// en: 'Fast'
+	String get scanFast => 'Fast';
+
+	/// en: 'Balanced'
+	String get scanBalanced => 'Balanced';
+
+	/// en: 'Thorough'
+	String get scanThorough => 'Thorough';
+
+	/// en: 'Stealth'
+	String get scanStealth => 'Stealth';
+
+	/// en: 'IP version'
+	String get ipVersion => 'IP version';
+
+	/// en: 'This adds two endpoints, one inside the other. Tap one in the list to change its options.'
+	String get reviewTwoSubtitle => 'This adds two endpoints, one inside the other. Tap one in the list to change its options.';
+
+	/// en: 'The site name that filters see. Separate several with commas.'
+	String get serverNameHint => 'The site name that filters see. Separate several with commas.';
+}
+
+// Path: pages.configEditor.cleanUp
+class Translations$pages$configEditor$cleanUp$en {
+	Translations$pages$configEditor$cleanUp$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Clean up proxies'
+	String get title => 'Clean up proxies';
+
+	/// en: 'Duplicates'
+	String get duplicates => 'Duplicates';
+
+	/// en: 'Same settings as an earlier proxy, under another name. The first one stays.'
+	String get duplicatesHint => 'Same settings as an earlier proxy, under another name. The first one stays.';
+
+	/// en: 'Same as “$name”'
+	String duplicateOf({required Object name}) => 'Same as “${name}”';
+
+	/// en: 'Insecure'
+	String get insecure => 'Insecure';
+
+	/// en: 'Anyone on the way can read or change their traffic'
+	String get insecureHint => 'Anyone on the way can read or change their traffic';
+
+	/// en: 'Unreadable'
+	String get unreadable => 'Unreadable';
+
+	/// en: 'No protocol, or one this app doesn’t know'
+	String get unreadableHint => 'No protocol, or one this app doesn’t know';
+
+	/// en: 'No duplicate, insecure or unreadable proxies'
+	String get nothing => 'No duplicate, insecure or unreadable proxies';
+
+	/// en: '(one) {Remove $count proxy} (other) {Remove $count proxies}'
+	String remove({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
+		one: 'Remove ${count} proxy',
+		other: 'Remove ${count} proxies',
+	);
+
+	/// en: '(one) {$count proxy removed} (other) {$count proxies removed}'
+	String removed({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
+		one: '${count} proxy removed',
+		other: '${count} proxies removed',
+	);
 }
 
 // Path: pages.configEditor.category
@@ -4669,52 +5035,79 @@ class Translations$pages$configEditor$manual$en {
 	String get empty => 'Add at least one proxy first.';
 }
 
-// Path: pages.configEditor.cleanUp
-class Translations$pages$configEditor$cleanUp$en {
-	Translations$pages$configEditor$cleanUp$en.internal(this._root);
+// Path: pages.configEditor.jsonEditor
+class Translations$pages$configEditor$jsonEditor$en {
+	Translations$pages$configEditor$jsonEditor$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Clean up proxies'
-	String get title => 'Clean up proxies';
+	/// en: 'Config Editor: '
+	String get title => 'Config Editor:  ';
 
-	/// en: 'Duplicates'
-	String get duplicates => 'Duplicates';
+	/// en: '$n results'
+	String results({required Object n}) => '${n} results';
 
-	/// en: 'Same settings as an earlier proxy, under another name. The first one stays.'
-	String get duplicatesHint => 'Same settings as an earlier proxy, under another name. The first one stays.';
+	/// en: 'Change editor'
+	String get changeEditor => 'Change editor';
 
-	/// en: 'Same as “$name”'
-	String duplicateOf({required Object name}) => 'Same as “${name}”';
+	/// en: 'Tree'
+	String get tree => 'Tree';
 
-	/// en: 'Insecure'
-	String get insecure => 'Insecure';
+	/// en: 'Text'
+	String get text => 'Text';
 
-	/// en: 'Anyone on the way can read or change their traffic'
-	String get insecureHint => 'Anyone on the way can read or change their traffic';
+	/// en: 'Expand All'
+	String get expandAll => 'Expand All';
 
-	/// en: 'Unreadable'
-	String get unreadable => 'Unreadable';
+	/// en: 'Collapse All'
+	String get collapseAll => 'Collapse All';
 
-	/// en: 'No protocol, or one this app doesn’t know'
-	String get unreadableHint => 'No protocol, or one this app doesn’t know';
+	/// en: 'Format'
+	String get format => 'Format';
 
-	/// en: 'No duplicate, insecure or unreadable proxies'
-	String get nothing => 'No duplicate, insecure or unreadable proxies';
+	/// en: 'Copy'
+	String get copy => 'Copy';
 
-	/// en: '(one) {Remove $count proxy} (other) {Remove $count proxies}'
-	String remove({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
-		one: 'Remove ${count} proxy',
-		other: 'Remove ${count} proxies',
-	);
+	/// en: 'Select $path'
+	String select({required Object path}) => 'Select ${path}';
 
-	/// en: '(one) {$count proxy removed} (other) {$count proxies removed}'
-	String removed({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
-		one: '${count} proxy removed',
-		other: '${count} proxies removed',
-	);
+	/// en: 'Add new object'
+	String get addObject => 'Add new object';
+
+	/// en: 'Insert'
+	String get insert => 'Insert';
+
+	/// en: 'Append'
+	String get append => 'Append';
+
+	/// en: 'String'
+	String get string => 'String';
+
+	/// en: 'Number'
+	String get number => 'Number';
+
+	/// en: 'Boolean'
+	String get boolean => 'Boolean';
+
+	/// en: 'Object'
+	String get object => 'Object';
+
+	/// en: 'List'
+	String get list => 'List';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'Search'
+	String get search => 'Search';
+
+	/// en: 'Next'
+	String get next => 'Next';
+
+	/// en: 'Previous'
+	String get previous => 'Previous';
 }
 
 // Path: pages.logs.toPhone
@@ -4843,6 +5236,12 @@ class Translations$pages$settings$general$en {
 	/// en: 'Display speed in notification'
 	String get dynamicNotification => 'Display speed in notification';
 
+	/// en: 'Control from other apps'
+	String get externalControl => 'Control from other apps';
+
+	/// en: 'Shortcuts, Tasker, and other apps can connect and disconnect the VPN. When off, they only open TipPro.'
+	String get externalControlMsg => 'Shortcuts, Tasker, and other apps can connect and disconnect the VPN. When off, they only open TipPro.';
+
 	/// en: 'Haptic feedback'
 	String get hapticFeedback => 'Haptic feedback';
 
@@ -4855,6 +5254,9 @@ class Translations$pages$settings$general$en {
 	/// en: 'Start at login'
 	String get autoStart => 'Start at login';
 
+	/// en: 'Connects again if it was connected when you quit'
+	String get autoStartMsg => 'Connects again if it was connected when you quit';
+
 	/// en: 'Start minimized'
 	String get silentStart => 'Start minimized';
 
@@ -4866,6 +5268,12 @@ class Translations$pages$settings$general$en {
 
 	/// en: 'The icon stays while the window is hidden; click it to open the window'
 	String get keepInDockMsg => 'The icon stays while the window is hidden; click it to open the window';
+
+	/// en: 'Show mode on the tray icon'
+	String get trayModeLetter => 'Show mode on the tray icon';
+
+	/// en: 'When connected, a small letter shows the mode: V for VPN, P for proxy, S for system proxy, R for router'
+	String get trayModeLetterMsg => 'When connected, a small letter shows the mode: V for VPN, P for proxy, S for system proxy, R for router';
 
 	/// en: 'Turn off battery optimization'
 	String get ignoreBatteryOptimizations => 'Turn off battery optimization';
@@ -4983,23 +5391,35 @@ class Translations$pages$settings$autoSelect$en {
 	/// en: 'Fast and steady, rarely changes server: servers are also tested for jitter'
 	String get streamingDescription => 'Fast and steady, rarely changes server: servers are also tested for jitter';
 
+	/// en: 'Highest speed'
+	String get speed => 'Highest speed';
+
+	/// en: 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data'
+	String get speedDescription => 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data';
+
 	/// en: 'Test servers every'
 	String get checkInterval => 'Test servers every';
 
 	/// en: '$interval, the default for this goal'
 	String checkIntervalDefault({required Object interval}) => '${interval}, the default for this goal';
 
+	/// en: '(one) {$n minute} (other) {$n minutes}'
+	String checkIntervalMinutes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} minute',
+		other: '${n} minutes',
+	);
+
 	/// en: 'Gaming and streaming also measure each server's jitter, how much its ping swings: a few more requests per test.'
 	String get jitterNote => 'Gaming and streaming also measure each server\'s jitter, how much its ping swings: a few more requests per test.';
 
-	/// en: 'Select by real speed test'
-	String get realSpeedTest => 'Select by real speed test';
+	/// en: 'Check servers with a real transfer'
+	String get realSpeedTest => 'Check servers with a real transfer';
 
 	/// en: 'The fastest servers must also carry an upload and a download; one that fails is used only when nothing else works'
 	String get realSpeedTestDescription => 'The fastest servers must also carry an upload and a download; one that fails is used only when nothing else works';
 
-	/// en: 'This uses a lot of internet bandwidth: after every test of the servers, the sizes below go up and down through several of them. Avoid it on a limited data plan.'
-	String get realSpeedTestWarning => 'This uses a lot of internet bandwidth: after every test of the servers, the sizes below go up and down through several of them. Avoid it on a limited data plan.';
+	/// en: 'This uses a lot of internet bandwidth: after every test of the servers, the sizes you chose are sent and received through several of them. Avoid it on a limited data plan.'
+	String get realSpeedTestWarning => 'This uses a lot of internet bandwidth: after every test of the servers, the sizes you chose are sent and received through several of them. Avoid it on a limited data plan.';
 
 	/// en: 'Choose an upload or download size: with both at none nothing is tested.'
 	String get realSpeedTestNoSize => 'Choose an upload or download size: with both at none nothing is tested.';
@@ -5009,6 +5429,9 @@ class Translations$pages$settings$autoSelect$en {
 
 	/// en: 'Download size'
 	String get realSpeedTestDownload => 'Download size';
+
+	/// en: 'After each test, the servers checked this way get a speedometer mark on the proxies page: green if they passed, red if they failed.'
+	String get realSpeedTestMark => 'After each test, the servers checked this way get a speedometer mark on the proxies page: green if they passed, red if they failed.';
 
 	/// en: 'None'
 	String get realSpeedTestNone => 'None';
@@ -5024,12 +5447,6 @@ class Translations$pages$settings$autoSelect$en {
 
 	/// en: 'several servers'
 	String get spreadNow => 'several servers';
-
-	/// en: 'Highest speed'
-	String get speed => 'Highest speed';
-
-	/// en: 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data'
-	String get speedDescription => 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data';
 }
 
 // Path: pages.settings.routing
@@ -5067,6 +5484,12 @@ class Translations$pages$settings$routing$en {
 	/// en: 'IPv6'
 	String get ipv6Route => 'IPv6';
 
+	/// en: 'Combine internet connections'
+	String get combineNetworks => 'Combine internet connections';
+
+	/// en: 'Uses Wi-Fi, mobile data, and Ethernet at the same time to reach your proxies. Uses mobile data even on Wi-Fi.'
+	String get combineNetworksHint => 'Uses Wi-Fi, mobile data, and Ethernet at the same time to reach your proxies. Uses mobile data even on Wi-Fi.';
+
 	/// en: 'Why is IPv6 off?'
 	String get ipv6RouteHelpTitle => 'Why is IPv6 off?';
 
@@ -5090,6 +5513,12 @@ class Translations$pages$settings$routing$en {
 	/// en: 'Apps use TCP at once; a subscription can turn it off for its servers'
 	String get blockQuicHint => 'Apps use TCP at once; a subscription can turn it off for its servers';
 
+	/// en: 'Block rules without a matching proxy'
+	String get strictProxyFilter => 'Block rules without a matching proxy';
+
+	/// en: 'If no proxy matches a rule’s filter, or extra security is on, its traffic is blocked instead of using the main proxy'
+	String get strictProxyFilterHint => 'If no proxy matches a rule’s filter, or extra security is on, its traffic is blocked instead of using the main proxy';
+
 	/// en: 'Connections with no app'
 	String get unownedTun => 'Connections with no app';
 
@@ -5097,6 +5526,14 @@ class Translations$pages$settings$routing$en {
 	String get unownedTunHelp => 'An app left out of the VPN can still bind its connection to the VPN network on purpose. Android then reports no app for that connection, and it leaves through your server, which shows the server address to that app.\n\nBlock refuses such connections. Bypass sends them direct, outside the proxy. Android 10 or newer only; if some traffic stops working, turn it off.';
 
 	late final Translations$pages$settings$routing$unownedTunModes$en unownedTunModes = Translations$pages$settings$routing$unownedTunModes$en.internal(_root);
+
+	/// en: 'Other traffic'
+	String get defaultOutbound => 'Other traffic';
+
+	/// en: 'Where traffic goes when no rule above matches it. Proxy sends it through your server. Direct sends it out without the proxy, so only the traffic your rules send to the proxy uses it. Block refuses it, so only the traffic your rules send to the proxy or direct can connect. To use the proxy for a few apps only, add a rule with "Outbound if match" set to Proxy and the apps' process names, then set this to Direct. Names are still looked up through your server.'
+	String get defaultOutboundHelp => 'Where traffic goes when no rule above matches it.\n\nProxy sends it through your server. Direct sends it out without the proxy, so only the traffic your rules send to the proxy uses it. Block refuses it, so only the traffic your rules send to the proxy or direct can connect.\n\nTo use the proxy for a few apps only, add a rule with "Outbound if match" set to Proxy and the apps\' process names, then set this to Direct. Names are still looked up through your server.';
+
+	late final Translations$pages$settings$routing$defaultOutboundModes$en defaultOutboundModes = Translations$pages$settings$routing$defaultOutboundModes$en.internal(_root);
 }
 
 // Path: pages.settings.dns
@@ -5113,6 +5550,12 @@ class Translations$pages$settings$dns$en {
 	/// en: 'Remote DNS'
 	String get remoteDns => 'Remote DNS';
 
+	/// en: 'Use only your remote DNS'
+	String get remoteDnsOnly => 'Use only your remote DNS';
+
+	/// en: 'No backup DNS server is used for proxied sites. If yours stops answering, they won’t open.'
+	String get remoteDnsOnlySubtitle => 'No backup DNS server is used for proxied sites. If yours stops answering, they won’t open.';
+
 	/// en: 'Remote DNS domain strategy'
 	String get remoteDnsDomainStrategy => 'Remote DNS domain strategy';
 
@@ -5124,6 +5567,9 @@ class Translations$pages$settings$dns$en {
 
 	/// en: 'Turn on fake DNS'
 	String get enableFakeDns => 'Turn on fake DNS';
+
+	/// en: 'Can’t be turned on: the rule “${rule}” has its own DNS server'
+	String fakeDnsRule({required Object rule}) => 'Can’t be turned on: the rule “${rule}” has its own DNS server';
 
 	late final Translations$pages$settings$dns$domainStrategy$en domainStrategy = Translations$pages$settings$dns$domainStrategy$en.internal(_root);
 }
@@ -5160,6 +5606,9 @@ class Translations$pages$settings$inbound$en {
 	String get tunImplementation => 'TUN implementation';
 
 	late final Translations$pages$settings$inbound$tunImplementations$en tunImplementations = Translations$pages$settings$inbound$tunImplementations$en.internal(_root);
+
+	/// en: 'System and Mixed don't work with the kill switch'
+	String get tunNotWithKillSwitch => 'System and Mixed don\'t work with the kill switch';
 
 	/// en: 'Proxy port (SOCKS5/4, HTTP)'
 	String get mixedPort => 'Proxy port (SOCKS5/4, HTTP)';
@@ -5205,6 +5654,12 @@ class Translations$pages$settings$inbound$en {
 
 	/// en: 'No secret: any app or device that reaches the port can use it'
 	String get noSecret => 'No secret: any app or device that reaches the port can use it';
+
+	/// en: 'Set a proxy secret to share in VPN mode'
+	String get vpnNeedsSecret => 'Set a proxy secret to share in VPN mode';
+
+	/// en: 'The kill switch blocks the local network. Allow it there to share.'
+	String get killSwitchBlocksLan => 'The kill switch blocks the local network. Allow it there to share.';
 
 	/// en: 'Generate new'
 	String get generateSecret => 'Generate new';
@@ -5280,6 +5735,9 @@ class Translations$pages$settings$tlsTricks$en {
 
 	/// en: 'TLS Hello'
 	String get packetsTlsHello => 'TLS Hello';
+
+	/// en: 'TLS Hello, up to the server name (SNI)'
+	String get packetsSni => 'TLS Hello, up to the server name (SNI)';
 
 	/// en: '1-1'
 	String get packets1_1 => '1-1';
@@ -5400,6 +5858,7 @@ class Translations$pages$networkCheck$suggestion$en {
 
 	// Translations
 	late final Translations$pages$networkCheck$suggestion$open$en open = Translations$pages$networkCheck$suggestion$open$en.internal(_root);
+	late final Translations$pages$networkCheck$suggestion$openNoUdp$en openNoUdp = Translations$pages$networkCheck$suggestion$openNoUdp$en.internal(_root);
 	late final Translations$pages$networkCheck$suggestion$tls$en tls = Translations$pages$networkCheck$suggestion$tls$en.internal(_root);
 	late final Translations$pages$networkCheck$suggestion$udp$en udp = Translations$pages$networkCheck$suggestion$udp$en.internal(_root);
 	late final Translations$pages$networkCheck$suggestion$plain$en plain = Translations$pages$networkCheck$suggestion$plain$en.internal(_root);
@@ -5980,6 +6439,12 @@ class Translations$pages$leakTest$more$en {
 	/// en: 'Your time zone is in ${country}, but your address is elsewhere: sites can tell you use a proxy.'
 	String mismatch({required Object country}) => 'Your time zone is in ${country}, but your address is elsewhere: sites can tell you use a proxy.';
 
+	/// en: 'Your address looks like it’s in the ${zone} time zone. This is a guess from your IP. To match it, set this device to that time zone, and set it back when you disconnect.'
+	String suggestZone({required Object zone}) => 'Your address looks like it’s in the ${zone} time zone. This is a guess from your IP. To match it, set this device to that time zone, and set it back when you disconnect.';
+
+	/// en: 'Date and time settings'
+	String get dateSettings => 'Date and time settings';
+
 	/// en: 'Don’t let browsers use your location, or let them ask each time.'
 	String get tipLocation => 'Don’t let browsers use your location, or let them ask each time.';
 
@@ -6009,6 +6474,30 @@ class Translations$pages$connections$routeTest$en {
 
 	/// en: 'From an app (optional): com.android.chrome'
 	String get appHintAndroid => 'From an app (optional): com.android.chrome';
+
+	/// en: 'Site'
+	String get site => 'Site';
+
+	/// en: 'IP address (optional)'
+	String get address => 'IP address (optional)';
+
+	/// en: 'Used instead of asking DNS'
+	String get addressHelp => 'Used instead of asking DNS';
+
+	/// en: 'App (optional)'
+	String get app => 'App (optional)';
+
+	/// en: 'Choose an app'
+	String get chooseApp => 'Choose an app';
+
+	/// en: 'Port'
+	String get port => 'Port';
+
+	/// en: 'Not connected, so DNS was not asked. To check rules by IP address too, enter the site's IP address.'
+	String get offlineNote => 'Not connected, so DNS was not asked. To check rules by IP address too, enter the site\'s IP address.';
+
+	/// en: 'Could not download these rule lists, so they were not checked: ${names}'
+	String missingRuleSets({required Object names}) => 'Could not download these rule lists, so they were not checked: ${names}';
 
 	/// en: 'Test'
 	String get test => 'Test';
@@ -6139,8 +6628,8 @@ class Translations$pages$killSwitch$releaseFailed$en {
 	/// en: 'The firewall is still on'
 	String get title => 'The firewall is still on';
 
-	/// en: 'TipPro's VPN service didn't answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.'
-	String get msg => 'TipPro\'s VPN service didn\'t answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.';
+	/// en: 'TipPro couldn't remove the kill switch firewall, so your internet may still be blocked. TipPro keeps trying in the background. Try again now?'
+	String get msg => 'TipPro couldn\'t remove the kill switch firewall, so your internet may still be blocked. TipPro keeps trying in the background. Try again now?';
 
 	/// en: 'OK'
 	String get ok => 'OK';
@@ -6529,8 +7018,8 @@ class Translations$dialogs$serviceCheck$details$en {
 	/// en: 'The site asks the browser to prove it is a person'
 	String get challenge => 'The site asks the browser to prove it is a person';
 
-	/// en: 'Google's own page takes this address for ${country}; Gemini goes by where the address is'
-	String googlePlaces({required Object country}) => 'Google\'s own page takes this address for ${country}; Gemini goes by where the address is';
+	/// en: 'Google takes this address for ${country} and may go by that country'
+	String googlePlaces({required Object country}) => 'Google takes this address for ${country} and may go by that country';
 
 	/// en: 'On sale from ${price}'
 	String offeredFrom({required Object price}) => 'On sale from ${price}';
@@ -6540,6 +7029,18 @@ class Translations$dialogs$serviceCheck$details$en {
 
 	/// en: 'The page tells no region; the country of the address decides'
 	String get addressCountry => 'The page tells no region; the country of the address decides';
+
+	/// en: 'The apps connect, but t.me does not open'
+	String get telegramAppsOnly => 'The apps connect, but t.me does not open';
+
+	/// en: 't.me opens, but Telegram's server does not answer the apps'
+	String get telegramSiteOnly => 't.me opens, but Telegram\'s server does not answer the apps';
+
+	/// en: 'aws.amazon.com opens, but the console's sign-in page does not'
+	String get awsSiteOnly => 'aws.amazon.com opens, but the console\'s sign-in page does not';
+
+	/// en: 'The console's sign-in page opens, but aws.amazon.com does not'
+	String get awsConsoleOnly => 'The console\'s sign-in page opens, but aws.amazon.com does not';
 }
 
 // Path: dialogs.serviceCheck.sheet
@@ -6604,8 +7105,8 @@ class Translations$dialogs$serviceCheck$about$en {
 	/// en: 'Opens claude.ai without following its redirect: where Claude is not offered, it sends the visitor to an "unavailable in region" page. The country is where Cloudflare, in front of claude.ai, places the address.'
 	String get claude => 'Opens claude.ai without following its redirect: where Claude is not offered, it sends the visitor to an "unavailable in region" page. The country is where Cloudflare, in front of claude.ai, places the address.';
 
-	/// en: 'Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google's list of countries where Gemini is offered. Google's own page sometimes takes the exits of VPNs for the countries their users come from; that is shown, but does not decide.'
-	String get gemini => 'Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where Gemini is offered. Google\'s own page sometimes takes the exits of VPNs for the countries their users come from; that is shown, but does not decide.';
+	/// en: 'Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google's list of countries where Gemini is offered. Google's own page sometimes takes the exits of VPNs for the countries their users come from. If Gemini isn't offered in that country, the result is Unknown.'
+	String get gemini => 'Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where Gemini is offered. Google\'s own page sometimes takes the exits of VPNs for the countries their users come from. If Gemini isn\'t offered in that country, the result is Unknown.';
 
 	/// en: 'Opens grok.com and reads the country xAI places the address in, and whether the page says Grok is not available there.'
 	String get grok => 'Opens grok.com and reads the country xAI places the address in, and whether the page says Grok is not available there.';
@@ -6613,8 +7114,8 @@ class Translations$dialogs$serviceCheck$about$en {
 	/// en: 'Opens copilot.microsoft.com, which must answer, and reads the region Bing, whose services Copilot shares, places the address in.'
 	String get copilot => 'Opens copilot.microsoft.com, which must answer, and reads the region Bing, whose services Copilot shares, places the address in.';
 
-	/// en: 'Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google's list of countries where Antigravity is offered. Antigravity also goes by the country of your Google account, which no check can see.'
-	String get antigravity => 'Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google\'s list of countries where Antigravity is offered. Antigravity also goes by the country of your Google account, which no check can see.';
+	/// en: 'Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google's list of countries where Antigravity is offered. If Google takes the address for a country that isn't in the list, the result is Unknown. Antigravity also goes by the country of your Google account, which no check can see.'
+	String get antigravity => 'Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google\'s list of countries where Antigravity is offered. If Google takes the address for a country that isn\'t in the list, the result is Unknown. Antigravity also goes by the country of your Google account, which no check can see.';
 
 	/// en: 'Opens a Netflix original, offered wherever Netflix is, and a licensed title, offered only where Netflix takes the address for a home. The country is in the address Netflix redirects to. Only the original: originals only.'
 	String get netflix => 'Opens a Netflix original, offered wherever Netflix is, and a licensed title, offered only where Netflix takes the address for a home. The country is in the address Netflix redirects to. Only the original: originals only.';
@@ -6631,6 +7132,15 @@ class Translations$dialogs$serviceCheck$about$en {
 	/// en: 'Opens tiktok.com and reads the region of the page. When the page tells none, as the short page TikTok first serves some addresses does, the country of the address decides: TikTok is not offered in China, Hong Kong and India.'
 	String get tiktok => 'Opens tiktok.com and reads the region of the page. When the page tells none, as the short page TikTok first serves some addresses does, the country of the address decides: TikTok is not offered in China, Hong Kong and India.';
 
+	/// en: 'Asks Discord's API where its apps connect: it answers without an account. Voice and video calls are not checked.'
+	String get discord => 'Asks Discord\'s API where its apps connect: it answers without an account. Voice and video calls are not checked.';
+
+	/// en: 'Sends one of the servers Telegram's apps connect to the first message of a connection, which needs no account, and opens t.me. If only one of them answers, the result is Partly. Voice and video calls are not checked.'
+	String get telegram => 'Sends one of the servers Telegram\'s apps connect to the first message of a connection, which needs no account, and opens t.me. If only one of them answers, the result is Partly. Voice and video calls are not checked.';
+
+	/// en: 'Opens linkedin.com, which must answer with LinkedIn's own page. LinkedIn turns away addresses it distrusts (HTTP 999). The country shown is the address's, and decides nothing. LinkedIn may still ask you to verify yourself when you sign in, which no check can see.'
+	String get linkedin => 'Opens linkedin.com, which must answer with LinkedIn\'s own page. LinkedIn turns away addresses it distrusts (HTTP 999). The country shown is the address\'s, and decides nothing. LinkedIn may still ask you to verify yourself when you sign in, which no check can see.';
+
 	/// en: 'Searches Google: Google sends an address it takes for a bot to a CAPTCHA page, or refuses with "too many requests".'
 	String get googleSearch => 'Searches Google: Google sends an address it takes for a bot to a CAPTCHA page, or refuses with "too many requests".';
 
@@ -6640,8 +7150,8 @@ class Translations$dialogs$serviceCheck$about$en {
 	/// en: 'Opens the Steam store and reads the country it shows prices for.'
 	String get steam => 'Opens the Steam store and reads the country it shows prices for.';
 
-	/// en: 'Opens notebooklm.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google's list of countries where NotebookLM is offered, those of the Gemini web app. NotebookLM also goes by the country of your Google account, which no check can see.'
-	String get notebooklm => 'Opens notebooklm.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where NotebookLM is offered, those of the Gemini web app. NotebookLM also goes by the country of your Google account, which no check can see.';
+	/// en: 'Opens notebooklm.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google's list of countries where NotebookLM is offered, those of the Gemini web app. If Google takes the address for a country that isn't in the list, the result is Unknown. NotebookLM also goes by the country of your Google account, which no check can see.'
+	String get notebooklm => 'Opens notebooklm.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where NotebookLM is offered, those of the Gemini web app. If Google takes the address for a country that isn\'t in the list, the result is Unknown. NotebookLM also goes by the country of your Google account, which no check can see.';
 
 	/// en: 'Opens chat.qwen.ai, which must answer without turning the address away or saying Qwen is not available in the region. Qwen publishes no list of countries, so nothing else decides; the country shown is the address's.'
 	String get qwen => 'Opens chat.qwen.ai, which must answer without turning the address away or saying Qwen is not available in the region. Qwen publishes no list of countries, so nothing else decides; the country shown is the address\'s.';
@@ -6649,11 +7159,17 @@ class Translations$dialogs$serviceCheck$about$en {
 	/// en: 'Opens meta.ai, the site of the Meta AI app and its Muse models, which must answer without turning the address away or saying Meta AI is not available in the region. Meta offers it nowhere in the sanctioned countries, Russia and China: there the country of the address decides.'
 	String get metaAi => 'Opens meta.ai, the site of the Meta AI app and its Muse models, which must answer without turning the address away or saying Meta AI is not available in the region. Meta offers it nowhere in the sanctioned countries, Russia and China: there the country of the address decides.';
 
+	/// en: 'Opens perplexity.ai. If the site first asks the browser to prove it is a person, as it does for many proxies, asks Perplexity's API instead, which answers without an account. The country shown is the one the site places the address in.'
+	String get perplexity => 'Opens perplexity.ai. If the site first asks the browser to prove it is a person, as it does for many proxies, asks Perplexity\'s API instead, which answers without an account. The country shown is the one the site places the address in.';
+
 	/// en: 'Opens youtube.com/musicpremium and looks for a plan on sale (its price, the trial button), as for YouTube Premium. YouTube sells Music Premium only where it places the address, and says "Premium is not available in your country" elsewhere.'
 	String get youtubeMusic => 'Opens youtube.com/musicpremium and looks for a plan on sale (its price, the trial button), as for YouTube Premium. YouTube sells Music Premium only where it places the address, and says "Premium is not available in your country" elsewhere.';
 
 	/// en: 'Opens playstation.com without following its redirect. Sony's network turns away addresses it distrusts ("Access Denied") and sends the others to the site of their country. PlayStation Network is not offered in Russia, Belarus and the sanctioned countries.'
 	String get playstation => 'Opens playstation.com without following its redirect. Sony\'s network turns away addresses it distrusts ("Access Denied") and sends the others to the site of their country. PlayStation Network is not offered in Russia, Belarus and the sanctioned countries.';
+
+	/// en: 'Opens aws.amazon.com and the sign-in page of the AWS console. If only one of them opens, the result is Partly. AWS also goes by the country and the payment card of your account, which no check can see.'
+	String get aws => 'Opens aws.amazon.com and the sign-in page of the AWS console. If only one of them opens, the result is Partly. AWS also goes by the country and the payment card of your account, which no check can see.';
 
 	/// en: 'Asks ipquery.io where the address the services see is, and whether it belongs to a datacenter, a VPN, a proxy or Tor, which is what makes sites turn it away, with its risk score and network. Cloudflare tells the country when ipquery.io does not answer.'
 	String get ipType => 'Asks ipquery.io where the address the services see is, and whether it belongs to a datacenter, a VPN, a proxy or Tor, which is what makes sites turn it away, with its risk score and network. Cloudflare tells the country when ipquery.io does not answer.';
@@ -6706,6 +7222,48 @@ class Translations$dialogs$serviceCheck$address$en {
 	String get copied => 'Address copied';
 }
 
+// Path: dialogs.crashReport.closedByDeviceSteps
+class Translations$dialogs$crashReport$closedByDeviceSteps$en {
+	Translations$dialogs$crashReport$closedByDeviceSteps$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The VPN stopped too. This was not a crash. To help keep it on:'
+	String get msg => 'The VPN stopped too. This was not a crash. To help keep it on:';
+
+	/// en: 'Keep it in recent apps'
+	String get recents => 'Keep it in recent apps';
+
+	/// en: 'Don't swipe TipPro away, or lock it there.'
+	String get recentsMsg => 'Don\'t swipe TipPro away, or lock it there.';
+
+	/// en: 'Battery'
+	String get battery => 'Battery';
+
+	/// en: 'Let TipPro run without limits.'
+	String get batteryMsg => 'Let TipPro run without limits.';
+
+	/// en: 'Turn off optimization'
+	String get batteryButton => 'Turn off optimization';
+
+	/// en: 'Autostart'
+	String get autostart => 'Autostart';
+
+	/// en: 'Allow it, if your phone has that setting.'
+	String get autostartMsg => 'Allow it, if your phone has that setting.';
+
+	/// en: 'Open app settings'
+	String get appSettings => 'Open app settings';
+
+	/// en: 'Send a report'
+	String get sendReport => 'Send a report';
+
+	/// en: 'Don't show again'
+	String get dontShowAgain => 'Don\'t show again';
+}
+
 // Path: dialogs.crashReport.steps
 class Translations$dialogs$crashReport$steps$en {
 	Translations$dialogs$crashReport$steps$en.internal(this._root);
@@ -6732,11 +7290,26 @@ class Translations$dialogs$crashReport$steps$en {
 	/// en: 'In the menu, pick Save to Files or Downloads'
 	String get saveMobileMsg => 'In the menu, pick Save to Files or Downloads';
 
+	/// en: 'Choose where to keep it'
+	String get saveMsg => 'Choose where to keep it';
+
 	/// en: 'Open the support bot and tap Start'
 	String get openBot => 'Open the support bot and tap Start';
 
 	/// en: 'Open bot'
 	String get openBotButton => 'Open bot';
+
+	/// en: 'Send the report to the bot'
+	String get sendToBot => 'Send the report to the bot';
+
+	/// en: 'In the menu, pick Telegram, then the bot'
+	String get sendToBotMsg => 'In the menu, pick Telegram, then the bot';
+
+	/// en: 'Send to Telegram'
+	String get sendTelegram => 'Send to Telegram';
+
+	/// en: 'Download'
+	String get download => 'Download';
 
 	/// en: 'Open your mail app'
 	String get openMail => 'Open your mail app';
@@ -6862,6 +7435,7 @@ class Translations$errors$profiles$content$en {
 	// Translations
 	late final Translations$errors$profiles$content$empty$en empty = Translations$errors$profiles$content$empty$en.internal(_root);
 	late final Translations$errors$profiles$content$html$en html = Translations$errors$profiles$content$html$en.internal(_root);
+	late final Translations$errors$profiles$content$text$en text = Translations$errors$profiles$content$text$en.internal(_root);
 	late final Translations$errors$profiles$content$unreadable$en unreadable = Translations$errors$profiles$content$unreadable$en.internal(_root);
 	List<String> get tips => [
 		'Get the link again from your VPN provider and copy it whole',
@@ -7594,6 +8168,9 @@ class Translations$pages$profiles$msg$add$en {
 
 	/// en: '${added} added ${failed} failed: ${names}'
 	String filesPartial({required Object added, required Object failed, required Object names}) => '${added} added\n${failed} failed: ${names}';
+
+	/// en: 'Too many links: ${count} Add up to ${max} at a time.'
+	String tooManyLinks({required Object count, required Object max}) => 'Too many links: ${count}\nAdd up to ${max} at a time.';
 }
 
 // Path: pages.profiles.msg.update
@@ -7684,6 +8261,21 @@ class Translations$pages$profiles$updateAll$stat$en {
 
 	/// en: 'Failed'
 	String get failed => 'Failed';
+}
+
+// Path: pages.profiles.updateAll.gone
+class Translations$pages$profiles$updateAll$gone$en {
+	Translations$pages$profiles$updateAll$gone$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No longer exist'
+	String get title => 'No longer exist';
+
+	/// en: 'The provider’s server says these subscriptions don’t exist. Delete them?'
+	String get hint => 'The provider’s server says these subscriptions don’t exist. Delete them?';
 }
 
 // Path: pages.profiles.updateAll.stale
@@ -7989,6 +8581,33 @@ class Translations$pages$settings$routing$unownedTunModes$en {
 	String get bypassDescription => 'Send connections Android cannot trace to an app direct, not through the proxy.';
 }
 
+// Path: pages.settings.routing.defaultOutboundModes
+class Translations$pages$settings$routing$defaultOutboundModes$en {
+	Translations$pages$settings$routing$defaultOutboundModes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Proxy'
+	String get proxy => 'Proxy';
+
+	/// en: 'Direct'
+	String get direct => 'Direct';
+
+	/// en: 'Block'
+	String get block => 'Block';
+
+	/// en: 'Traffic no rule matches goes through the proxy'
+	String get proxyDescription => 'Traffic no rule matches goes through the proxy';
+
+	/// en: 'Only traffic your rules send to the proxy uses it'
+	String get directDescription => 'Only traffic your rules send to the proxy uses it';
+
+	/// en: 'Traffic no rule matches is blocked'
+	String get blockDescription => 'Traffic no rule matches is blocked';
+}
+
 // Path: pages.settings.dns.domainStrategy
 class Translations$pages$settings$dns$domainStrategy$en {
 	Translations$pages$settings$dns$domainStrategy$en.internal(this._root);
@@ -8168,6 +8787,9 @@ class Translations$pages$settings$tlsTricks$spoof$en {
 	/// en: 'fake-ttl needs no root permission. The fake is sent with a small TTL so it never reaches the server: set the TTL lower than the number of hops to the server. If connections fail, lower it.'
 	String get fakeTtlInfo => 'fake-ttl needs no root permission. The fake is sent with a small TTL so it never reaches the server: set the TTL lower than the number of hops to the server. If connections fail, lower it.';
 
+	/// en: 'embed needs no root permission. If connections fail, turn the SNI spoof off.'
+	String get embedInfo => 'embed needs no root permission. If connections fail, turn the SNI spoof off.';
+
 	/// en: 'Choose the fake-ttl method: it works here without root permission. The other methods need root, so with them the SNI spoof stays off.'
 	String get useFakeTtl => 'Choose the fake-ttl method: it works here without root permission. The other methods need root, so with them the SNI spoof stays off.';
 }
@@ -8270,13 +8892,13 @@ class Translations$pages$settings$chain$psiphon$en {
 	/// en: 'Search hard from the start: every protocol and more servers at once. Uses more battery and data.'
 	String get beastModeMsg => 'Search hard from the start: every protocol and more servers at once. Uses more battery and data.';
 
-	late final Translations$pages$settings$chain$psiphon$regions$en regions = Translations$pages$settings$chain$psiphon$regions$en.internal(_root);
-
 	/// en: 'Keep the same Psiphon exit IP'
 	String get keepServer => 'Keep the same Psiphon exit IP';
 
 	/// en: 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.'
 	String get keepServerMsg => 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.';
+
+	late final Translations$pages$settings$chain$psiphon$regions$en regions = Translations$pages$settings$chain$psiphon$regions$en.internal(_root);
 }
 
 // Path: pages.settings.chain.profile
@@ -8418,6 +9040,21 @@ class Translations$pages$networkCheck$suggestion$open$en {
 
 	/// en: 'TLS reaches every site tested. Any protocol should work.'
 	String get text => 'TLS reaches every site tested. Any protocol should work.';
+}
+
+// Path: pages.networkCheck.suggestion.openNoUdp
+class Translations$pages$networkCheck$suggestion$openNoUdp$en {
+	Translations$pages$networkCheck$suggestion$openNoUdp$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Open, but UDP looks blocked'
+	String get title => 'Open, but UDP looks blocked';
+
+	/// en: 'TLS reaches every site tested, but QUIC gets no answer. Use proxies over TLS: Hysteria2, TUIC, WireGuard and others over UDP may not work.'
+	String get text => 'TLS reaches every site tested, but QUIC gets no answer. Use proxies over TLS: Hysteria2, TUIC, WireGuard and others over UDP may not work.';
 }
 
 // Path: pages.networkCheck.suggestion.tls
@@ -8686,6 +9323,21 @@ class Translations$errors$profiles$content$html$en {
 	String get why => 'The VPN provider’s server sent a web page, not a subscription. The link may be wrong, or the page asks you to sign in.';
 }
 
+// Path: errors.profiles.content.text
+class Translations$errors$profiles$content$text$en {
+	Translations$errors$profiles$content$text$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'This is plain text'
+	String get title => 'This is plain text';
+
+	/// en: 'It has no link or config. Copy the whole link or config and try again.'
+	String get why => 'It has no link or config. Copy the whole link or config and try again.';
+}
+
 // Path: errors.profiles.content.unreadable
 class Translations$errors$profiles$content$unreadable$en {
 	Translations$errors$profiles$content$unreadable$en.internal(this._root);
@@ -8890,6 +9542,48 @@ class Translations$pages$settings$routing$routeRule$rule$en {
 	/// en: 'All proxies. Or only those whose name matches, e.g. 🇩🇪|germany: they get a group of their own on the proxies page, or, when only one matches, the rule uses it directly'
 	String get proxyFilterHint => 'All proxies. Or only those whose name matches, e.g. 🇩🇪|germany: they get a group of their own on the proxies page, or, when only one matches, the rule uses it directly';
 
+	/// en: 'Traffic of this rule goes only through the proxies whose name contains any of these.'
+	String get proxyFilterContainsAny => 'Traffic of this rule goes only through the proxies whose name contains any of these.';
+
+	/// en: 'Traffic of this rule goes only through the proxies with these names.'
+	String get proxyFilterExactAny => 'Traffic of this rule goes only through the proxies with these names.';
+
+	/// en: 'Choose proxies'
+	String get proxyFilterChoose => 'Choose proxies';
+
+	/// en: 'No proxy of the active profile matches: $names'
+	String proxyFilterMissing({required Object names}) => 'No proxy of the active profile matches: ${names}';
+
+	/// en: 'No proxy of the active profile matches, so this rule uses the main proxy.'
+	String get proxyFilterMissingAll => 'No proxy of the active profile matches, so this rule uses the main proxy.';
+
+	/// en: 'DNS server of this rule'
+	String get proxyDnsTitle => 'DNS server of this rule';
+
+	/// en: 'Optional. Only this server looks up the domains of this rule, through the proxies chosen above. If none of them is available, or extra security is on, the rule is blocked.'
+	String get proxyDnsHint => 'Optional. Only this server looks up the domains of this rule, through the proxies chosen above. If none of them is available, or extra security is on, the rule is blocked.';
+
+	/// en: 'Enter an address with an IP, like https://1.1.1.1/dns-query or tls://8.8.8.8'
+	String get proxyDnsInvalid => 'Enter an address with an IP, like https://1.1.1.1/dns-query or tls://8.8.8.8';
+
+	/// en: 'Choose the proxies of this rule by name first.'
+	String get proxyDnsNeedsFilter => 'Choose the proxies of this rule by name first.';
+
+	/// en: 'Add a domain to this rule: its DNS server only looks up the rule’s own domains.'
+	String get proxyDnsNeedsDomain => 'Add a domain to this rule: its DNS server only looks up the rule’s own domains.';
+
+	/// en: 'A rule with its own DNS server can only have domains. Remove: ${conditions}'
+	String proxyDnsOnlyDomains({required Object conditions}) => 'A rule with its own DNS server can only have domains. Remove: ${conditions}';
+
+	/// en: 'A rule can’t have its own DNS server while fake DNS is on. Turn off fake DNS in the DNS settings.'
+	String get proxyDnsFakeDns => 'A rule can’t have its own DNS server while fake DNS is on. Turn off fake DNS in the DNS settings.';
+
+	/// en: 'Upper and lower case are the same. If none matches, the rule is blocked.'
+	String get proxyFilterGroupBlocked => 'Upper and lower case are the same. If none matches, the rule is blocked.';
+
+	/// en: 'No proxy of the active profile matches, so this rule is blocked.'
+	String get proxyFilterMissingAllBlocked => 'No proxy of the active profile matches, so this rule is blocked.';
+
 	/// en: 'A valid regular expression, like 🇩🇪|germany'
 	String get validProxyFilter => 'A valid regular expression, like 🇩🇪|germany';
 
@@ -8911,6 +9605,7 @@ class Translations$pages$settings$routing$routeRule$rule$en {
 		'domain_keyword': 'Domain keyword',
 		'domain_regex': 'Domain regex',
 		'proxy_filter': 'Proxy filter',
+		'proxy_dns': 'DNS server',
 	};
 	Map<String, String> get outbound => {
 		'proxy': 'Proxy',
@@ -9249,6 +9944,9 @@ class Translations$pages$settings$chain$levels$mainProfile$en {
 
 	/// en: 'Main profile'
 	String get title => 'Main profile';
+
+	/// en: 'This profile has its own setting'
+	String get ownChain => 'This profile has its own setting';
 }
 
 // Path: pages.settings.chain.levels.unblocker
@@ -9356,6 +10054,15 @@ class Translations$pages$settings$chain$warp$scanner$en {
 
 	/// en: 'Ranges'
 	String get cidrs => 'Ranges';
+
+	/// en: 'Only these data centers'
+	String get colos => 'Only these data centers';
+
+	/// en: 'Excluded data centers'
+	String get excludeColos => 'Excluded data centers';
+
+	/// en: 'Airport codes, such as FRA, AMS'
+	String get colosHint => 'Airport codes, such as FRA, AMS';
 }
 
 // Path: pages.settings.chain.warp.masque
@@ -9389,6 +10096,9 @@ class Translations$pages$settings$chain$warp$masque$en {
 
 	/// en: 'Reconnect delay (s)'
 	String get reconnectDelay => 'Reconnect delay (s)';
+
+	/// en: 'Turn off QUIC connection ID'
+	String get disableConnectionId => 'Turn off QUIC connection ID';
 
 	/// en: 'Skip TLS verification'
 	String get tlsInsecure => 'Skip TLS verification';
@@ -9993,6 +10703,20 @@ extension on Translations {
 			'pages.homeWidget.config.noProfiles' => 'Open TipPro once to list your profiles here.',
 			'pages.proxies.title' => 'Proxies',
 			'pages.proxies.sort' => 'Sort proxies',
+			'pages.proxies.filter.title' => 'Filter proxies',
+			'pages.proxies.filter.hopNote' => ({required Object hop, required Object profile}) => 'Used only when ${hop} takes its proxies from “${profile}”.',
+			'pages.proxies.filter.subtitle' => 'Only matching proxies run. Slower ones rest.',
+			'pages.proxies.filter.maxPing' => 'Highest ping (ms)',
+			'pages.proxies.filter.currentPing' => ({required Object ping}) => 'Current proxy: ${ping} ms',
+			'pages.proxies.filter.more' => 'More options',
+			'pages.proxies.filter.protocol' => 'Protocol',
+			'pages.proxies.filter.any' => 'Any',
+			'pages.proxies.filter.clear' => 'Clear',
+			'pages.proxies.filter.noMatch' => 'No proxy matches the filter',
+			'pages.proxies.filter.hide' => 'Hide',
+			'pages.proxies.filter.insecure' => 'Insecure',
+			'pages.proxies.filter.invalid' => 'Invalid',
+			'pages.proxies.invalidConfig' => 'This config has an error, so it can’t connect',
 			'pages.proxies.testDelay' => 'Test delay',
 			'pages.proxies.empty' => 'No proxies available',
 			'pages.proxies.connectToSeeProxies' => 'Connect to see proxies',
@@ -10030,6 +10754,7 @@ extension on Translations {
 			'pages.proxies.ipInfo.serverCountry' => 'Server country',
 			'pages.proxies.ipInfo.exitCountry' => 'Exit country',
 			'pages.proxies.delay.result' => ({required Object delay}) => 'Delay: ${delay}ms',
+			'pages.proxies.delay.ping' => ({required Object ms}) => '${ms} ms',
 			'pages.proxies.delay.timeout' => 'Delay test timeout',
 			'pages.proxies.delay.unavailable' => 'Unavailable',
 			'pages.proxies.delay.testing' => 'Delay: testing…',
@@ -10081,6 +10806,7 @@ extension on Translations {
 			'pages.proxies.keepTop.untested' => 'left to test…',
 			'pages.proxies.keepTop.modeTop' => ({required Object keep}) => 'Top ${keep}',
 			'pages.proxies.keepTop.modeWorking' => 'Working only',
+			'pages.proxies.keepTop.modeWorkingMax' => ({required Object n}) => 'Working · up to ${n}',
 			'pages.proxies.keepTop.modeChosen' => 'Your picks',
 			'pages.proxies.keepTop.onlyAnswer' => ({required Object keep, required Object n}) => 'Top ${keep} · only ${n} answer',
 			'pages.proxies.keepTop.working' => 'working',
@@ -10090,6 +10816,9 @@ extension on Translations {
 			'pages.proxies.upload.hint' => 'Tap: upload speed · Hold: download speed',
 			'pages.proxies.upload.hintBoth' => 'Tap: both speeds · Hold: download speed',
 			'pages.proxies.upload.queued' => 'Waiting for its turn to be tested',
+			'pages.proxies.speedCheck.title' => 'Automatic speed check',
+			'pages.proxies.speedCheck.passed' => ({required Object seconds}) => 'Passed in ${seconds} s',
+			'pages.proxies.speedCheck.failed' => 'Failed',
 			'pages.proxies.speedTest.title' => 'Speed test',
 			'pages.proxies.speedTest.what' => 'What to test',
 			'pages.proxies.speedTest.download' => 'Download',
@@ -10113,6 +10842,9 @@ extension on Translations {
 			'pages.proxies.speedTest.which' => 'Which proxies',
 			'pages.proxies.speedTest.shown' => ({required Object n}) => 'Shown (${n})',
 			'pages.proxies.speedTest.chosen' => ({required Object n}) => 'Chosen (${n})',
+			'pages.proxies.speedTest.untested' => ({required Object n}) => 'Not tested (${n})',
+			'pages.proxies.speedTest.parallel' => 'Proxies at once',
+			'pages.proxies.speedTest.parallelNote' => 'Testing several at once is faster, but they share your internet, so each shows a lower speed. One at a time is the most accurate.',
 			'pages.proxies.single.share' => 'Share',
 			'pages.proxies.single.edit' => 'Edit',
 			'pages.proxies.single.shareTitle' => 'Share proxy',
@@ -10136,17 +10868,6 @@ extension on Translations {
 			'pages.proxies.serverUpgrade.unknown' => ({required Object id, required Object date}) => 'This server relies on a compatibility mode (${id}) that will be removed on ${date}.',
 			'pages.proxies.serverUpgrade.advice' => 'If you run this server, update its Xray core to the latest version (in 3x-ui, Marzban or your panel). If you don\'t, send this message to your provider.',
 			'pages.proxies.serverUpgrade.profile' => 'A server of this profile needs an update',
-			'pages.proxies.filter.title' => 'Filter proxies',
-			'pages.proxies.filter.subtitle' => 'Only matching proxies run. Slower ones rest.',
-			'pages.proxies.filter.maxPing' => 'Highest ping (ms)',
-			'pages.proxies.filter.protocol' => 'Protocol',
-			'pages.proxies.filter.any' => 'Any',
-			'pages.proxies.filter.clear' => 'Clear',
-			'pages.proxies.filter.noMatch' => 'No proxy matches the filter',
-			'pages.proxies.filter.hide' => 'Hide',
-			'pages.proxies.filter.insecure' => 'Insecure',
-			'pages.proxies.filter.invalid' => 'Invalid',
-			'pages.proxies.invalidConfig' => 'This config has an error, so it can’t connect',
 			'pages.profiles.title' => 'Profiles',
 			'pages.profiles.add' => 'Add profile',
 			'pages.profiles.fromPhone.title' => 'Add from your phone',
@@ -10211,8 +10932,13 @@ extension on Translations {
 			'pages.profiles.addFrom.clipboardTip' => ({required Object shortcut}) => 'A link, a config or a QR code image · ${shortcut}',
 			'pages.profiles.addFrom.fileTip' => 'A profile file or a QR code image',
 			'pages.profiles.addFrom.screenTip' => 'Pick a QR code on the screen',
+			'pages.profiles.addFrom.clipboardNoText' => 'Copy a link or a config first',
 			'pages.profiles.addFrom.clipboardEmpty' => 'Copy a link, a config or a QR code image first',
 			'pages.profiles.addFrom.fileEmpty' => 'No profile or QR code in this file',
+			'pages.profiles.severalLinks.title' => ({required Object n}) => 'Add ${n} profiles?',
+			'pages.profiles.severalLinks.message' => ({required Object hosts}) => 'The text has links to:\n${hosts}',
+			'pages.profiles.severalLinks.all' => 'Add all',
+			'pages.profiles.severalLinks.one' => 'Only the first',
 			'pages.profiles.duplicate.title' => 'Profile already added',
 			'pages.profiles.duplicate.message' => ({required Object name}) => '“${name}” is already in your profiles. Use that profile, or add a copy of it as a new profile?',
 			'pages.profiles.duplicate.useExisting' => 'Use existing',
@@ -10231,19 +10957,29 @@ extension on Translations {
 			'pages.profiles.credentials.subscriptionMsg' => 'The server of this link asks for a user name and password. They are kept in the link of the profile.',
 			'pages.profiles.credentials.openvpnTitle' => 'Sign in to the OpenVPN server',
 			'pages.profiles.credentials.openvpnMsg' => ({required Object name}) => '“${name}” asks for a user name and password. They are kept in the profile.',
+			'pages.profiles.credentials.sstpTitle' => 'Sign in to the SSTP server',
+			'pages.profiles.credentials.openconnectTitle' => 'Sign in to the OpenConnect server',
 			'pages.profiles.credentials.wrong' => 'The user name or password is wrong. Try again.',
 			'pages.profiles.credentials.username' => 'User name',
 			'pages.profiles.credentials.trustTitle' => 'Trust this server?',
 			'pages.profiles.credentials.trustMsg' => ({required Object name}) => 'The certificate of “${name}” is not signed by the authority in its profile. Trust it only if you know this server, for example when your provider gave you this fingerprint. The profile then accepts this certificate alone.',
 			'pages.profiles.credentials.trustChangedMsg' => ({required Object name}) => 'The certificate of “${name}” is not the one you trusted. Someone may be intercepting the connection. Trust the new one only if your provider told you it changed.',
 			'pages.profiles.credentials.fingerprint' => 'SHA-256 fingerprint',
+			'pages.profiles.credentials.publicKeyFingerprint' => 'SHA-256 fingerprint of the public key',
 			'pages.profiles.credentials.trust' => 'Trust',
 			'pages.profiles.credentials.saved' => 'Saved, reconnecting',
 			'pages.profiles.credentials.saveFailed' => 'Could not save it in the profile',
-			'pages.profiles.credentials.sstpTitle' => 'Sign in to the SSTP server',
+			'pages.profiles.credentials.challengeMsg' => ({required Object name}) => '“${name}” needs one more step to sign in. Your answer is not saved.',
+			'pages.profiles.credentials.challengeAnswer' => 'Code',
+			'pages.profiles.credentials.challengeFailed' => 'The server no longer waits for this answer. Reconnect to try again.',
+			'pages.profiles.credentials.browserMsg' => ({required Object name}) => 'Sign in to “${name}” in the browser window that opened.',
+			'pages.profiles.credentials.browserMissing' => 'To sign in, install Chrome, Edge, or Chromium, then reconnect.',
+			'pages.profiles.credentials.browserFailed' => 'The sign-in page did not open. Reconnect to try again.',
+			'pages.profiles.credentials.browserOldSystem' => ({required Object system}) => 'If this page does not load, update your system: in VPN mode, signing in needs ${system} or later.',
 			'pages.profiles.protection.fullMsg' => 'This profile is encrypted by its provider. You can connect with it, but its config cannot be viewed, edited or shared.',
 			'pages.profiles.protection.fieldsMsg' => 'The servers, addresses and secrets of this profile are encrypted. You can change its other settings.',
 			'pages.profiles.protection.cannotUnderstand' => 'I do not understand this link. If it is encrypted content, enter its password.',
+			'pages.profiles.protection.subscriptionLocked' => 'This subscription looks locked. If it is, enter its password. The app keeps the password with the profile, for its next updates.',
 			'pages.profiles.protection.wrongPassword' => 'The password is wrong. Try again.',
 			'pages.profiles.protection.password' => 'Password',
 			'pages.profiles.protection.showPassword' => 'Show password',
@@ -10326,6 +11062,8 @@ extension on Translations {
 			'pages.profiles.share.mode.saveDeviceHint' => ({required Object ext}) => 'Save it on this device as a .${ext} file',
 			'pages.profiles.share.mode.tooLongForMethod' => 'This text is too long for it',
 			'pages.profiles.share.mode.qrShortest' => 'Too long for a QR code as it is: the code holds the same in its shortest form',
+			_ => null,
+		} ?? switch (path) {
 			'pages.profiles.share.mode.miniBefore' => 'Text before the code',
 			'pages.profiles.share.mode.miniAfter' => 'Text after the code',
 			'pages.profiles.share.mode.miniHint' => 'The code goes between them. Empty for a ready-made sentence.',
@@ -10346,14 +11084,14 @@ extension on Translations {
 			'pages.profiles.share.mode.tooLongForQr' => 'Too long for a QR code: copy, send or save it',
 			'pages.profiles.msg.save.success' => 'Profile saved',
 			'pages.profiles.msg.invalidUrl' => 'Invalid URL',
+			'pages.profiles.msg.skippedLinks' => ({required Object count, required Object reason}) => 'Configs that couldn’t be read: ${count}\n${reason}',
 			'pages.profiles.msg.add.failure' => 'Failed to add profile',
 			'pages.profiles.msg.add.filesPartial' => ({required Object added, required Object failed, required Object names}) => '${added} added\n${failed} failed: ${names}',
+			'pages.profiles.msg.add.tooManyLinks' => ({required Object count, required Object max}) => 'Too many links: ${count}\nAdd up to ${max} at a time.',
 			'pages.profiles.msg.update.success' => 'Profile updated',
 			'pages.profiles.msg.update.failure' => 'Failed to update profile',
 			'pages.profiles.msg.update.failureNamed' => ({required Object name}) => 'Failed to update “${name}”',
 			'pages.profiles.msg.update.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} profile updated', other: '${count} profiles updated', ), 
-			_ => null,
-		} ?? switch (path) {
 			'pages.profiles.msg.update.bulkPartial' => ({required Object success, required Object failed, required Object names}) => '${success} updated\n${failed} failed: ${names}',
 			'pages.profiles.msg.delete.success' => 'Profile deleted',
 			'pages.profiles.msg.delete.bulkSuccess' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} profile deleted', other: '${count} profiles deleted', ), 
@@ -10384,6 +11122,8 @@ extension on Translations {
 			'pages.profiles.updateAll.stat.failed' => 'Failed',
 			'pages.profiles.updateAll.allGood' => 'Every subscription is up to date',
 			'pages.profiles.updateAll.none' => 'There are no subscriptions to update',
+			'pages.profiles.updateAll.gone.title' => 'No longer exist',
+			'pages.profiles.updateAll.gone.hint' => 'The provider’s server says these subscriptions don’t exist. Delete them?',
 			'pages.profiles.updateAll.stale.title' => 'Failing for over 3 days',
 			'pages.profiles.updateAll.stale.hint' => 'These subscriptions have not updated for more than 3 days. Delete them?',
 			'pages.profiles.updateAll.stale.since' => ({required Object date}) => 'Failing since ${date}',
@@ -10409,6 +11149,7 @@ extension on Translations {
 			'pages.profileDetails.title' => 'Profile',
 			'pages.profileDetails.lastUpdate' => 'Last update',
 			'pages.profileDetails.form.nameHint' => 'Profile name',
+			'pages.profileDetails.form.nameOptionalHint' => 'Optional. Taken from the subscription if empty',
 			'pages.profileDetails.form.emptyName' => 'Name is required',
 			'pages.profileDetails.form.invalidUrl' => 'Invalid URL',
 			'pages.profileDetails.form.urlHint' => 'Full configuration URL',
@@ -10422,6 +11163,8 @@ extension on Translations {
 			'pages.profileDetails.form.adminPreferencePreferAdmin' => 'Always use administrator permission',
 			'pages.profileDetails.form.adminPreferencePreferNoAdmin' => 'Always continue without administrator permission',
 			'pages.profileDetails.form.adminPreferenceReset' => 'Ask each time about administrator permission',
+			'pages.profileDetails.form.chainAppSetting' => ({required Object value}) => 'App setting (${value})',
+			'pages.profileDetails.form.chainProfileDefault' => ({required Object value}) => 'Profile default (${value})',
 			'pages.profileDetails.filter.title' => 'Filter',
 			'pages.profileDetails.filter.subtitle' => 'Applies after each subscription update',
 			'pages.profileDetails.filter.keepNames' => 'Only names matching',
@@ -10434,7 +11177,38 @@ extension on Translations {
 			'pages.profileDetails.filter.dropInsecure' => 'Remove insecure proxies',
 			'pages.profileDetails.filter.dropDuplicates' => 'Remove duplicates',
 			'pages.profileDetails.filter.dropDuplicatesHint' => 'The same proxy under another name',
+			'pages.profileDetails.filter.onlyTheseHint' => 'Only the ticked ones stay. Everything else is removed.',
+			'pages.profileDetails.filter.removeTheseHint' => 'The ticked ones are removed. Everything else stays.',
 			'pages.profileDetails.filter.noneLeft' => 'If the filter leaves no proxy, all of them are used.',
+			'pages.profileDetails.filter.noneLeftNow' => 'The filter leaves no proxy, so all of them are used.',
+			'pages.profileDetails.filter.filteredOut' => 'Filtered out',
+			'pages.profileDetails.filter.filteredOutCount' => ({required Object count, required Object total}) => 'Filtered out: ${count} of ${total}. These stay in the profile but aren’t used.',
+			'pages.configEditor.aether.title' => 'Aether',
+			'pages.configEditor.aether.hint' => 'Free Cloudflare WARP, set up your way',
+			'pages.configEditor.aether.protocol' => 'Protocol',
+			'pages.configEditor.aether.protocolHint' => 'How this proxy reaches Cloudflare. With two, the second runs inside the first, which hides more but is slower.',
+			'pages.configEditor.aether.wireGuardHint' => 'Fast. Some networks recognize and block it.',
+			'pages.configEditor.aether.masqueHint' => 'Looks like ordinary web traffic.',
+			'pages.configEditor.aether.transportSubtitle' => 'How the traffic travels to Cloudflare.',
+			'pages.configEditor.aether.http3Hint' => 'Faster, when the network lets UDP through.',
+			'pages.configEditor.aether.http2Hint' => 'For networks that slow down or block UDP.',
+			'pages.configEditor.aether.exitCountry' => 'Exit country',
+			'pages.configEditor.aether.exitCountryPsiphonHint' => 'Psiphon makes the first contact from this country, then traffic goes direct.',
+			'pages.configEditor.aether.exitCountryNat64Hint' => 'Traffic goes through a public gateway in this country. It can’t read your traffic.',
+			'pages.configEditor.aether.obfuscation' => 'Obfuscation',
+			'pages.configEditor.aether.obfuscationHint' => 'Extra packets that hide the start of the connection. Auto looks for what gets through.',
+			'pages.configEditor.aether.off' => 'Off',
+			'pages.configEditor.aether.endpointSubtitle' => 'The Cloudflare address this proxy connects to.',
+			'pages.configEditor.aether.endpointHint' => 'Leave it empty to scan for one, or enter one such as `162.159.198.2:443`.',
+			'pages.configEditor.aether.scan' => 'Scan depth',
+			'pages.configEditor.aether.scanHint' => 'How many addresses to try. Stealth tries a few, slowly, to draw less attention.',
+			'pages.configEditor.aether.scanFast' => 'Fast',
+			'pages.configEditor.aether.scanBalanced' => 'Balanced',
+			'pages.configEditor.aether.scanThorough' => 'Thorough',
+			'pages.configEditor.aether.scanStealth' => 'Stealth',
+			'pages.configEditor.aether.ipVersion' => 'IP version',
+			'pages.configEditor.aether.reviewTwoSubtitle' => 'This adds two endpoints, one inside the other. Tap one in the list to change its options.',
+			'pages.configEditor.aether.serverNameHint' => 'The site name that filters see. Separate several with commas.',
 			'pages.configEditor.proxies' => 'Proxies',
 			'pages.configEditor.endpoints' => 'Endpoints',
 			'pages.configEditor.addProxy' => 'Add proxy',
@@ -10447,6 +11221,7 @@ extension on Translations {
 			'pages.configEditor.duplicate' => 'Duplicate',
 			'pages.configEditor.remove' => 'Remove',
 			'pages.configEditor.removed' => ({required Object name}) => 'Removed ${name}',
+			'pages.configEditor.removedDetour' => ({required Object name}) => 'Removed ${name}. Proxies that connected through it now connect directly.',
 			'pages.configEditor.invalidJson' => ({required Object error}) => 'Not valid JSON: ${error}',
 			'pages.configEditor.notAnObject' => 'The config must be a JSON object.',
 			'pages.configEditor.unparsable' => 'This config is not JSON, so it is shown as text.',
@@ -10493,8 +11268,20 @@ extension on Translations {
 			'pages.configEditor.addManuallyHint' => 'Pick a protocol and fill in the server',
 			'pages.configEditor.importEmpty' => 'No proxy link found.',
 			'pages.configEditor.importFailed' => ({required Object error}) => 'Could not read the links: ${error}',
+			'pages.configEditor.deviceFields' => ({required Object fields}) => 'Files and network interfaces of this device aren’t used: ${fields}. Put certificates and keys in the config itself.',
 			'pages.configEditor.importProtected' => 'A protected profile cannot be added to another profile.',
 			'pages.configEditor.imported' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} proxy added', other: '${count} proxies added', ), 
+			'pages.configEditor.cleanUp.title' => 'Clean up proxies',
+			'pages.configEditor.cleanUp.duplicates' => 'Duplicates',
+			'pages.configEditor.cleanUp.duplicatesHint' => 'Same settings as an earlier proxy, under another name. The first one stays.',
+			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => 'Same as “${name}”',
+			'pages.configEditor.cleanUp.insecure' => 'Insecure',
+			'pages.configEditor.cleanUp.insecureHint' => 'Anyone on the way can read or change their traffic',
+			'pages.configEditor.cleanUp.unreadable' => 'Unreadable',
+			'pages.configEditor.cleanUp.unreadableHint' => 'No protocol, or one this app doesn’t know',
+			'pages.configEditor.cleanUp.nothing' => 'No duplicate, insecure or unreadable proxies',
+			'pages.configEditor.cleanUp.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Remove ${count} proxy', other: 'Remove ${count} proxies', ), 
+			'pages.configEditor.cleanUp.removed' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} proxy removed', other: '${count} proxies removed', ), 
 			'pages.configEditor.category.popular' => 'Popular',
 			'pages.configEditor.category.wireguard' => 'WireGuard, WARP and MASQUE',
 			'pages.configEditor.category.unblock' => 'For hard networks',
@@ -10538,17 +11325,28 @@ extension on Translations {
 			'pages.configEditor.manual.subscriptionTitle' => 'Subscription link',
 			'pages.configEditor.manual.nameHint' => 'Such as My servers',
 			'pages.configEditor.manual.empty' => 'Add at least one proxy first.',
-			'pages.configEditor.cleanUp.title' => 'Clean up proxies',
-			'pages.configEditor.cleanUp.duplicates' => 'Duplicates',
-			'pages.configEditor.cleanUp.duplicatesHint' => 'Same settings as an earlier proxy, under another name. The first one stays.',
-			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => 'Same as “${name}”',
-			'pages.configEditor.cleanUp.insecure' => 'Insecure',
-			'pages.configEditor.cleanUp.insecureHint' => 'Anyone on the way can read or change their traffic',
-			'pages.configEditor.cleanUp.unreadable' => 'Unreadable',
-			'pages.configEditor.cleanUp.unreadableHint' => 'No protocol, or one this app doesn’t know',
-			'pages.configEditor.cleanUp.nothing' => 'No duplicate, insecure or unreadable proxies',
-			'pages.configEditor.cleanUp.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: 'Remove ${count} proxy', other: 'Remove ${count} proxies', ), 
-			'pages.configEditor.cleanUp.removed' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} proxy removed', other: '${count} proxies removed', ), 
+			'pages.configEditor.jsonEditor.title' => 'Config Editor:  ',
+			'pages.configEditor.jsonEditor.results' => ({required Object n}) => '${n} results',
+			'pages.configEditor.jsonEditor.changeEditor' => 'Change editor',
+			'pages.configEditor.jsonEditor.tree' => 'Tree',
+			'pages.configEditor.jsonEditor.text' => 'Text',
+			'pages.configEditor.jsonEditor.expandAll' => 'Expand All',
+			'pages.configEditor.jsonEditor.collapseAll' => 'Collapse All',
+			'pages.configEditor.jsonEditor.format' => 'Format',
+			'pages.configEditor.jsonEditor.copy' => 'Copy',
+			'pages.configEditor.jsonEditor.select' => ({required Object path}) => 'Select ${path}',
+			'pages.configEditor.jsonEditor.addObject' => 'Add new object',
+			'pages.configEditor.jsonEditor.insert' => 'Insert',
+			'pages.configEditor.jsonEditor.append' => 'Append',
+			'pages.configEditor.jsonEditor.string' => 'String',
+			'pages.configEditor.jsonEditor.number' => 'Number',
+			'pages.configEditor.jsonEditor.boolean' => 'Boolean',
+			'pages.configEditor.jsonEditor.object' => 'Object',
+			'pages.configEditor.jsonEditor.list' => 'List',
+			'pages.configEditor.jsonEditor.delete' => 'Delete',
+			'pages.configEditor.jsonEditor.search' => 'Search',
+			'pages.configEditor.jsonEditor.next' => 'Next',
+			'pages.configEditor.jsonEditor.previous' => 'Previous',
 			'pages.logs.title' => 'Logs',
 			'pages.logs.category' => 'Category',
 			'pages.logs.level' => 'Level',
@@ -10610,7 +11408,7 @@ extension on Translations {
 			'pages.about.betaUpdates' => 'Beta updates',
 			'pages.about.betaUpdatesMsg' => 'Get new versions before they are released to everyone',
 			'pages.about.autoCheckUpdates' => 'Check for updates',
-			'pages.about.autoCheckUpdatesMsg' => 'Look for a new version when the app starts, at most every 6 hours. New versions often get past new blocks',
+			'pages.about.autoCheckUpdatesMsg' => 'Look for a new version when the app starts and while it runs: once a day, or every 6 hours with beta updates. New versions often get past new blocks',
 			'pages.about.openWorkingDir' => 'Open working directory',
 			'pages.about.sourceCode' => 'Source code',
 			'pages.about.telegramChannel' => 'Telegram channel',
@@ -10653,14 +11451,19 @@ extension on Translations {
 			'pages.settings.general.reduceAnimations' => 'Reduce animations',
 			'pages.settings.general.reduceAnimationsMsg' => 'Keep the light around the connect button still while connected, to save battery',
 			'pages.settings.general.dynamicNotification' => 'Display speed in notification',
+			'pages.settings.general.externalControl' => 'Control from other apps',
+			'pages.settings.general.externalControlMsg' => 'Shortcuts, Tasker, and other apps can connect and disconnect the VPN. When off, they only open TipPro.',
 			'pages.settings.general.hapticFeedback' => 'Haptic feedback',
 			'pages.settings.general.alwaysOnVpn' => 'Always-on VPN',
 			'pages.settings.general.actionAtClosing' => 'When closing the window',
 			'pages.settings.general.autoStart' => 'Start at login',
+			'pages.settings.general.autoStartMsg' => 'Connects again if it was connected when you quit',
 			'pages.settings.general.silentStart' => 'Start minimized',
 			'pages.settings.general.keepInDock' => 'Keep in the Dock',
 			'pages.settings.general.keepInTaskbar' => 'Keep in the taskbar',
 			'pages.settings.general.keepInDockMsg' => 'The icon stays while the window is hidden; click it to open the window',
+			'pages.settings.general.trayModeLetter' => 'Show mode on the tray icon',
+			'pages.settings.general.trayModeLetterMsg' => 'When connected, a small letter shows the mode: V for VPN, P for proxy, S for system proxy, R for router',
 			'pages.settings.general.ignoreBatteryOptimizations' => 'Turn off battery optimization',
 			'pages.settings.general.ignoreBatteryOptimizationsMsg' => 'Remove restrictions for optimal VPN performance',
 			'pages.settings.general.memoryLimit' => 'Memory limit',
@@ -10700,22 +11503,24 @@ extension on Translations {
 			'pages.settings.autoSelect.gamingDescription' => 'Low and steady ping: servers are also tested for jitter, every minute',
 			'pages.settings.autoSelect.streaming' => 'Streaming',
 			'pages.settings.autoSelect.streamingDescription' => 'Fast and steady, rarely changes server: servers are also tested for jitter',
+			'pages.settings.autoSelect.speed' => 'Highest speed',
+			'pages.settings.autoSelect.speedDescription' => 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data',
 			'pages.settings.autoSelect.checkInterval' => 'Test servers every',
 			'pages.settings.autoSelect.checkIntervalDefault' => ({required Object interval}) => '${interval}, the default for this goal',
+			'pages.settings.autoSelect.checkIntervalMinutes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} minute', other: '${n} minutes', ), 
 			'pages.settings.autoSelect.jitterNote' => 'Gaming and streaming also measure each server\'s jitter, how much its ping swings: a few more requests per test.',
-			'pages.settings.autoSelect.realSpeedTest' => 'Select by real speed test',
+			'pages.settings.autoSelect.realSpeedTest' => 'Check servers with a real transfer',
 			'pages.settings.autoSelect.realSpeedTestDescription' => 'The fastest servers must also carry an upload and a download; one that fails is used only when nothing else works',
-			'pages.settings.autoSelect.realSpeedTestWarning' => 'This uses a lot of internet bandwidth: after every test of the servers, the sizes below go up and down through several of them. Avoid it on a limited data plan.',
+			'pages.settings.autoSelect.realSpeedTestWarning' => 'This uses a lot of internet bandwidth: after every test of the servers, the sizes you chose are sent and received through several of them. Avoid it on a limited data plan.',
 			'pages.settings.autoSelect.realSpeedTestNoSize' => 'Choose an upload or download size: with both at none nothing is tested.',
 			'pages.settings.autoSelect.realSpeedTestUpload' => 'Upload size',
 			'pages.settings.autoSelect.realSpeedTestDownload' => 'Download size',
+			'pages.settings.autoSelect.realSpeedTestMark' => 'After each test, the servers checked this way get a speedometer mark on the proxies page: green if they passed, red if they failed.',
 			'pages.settings.autoSelect.realSpeedTestNone' => 'None',
 			'pages.settings.autoSelect.realSpeedTestKb' => ({required Object size}) => '${size} KB',
 			'pages.settings.autoSelect.manualNote' => 'A server you pick by hand on the proxies page is kept until you choose a goal here again.',
 			'pages.settings.autoSelect.balanceGroup' => 'Auto',
 			'pages.settings.autoSelect.spreadNow' => 'several servers',
-			'pages.settings.autoSelect.speed' => 'Highest speed',
-			'pages.settings.autoSelect.speedDescription' => 'The server that downloads fastest, not the one with the lowest ping: after each test the fastest servers download 512 KB or more, one by one. Uses more data',
 			'pages.settings.routing.title' => 'Routing',
 			'pages.settings.routing.routeRule.add' => 'Add rule',
 			'pages.settings.routing.routeRule.delete' => 'Delete rule',
@@ -10760,6 +11565,22 @@ extension on Translations {
 			'pages.settings.routing.routeRule.rule.proxyFilterRegex' => ({required Object text}) => 'Traffic of this rule goes only through the proxies whose name matches ${text}.',
 			'pages.settings.routing.routeRule.rule.proxyFilterGroup' => 'Upper and lower case are the same. They get a group of their own on the proxies page, or, when only one matches, the rule uses it directly; if none matches, the main proxy is used.',
 			'pages.settings.routing.routeRule.rule.proxyFilterHint' => 'All proxies. Or only those whose name matches, e.g. 🇩🇪|germany: they get a group of their own on the proxies page, or, when only one matches, the rule uses it directly',
+			'pages.settings.routing.routeRule.rule.proxyFilterContainsAny' => 'Traffic of this rule goes only through the proxies whose name contains any of these.',
+			'pages.settings.routing.routeRule.rule.proxyFilterExactAny' => 'Traffic of this rule goes only through the proxies with these names.',
+			'pages.settings.routing.routeRule.rule.proxyFilterChoose' => 'Choose proxies',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissing' => ({required Object names}) => 'No proxy of the active profile matches: ${names}',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAll' => 'No proxy of the active profile matches, so this rule uses the main proxy.',
+			'pages.settings.routing.routeRule.rule.proxyDnsTitle' => 'DNS server of this rule',
+			'pages.settings.routing.routeRule.rule.proxyDnsHint' => 'Optional. Only this server looks up the domains of this rule, through the proxies chosen above. If none of them is available, or extra security is on, the rule is blocked.',
+			'pages.settings.routing.routeRule.rule.proxyDnsInvalid' => 'Enter an address with an IP, like https://1.1.1.1/dns-query or tls://8.8.8.8',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsFilter' => 'Choose the proxies of this rule by name first.',
+			'pages.settings.routing.routeRule.rule.proxyDnsNeedsDomain' => 'Add a domain to this rule: its DNS server only looks up the rule’s own domains.',
+			'pages.settings.routing.routeRule.rule.proxyDnsOnlyDomains' => ({required Object conditions}) => 'A rule with its own DNS server can only have domains. Remove: ${conditions}',
+			_ => null,
+		} ?? switch (path) {
+			'pages.settings.routing.routeRule.rule.proxyDnsFakeDns' => 'A rule can’t have its own DNS server while fake DNS is on. Turn off fake DNS in the DNS settings.',
+			'pages.settings.routing.routeRule.rule.proxyFilterGroupBlocked' => 'Upper and lower case are the same. If none matches, the rule is blocked.',
+			'pages.settings.routing.routeRule.rule.proxyFilterMissingAllBlocked' => 'No proxy of the active profile matches, so this rule is blocked.',
 			'pages.settings.routing.routeRule.rule.validProxyFilter' => 'A valid regular expression, like 🇩🇪|germany',
 			'pages.settings.routing.routeRule.rule.tileTitle.name' => 'Name',
 			'pages.settings.routing.routeRule.rule.tileTitle.outbound' => 'Outbound if match',
@@ -10778,6 +11599,7 @@ extension on Translations {
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_keyword' => 'Domain keyword',
 			'pages.settings.routing.routeRule.rule.tileTitle.domain_regex' => 'Domain regex',
 			'pages.settings.routing.routeRule.rule.tileTitle.proxy_filter' => 'Proxy filter',
+			'pages.settings.routing.routeRule.rule.tileTitle.proxy_dns' => 'DNS server',
 			'pages.settings.routing.routeRule.rule.outbound.proxy' => 'Proxy',
 			'pages.settings.routing.routeRule.rule.outbound.direct' => 'Direct',
 			'pages.settings.routing.routeRule.rule.outbound.direct_with_fragment' => 'Direct with fragment',
@@ -10866,8 +11688,6 @@ extension on Translations {
 			'pages.settings.routing.regions.ru' => 'Russia (ru)',
 			'pages.settings.routing.regions.af' => 'Afghanistan (af)',
 			'pages.settings.routing.regions.id' => 'Indonesia (id)',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.routing.regions.tr' => 'Türkiye (tr)',
 			'pages.settings.routing.regions.br' => 'Brazil (br)',
 			'pages.settings.routing.regions.other' => 'Other',
@@ -10876,6 +11696,8 @@ extension on Translations {
 			'pages.settings.routing.resolveDestination' => 'Resolve destination',
 			'pages.settings.routing.resolveDestinationHint' => 'Looks up domains first so the IP rules (region, LAN) apply to them too; a little slower',
 			'pages.settings.routing.ipv6Route' => 'IPv6',
+			'pages.settings.routing.combineNetworks' => 'Combine internet connections',
+			'pages.settings.routing.combineNetworksHint' => 'Uses Wi-Fi, mobile data, and Ethernet at the same time to reach your proxies. Uses mobile data even on Wi-Fi.',
 			'pages.settings.routing.ipv6RouteHelpTitle' => 'Why is IPv6 off?',
 			'pages.settings.routing.ipv6RouteTurnOnTitle' => 'Turn on IPv6?',
 			'pages.settings.routing.ipv6RouteTurnOn' => 'Turn on',
@@ -10889,6 +11711,8 @@ extension on Translations {
 			'pages.settings.routing.blockQuic' => 'Block QUIC',
 			'pages.settings.routing.blockQuicHelp' => 'QUIC (HTTP/3) runs over UDP. When the connection to your server runs over TCP (XHTTP, WebSocket or gRPC, for example), QUIC inside it is slow, and apps wait before they fall back to TCP.\n\nBlocking QUIC refuses it at once, so apps use TCP right away. Traffic that goes direct keeps its QUIC.\n\nOn by default. A subscription that needs QUIC can turn it off for its own servers with a "block-quic: false" header.',
 			'pages.settings.routing.blockQuicHint' => 'Apps use TCP at once; a subscription can turn it off for its servers',
+			'pages.settings.routing.strictProxyFilter' => 'Block rules without a matching proxy',
+			'pages.settings.routing.strictProxyFilterHint' => 'If no proxy matches a rule’s filter, or extra security is on, its traffic is blocked instead of using the main proxy',
 			'pages.settings.routing.unownedTun' => 'Connections with no app',
 			'pages.settings.routing.unownedTunHelp' => 'An app left out of the VPN can still bind its connection to the VPN network on purpose. Android then reports no app for that connection, and it leaves through your server, which shows the server address to that app.\n\nBlock refuses such connections. Bypass sends them direct, outside the proxy. Android 10 or newer only; if some traffic stops working, turn it off.',
 			'pages.settings.routing.unownedTunModes.off' => 'Off',
@@ -10897,12 +11721,23 @@ extension on Translations {
 			'pages.settings.routing.unownedTunModes.offDescription' => 'Follow the usual rules.',
 			'pages.settings.routing.unownedTunModes.blockDescription' => 'Refuse connections Android cannot trace to an app.',
 			'pages.settings.routing.unownedTunModes.bypassDescription' => 'Send connections Android cannot trace to an app direct, not through the proxy.',
+			'pages.settings.routing.defaultOutbound' => 'Other traffic',
+			'pages.settings.routing.defaultOutboundHelp' => 'Where traffic goes when no rule above matches it.\n\nProxy sends it through your server. Direct sends it out without the proxy, so only the traffic your rules send to the proxy uses it. Block refuses it, so only the traffic your rules send to the proxy or direct can connect.\n\nTo use the proxy for a few apps only, add a rule with "Outbound if match" set to Proxy and the apps\' process names, then set this to Direct. Names are still looked up through your server.',
+			'pages.settings.routing.defaultOutboundModes.proxy' => 'Proxy',
+			'pages.settings.routing.defaultOutboundModes.direct' => 'Direct',
+			'pages.settings.routing.defaultOutboundModes.block' => 'Block',
+			'pages.settings.routing.defaultOutboundModes.proxyDescription' => 'Traffic no rule matches goes through the proxy',
+			'pages.settings.routing.defaultOutboundModes.directDescription' => 'Only traffic your rules send to the proxy uses it',
+			'pages.settings.routing.defaultOutboundModes.blockDescription' => 'Traffic no rule matches is blocked',
 			'pages.settings.dns.title' => 'DNS',
 			'pages.settings.dns.remoteDns' => 'Remote DNS',
+			'pages.settings.dns.remoteDnsOnly' => 'Use only your remote DNS',
+			'pages.settings.dns.remoteDnsOnlySubtitle' => 'No backup DNS server is used for proxied sites. If yours stops answering, they won’t open.',
 			'pages.settings.dns.remoteDnsDomainStrategy' => 'Remote DNS domain strategy',
 			'pages.settings.dns.directDns' => 'Outbound server resolver (direct)',
 			'pages.settings.dns.directDnsDomainStrategy' => 'Outbound domain strategy',
 			'pages.settings.dns.enableFakeDns' => 'Turn on fake DNS',
+			'pages.settings.dns.fakeDnsRule' => ({required Object rule}) => 'Can’t be turned on: the rule “${rule}” has its own DNS server',
 			'pages.settings.dns.domainStrategy.auto' => 'Auto',
 			'pages.settings.dns.domainStrategy.preferIpv6' => 'Prefer IPv6',
 			'pages.settings.dns.domainStrategy.preferIpv4' => 'Prefer IPv4',
@@ -10933,6 +11768,7 @@ extension on Translations {
 			'pages.settings.inbound.tunImplementations.mixed' => 'Mixed',
 			'pages.settings.inbound.tunImplementations.system' => 'System',
 			'pages.settings.inbound.tunImplementations.gvisor' => 'gVisor',
+			'pages.settings.inbound.tunNotWithKillSwitch' => 'System and Mixed don\'t work with the kill switch',
 			'pages.settings.inbound.mixedPort' => 'Proxy port (SOCKS5/4, HTTP)',
 			'pages.settings.inbound.tproxyPort' => 'Transparent proxy port',
 			'pages.settings.inbound.directPort' => 'Direct port',
@@ -10948,6 +11784,8 @@ extension on Translations {
 			'pages.settings.inbound.closedInVpn' => 'closed in VPN mode, unless shared',
 			'pages.settings.inbound.proxySecret' => 'Proxy secret',
 			'pages.settings.inbound.noSecret' => 'No secret: any app or device that reaches the port can use it',
+			'pages.settings.inbound.vpnNeedsSecret' => 'Set a proxy secret to share in VPN mode',
+			'pages.settings.inbound.killSwitchBlocksLan' => 'The kill switch blocks the local network. Allow it there to share.',
 			'pages.settings.inbound.generateSecret' => 'Generate new',
 			'pages.settings.inbound.removeSecret' => 'Remove the secret?',
 			'pages.settings.inbound.removeSecretMsg' => 'Without a secret, any app on this device, and any device on the network while sharing, can use the proxy with no user or password. Remove it at your own risk.',
@@ -10967,6 +11805,7 @@ extension on Translations {
 			'pages.settings.tlsTricks.enable' => 'Turn on fragment',
 			'pages.settings.tlsTricks.packets' => 'Fragmentation packets',
 			'pages.settings.tlsTricks.packetsTlsHello' => 'TLS Hello',
+			'pages.settings.tlsTricks.packetsSni' => 'TLS Hello, up to the server name (SNI)',
 			'pages.settings.tlsTricks.packets1_1' => '1-1',
 			'pages.settings.tlsTricks.packets1_2' => '1-2',
 			'pages.settings.tlsTricks.packets1_3' => '1-3',
@@ -10986,6 +11825,7 @@ extension on Translations {
 			'pages.settings.tlsTricks.spoof.ttl' => 'SNI spoof TTL',
 			'pages.settings.tlsTricks.spoof.ttlDefault' => 'Default (8)',
 			'pages.settings.tlsTricks.spoof.fakeTtlInfo' => 'fake-ttl needs no root permission. The fake is sent with a small TTL so it never reaches the server: set the TTL lower than the number of hops to the server. If connections fail, lower it.',
+			'pages.settings.tlsTricks.spoof.embedInfo' => 'embed needs no root permission. If connections fail, turn the SNI spoof off.',
 			'pages.settings.tlsTricks.spoof.useFakeTtl' => 'Choose the fake-ttl method: it works here without root permission. The other methods need root, so with them the SNI spoof stays off.',
 			'pages.settings.chain.quick.off' => 'Off',
 			'pages.settings.chain.quick.extraSecurity.title' => 'Extra security',
@@ -11009,6 +11849,7 @@ extension on Translations {
 			'pages.settings.chain.levels.extraSecurity.title' => 'Extra security',
 			'pages.settings.chain.levels.extraSecurity.msg' => 'Adds an extra shield to keep your data private, even if your main profile is untrusted',
 			'pages.settings.chain.levels.mainProfile.title' => 'Main profile',
+			'pages.settings.chain.levels.mainProfile.ownChain' => 'This profile has its own setting',
 			'pages.settings.chain.levels.unblocker.title' => 'Unblocker',
 			'pages.settings.chain.levels.unblocker.msg' => 'Helps bypass network restrictions. If the helper connects, your main profile can still work even if it’s currently blocked.',
 			'pages.settings.chain.levels.filtering.title' => 'Filtering',
@@ -11046,6 +11887,9 @@ extension on Translations {
 			'pages.settings.chain.warp.scanner.concurrency' => 'Parallel probes',
 			'pages.settings.chain.warp.scanner.ports' => 'Ports',
 			'pages.settings.chain.warp.scanner.cidrs' => 'Ranges',
+			'pages.settings.chain.warp.scanner.colos' => 'Only these data centers',
+			'pages.settings.chain.warp.scanner.excludeColos' => 'Excluded data centers',
+			'pages.settings.chain.warp.scanner.colosHint' => 'Airport codes, such as FRA, AMS',
 			'pages.settings.chain.warp.masque.title' => 'MASQUE',
 			'pages.settings.chain.warp.masque.vhttp' => 'HTTP version',
 			'pages.settings.chain.warp.masque.serverName' => 'Server name',
@@ -11054,6 +11898,7 @@ extension on Translations {
 			'pages.settings.chain.warp.masque.keepalive' => 'UDP keepalive (s)',
 			'pages.settings.chain.warp.masque.packetSize' => 'Initial packet size',
 			'pages.settings.chain.warp.masque.reconnectDelay' => 'Reconnect delay (s)',
+			'pages.settings.chain.warp.masque.disableConnectionId' => 'Turn off QUIC connection ID',
 			'pages.settings.chain.warp.masque.tlsInsecure' => 'Skip TLS verification',
 			'pages.settings.chain.warp.masque.fragment' => 'Fragment TLS',
 			'pages.settings.chain.warp.masque.fragmentDelay' => 'Fragment fallback delay (ms)',
@@ -11074,6 +11919,8 @@ extension on Translations {
 			'pages.settings.chain.psiphon.oslRootUrl' => 'Obfuscated server list (OSL) URL',
 			'pages.settings.chain.psiphon.beastMode' => 'Beast mode',
 			'pages.settings.chain.psiphon.beastModeMsg' => 'Search hard from the start: every protocol and more servers at once. Uses more battery and data.',
+			'pages.settings.chain.psiphon.keepServer' => 'Keep the same Psiphon exit IP',
+			'pages.settings.chain.psiphon.keepServerMsg' => 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.',
 			'pages.settings.chain.psiphon.regions.auto' => _root.common.auto,
 			'pages.settings.chain.psiphon.regions.at' => 'Austria (at)',
 			'pages.settings.chain.psiphon.regions.au' => 'Australia (au)',
@@ -11106,8 +11953,6 @@ extension on Translations {
 			'pages.settings.chain.psiphon.regions.sg' => 'Singapore (sg)',
 			'pages.settings.chain.psiphon.regions.sk' => 'Slovakia (sk)',
 			'pages.settings.chain.psiphon.regions.us' => 'United States (us)',
-			'pages.settings.chain.psiphon.keepServer' => 'Keep the same Psiphon exit IP',
-			'pages.settings.chain.psiphon.keepServerMsg' => 'After a reconnect, wait longer for the last Psiphon server so the exit IP stays the same. Also for Psiphon in your subscription. Reconnecting is slower when that server no longer works.',
 			'pages.settings.chain.profile.selectProfile' => 'Select profile',
 			'pages.settings.chain.profile.conduitPairingId' => 'Conduit pairing ID',
 			'pages.settings.chain.quickLocation.japanTitle' => 'Japan location',
@@ -11137,6 +11982,7 @@ extension on Translations {
 			'pages.filternet.noReport' => 'the core ended without a report',
 			'pages.networkCheck.title' => 'Network check',
 			'pages.networkCheck.entry' => 'Check the network',
+			'pages.networkCheck.entryMsg' => 'See what your network lets through without the VPN',
 			'pages.networkCheck.intro' => 'Tests from this device, without the VPN, what your network lets through, and suggests the kind of proxy that can get out. It takes a few seconds and makes about a dozen connections.',
 			'pages.networkCheck.disconnectFirst' => 'Disconnect first: while the VPN is on, the checks go through it and say nothing about your network.',
 			'pages.networkCheck.start' => 'Check',
@@ -11162,6 +12008,8 @@ extension on Translations {
 			'pages.networkCheck.status.failed' => 'Blocked',
 			'pages.networkCheck.suggestion.open.title' => 'The network looks open',
 			'pages.networkCheck.suggestion.open.text' => 'TLS reaches every site tested. Any protocol should work.',
+			'pages.networkCheck.suggestion.openNoUdp.title' => 'Open, but UDP looks blocked',
+			'pages.networkCheck.suggestion.openNoUdp.text' => 'TLS reaches every site tested, but QUIC gets no answer. Use proxies over TLS: Hysteria2, TUIC, WireGuard and others over UDP may not work.',
 			'pages.networkCheck.suggestion.tls.title' => 'Use proxies over TLS',
 			'pages.networkCheck.suggestion.tls.text' => 'TLS reaches only some sites. Proxies with REALITY, behind a CDN, or with TLS fragment should work.',
 			'pages.networkCheck.suggestion.udp.title' => 'Try protocols over UDP',
@@ -11242,6 +12090,8 @@ extension on Translations {
 			'pages.leakTest.webrtc.unsure' => 'WebRTC shows an address that isn’t your proxy’s',
 			'pages.leakTest.webrtc.leak' => 'WebRTC shows your own address',
 			'pages.leakTest.webrtc.leakCountry' => 'WebRTC shows an address in your country',
+			_ => null,
+		} ?? switch (path) {
 			'pages.leakTest.webrtc.noAnswer' => 'No answer',
 			'pages.leakTest.webrtc.unsureTip' => ({required Object org}) => 'If ${org} is your internet provider, WebRTC reveals you.',
 			'pages.leakTest.webrtc.leakTipProxy' => 'In proxy mode, UDP doesn’t go through the proxy. Use VPN mode, or turn off WebRTC in your browser.',
@@ -11323,6 +12173,8 @@ extension on Translations {
 			'pages.leakTest.more.languages' => 'Languages',
 			'pages.leakTest.more.unknown' => 'Unknown',
 			'pages.leakTest.more.mismatch' => ({required Object country}) => 'Your time zone is in ${country}, but your address is elsewhere: sites can tell you use a proxy.',
+			'pages.leakTest.more.suggestZone' => ({required Object zone}) => 'Your address looks like it’s in the ${zone} time zone. This is a guess from your IP. To match it, set this device to that time zone, and set it back when you disconnect.',
+			'pages.leakTest.more.dateSettings' => 'Date and time settings',
 			'pages.leakTest.more.tipLocation' => 'Don’t let browsers use your location, or let them ask each time.',
 			'pages.leakTest.more.test' => 'Full check at ipleak.net',
 			'pages.leakTest.copied' => 'Copied',
@@ -11331,7 +12183,10 @@ extension on Translations {
 			'pages.connections.notRunning' => 'Connect to see what goes through the VPN.',
 			'pages.connections.empty' => 'No connections right now.',
 			'pages.connections.error' => ({required Object message}) => 'Could not read the connections: ${message}',
-			'pages.connections.filter' => 'Filter by site, program, rule or proxy',
+			'pages.connections.filter' => 'Search, or type a site to test',
+			'pages.connections.noMatch' => ({required Object query}) => 'No connection to ${query} right now. Test where one would go:',
+			'pages.connections.testRoute' => 'Test route',
+			'pages.connections.routeOf' => ({required Object query}) => 'Route of ${query}',
 			'pages.connections.count' => ({required Object n}) => '${n} connections',
 			'pages.connections.close' => 'Close connection',
 			'pages.connections.closeAll' => 'Close all connections',
@@ -11344,6 +12199,14 @@ extension on Translations {
 			'pages.connections.routeTest.hint' => 'Domain, IP address or link',
 			'pages.connections.routeTest.appHint' => 'From an app (optional): chrome, chrome.exe, firefox',
 			'pages.connections.routeTest.appHintAndroid' => 'From an app (optional): com.android.chrome',
+			'pages.connections.routeTest.site' => 'Site',
+			'pages.connections.routeTest.address' => 'IP address (optional)',
+			'pages.connections.routeTest.addressHelp' => 'Used instead of asking DNS',
+			'pages.connections.routeTest.app' => 'App (optional)',
+			'pages.connections.routeTest.chooseApp' => 'Choose an app',
+			'pages.connections.routeTest.port' => 'Port',
+			'pages.connections.routeTest.offlineNote' => 'Not connected, so DNS was not asked. To check rules by IP address too, enter the site\'s IP address.',
+			'pages.connections.routeTest.missingRuleSets' => ({required Object names}) => 'Could not download these rule lists, so they were not checked: ${names}',
 			'pages.connections.routeTest.test' => 'Test',
 			'pages.connections.routeTest.dnsAnswer' => 'DNS answer',
 			'pages.connections.routeTest.dnsServers' => 'DNS servers',
@@ -11356,9 +12219,6 @@ extension on Translations {
 			'pages.connections.routeTest.dnsHijack' => 'Answered by the app\'s own DNS',
 			'pages.connections.routeTest.error' => ({required Object message}) => 'Could not test: ${message}',
 			'pages.connections.routeTest.note' => 'Assumes the site\'s name is seen in the request. A real connection may differ, for example one the app cannot read.',
-			'pages.connections.noMatch' => ({required Object query}) => 'No connection to ${query} right now. Test where one would go:',
-			'pages.connections.testRoute' => 'Test route',
-			'pages.connections.routeOf' => ({required Object query}) => 'Route of ${query}',
 			'pages.killSwitch.title' => 'Kill switch',
 			'pages.killSwitch.subtitle' => 'No leaks, even if the VPN drops',
 			'pages.killSwitch.on' => 'On',
@@ -11380,8 +12240,6 @@ extension on Translations {
 			'pages.killSwitch.how.directApps' => 'Apps you picked as direct stay direct, even while the kill switch blocks everything else.',
 			'pages.killSwitch.options' => 'Options',
 			'pages.killSwitch.firewall' => 'Firewall block',
-			_ => null,
-		} ?? switch (path) {
 			'pages.killSwitch.firewallSubtitle' => 'A system firewall rule blocks everything outside the tunnel, also if the core crashes.',
 			'pages.killSwitch.firewallStatus' => 'Firewall',
 			'pages.killSwitch.firewallActive' => 'Active: traffic outside the tunnel is blocked',
@@ -11390,6 +12248,9 @@ extension on Translations {
 			'pages.killSwitch.firewallCheck' => 'Check',
 			'pages.killSwitch.allowLan' => 'Allow local network',
 			'pages.killSwitch.allowLanSubtitle' => 'Printers, a NAS and your router still work while traffic is blocked.',
+			'pages.killSwitch.applePush' => 'Push notifications through the VPN',
+			'pages.killSwitch.applePushSubtitle' => 'Apple notifications use the proxy and stop if it\'s down. iOS 16.4 or later. Reconnect to apply.',
+			'pages.killSwitch.applePushTurnsOn' => 'Turns on the kill switch.',
 			'pages.killSwitch.customRouting' => 'Custom routing',
 			'pages.killSwitch.customRoutingSubtitle' => 'Your region and routing rules apply as without the kill switch. Sites sent direct see your own IP.',
 			'pages.killSwitch.customRoutingWarning.title' => 'Turn on custom routing?',
@@ -11398,7 +12259,9 @@ extension on Translations {
 			'pages.killSwitch.hold' => 'Hold to stop',
 			'pages.killSwitch.holdSubtitle' => 'A tap on the connect button, the tray, the notification or the tile doesn\'t stop the VPN.',
 			'pages.killSwitch.quick' => 'Show in quick settings',
-			'pages.killSwitch.quickSubtitle' => 'Always shown there while it\'s on.',
+			'pages.killSwitch.quickSubtitle' => 'While the kill switch is on, it\'s always shown there.',
+			'pages.killSwitch.exitTimeZone' => 'Suggest a matching time zone',
+			'pages.killSwitch.exitTimeZoneSubtitle' => 'The leak test compares this device’s time zone with your server’s, and checks again when the server changes. It never changes the time zone itself.',
 			'pages.killSwitch.alwaysOn' => 'Always-on VPN',
 			'pages.killSwitch.alwaysOnSubtitle' => 'Also turn on Block connections without VPN in Android\'s settings, so traffic stays blocked even when TipPro isn\'t running.',
 			'pages.killSwitch.leakTest' => 'Check for leaks',
@@ -11415,7 +12278,7 @@ extension on Translations {
 			'pages.killSwitch.bySystem' => 'Kept by the system',
 			'pages.killSwitch.bySystemSubtitle' => 'Apple\'s VPN sends all traffic into the tunnel and blocks it while the tunnel is down. No firewall rule or administrator rights needed.',
 			'pages.killSwitch.releaseFailed.title' => 'The firewall is still on',
-			'pages.killSwitch.releaseFailed.msg' => 'TipPro\'s VPN service didn\'t answer, so its firewall rule may still block your internet. TipPro keeps trying as the service starts again. Restart TipPro as administrator to remove it now.',
+			'pages.killSwitch.releaseFailed.msg' => 'TipPro couldn\'t remove the kill switch firewall, so your internet may still be blocked. TipPro keeps trying in the background. Try again now?',
 			'pages.killSwitch.releaseFailed.ok' => 'OK',
 			'pages.killSwitch.releaseFailed.retry' => 'Try again',
 			'pages.manualConfigs.title' => 'Configs',
@@ -11620,12 +12483,12 @@ extension on Translations {
 			'dialogs.newVersion.downloading' => 'Downloading…',
 			'dialogs.newVersion.installing' => 'Starting the installer…',
 			'dialogs.newVersion.allowInstall' => 'Allow TipPro to install apps in the settings that opened, then try again.',
+			'dialogs.newVersion.ready' => 'The update is downloaded and ready to install.',
+			'dialogs.newVersion.install' => 'Install',
 			'dialogs.newVersion.failed' => 'The update could not be installed.',
 			'dialogs.newVersion.openPage' => 'Open the release page',
 			'dialogs.newVersion.tryAgain' => 'Try again',
 			'dialogs.newVersion.portableReady' => 'The new version was downloaded and verified and its folder is open. Close the app and unpack the zip over this copy.',
-			'dialogs.newVersion.ready' => 'The update is downloaded and ready to install.',
-			'dialogs.newVersion.install' => 'Install',
 			'dialogs.confirmation.settings.import.msg' => 'This overwrites all configuration options with the imported values. Continue?',
 			'dialogs.confirmation.profile.delete.title' => 'Delete profile',
 			'dialogs.confirmation.profile.delete.msg' => 'Delete this profile? You can’t undo this.',
@@ -11731,6 +12594,8 @@ extension on Translations {
 			'dialogs.proxyInfo.country' => 'Country',
 			'dialogs.proxyInfo.tapToTest' => 'Tap to test',
 			'dialogs.proxyInfo.error' => 'Why it failed',
+			'dialogs.proxyInfo.errors' => 'Errors',
+			'dialogs.proxyInfo.fieldNotRead' => 'Couldn’t be read, so it isn’t used',
 			'dialogs.proxyInfo.realityRejected' => 'The server did not accept this app: the link is likely out of date (its key, short id or server name changed). Get the link again from your provider, and check that the device date and time are correct.',
 			'dialogs.proxyInfo.keepLoaded' => 'Pin proxy',
 			'dialogs.proxyInfo.keepLoadedBody' => 'It stays loaded and tested beside the fastest ones, whatever its ping.',
@@ -11739,6 +12604,8 @@ extension on Translations {
 			'dialogs.serviceCheck.title' => 'Service check',
 			'dialogs.serviceCheck.subtitle' => 'Whether these services work through this proxy, and where they place it',
 			'dialogs.serviceCheck.checkAgain' => 'Check again',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.serviceCheck.request' => 'Request another service',
 			'dialogs.serviceCheck.failed' => ({required Object error}) => 'The check could not run: ${error}',
 			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => 'Seen as ${ip}',
@@ -11761,10 +12628,14 @@ extension on Translations {
 			'dialogs.serviceCheck.details.editingBlocked' => 'Edits from this address are blocked',
 			'dialogs.serviceCheck.details.notOffered' => 'Not offered in this region',
 			'dialogs.serviceCheck.details.challenge' => 'The site asks the browser to prove it is a person',
-			'dialogs.serviceCheck.details.googlePlaces' => ({required Object country}) => 'Google\'s own page takes this address for ${country}; Gemini goes by where the address is',
+			'dialogs.serviceCheck.details.googlePlaces' => ({required Object country}) => 'Google takes this address for ${country} and may go by that country',
 			'dialogs.serviceCheck.details.offeredFrom' => ({required Object price}) => 'On sale from ${price}',
 			'dialogs.serviceCheck.details.noPlan' => 'The page offers no plan and gives no reason',
 			'dialogs.serviceCheck.details.addressCountry' => 'The page tells no region; the country of the address decides',
+			'dialogs.serviceCheck.details.telegramAppsOnly' => 'The apps connect, but t.me does not open',
+			'dialogs.serviceCheck.details.telegramSiteOnly' => 't.me opens, but Telegram\'s server does not answer the apps',
+			'dialogs.serviceCheck.details.awsSiteOnly' => 'aws.amazon.com opens, but the console\'s sign-in page does not',
+			'dialogs.serviceCheck.details.awsConsoleOnly' => 'The console\'s sign-in page opens, but aws.amazon.com does not',
 			'dialogs.serviceCheck.sheet.howChecked' => 'How it is checked',
 			'dialogs.serviceCheck.sheet.requests' => 'Requests through the proxy',
 			'dialogs.serviceCheck.sheet.noRequests' => 'The check made no request',
@@ -11780,23 +12651,28 @@ extension on Translations {
 			'dialogs.serviceCheck.sheet.report' => 'Report a wrong result',
 			'dialogs.serviceCheck.about.chatgpt' => 'Asks OpenAI\'s API whether the country is supported: it answers "unsupported_country" where ChatGPT is not offered. The country is where Cloudflare, in front of chatgpt.com, places the address.',
 			'dialogs.serviceCheck.about.claude' => 'Opens claude.ai without following its redirect: where Claude is not offered, it sends the visitor to an "unavailable in region" page. The country is where Cloudflare, in front of claude.ai, places the address.',
-			'dialogs.serviceCheck.about.gemini' => 'Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where Gemini is offered. Google\'s own page sometimes takes the exits of VPNs for the countries their users come from; that is shown, but does not decide.',
+			'dialogs.serviceCheck.about.gemini' => 'Opens gemini.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where Gemini is offered. Google\'s own page sometimes takes the exits of VPNs for the countries their users come from. If Gemini isn\'t offered in that country, the result is Unknown.',
 			'dialogs.serviceCheck.about.grok' => 'Opens grok.com and reads the country xAI places the address in, and whether the page says Grok is not available there.',
 			'dialogs.serviceCheck.about.copilot' => 'Opens copilot.microsoft.com, which must answer, and reads the region Bing, whose services Copilot shares, places the address in.',
-			'dialogs.serviceCheck.about.antigravity' => 'Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google\'s list of countries where Antigravity is offered. Antigravity also goes by the country of your Google account, which no check can see.',
+			'dialogs.serviceCheck.about.antigravity' => 'Opens antigravity.google, which must answer, looks up the country of the address the services see, and finds it in Google\'s list of countries where Antigravity is offered. If Google takes the address for a country that isn\'t in the list, the result is Unknown. Antigravity also goes by the country of your Google account, which no check can see.',
 			'dialogs.serviceCheck.about.netflix' => 'Opens a Netflix original, offered wherever Netflix is, and a licensed title, offered only where Netflix takes the address for a home. The country is in the address Netflix redirects to. Only the original: originals only.',
 			'dialogs.serviceCheck.about.youtubePremium' => 'Opens youtube.com/premium and looks for a plan on sale (its price, the trial button). YouTube sells Premium only where it places the address, and says "Premium is not available in your country" elsewhere; its "ad-free" text and country are on the page everywhere, so they decide nothing alone.',
 			'dialogs.serviceCheck.about.spotify' => 'Opens spotify.com/premium without following its redirect, and reads the country it sends the visitor to.',
 			'dialogs.serviceCheck.about.primeVideo' => 'Opens primevideo.com and reads the territory of the page, and whether it says the service is restricted there.',
 			'dialogs.serviceCheck.about.tiktok' => 'Opens tiktok.com and reads the region of the page. When the page tells none, as the short page TikTok first serves some addresses does, the country of the address decides: TikTok is not offered in China, Hong Kong and India.',
+			'dialogs.serviceCheck.about.discord' => 'Asks Discord\'s API where its apps connect: it answers without an account. Voice and video calls are not checked.',
+			'dialogs.serviceCheck.about.telegram' => 'Sends one of the servers Telegram\'s apps connect to the first message of a connection, which needs no account, and opens t.me. If only one of them answers, the result is Partly. Voice and video calls are not checked.',
+			'dialogs.serviceCheck.about.linkedin' => 'Opens linkedin.com, which must answer with LinkedIn\'s own page. LinkedIn turns away addresses it distrusts (HTTP 999). The country shown is the address\'s, and decides nothing. LinkedIn may still ask you to verify yourself when you sign in, which no check can see.',
 			'dialogs.serviceCheck.about.googleSearch' => 'Searches Google: Google sends an address it takes for a bot to a CAPTCHA page, or refuses with "too many requests".',
 			'dialogs.serviceCheck.about.wikipediaEditing' => 'Opens the edit page of Wikipedia\'s sandbox, which says when edits from the address are blocked, as Wikipedia blocks open proxies and hosting networks.',
 			'dialogs.serviceCheck.about.steam' => 'Opens the Steam store and reads the country it shows prices for.',
-			'dialogs.serviceCheck.about.notebooklm' => 'Opens notebooklm.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where NotebookLM is offered, those of the Gemini web app. NotebookLM also goes by the country of your Google account, which no check can see.',
+			'dialogs.serviceCheck.about.notebooklm' => 'Opens notebooklm.google.com, which must answer without a CAPTCHA, looks up the country of the address the services see, and finds it in Google\'s list of countries where NotebookLM is offered, those of the Gemini web app. If Google takes the address for a country that isn\'t in the list, the result is Unknown. NotebookLM also goes by the country of your Google account, which no check can see.',
 			'dialogs.serviceCheck.about.qwen' => 'Opens chat.qwen.ai, which must answer without turning the address away or saying Qwen is not available in the region. Qwen publishes no list of countries, so nothing else decides; the country shown is the address\'s.',
 			'dialogs.serviceCheck.about.metaAi' => 'Opens meta.ai, the site of the Meta AI app and its Muse models, which must answer without turning the address away or saying Meta AI is not available in the region. Meta offers it nowhere in the sanctioned countries, Russia and China: there the country of the address decides.',
+			'dialogs.serviceCheck.about.perplexity' => 'Opens perplexity.ai. If the site first asks the browser to prove it is a person, as it does for many proxies, asks Perplexity\'s API instead, which answers without an account. The country shown is the one the site places the address in.',
 			'dialogs.serviceCheck.about.youtubeMusic' => 'Opens youtube.com/musicpremium and looks for a plan on sale (its price, the trial button), as for YouTube Premium. YouTube sells Music Premium only where it places the address, and says "Premium is not available in your country" elsewhere.',
 			'dialogs.serviceCheck.about.playstation' => 'Opens playstation.com without following its redirect. Sony\'s network turns away addresses it distrusts ("Access Denied") and sends the others to the site of their country. PlayStation Network is not offered in Russia, Belarus and the sanctioned countries.',
+			'dialogs.serviceCheck.about.aws' => 'Opens aws.amazon.com and the sign-in page of the AWS console. If only one of them opens, the result is Partly. AWS also goes by the country and the payment card of your account, which no check can see.',
 			'dialogs.serviceCheck.about.ipType' => 'Asks ipquery.io where the address the services see is, and whether it belongs to a datacenter, a VPN, a proxy or Tor, which is what makes sites turn it away, with its risk score and network. Cloudflare tells the country when ipquery.io does not answer.',
 			'dialogs.serviceCheck.address.title' => 'The address the services see',
 			'dialogs.serviceCheck.address.network' => 'Network',
@@ -11830,16 +12706,33 @@ extension on Translations {
 			'dialogs.qrCode.showPassword' => 'Show password',
 			'dialogs.qrCode.hidePassword' => 'Hide password',
 			'dialogs.qrScanner.notFound' => 'No QR code found in this image',
+			'dialogs.qrScanner.cameraFailed' => 'The camera didn’t start. You can choose an image of the code instead.',
 			'dialogs.crashReport.recommended' => 'Recommended',
 			'dialogs.crashReport.email' => 'Email',
 			'dialogs.crashReport.localOnly' => 'Local only',
 			'dialogs.crashReport.localOnlyMsg' => 'Nothing is sent: keep it, look inside, or send it yourself later.',
 			'dialogs.crashReport.scrubSecrets' => 'Removing IPs, domains and keys',
+			'dialogs.crashReport.encryptingLogs' => 'Encrypting logs',
 			'dialogs.crashReport.notEncrypted' => 'Report is not encrypted',
 			'dialogs.crashReport.title' => 'TipPro crashed last time',
 			'dialogs.crashReport.msg' => 'Send a report so we can fix it. The logs come along.',
 			'dialogs.crashReport.sendTipPro' => 'Send to TipPro',
 			'dialogs.crashReport.sendTipProMsg' => 'The app uploads the report itself',
+			'dialogs.crashReport.outOfMemoryTitle' => 'iOS closed the VPN',
+			'dialogs.crashReport.outOfMemoryMsg' => 'It needed more memory than iOS allows. Send a report so we can fix it. The logs come along.',
+			'dialogs.crashReport.closedByDeviceTitle' => 'Your device closed TipPro',
+			'dialogs.crashReport.closedByDeviceMsg' => 'The VPN stopped, but this was not a crash. To keep it on, turn off battery saving for TipPro, and allow autostart if your phone has that setting.',
+			'dialogs.crashReport.closedByDeviceSteps.msg' => 'The VPN stopped too. This was not a crash. To help keep it on:',
+			'dialogs.crashReport.closedByDeviceSteps.recents' => 'Keep it in recent apps',
+			'dialogs.crashReport.closedByDeviceSteps.recentsMsg' => 'Don\'t swipe TipPro away, or lock it there.',
+			'dialogs.crashReport.closedByDeviceSteps.battery' => 'Battery',
+			'dialogs.crashReport.closedByDeviceSteps.batteryMsg' => 'Let TipPro run without limits.',
+			'dialogs.crashReport.closedByDeviceSteps.batteryButton' => 'Turn off optimization',
+			'dialogs.crashReport.closedByDeviceSteps.autostart' => 'Autostart',
+			'dialogs.crashReport.closedByDeviceSteps.autostartMsg' => 'Allow it, if your phone has that setting.',
+			'dialogs.crashReport.closedByDeviceSteps.appSettings' => 'Open app settings',
+			'dialogs.crashReport.closedByDeviceSteps.sendReport' => 'Send a report',
+			'dialogs.crashReport.closedByDeviceSteps.dontShowAgain' => 'Don\'t show again',
 			'dialogs.crashReport.sent' => 'Report sent. Thank you!',
 			'dialogs.crashReport.sendFailed' => 'Could not send the report. Try email or Telegram instead.',
 			'dialogs.crashReport.subject' => 'TipPro crash report',
@@ -11856,8 +12749,13 @@ extension on Translations {
 			'dialogs.crashReport.steps.save' => 'Save the report',
 			'dialogs.crashReport.steps.saveDesktopMsg' => 'Choose where to keep it',
 			'dialogs.crashReport.steps.saveMobileMsg' => 'In the menu, pick Save to Files or Downloads',
+			'dialogs.crashReport.steps.saveMsg' => 'Choose where to keep it',
 			'dialogs.crashReport.steps.openBot' => 'Open the support bot and tap Start',
 			'dialogs.crashReport.steps.openBotButton' => 'Open bot',
+			'dialogs.crashReport.steps.sendToBot' => 'Send the report to the bot',
+			'dialogs.crashReport.steps.sendToBotMsg' => 'In the menu, pick Telegram, then the bot',
+			'dialogs.crashReport.steps.sendTelegram' => 'Send to Telegram',
+			'dialogs.crashReport.steps.download' => 'Download',
 			'dialogs.crashReport.steps.openMail' => 'Open your mail app',
 			'dialogs.crashReport.steps.openMailMsg' => ({required Object address}) => 'A new message to ${address} with the subject filled in',
 			'dialogs.crashReport.steps.openMailButton' => 'Open mail',
@@ -11894,9 +12792,6 @@ extension on Translations {
 			'dialogs.crashReport.trace.stop' => 'Stop',
 			'dialogs.crashReport.trace.ended' => 'Detailed logging ended. Send it from Report a problem.',
 			'dialogs.crashReport.encrypted' => 'Report encrypted for TipPro support',
-			_ => null,
-		} ?? switch (path) {
-			'dialogs.crashReport.encryptingLogs' => 'Encrypting logs',
 			'dialogs.keepTop.title' => 'A big subscription',
 			'dialogs.keepTop.subtitle' => ({required Object count}) => '${count} proxies · running them all costs battery, data and memory',
 			'dialogs.keepTop.hint' => 'Undo any time from the end of the list.',
@@ -11908,6 +12803,8 @@ extension on Translations {
 			'dialogs.keepTop.pickByHand' => 'Choose the proxies yourself',
 			'dialogs.keepTop.region' => 'Region',
 			'dialogs.keepTop.anyRegion' => 'Any region',
+			'dialogs.keepTop.sameCountry' => 'Exit in the server\'s country',
+			'dialogs.keepTop.sameCountryHint' => 'Leaves out proxies whose server and exit are in different countries, and some behind a CDN',
 			'dialogs.keepTop.kind' => 'Protocol',
 			'dialogs.keepTop.anyKind' => 'Any protocol',
 			'dialogs.keepTop.protocols' => 'Protocols',
@@ -11916,6 +12813,7 @@ extension on Translations {
 			'dialogs.keepTop.keepingAnswering' => 'Only working ones run',
 			'dialogs.keepTop.answering' => 'Working',
 			'dialogs.keepTop.everyOne' => 'All',
+			'dialogs.keepTop.keepingFirst' => ({required Object n}) => 'The first ${n} that work stay awake, the others sleep',
 			'dialogs.keepTop.quick' => 'Quick test',
 			'dialogs.keepTop.quickHint' => 'Stops once the fastest are found',
 			'dialogs.keepTop.quickHelp' => 'What does it do?',
@@ -11946,6 +12844,9 @@ extension on Translations {
 			'dialogs.keepTags.wake' => 'Wake all to test',
 			'dialogs.keepTags.offline' => 'Connect to see their ping and test them.',
 			'dialogs.keepTags.offlineTitle' => 'Not connected',
+			'dialogs.keepTags.otherProfileTitle' => 'Not the active profile',
+			'dialogs.keepTags.otherProfile' => 'Another profile is active. Switch to this one and connect to see its ping.',
+			'dialogs.keepTags.switchProfile' => 'Switch',
 			'dialogs.keepTags.shown' => ({required Object n}) => '${n} shown',
 			'dialogs.keepTags.noMatch' => 'No proxy matches',
 			'dialogs.keepTags.chosenHint' => 'Tap a proxy above to choose it',
@@ -12017,6 +12918,12 @@ extension on Translations {
 			'connection.errorDetails' => 'Error details',
 			'connection.reconnect' => 'Reconnect',
 			'connection.reconnectMsg' => 'Reconnecting to apply changes…',
+			'connection.linkConnectAsk' => 'A link asks TipPro to connect. Connect now?',
+			'connection.linkDisconnectAsk' => 'A link asks TipPro to disconnect. Disconnect now?',
+			'connection.forwarding.title' => 'IP forwarding in Windows blocks the VPN',
+			'connection.forwarding.message' => ({required Object adapter}) => 'It is on for “${adapter}”. Turning it off stops Mobile hotspot and internet sharing on it. TipPro turns it back on when you disconnect.',
+			'connection.forwarding.turnOff' => 'Turn off',
+			'connection.forwarding.failed' => 'Couldn’t turn off IP forwarding. Turn off Mobile hotspot in Windows Settings, then try again.',
 			'connection.health.title' => 'Connection check',
 			'connection.health.allGood' => 'Your traffic gets through',
 			'connection.health.pickDead' => 'Selected proxy isn’t responding',
@@ -12037,8 +12944,6 @@ extension on Translations {
 			'connection.health.retry' => 'Test again',
 			'connection.health.change' => 'Change',
 			'connection.health.turnOff' => 'Turn off',
-			'connection.linkConnectAsk' => 'A link asks TipPro to connect. Connect now?',
-			'connection.linkDisconnectAsk' => 'A link asks TipPro to disconnect. Disconnect now?',
 			'errors.githubUnreachable' => 'Couldn’t download from GitHub, which may be blocked on this network. Connect to a proxy and try again, or set a GitHub proxy in Settings › Routing.',
 			'errors.tryAgain' => 'Try again',
 			'errors.unexpected' => 'Unexpected error',
@@ -12056,6 +12961,8 @@ extension on Translations {
 			'errors.profiles.content.empty.why' => 'The VPN provider’s server sent nothing at this link.',
 			'errors.profiles.content.html.title' => 'The link opened a web page',
 			'errors.profiles.content.html.why' => 'The VPN provider’s server sent a web page, not a subscription. The link may be wrong, or the page asks you to sign in.',
+			'errors.profiles.content.text.title' => 'This is plain text',
+			'errors.profiles.content.text.why' => 'It has no link or config. Copy the whole link or config and try again.',
 			'errors.profiles.content.unreadable.title' => 'No server found in the subscription',
 			'errors.profiles.content.unreadable.why' => 'TipPro could not read any server in what it received.',
 			'errors.profiles.content.tips.0' => 'Get the link again from your VPN provider and copy it whole',
@@ -12153,6 +13060,11 @@ extension on Translations {
 			'errors.singbox.missingPrivilegeMsg' => 'VPN mode can’t start. Relaunch the app as administrator or change service mode.',
 			'errors.singbox.tunAddressInUse' => 'Another VPN is active',
 			'errors.singbox.tunAddressInUseMsg' => 'VPN mode can’t start. Turn off the other VPN or change service mode.',
+			'errors.singbox.ruleDns' => ({required Object rule}) => 'Can’t connect because of the rule “${rule}”',
+			'errors.singbox.portUnavailable' => ({required Object port}) => 'Port ${port} is unavailable',
+			'errors.singbox.portUnavailableMsg' => 'The system or another app is using it. Choose another port in the settings.',
+			'errors.singbox.portUnavailableOffer' => ({required Object newPort, required Object port}) => 'The system or another app is using it. TipPro can use port ${newPort} instead. Apps and devices you set up with port ${port} need the new one.',
+			'errors.singbox.usePort' => ({required Object port}) => 'Use port ${port}',
 			'errors.singbox.invalidConfigOptions' => 'Invalid configuration options',
 			'errors.singbox.invalidConfig' => 'Invalid configuration',
 			'errors.singbox.missingConfig' => 'This profile\'s configuration is missing. Update the profile, or add it again.',

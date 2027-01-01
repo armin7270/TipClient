@@ -47,7 +47,7 @@ Future<File> writeReadableReport({
     archive.add(ArchiveFile.string('$folder/app/$name', scrubReportText(utf8.decode(content, allowMalformed: true))));
   }
   await directory.create(recursive: true);
-  final file = File('${directory.path}${Platform.pathSeparator}hiddify-$folder.zip');
+  final file = File('${directory.path}${Platform.pathSeparator}tippro-$folder.zip');
   await file.writeAsBytes(ZipEncoder().encodeBytes(archive), flush: true);
   return file;
 }

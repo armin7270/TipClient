@@ -3,6 +3,7 @@ import 'package:hiddify/core/theme/app_theme_mode.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/core/widget/premium_android.dart';
 import 'package:hiddify/gen/fonts.gen.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// TipPro theme: the TipsTopNetwork brand palette (deep navy dark, clean
@@ -12,9 +13,22 @@ class AppTheme {
   final AppThemeMode mode;
   final String? fontFamily;
 
-  /// Vazirmatn covers Persian, Rubik covers Latin; the flag font keeps flag
-  /// emoji identical on every platform.
-  static const fontFamilyFallback = [FontFamily.vazirmatn, FontFamily.rubik, FontFamily.emoji];
+  /// Fonts tried, before the system's, for what a style's own font has no glyph for: Vazirmatn
+  /// (Persian) and Rubik (Latin), the brand fonts, then the flag font, so a flag emoji is the
+  /// same on every platform.
+  static final List<String> fontFamilyFallback = fontFamilyFallbackFor(
+    apple: PlatformUtils.isIOS || PlatformUtils.isMacOS,
+  );
+
+  /// [fontFamilyFallback] with the flag font the platform draws: iOS and macOS need the flags in
+  /// another table, which puts them too high on Windows (tool/emoji_sbix). A browser on an Apple
+  /// device draws as the other platforms do.
+  @visibleForTesting
+  static List<String> fontFamilyFallbackFor({required bool apple}) => [
+    FontFamily.vazirmatn,
+    FontFamily.rubik,
+    if (apple) FontFamily.emojiApple else FontFamily.emoji,
+  ];
 
   static const _darkScheme = ColorScheme(
     brightness: Brightness.dark,

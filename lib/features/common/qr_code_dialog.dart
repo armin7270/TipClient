@@ -133,7 +133,7 @@ class ShareProfileDialog extends HookConsumerWidget {
 
   /// The most the clipboard takes. Android sends a copy through a binder transaction of at most
   /// 1 MB, two bytes a character, shared with the rest of the call; other platforms take far more.
-  static int get maxClipboardChars => Platform.isAndroid ? 256 * 1024 : 4 * 1024 * 1024;
+  static int get maxClipboardChars => PlatformUtils.isAndroid ? 256 * 1024 : 4 * 1024 * 1024;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -233,7 +233,7 @@ class ShareProfileDialog extends HookConsumerWidget {
 
   /// Phones scan the receiver's code; a computer, without a camera, types the address it shows. A
   /// TV sends nothing: typing an address with a remote is no easier than typing the link.
-  static bool get _canSendToDevice => Platform.isAndroid || Platform.isIOS || PlatformUtils.isDesktop;
+  static bool get _canSendToDevice => PlatformUtils.isAndroid || PlatformUtils.isIOS || PlatformUtils.isDesktop;
 }
 
 /// Shares an encrypted profile as the encrypted text it came as, or disguised as ordinary text.
@@ -363,10 +363,12 @@ class _StealthShare extends HookConsumerWidget {
     // the prefix is never shown or shared: the receiving app knows a sealed text without it
     final bare = lockedText == null ? null : stripEncPrefix(lockedText);
     final envelope = opened.data == null ? null : stripEncPrefix(opened.data!);
-    final disguised = needEnvelope ? envelope : bare; // what the methods write
+    // what the methods write: with the prefix, which they keep out of sight, and which tells the
+    // receiving app what the text is once the disguise is off
+    final disguised = needEnvelope ? opened.data : lockedText;
     final plain = sealed ? envelope : bare; // what normal shows
     final eager = disguised != null && disguised.length <= eagerEncodeChars;
-    final variants = useFuture(
+    final encoded = useFuture(
       useMemoized(
         () => disguised == null
             ? null
@@ -377,28 +379,37 @@ class _StealthShare extends HookConsumerWidget {
                 lang: o.lang,
                 picked: o.method,
                 carriers: carriers,
-              ),
+              ).then((variants) => (of: disguised, variants: variants)),
         // the picked method is a key: only its failure is an error, so a pick asks again
         [disguised, o.lang, o.method, carriersKey],
       ),
     );
+    // useFuture keeps its last data while the next is made, so the lengths of the other methods stay
+    // when one is picked. Only what was made of this very text is shown: the text from before a
+    // password was set opens without it, and must not be left there to copy or send.
+    final variants = disguised != null && encoded.data?.of == disguised ? encoded.data?.variants : null;
+    // a password still being typed is not in the text yet
+    final passwordPending = lockPassword != o.lockPassword || openSecret != o.openSecret;
     // normal needs no encoding: it shows even while the lengths of the other methods are counted
-    final text = o.method == null ? plain : variants.data?.texts[o.method];
+    final text = passwordPending
+        ? null
+        : o.method == null
+        ? plain
+        : variants?.texts[o.method];
     final error =
         locked.error ??
         (sealed || o.method != null ? opened.error : null) ??
-        (o.method == null ? null : variants.error ?? variants.data?.error);
+        (o.method == null ? null : encoded.error ?? variants?.error);
     final busy =
         !failed &&
         (source == null ||
             locked.connectionState == ConnectionState.waiting ||
             ((sealed || (o.method != null && needEnvelope)) && opened.connectionState == ConnectionState.waiting) ||
-            (o.method != null && variants.connectionState == ConnectionState.waiting) ||
-            lockPassword != o.lockPassword ||
-            openSecret != o.openSecret ||
+            (o.method != null && encoded.connectionState == ConnectionState.waiting) ||
+            passwordPending ||
             carriersKey != carriersNow);
     final lengths = {
-      for (final MapEntry(:key, :value) in (variants.data?.texts ?? const <String?, String>{}).entries)
+      for (final MapEntry(:key, :value) in (variants?.texts ?? const <String?, String>{}).entries)
         if (key != null) key: value.runes.length,
       null: ?plain?.runes.length,
     };
@@ -424,11 +435,11 @@ class _StealthShare extends HookConsumerWidget {
       final shown = compact(text);
       if (fits(shown)) return shown;
       // of what the picked form holds: the sealed text for a disguise
-      final base = o.method == null ? plain : disguised;
-      final shorter = [if (base != null) compact(base), ?variants.data?.texts[compressedMethod]].where(fits).toList()
+      final base = o.method == null || !needEnvelope ? plain : envelope;
+      final shorter = [if (base != null) compact(base), ?variants?.texts[compressedMethod]].where(fits).toList()
         ..sort((a, b) => utf8.encode(a).length.compareTo(utf8.encode(b).length));
       return shorter.firstOrNull;
-    }, [text, plain, disguised, variants.data]);
+    }, [text, plain, envelope, needEnvelope, variants]);
     // said under the code when it is not the text shown (a JSON's indentation aside)
     final qrDiffers = qrData != null && text != null && qrData != text && !isJson;
     final rtl = o.method != null && o.lang == 'fa';
@@ -870,7 +881,7 @@ class _ConfigActions extends HookConsumerWidget {
   final String extension;
 
   /// Share sheets that take a file: Linux has none, and Windows' does not take files.
-  static bool get _canShareFiles => Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
+  static bool get _canShareFiles => PlatformUtils.isAndroid || PlatformUtils.isIOS || PlatformUtils.isMacOS;
 
   String get _fileName {
     final safe = name.replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1f]'), '_').trim();

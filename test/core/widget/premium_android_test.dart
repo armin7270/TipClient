@@ -22,8 +22,8 @@ void main() {
     );
     expect(getIndexOfBranch(true, false, 'subscription'), 2);
     expect(
-      [for (var i = 0; i < 5; i++) getNameOfBranch(false, true, i)],
-      ['home', 'profiles', 'settings', 'logs', 'about'],
+      [for (var i = 0; i < 6; i++) getNameOfBranch(false, true, i)],
+      ['home', 'profiles', 'connections', 'settings', 'logs', 'about'],
     );
   });
 

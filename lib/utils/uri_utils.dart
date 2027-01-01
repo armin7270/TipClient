@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -23,7 +24,7 @@ abstract class UriUtils {
   static final loggy = infraLogger('UriUtils');
 
   static Future<bool> tryShareOrLaunchFile(Uri uri, {Uri? fileOrDir}) {
-    if (Platform.isWindows || Platform.isLinux) {
+    if (PlatformUtils.isWindows || PlatformUtils.isLinux) {
       return tryLaunch(fileOrDir ?? uri);
     }
     return tryShareFile(uri);
@@ -36,8 +37,8 @@ abstract class UriUtils {
   /// `res/xml/update_paths.xml`), Windows and Linux as a file link. iOS and macOS, and an Android
   /// with no app for it, get the share sheet, whose apps open it.
   static Future<bool> tryOpenFile(File file, {required String mimeType}) async {
-    if (Platform.isWindows || Platform.isLinux) return tryLaunch(Uri.file(file.path));
-    if (Platform.isAndroid) {
+    if (PlatformUtils.isWindows || PlatformUtils.isLinux) return tryLaunch(Uri.file(file.path));
+    if (PlatformUtils.isAndroid) {
       try {
         if (await _platform.invokeMethod<bool>('open_file', {'path': file.path, 'mimeType': mimeType}) ?? false) {
           return true;
@@ -50,22 +51,25 @@ abstract class UriUtils {
     return tryShareFile(Uri.file(file.path), mimeType: mimeType);
   }
 
+  /// [uri] as the log has it: the path and the query of a provider's page can hold the user's token.
+  static String _shown(Uri uri) => '${uri.scheme}://${uri.host}';
+
   /// Android and iOS open [uri] without asking first: Android answers "can launch" only for apps
   /// in the manifest's queries, so a browser, Telegram or a mail app looked absent and nothing
   /// opened; iOS answers it only for schemes in Info.plist (`mailto` is not). Opening just fails
   /// when no app takes it. Desktops check first, as in [tryLaunchAppOrWeb].
-  static Future<bool> tryLaunch(Uri uri) async {
+  static Future<bool> tryLaunch(Uri uri, {LaunchMode mode = LaunchMode.externalApplication}) async {
     try {
-      loggy.debug("launching [$uri]");
-      if (!Platform.isAndroid && !Platform.isIOS && !await canLaunchUrl(uri)) {
-        loggy.warning("can't launch [$uri]");
+      loggy.debug("launching [${_shown(uri)}]");
+      if (!PlatformUtils.isAndroid && !PlatformUtils.isIOS && !await canLaunchUrl(uri)) {
+        loggy.warning("can't launch [${_shown(uri)}]");
         return false;
       }
-      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!launched) loggy.warning("no app opened [$uri]");
+      final launched = await launchUrl(uri, mode: mode);
+      if (!launched) loggy.warning("no app opened [${_shown(uri)}]");
       return launched;
     } catch (e, stackTrace) {
-      loggy.warning("error launching [$uri]", e, stackTrace);
+      loggy.warning("error launching [${_shown(uri)}]", e, stackTrace);
       return false;
     }
   }
@@ -77,12 +81,12 @@ abstract class UriUtils {
   /// a "find an app" prompt for a scheme nothing handles instead of failing.
   static Future<bool> tryLaunchAppOrWeb(Uri appUri, Uri webUri) async {
     try {
-      if (Platform.isAndroid || Platform.isIOS || await canLaunchUrl(appUri)) {
-        loggy.debug("launching [$appUri]");
+      if (PlatformUtils.isAndroid || PlatformUtils.isIOS || await canLaunchUrl(appUri)) {
+        loggy.debug("launching [${_shown(appUri)}]");
         if (await launchUrl(appUri, mode: LaunchMode.externalNonBrowserApplication)) return true;
       }
     } catch (e, stackTrace) {
-      loggy.debug("no app for [$appUri], opening [$webUri]", e, stackTrace);
+      loggy.debug("no app for [${_shown(appUri)}], opening [${_shown(webUri)}]", e, stackTrace);
     }
     return tryLaunch(webUri);
   }
@@ -118,11 +122,22 @@ abstract class UriUtils {
     }
   }
 
+  /// Hands [link] to the app the user picks, such as a download manager.
+  static Future<bool> tryShareLink(String link) async {
+    try {
+      final result = await SharePlus.instance.share(ShareParams(text: link, sharePositionOrigin: _shareOrigin()));
+      return result.status == ShareResultStatus.success;
+    } catch (e, stackTrace) {
+      loggy.warning("error sharing a link: $e", e, stackTrace);
+      return false;
+    }
+  }
+
   /// Where the share sheet is anchored: the middle of the screen. iOS refuses to present the
   /// sheet without an anchor inside the view when it presents it as a popover (iPad, and
   /// iPhone on recent iOS), and the sheet is not opened from a widget here.
   static Rect? _shareOrigin() {
-    if (!Platform.isIOS && !Platform.isMacOS) return null;
+    if (!PlatformUtils.isIOS && !PlatformUtils.isMacOS) return null;
     final view = PlatformDispatcher.instance.implicitView;
     if (view == null) return null;
     final size = view.physicalSize / view.devicePixelRatio;

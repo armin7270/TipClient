@@ -36,8 +36,22 @@ abstract class SingboxConfigOption with _$SingboxConfigOption {
 
     /// What to do with the TUN connections no app owns (`unowned-tun`, Android).
     @Default(UnownedTun.off) UnownedTun unownedTun,
+
+    /// Where the traffic no routing rule matches goes (`default-outbound`): the proxy, direct, or blocked.
+    @Default(DefaultOutbound.proxy) DefaultOutbound defaultOutbound,
+
+    /// Blocks a rule whose proxy filter can not be applied, instead of the main proxy (`strict-proxy-filter`).
+    @Default(false) bool strictProxyFilter,
+
+    /// Uses every network of the device at once: the core spreads the connections to the proxies over
+    /// Wi-Fi, mobile data and Ethernet. `network-bonding` is the core's name for it.
+    // ignore: invalid_annotation_target
+    @JsonKey(name: 'network-bonding') @Default(false) bool combineNetworks,
     required IPv6Mode ipv6Mode,
     required String remoteDnsAddress,
+
+    /// Only [remoteDnsAddress] answers, with no fallback server (`remote-dns-only`).
+    @Default(false) bool remoteDnsOnly,
     required DomainStrategy remoteDnsDomainStrategy,
     required String directDnsAddress,
     required DomainStrategy directDnsDomainStrategy,
@@ -72,6 +86,9 @@ abstract class SingboxConfigOption with _$SingboxConfigOption {
     /// for all of them.
     @Default(-1) int keepTop,
 
+    /// The most proxies that run when only the working ones do (`keep-top-max`); 0 for no limit.
+    @Default(0) int keepTopMax,
+
     /// Whether keep top may pick before every proxy is tested (`keep-top-quick`).
     @Default(false) bool keepTopQuick,
 
@@ -81,6 +98,10 @@ abstract class SingboxConfigOption with _$SingboxConfigOption {
     /// The countries keep top keeps proxies of (`keep-top-countries`); empty for any.
     @Default(<String>[]) List<String> keepTopCountries,
 
+    /// Whether keep top keeps only proxies whose server is in the country of their exit
+    /// (`keep-top-same-country`).
+    @Default(false) bool keepTopSameCountry,
+
     /// The protocols and transports of the proxies that run (`keep-top-protocols`,
     /// `keep-top-transports`); empty for any.
     @Default(<String>[]) List<String> keepTopProtocols,
@@ -88,6 +109,9 @@ abstract class SingboxConfigOption with _$SingboxConfigOption {
 
     /// The security of the proxies that run (`keep-top-security`); empty for any.
     @Default(<String>[]) List<String> keepTopSecurity,
+
+    /// The ports of the servers of the proxies that run (`keep-top-ports`); empty for any.
+    @Default(<int>[]) List<int> keepTopPorts,
 
     /// The ping limit keep top keeps proxies within, in milliseconds (`keep-top-max-ping`); 0 for none.
     @Default(0) int keepTopMaxPing,
@@ -231,6 +255,9 @@ abstract class SingboxWarpScannerOption with _$SingboxWarpScannerOption {
     // empty: the tunnel's own ports and Cloudflare's ranges
     @Default(<int>[]) List<int> ports,
     @Default(<String>[]) List<String> cidrs,
+    // Cloudflare data centers by airport code: the only ones to use (empty: all), and those never used
+    @Default(<String>[]) List<String> colos,
+    @Default(<String>[]) List<String> excludeColos,
   }) = _SingboxWarpScannerOption;
 
   /// Null when it changes nothing, so the core keeps its own defaults.
@@ -255,6 +282,8 @@ abstract class SingboxWarpMasqueOption with _$SingboxWarpMasqueOption {
     @Default(0) int udpKeepalive,
     @Default(0) int udpInitialPacketSize,
     @Default(0) int reconnectDelay,
+    // for a network that blocks QUIC with a connection ID; Cloudflare ends some connections without one
+    @Default(false) bool disableConnectionId,
     @Default(false) bool tlsInsecure,
     @Default(false) bool tlsFragment,
     // milliseconds
@@ -381,6 +410,8 @@ abstract class SingboxExtraSecurityProfileOption with _$SingboxExtraSecurityProf
     // the profile's config, put in only as the options are sent to the core: a privileged engine
     // (desktop service, macOS extension) cannot read the app's configs folder
     @JsonKey(includeIfNull: false) String? content,
+    // which of the profile's proxies the hop runs (ProfileEntity.hopFilter), put in with the config
+    @JsonKey(includeIfNull: false) Map<String, dynamic>? filter,
   }) = _SingboxExtraSecurityProfileOption;
 
   factory SingboxExtraSecurityProfileOption.fromJson(Map<String, dynamic> json) =>
@@ -394,6 +425,8 @@ abstract class SingboxUnblockerProfileOption with _$SingboxUnblockerProfileOptio
     required String? id,
     // see [SingboxExtraSecurityProfileOption.content]
     @JsonKey(includeIfNull: false) String? content,
+    // see [SingboxExtraSecurityProfileOption.filter]
+    @JsonKey(includeIfNull: false) Map<String, dynamic>? filter,
   }) = _SingboxUnblockerProfileOption;
 
   factory SingboxUnblockerProfileOption.fromJson(Map<String, dynamic> json) =>
@@ -434,14 +467,16 @@ abstract class SingboxTlsTricks with _$SingboxTlsTricks {
   @JsonSerializable(fieldRename: FieldRename.kebab)
   const factory SingboxTlsTricks({
     required bool enableFragment,
+    // "tlshello": only the ClientHello is fragmented; "sni": only up to its server name; "1-3": the first to the third packet
+    @Default("tlshello") String fragmentPackets,
     @OptionalRangeJsonConverter() required OptionalRange fragmentSize,
     @OptionalRangeJsonConverter() required OptionalRange fragmentSleep,
     required bool mixedSniCase,
     required bool enablePadding,
     @OptionalRangeJsonConverter() required OptionalRange paddingSize,
     // an allowed SNI sent in a fake ClientHello before the real one (hiddify-core tls-tricks.spoof-sni);
-    // the core uses it only where it can send it: raw packets (administrator/root), or fake-ttl on Linux
-    // and Android
+    // the core uses it only where it can send it: raw packets (administrator/root), fake-ttl on Linux
+    // and Android, or embed on every system
     @Default("") String spoofSni,
     @Default("wrong-sequence") String spoofMethod,
     // the TTL of the fake with fake-ttl; 0 is the core's default

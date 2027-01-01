@@ -119,7 +119,7 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                             }
                             Status.Started -> {
                                 Log.i(TAG, "stopping running service before start")
-                                BoxService.stop()
+                                BoxService.stop(byUser = false)
                                 if (!awaitStatus(Status.Stopped)) {
                                     throw IllegalStateException(
                                         "service did not stop in time, start not attempted"
@@ -140,6 +140,7 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                 scope.launch {
                     result.answer(call.method) {
                         val mainActivity = MainActivity.instance
+                        val byUser = call.argument<Boolean>("byUser") ?: true
                         when (mainActivity.serviceStatus.value) {
                             // Android can end the VPN service without stopping it: the status
                             // reads Stopped while the old core box stays open in this process,
@@ -149,12 +150,16 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                             // not running is harmless, as BoxService.teardown relies on.
                             Status.Stopped, null -> {
                                 Log.w(TAG, "service is not running, closing any leftover background core")
+                                // the kill switch may still block since a stop of the app's own
+                                if (byUser) BoxService.stop()
                                 for (mode in listOf(2, 4)) {
                                     runCatching { coreClose(mode) }
                                         .onFailure { Log.e(TAG, "closing leftover core ($mode)", it) }
                                 }
                             }
                             Status.Stopping -> {
+                                // the stop under way may be the app's own, which keeps the kill switch's block
+                                if (byUser) BoxService.stop()
                                 Log.i(TAG, "stop already in progress, waiting")
                                 var i = 0
                                 while (mainActivity.serviceStatus.value == Status.Stopping && i < 50) {
@@ -163,7 +168,7 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                                 }
                             }
                             else -> {
-                                BoxService.stop()
+                                BoxService.stop(byUser)
                                 var i = 0
                                 while (mainActivity.serviceStatus.value != Status.Stopped && i < 50) {
                                     delay(200)

@@ -254,6 +254,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
       : [
           ShellRouteAction(Icons.power_settings_new_rounded, t.pages.home.title),
           if (showProfilesAction) ShellRouteAction(Icons.view_list_rounded, t.pages.profiles.title),
+          ShellRouteAction(Icons.swap_vert_rounded, t.pages.connections.title),
           ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),
           ShellRouteAction(Icons.description_rounded, t.pages.logs.title),
           ShellRouteAction(Icons.info_rounded, t.pages.about.title),

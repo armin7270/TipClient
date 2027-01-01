@@ -1,10 +1,8 @@
-import 'dart:io';
-
 import 'package:hiddify/core/haptic/haptic_service.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
-import 'package:hiddify/features/auto_start/notifier/auto_start_notifier.dart';
+import 'package:hiddify/features/auto_start/widget/auto_start_tile.dart';
 import 'package:hiddify/features/common/general_pref_tiles.dart';
 import 'package:hiddify/features/hotkeys/widget/hotkeys_section.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -41,6 +39,13 @@ class GeneralPage extends HookConsumerWidget {
               value: ref.watch(hapticServiceProvider),
               onChanged: ref.read(hapticServiceProvider.notifier).updatePreference,
             ),
+            SwitchListTile.adaptive(
+              title: Text(t.pages.settings.general.externalControl),
+              subtitle: Text(t.pages.settings.general.externalControlMsg),
+              secondary: const Icon(Icons.app_shortcut_rounded),
+              value: ref.watch(Preferences.externalControl),
+              onChanged: ref.read(Preferences.externalControl.notifier).update,
+            ),
           ],
           if (PlatformUtils.isIOS)
             SwitchListTile.adaptive(
@@ -54,14 +59,7 @@ class GeneralPage extends HookConsumerWidget {
             ),
           if (PlatformUtils.isDesktop) ...[
             const ClosingPrefTile(),
-            SwitchListTile.adaptive(
-              title: Text(t.pages.settings.general.autoStart),
-              secondary: const Icon(Icons.auto_mode_rounded),
-              value: ref.watch(autoStartNotifierProvider).asData!.value,
-              onChanged: (value) async => value
-                  ? await ref.read(autoStartNotifierProvider.notifier).enable()
-                  : await ref.read(autoStartNotifierProvider.notifier).disable(),
-            ),
+            const AutoStartTile(),
             SwitchListTile.adaptive(
               title: Text(t.pages.settings.general.silentStart),
               secondary: const Icon(Icons.visibility_off_rounded),
@@ -70,12 +68,19 @@ class GeneralPage extends HookConsumerWidget {
             ),
             SwitchListTile.adaptive(
               title: Text(
-                Platform.isMacOS ? t.pages.settings.general.keepInDock : t.pages.settings.general.keepInTaskbar,
+                PlatformUtils.isMacOS ? t.pages.settings.general.keepInDock : t.pages.settings.general.keepInTaskbar,
               ),
               subtitle: Text(t.pages.settings.general.keepInDockMsg),
               secondary: const Icon(Icons.push_pin_rounded),
               value: ref.watch(Preferences.keepInDock),
               onChanged: ref.read(Preferences.keepInDock.notifier).update,
+            ),
+            SwitchListTile.adaptive(
+              title: Text(t.pages.settings.general.trayModeLetter),
+              subtitle: Text(t.pages.settings.general.trayModeLetterMsg),
+              secondary: const Icon(Icons.abc_rounded),
+              value: ref.watch(Preferences.trayModeLetter),
+              onChanged: ref.read(Preferences.trayModeLetter.notifier).update,
             ),
           ],
           if (PlatformUtils.isAndroid) const BatteryOptimizationWidget(),
@@ -127,7 +132,7 @@ class GeneralPage extends HookConsumerWidget {
             digitsOnly: true,
             inputToValue: int.tryParse,
           ),
-          if (Platform.isMacOS || Platform.isIOS || Platform.isWindows)
+          if (PlatformUtils.isMacOS || PlatformUtils.isIOS || PlatformUtils.isWindows)
             SwitchListTile.adaptive(
               title: Text(t.pages.settings.general.useSystemTlsEngine),
               subtitle: Text(t.pages.settings.general.useSystemTlsEngineMsg),

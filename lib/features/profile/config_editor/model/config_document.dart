@@ -41,6 +41,70 @@ class ConfigDocument {
 
   Map<String, dynamic> removeAt(ConfigItemKind kind, int index) => _list(kind).removeAt(index) as Map<String, dynamic>;
 
+  /// Puts the [edited] item in place of the one at [index]; the proxies that connect through it follow
+  /// its new name. One whose name was cleared gets a free one, or they would name a proxy that is gone.
+  void edit(ConfigItemKind kind, int index, Map<String, dynamic> edited) {
+    final from = _tagOf(items(kind)[index]);
+    replace(kind, index, edited);
+    if (from.isEmpty) return;
+    if (_tagOf(edited).isEmpty) {
+      edited['tag'] = uniqueTag(switch (edited['type']) {
+        final String type when type.isNotEmpty => type,
+        _ => 'proxy',
+      });
+    }
+    retarget(from, _tagOf(edited));
+  }
+
+  static String _tagOf(Map<String, dynamic> item) => switch (item['tag']) {
+    final String tag => tag,
+    _ => '',
+  };
+
+  /// Points every reference to the tag [from] at [to], after its item was renamed; with [to] null, its
+  /// item was removed, and the references go: a proxy that connected through it connects directly.
+  /// A reference to no item would fail the start of the whole profile. Nothing changes while another
+  /// item still has the tag. Returns a call for each item changed, which puts its references back.
+  List<void Function()> retarget(String from, String? to) {
+    if (from.isEmpty || from == to || tags.contains(from)) return const [];
+    final undo = <void Function()>[];
+    for (final kind in ConfigItemKind.values) {
+      for (final item in items(kind)) {
+        final restore = <void Function()>[];
+        void set(Map<String, dynamic> map, String key, Object? value) {
+          final old = map[key];
+          restore.add(() => map[key] = old);
+          value == null ? map.remove(key) : map[key] = value;
+        }
+
+        // a detour may also be inside, such as a WARP profile's
+        void walk(Object? value) {
+          if (value is List) value.forEach(walk);
+          if (value is! Map<String, dynamic>) return;
+          if (value['detour'] == from) set(value, 'detour', to);
+          value.values.toList().forEach(walk);
+        }
+
+        walk(item);
+        if (item['outbounds'] case final List<dynamic> members when members.contains(from)) {
+          set(item, 'outbounds', [
+            for (final m in members)
+              if (m != from) m else ?to,
+          ]);
+        }
+        if (item['default'] == from) set(item, 'default', to);
+        if (restore.isNotEmpty) {
+          undo.add(() {
+            for (final put in restore) {
+              put();
+            }
+          });
+        }
+      }
+    }
+    return undo;
+  }
+
   /// Every tag in the config, which a `detour` can name.
   List<String> get tags => [
     for (final kind in ConfigItemKind.values)
@@ -108,6 +172,23 @@ bool isEditableOutbound(Map<String, dynamic> outbound) =>
     !const ['selector', 'urltest', 'dns', 'block'].contains(outbound['type']) &&
     !const ['direct', 'bypass', 'direct-fragment'].contains(outbound['tag']);
 
+/// [value] when it is text. A config the user or a provider wrote may hold anything in any field.
+String? textOf(Object? value) => value is String ? value : null;
+
+/// [value] when it is a JSON object, as [textOf].
+Map<String, dynamic>? objectOf(Object? value) => value is Map<String, dynamic> ? value : null;
+
+/// The field of [item] the editor cannot show, as it holds the wrong kind of value, or null.
+String? wrongTypeField(Map<String, dynamic> item) {
+  for (final key in const ['type', 'tag']) {
+    if (item[key] != null && item[key] is! String) return key;
+  }
+  for (final key in const ['tls', 'transport']) {
+    if (item[key] != null && item[key] is! Map<String, dynamic>) return key;
+  }
+  return null;
+}
+
 /// A copy of a JSON value that shares no list or map with it.
 Object? deepCopy(Object? value) => switch (value) {
   final Map<dynamic, dynamic> map => <String, dynamic>{
@@ -134,7 +215,7 @@ String transportName(String type) => _transportNames[type] ?? type.toUpperCase()
 
 /// The protocol, transport and security of an item, as the proxy list shows them: `VLESS · XHTTP · REALITY`.
 String protocolSummary(Map<String, dynamic> item, FieldDocs docs) {
-  final type = item['type'] as String? ?? '';
+  final type = textOf(item['type']) ?? '';
   final parts = <String>[if (type.isNotEmpty) docs.protocol(type).displayName];
   if (item['transport'] case {'type': final String transport} when transport.isNotEmpty) {
     parts.add(transportName(transport));
@@ -175,22 +256,26 @@ String _withPort(String host, Object port) => host.contains(':') ? '[$host]:$por
 /// `weak_cipher`, `tls_insecure`), or null when they cannot. The same rules as hiddify-sing-box's
 /// option.InsecureReason, so the editor marks what the proxy list will mark.
 String? insecureReason(Map<String, dynamic> item) {
-  final tls = item['tls'] as Map<String, dynamic>?;
+  final tls = objectOf(item['tls']);
+  bool pinned(Map<String, dynamic> tls, String key) => switch (tls[key]) {
+    final String s => s.isNotEmpty,
+    final List<dynamic> l => l.isNotEmpty,
+    _ => false,
+  };
   String? tlsReason() {
     if (tls == null || tls['enabled'] != true) return 'plaintext';
     if (tls['reality'] case {'enabled': true}) return null;
-    bool pinned(String key) => switch (tls[key]) {
-      final String s => s.isNotEmpty,
-      final List<dynamic> l => l.isNotEmpty,
-      _ => false,
-    };
-    if (tls['insecure'] == true && !pinned('certificate_sha256') && !pinned('certificate_public_key_sha256')) {
+    if (tls['insecure'] == true && !pinned(tls, 'certificate_sha256') && !pinned(tls, 'certificate_public_key_sha256')) {
       return 'tls_insecure';
     }
     return null;
   }
 
-  String? cipherReason(Object? method) => switch ((method as String? ?? '').toLowerCase()) {
+  // MASQUE is always TLS and has only one kind of pin
+  String? masqueReason(Map<String, dynamic>? tls) =>
+      tls != null && tls['insecure'] == true && !pinned(tls, 'certificate_public_key_sha256') ? 'tls_insecure' : null;
+
+  String? cipherReason(Object? method) => switch ((textOf(method) ?? '').toLowerCase()) {
     '' || 'none' || 'plain' || 'dummy' => 'no_cipher',
     'table' || 'rc4' => 'weak_cipher',
     _ => null,
@@ -208,17 +293,31 @@ String? insecureReason(Map<String, dynamic> item) {
       }
       return null;
     case 'vless':
-      final encryption = (item['encryption'] as String? ?? '').trim().toLowerCase();
+      final encryption = (textOf(item['encryption']) ?? '').trim().toLowerCase();
       if (encryption.isNotEmpty && encryption != 'none') return null;
       return tlsReason();
     case 'http' || 'trojan' || 'anytls' || 'naive' || 'hysteria' || 'hysteria2' || 'tuic' || 'trusttunnel':
       return tlsReason();
     case 'juicity':
       // always TLS; a pinned chain hash checks the server without a CA
-      if ((item['pinned_certchain_sha256'] as String? ?? '').isNotEmpty || tls == null) return null;
+      if ((textOf(item['pinned_certchain_sha256']) ?? '').isNotEmpty || tls == null) return null;
       return insecureReason({'type': 'trojan', 'tls': {...tls, 'enabled': true}});
+    case 'masque-client':
+      return tlsReason();
+    case 'masque':
+      return masqueReason(tls);
+    case 'warp':
+      return masqueReason(objectOf(objectOf(item['masque'])?['tls']));
+    case 'sudoku':
+      if ((textOf(item['aead_method']) ?? '').toLowerCase() != 'none') return null;
+      final mask = objectOf(item['http_mask']);
+      final maskTls = objectOf(mask?['tls']);
+      if (mask?['enabled'] == true && maskTls?['enabled'] == true) {
+        return insecureReason({'type': 'trojan', 'tls': maskTls});
+      }
+      return 'no_cipher';
     case 'masterdns':
-      return switch ((item['encryption'] as String? ?? '').trim().toLowerCase()) {
+      return switch ((textOf(item['encryption']) ?? '').trim().toLowerCase()) {
         'none' || '0' => 'no_cipher',
         '' || 'xor' || '1' => 'weak_cipher',
         _ => null,
@@ -226,6 +325,10 @@ String? insecureReason(Map<String, dynamic> item) {
   }
   return null;
 }
+
+/// The picker's Aether. The core has no such type: the wizard makes an `aether://` link, which the core reads into
+/// the WARP endpoints it stands for.
+const aetherType = 'aether';
 
 /// The groups the type picker sorts the protocols into, in the order it shows them.
 enum ProtocolCategory { popular, wireguard, unblock, dnsTunnel, other }
@@ -244,6 +347,7 @@ const protocolCatalog = <String, ProtocolCategory>{
   'wireguard': ProtocolCategory.wireguard,
   'awg': ProtocolCategory.wireguard,
   'warp': ProtocolCategory.wireguard,
+  aetherType: ProtocolCategory.wireguard,
   'masque': ProtocolCategory.wireguard,
   'masque-client': ProtocolCategory.wireguard,
   'psiphon': ProtocolCategory.unblock,
@@ -255,7 +359,6 @@ const protocolCatalog = <String, ProtocolCategory>{
   'trusttunnel': ProtocolCategory.unblock,
   'gooserelay': ProtocolCategory.unblock,
   'call': ProtocolCategory.unblock,
-  'tor': ProtocolCategory.unblock,
   'dnstt': ProtocolCategory.dnsTunnel,
   'masterdns': ProtocolCategory.dnsTunnel,
   'soar': ProtocolCategory.dnsTunnel,
@@ -263,6 +366,8 @@ const protocolCatalog = <String, ProtocolCategory>{
 
 /// The types the picker never offers.
 const hiddenProtocols = {
+  // it runs a program of the device, which the core refuses to every profile (hiddify-core config.noPrograms)
+  'tor',
   'selector',
   'urltest',
   'balancer',
@@ -315,6 +420,7 @@ const essentialFields = <String, List<String>>{
   'soar': ['domain', 'public_key', 'resolvers'],
   'ikev2-client': ['pre_shared_key', 'username', 'password', 'remote_id', 'local_id', 'transport'],
   'sstp-client': ['username', 'password', 'host', 'tls'],
+  'openconnect': ['username', 'password', 'auth_group', 'flavor'],
 };
 
 /// Fields the editor tucks under "Connection options": how the core dials, the same for every protocol.
@@ -324,10 +430,8 @@ const dialFields = {
   'inet4_bind_address',
   'inet6_bind_address',
   'bind_address_no_port',
-  'protect_path',
   'routing_mark',
   'reuse_addr',
-  'netns',
   'connect_timeout',
   'tcp_fast_open',
   'tcp_multi_path',
@@ -369,6 +473,7 @@ const tlsRequiredProtocols = {
   'anytls',
   'trusttunnel',
   'shadowtls',
+  'sstp-client',
 };
 
 /// The transports the wizard offers, in its order; a protocol gets the ones its schema has.
@@ -404,7 +509,7 @@ class ConfigProblems {
           unreadable.add(ref);
           continue;
         }
-        final tag = raw['tag'] as String? ?? '';
+        final tag = textOf(raw['tag']) ?? '';
         final key = '${kind.key} ${duplicateKey(raw)}';
         if (seen[key] case final String first) {
           duplicates[ref] = first;

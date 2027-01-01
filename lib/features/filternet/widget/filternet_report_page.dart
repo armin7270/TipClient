@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
@@ -38,7 +40,7 @@ class FilternetReportPage extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
           child: ListView(
-            padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 32),
+            padding: EdgeInsetsDirectional.fromSTEB(16, 8, 16, 32 + MediaQuery.paddingOf(context).bottom),
             children: [
               Text(fn.intro, style: theme.textTheme.bodyMedium),
               const Gap(8),
@@ -86,7 +88,7 @@ class FilternetReportPage extends ConsumerWidget {
                           runSpacing: 8,
                           children: [
                             FilledButton.tonalIcon(
-                              onPressed: () => UriUtils.tryOpenFile(file, mimeType: filternetReportMimeType),
+                              onPressed: () => unawaited(notifier.openReport(file)),
                               icon: const Icon(Icons.open_in_new_rounded),
                               label: Text(fn.open),
                             ),
@@ -102,6 +104,11 @@ class FilternetReportPage extends ConsumerWidget {
                               ),
                               icon: const Icon(Icons.save_alt_rounded),
                               label: Text(fn.save),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: () => unawaited(ref.read(filternetShareReportProvider)(file)),
+                              icon: const Icon(Icons.share_rounded),
+                              label: Text(t.common.share),
                             ),
                           ],
                         ),

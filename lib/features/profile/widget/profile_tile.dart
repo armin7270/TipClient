@@ -20,10 +20,17 @@ import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hiddify/features/profile/protection/unlock_profile.dart';
 import 'package:hiddify/features/profile/widget/subscription_info_text.dart';
+import 'package:hiddify/features/proxy/keep_top/keep_top.dart';
 import 'package:hiddify/features/proxy/widget/server_upgrade.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// How a [ProfileTile] looks while it is dragged in a reorderable list: only the card itself. The
+/// list's default puts the whole item on a square, raised surface, which shows behind the round
+/// corners of the card and in the gap below it.
+Widget profileDragDecorator(Widget child, int index, Animation<double> animation) =>
+    Material(type: MaterialType.transparency, child: child);
 
 class ProfileTile extends HookConsumerWidget {
   const ProfileTile({
@@ -424,6 +431,12 @@ class ProfileActionsMenu extends HookConsumerWidget {
     // a protected profile must not offer is left out until then, and Share asks for it when tapped
     final lock = ref.watch(profileLockProvider(profile)).value;
 
+    // the tile is in the profiles sheet or on a page; the sheet stays open when the window changes its
+    // width, so the layout does not tell which
+    void closeSheet() {
+      if (ModalRoute.of(context) is PopupRoute) context.pop();
+    }
+
     final menuItems = [
       AdaptiveMenuItem(
         title: profile.pinned ? t.common.unpin : t.common.pin,
@@ -472,7 +485,7 @@ class ProfileActionsMenu extends HookConsumerWidget {
           leadingIcon: const Icon(Icons.edit_rounded),
           title: t.common.edit,
           onTap: () {
-            if (Breakpoint(context).isMobile()) context.pop();
+            closeSheet();
             context.goNamed('profileDetails', pathParameters: {'id': profile.id});
           },
         ),
@@ -486,6 +499,16 @@ class ProfileActionsMenu extends HookConsumerWidget {
             context.goNamed('profileDetails', pathParameters: {'id': profile.id}, queryParameters: {'cleanUp': '1'});
           },
         ),
+      // which of its proxies run, without opening or choosing the profile
+      AdaptiveMenuItem(
+        leadingIcon: const Icon(Icons.filter_alt_outlined),
+        title: t.pages.proxies.filter.title,
+        onTap: () {
+          final keepTop = ref.read(keepTopNotifierProvider.notifier);
+          closeSheet();
+          keepTop.choose(profile);
+        },
+      ),
       if (lock != null && lock.content != ProfileProtection.none)
         AdaptiveMenuItem(
           leadingIcon: const Icon(Icons.lock_open_rounded),
