@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:hiddify/core/app_info/app_info_provider.dart';
+import 'package:hiddify/features/auto_start/model/appimage_auto_start.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:launch_at_startup/launch_at_startup.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -18,7 +19,7 @@ class AutoStartNotifier extends _$AutoStartNotifier with InfraLogger {
     final appInfo = ref.watch(appInfoProvider).requireValue;
     // Must equal identity_name in windows/packaging/msix/make_config.yaml.
     const packageName = "Hiddify.App.Win";
-    final isWindowsRegistry = Platform.isWindows && !Platform.resolvedExecutable.contains('WindowsApps');
+    final isWindowsRegistry = PlatformUtils.isWindows && !Platform.resolvedExecutable.contains('WindowsApps');
     // An entry written by an older version has neither quotes nor --autostart: rewrite it, or
     // the switch shows off while Windows still launches it, and that launch shows the window.
     var legacyEntry = false;
@@ -26,14 +27,32 @@ class AutoStartNotifier extends _$AutoStartNotifier with InfraLogger {
       launchAtStartup.setup(appName: appInfo.name, appPath: Platform.resolvedExecutable);
       legacyEntry = await launchAtStartup.isEnabled();
     }
+    // The program itself is in a temporary mount there, gone once the app closes: login starts the
+    // AppImage file instead.
+    final appImage = PlatformUtils.isLinux
+        ? runningAppImage(Platform.environment, Platform.resolvedExecutable)
+        : null;
+    final appImageCommand = appImage == null ? null : appImageExec(appImage);
+    if (appImageCommand != null) {
+      final entry = linuxAutoStartEntry(appInfo.name);
+      legacyEntry =
+          entry.existsSync() &&
+          isStaleAppImageEntry(
+            entry.readAsStringSync(),
+            exec: appImageCommand,
+            executable: Platform.resolvedExecutable,
+          );
+    }
     launchAtStartup.setup(
       appName: appInfo.name,
       // Quoted, as the Run key holds a command line and the path usually has a space in it.
-      appPath: isWindowsRegistry ? '"${Platform.resolvedExecutable}"' : Platform.resolvedExecutable,
+      appPath: isWindowsRegistry
+          ? '"${Platform.resolvedExecutable}"'
+          : appImageCommand ?? Platform.resolvedExecutable,
       packageName: packageName,
       // A second copy launched with it at login leaves the running app's window as it is
       // (windows/runner/main.cpp), so a silent start stays in the tray.
-      args: Platform.isWindows ? const ['--autostart'] : const [],
+      args: PlatformUtils.isWindows ? const ['--autostart'] : const [],
     );
     if (legacyEntry) {
       loggy.info("rewriting the auto start entry of an older version");

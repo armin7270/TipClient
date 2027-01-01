@@ -47,7 +47,15 @@ class BuildVersions extends ConsumerWidget {
   static const _coreRepo = "https://github.com/armin7270/TipCore/tree/";
 
   /// A commit hash that opens the repository at that commit on GitHub; "unknown" or empty stays plain text.
-  Widget _line(BuildContext context, String label, String? open, String? commit, String repo, TextStyle? style, {String? date}) {
+  Widget _line(
+    BuildContext context,
+    String label,
+    String? open,
+    String? commit,
+    String repo,
+    TextStyle? style, {
+    String? date,
+  }) {
     // "-dirty" marks uncommitted changes in the build tree; the commit itself is the part before it
     final hash = commit?.split("-").first ?? "";
     final linkable = RegExp(r'^[0-9a-f]{7,40}$').hasMatch(hash);

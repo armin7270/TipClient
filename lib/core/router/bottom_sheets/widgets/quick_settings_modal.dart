@@ -1,5 +1,7 @@
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
+import 'package:hiddify/features/chain/overview/chain_quick_settings.dart';
+import 'package:hiddify/features/chain/overview/chain_quick_toggles.dart';
 import 'package:hiddify/features/home_widget/home_widget_actions.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_controls.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -8,8 +10,12 @@ import 'package:hiddify/singbox/model/singbox_config_enum.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The chain in the quick settings: true brings back the previous App → Extra security → Main
+/// profile → Unblocker → Filtering layout ([ChainQuickSettings]) in place of the two switches.
+const _classicChainLayout = false;
+
 /// The rows the user can add to or remove from the quick settings, in the order they show.
-const _rowKeys = ['mode', 'lan', 'ipv6', 'apps', 'killswitch']; // no ready-made WARP/Psiphon chain in TipPro
+const _rowKeys = ['mode', 'lan', 'extra', 'unblocker', 'combine', 'ipv6', 'apps', 'killswitch'];
 
 class QuickSettingsModal extends HookConsumerWidget {
   const QuickSettingsModal({super.key});
@@ -47,6 +53,17 @@ class QuickSettingsModal extends HookConsumerWidget {
           ),
         ),
       if (rows.contains('lan')) const LanSharingPreferenceWidget(showLeading: false),
+      if (_classicChainLayout)
+        const ChainQuickSettings()
+      else if (rows.contains('extra') || rows.contains('unblocker'))
+        ChainQuickToggles(extraSecurity: rows.contains('extra'), unblocker: rows.contains('unblocker')),
+      if (rows.contains('combine'))
+        SwitchListTile.adaptive(
+          secondary: Icon(_icon('combine')),
+          title: Text(_label(t, 'combine')),
+          value: ref.watch(ConfigOptions.combineNetworks),
+          onChanged: ref.read(ConfigOptions.combineNetworks.notifier).update,
+        ),
       if (rows.contains('ipv6')) const _ToggleRow(QuickToggle.ipv6, icon: Icons.language_rounded),
       if (rows.contains('apps') && QuickToggle.bypassApps.available)
         const _ToggleRow(QuickToggle.bypassApps, icon: Icons.apps_rounded),
@@ -141,6 +158,7 @@ String _label(Translations t, String key) {
     'lan' => a.lan,
     'extra' => a.extra,
     'unblocker' => a.unblocker,
+    'combine' => t.pages.settings.routing.combineNetworks,
     'ipv6' => a.ipv6,
     'apps' => a.apps,
     'killswitch' => a.killswitch,
@@ -153,6 +171,7 @@ IconData _icon(String key) => switch (key) {
   'lan' => Icons.share_rounded,
   'extra' => Icons.security_rounded,
   'unblocker' => Icons.vpn_lock_rounded,
+  'combine' => Icons.call_merge_rounded,
   'ipv6' => Icons.language_rounded,
   'apps' => Icons.apps_rounded,
   'killswitch' => Icons.public_off_rounded,

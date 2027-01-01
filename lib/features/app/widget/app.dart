@@ -22,6 +22,7 @@ import 'package:hiddify/core/utils/low_battery.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
 import 'package:hiddify/features/app_based_routing/overview/app_based_routing_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
+import 'package:hiddify/features/app_update/notifier/app_updater.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/connection/widget/connection_wrapper.dart';
 import 'package:hiddify/features/crash_report/notifier/crash_report_notifier.dart';
@@ -104,11 +105,16 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         ref.read(crashReportNotifierProvider.notifier).checkOnStart();
+        // an update whose installer waited for the permission when the system ended the app
+        if (PlatformUtils.isAndroid) unawaited(ref.read(appUpdaterProvider.notifier).resumeInstall());
       });
-      // outside a store, a new release is offered shortly after the start (throttled in the notifier)
-      final updateCheck = Timer(const Duration(seconds: 5), () async {
-        final release = await ref.read(appUpdateNotifierProvider.notifier).checkOnStart();
-        if (release == null) return;
+      // outside a store, a new release is looked for a while after the start and then while the app
+      // runs (a desktop app can stay in the tray for weeks); each is offered once per run
+      String? offeredRelease;
+      Future<void> offerUpdate() async {
+        final release = await ref.read(appUpdateNotifierProvider.notifier).autoCheck();
+        if (release == null || release.fullVersion == offeredRelease) return;
+        offeredRelease = release.fullVersion;
         await ref
             .read(dialogNotifierProvider.notifier)
             .showNewVersion(
@@ -116,7 +122,10 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
               newVersion: release,
               canIgnore: true,
             );
-      });
+      }
+
+      final updateCheck = Timer(const Duration(seconds: 20), offerUpdate);
+      final updateChecks = Timer.periodic(const Duration(hours: 1), (_) => offerUpdate());
       // the Telegram channel is offered a few days after the first use, then once a month,
       // some minutes into a run so it does not meet the update or crash report dialogs
       final telegramOffer = Timer(_telegramOfferDelay, () async {
@@ -134,6 +143,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
         await ref.read(dialogNotifierProvider.notifier).showTelegramChannel();
       });
       return () {
+        updateChecks.cancel();
         updateCheck.cancel();
         telegramOffer.cancel();
       };
@@ -234,9 +244,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                     // (#2532).
                     value: SystemUiOverlayStyle(
                       systemNavigationBarColor: theme.scaffoldBackgroundColor,
-                      statusBarIconBrightness: theme.brightness == Brightness.dark
-                          ? Brightness.light
-                          : Brightness.dark,
+                      statusBarIconBrightness: theme.brightness == Brightness.dark ? Brightness.light : Brightness.dark,
                       systemNavigationBarIconBrightness: theme.brightness == Brightness.dark
                           ? Brightness.light
                           : Brightness.dark,

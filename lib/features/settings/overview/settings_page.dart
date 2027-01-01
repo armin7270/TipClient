@@ -21,6 +21,7 @@ import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/features/settings/notifier/config_option/config_option_notifier.dart';
 import 'package:hiddify/features/settings/notifier/reset_tunnel/reset_tunnel_notifier.dart';
+import 'package:hiddify/hiddifycore/hiddify_core_service.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -263,7 +264,14 @@ class SettingsPage extends HookConsumerWidget {
                     title: Text(t.pages.settings.resetTunnel),
                     leading: const Icon(Icons.autorenew_rounded),
                     onTap: () async {
-                      await ref.read(resetTunnelNotifierProvider.notifier).run();
+                      final notifications = ref.read(inAppNotificationControllerProvider);
+                      final error = await ref.read(resetTunnelNotifierProvider.notifier).run();
+                      if (error == null) return;
+                      notifications.showErrorToast(
+                        error == HiddifyCoreService.vpnPermissionRefused
+                            ? t.errors.connectivity.missingVpnPermission
+                            : error,
+                      );
                     },
                   ),
                 ),

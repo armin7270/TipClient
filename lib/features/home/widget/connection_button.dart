@@ -6,7 +6,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
-import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
@@ -20,6 +19,7 @@ import 'package:hiddify/features/connection/model/connection_failure.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/eclipse_button_painter.dart';
+import 'package:hiddify/features/home/widget/key_hold.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_notifier.dart';
 import 'package:hiddify/features/proxy/model/connection_health.dart';
@@ -163,10 +163,6 @@ class ConnectionButton extends HookConsumerWidget {
         _ => Assets.images.disconnectNorouz,
       },
       useImage: today.day >= 19 && today.day <= 23 && today.month == 3,
-      // reduce animations stills only the light flowing round the button while connected; the
-      // radar, the connecting and disconnecting waves keep moving. The system's reduce motion
-      // stills the whole button.
-      reduceFlow: ref.watch(Preferences.reduceAnimations),
       discLabel: premiumAndroidEnabled()
           ? switch (look) {
               _Look.connected || _Look.noProxies || _Look.hotReloading => t.pages.manualConfigs.connected,
@@ -255,8 +251,9 @@ class ConnectionButton extends HookConsumerWidget {
 /// light that stood still and then jumped with the traffic once a second looked as if the app lagged
 /// (#2975).
 @visibleForTesting
-EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) =>
-    background ? const EclipseTraffic() : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
+EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) => background
+    ? const EclipseTraffic()
+    : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
 
 class _ConnectionButton extends HookWidget {
   const _ConnectionButton({
@@ -276,7 +273,6 @@ class _ConnectionButton extends HookWidget {
     required this.buttonColor,
     required this.image,
     required this.useImage,
-    required this.reduceFlow,
     required this.discLabel,
   });
 
@@ -315,10 +311,6 @@ class _ConnectionButton extends HookWidget {
   final AssetGenImage image;
   final bool useImage;
 
-  /// Reduce animations: while connected, the light round the button stands still, as it was when
-  /// it stopped, and only steps with the traffic; the logo stops breathing once it has settled.
-  /// The other looks keep their motion.
-  final bool reduceFlow;
   final String discLabel;
 
   static const _size = 148.0;
@@ -673,21 +665,33 @@ class _ConnectionButton extends HookWidget {
                         onPointerDown: onHold == null ? null : (_) => hold.forward(),
                         onPointerUp: onHold == null ? null : (_) => hold.reverse(),
                         onPointerCancel: onHold == null ? null : (_) => hold.reverse(),
-                        child: Material(
-                          key: const ValueKey("home_connection_button"),
-                          shape: const CircleBorder(),
-                          color: Colors.transparent,
-                          clipBehavior: Clip.antiAlias,
-                          child: InkWell(
-                            onTap: onTap,
-                            // a hold is not also a tap when it is let go
-                            onLongPress: onHold == null ? null : () {},
-                            onFocusChange: (value) => focused.value = value,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.black.withValues(alpha: .05),
-                            highlightColor: Colors.black.withValues(alpha: .06),
-                            splashColor: Colors.black.withValues(alpha: .08),
-                            child: useImage ? Padding(padding: const EdgeInsets.all(36), child: image.image()) : null,
+                        // a keyboard's or a TV remote's key holds it as a finger does
+                        child: KeyHold(
+                          enabled: onHold != null,
+                          onHoldStart: hold.forward,
+                          onHoldEnd: () {
+                            // let go before the ring filled: the tap's hint says to hold on
+                            if (hold.value == 0 && !hold.isAnimating) return;
+                            hold.reverse();
+                            onTap?.call();
+                          },
+                          onHoldCancel: hold.reverse,
+                          child: Material(
+                            key: const ValueKey("home_connection_button"),
+                            shape: const CircleBorder(),
+                            color: Colors.transparent,
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              onTap: onTap,
+                              // a hold is not also a tap when it is let go
+                              onLongPress: onHold == null ? null : () {},
+                              onFocusChange: (value) => focused.value = value,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.black.withValues(alpha: .05),
+                              highlightColor: Colors.black.withValues(alpha: .06),
+                              splashColor: Colors.black.withValues(alpha: .08),
+                              child: useImage ? Padding(padding: const EdgeInsets.all(36), child: image.image()) : null,
+                            ),
                           ),
                         ),
                       ),

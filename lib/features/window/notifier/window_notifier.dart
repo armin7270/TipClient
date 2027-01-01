@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/utils.dart';
+import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:screen_retriever/screen_retriever.dart';
 import 'package:tray_manager/tray_manager.dart';
@@ -17,6 +16,9 @@ const minimumWindowSize = Size(368, 568);
 /// Windows opens at the premium dashboard size from the approved preview;
 /// a saved size still wins for existing installs.
 final defaultWindowSize = PlatformUtils.isWindows ? const Size(1280, 860) : const Size(868, 668);
+
+/// The title of the window of an app that is quitting: any but the one windows/runner looks for.
+const exitingTitle = 'Hiddify (closing)';
 
 @Riverpod(keepAlive: true)
 class WindowNotifier extends _$WindowNotifier with AppLogger {
@@ -31,13 +33,13 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
   Future<void> build() async {
     if (!PlatformUtils.isDesktop) return;
 
-    // if (Platform.isWindows) {
+    // if (PlatformUtils.isWindows) {
     //   loggy.debug("ensuring single instance");
     //   await WindowsSingleInstance.ensureSingleInstance([], "Hiddify");
     // }
 
     await windowManager.ensureInitialized();
-    if (Platform.isWindows) {
+    if (PlatformUtils.isWindows) {
       // Windows ends the session, or a setup closes the app to update it (hiddify-app#2573): the
       // window is often hidden in the tray, and the setup waits for the app to exit.
       const MethodChannel('com.hiddify.app/session').setMethodCallHandler((call) async {
@@ -144,7 +146,7 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     // a window kept in the taskbar is minimized, and showing it alone leaves it minimized. GTK on
     // Wayland never reports a window minimized, so Linux restores whenever it was kept there.
     // Restore before maximizing: Windows posts both, and a restore after the maximize undoes it.
-    if (!Platform.isMacOS && ((Platform.isLinux && keptInTaskbar) || await windowManager.isMinimized())) {
+    if (!PlatformUtils.isMacOS && ((PlatformUtils.isLinux && keptInTaskbar) || await windowManager.isMinimized())) {
       await windowManager.restore();
     }
     if (_maximizeOnShow) {
@@ -152,7 +154,7 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
       await windowManager.maximize();
     }
     if (focus) await windowManager.focus();
-    if (Platform.isMacOS) {
+    if (PlatformUtils.isMacOS) {
       await windowManager.setSkipTaskbar(false);
     }
   }
@@ -161,7 +163,7 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     // nothing moves from now on, without waiting for the engine to report the window hidden
     seeWindow(hidden: true);
     final keepInDock = ref.read(Preferences.keepInDock);
-    if (keepInDock && !Platform.isMacOS) {
+    if (keepInDock && !PlatformUtils.isMacOS) {
       // A hidden window has no taskbar button on Windows and Linux; a minimized one keeps it.
       // A window never shown yet (silent start) is minimized first, so it appears minimized.
       final visible = await windowManager.isVisible();
@@ -172,7 +174,7 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     }
     await windowManager.hide();
     // macOS: skipping the taskbar removes the Dock icon; the app stays in the menu bar
-    if (Platform.isMacOS && !keepInDock) {
+    if (PlatformUtils.isMacOS && !keepInDock) {
       await windowManager.setSkipTaskbar(true);
     }
   }
@@ -187,7 +189,29 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     }
   }
 
+  bool _exiting = false;
+
+  /// Whether the window goes before what [exit] waits for: the VPN service or the core, seconds when one is slow.
+  /// It stood there meanwhile, and Windows showed the app as frozen (#3145). Not on Linux: Flutter ended the process
+  /// with an abort in one of three quits when the window was destroyed just after it was hidden.
+  @visibleForTesting
+  static bool hidesOnExit = PlatformUtils.isWindows;
+
+  /// Quits the app.
   Future<void> exit() async {
+    if (_exiting) return;
+    _exiting = true;
+    if (hidesOnExit) {
+      seeWindow(hidden: true);
+      try {
+        // a copy started meanwhile looks for the window by its title. It must not bring this one back, but
+        // wait for this copy to end (windows/runner/main.cpp)
+        await windowManager.setTitle(exitingTitle);
+        await windowManager.hide();
+      } catch (e) {
+        loggy.warning("error hiding the window on quit", e);
+      }
+    }
     // A system VPN belongs to macOS and remains connected after the UI quits.
     // The Disconnect action still explicitly stops it and disables on demand.
     if (!ref.read(hiddifyCoreServiceProvider).core.persistsAfterAppExit) {
@@ -204,7 +228,10 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     await ref.read(hiddifyCoreServiceProvider).core.shutdown().catchError((Object e) {
       loggy.warning("error stopping the core on quit", e);
     });
-    await trayManager.destroy();
+    // the app quits once: nothing before the last step may keep it from that
+    await trayManager.destroy().catchError((Object e) {
+      loggy.warning("error removing the tray icon on quit", e);
+    });
     await windowManager.destroy();
   }
 }

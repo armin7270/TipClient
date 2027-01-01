@@ -7,10 +7,10 @@ import 'package:hiddify/core/utils/exception_handler.dart';
 import 'package:hiddify/features/app_update/data/github_release_parser.dart';
 import 'package:hiddify/features/app_update/model/app_update_failure.dart';
 import 'package:hiddify/features/app_update/model/install_kind.dart';
+import 'package:hiddify/features/app_update/model/release_order.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/utils.dart';
-import 'package:version/version.dart';
 
 abstract interface class AppUpdateRepository {
   /// The newest release this install can actually update from, or null when the
@@ -36,7 +36,7 @@ RemoteVersionEntity? latestReleaseForInstall(
 }) {
   final eligible = releases.where((release) => _hasAssetForInstall(release, kind: kind, abis: abis, arm64: arm64));
   if (eligible.isEmpty) return null;
-  return eligible.reduce((a, b) => Version.parse(b.version) > Version.parse(a.version) ? b : a);
+  return eligible.reduce((a, b) => releaseOrder(b.version, b.suffix) > releaseOrder(a.version, a.suffix) ? b : a);
 }
 
 bool _hasAssetForInstall(

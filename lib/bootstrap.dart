@@ -19,6 +19,7 @@ import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/preferences/preferences_migration.dart';
 import 'package:hiddify/core/preferences/preferences_provider.dart';
 import 'package:hiddify/core/theme/system_color_schemes.dart';
+import 'package:hiddify/core/web/core_files.dart';
 import 'package:hiddify/core/widget/native_splash.dart';
 import 'package:hiddify/features/app/widget/app.dart';
 import 'package:hiddify/features/auto_start/notifier/auto_start_notifier.dart';
@@ -26,6 +27,7 @@ import 'package:hiddify/features/chain/model/chain_enum.dart';
 import 'package:hiddify/features/chain/notifier/chain_profile_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/desktop_control/app_control_notifier.dart';
+import 'package:hiddify/features/home_widget/home_widget_background.dart';
 import 'package:hiddify/features/hotkeys/notifier/global_hotkeys_notifier.dart';
 import 'package:hiddify/features/log/data/log_data_providers.dart';
 import 'package:hiddify/features/profile/data/profile_data_providers.dart';
@@ -36,6 +38,7 @@ import 'package:hiddify/features/window/notifier/window_notifier.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/riverpod_observer.dart';
 import 'package:hiddify/utils/utils.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:hooks_riverpod/misc.dart' show ProviderListenable;
 import 'package:intl/date_symbol_data_local.dart';
@@ -43,6 +46,8 @@ import 'package:material_ui/material_ui.dart';
 
 Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async {
   NativeSplash.preserve(widgetsBinding);
+  // in the browser the app's files are its core's: before anything opens one
+  useCoreFiles();
   // phase 1 — console and the in-memory history, before the folders are known
   logStart();
   FlutterError.onError = Logger.logFlutterError;
@@ -109,7 +114,8 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
     } else {
       Logger.bootstrap.debug("silent start, the window controller left the window hidden or minimized");
     }
-    await _init("auto start service", () => _awaitListened(container, autoStartNotifierProvider.future));
+    // the app runs without it: a policy or an antivirus may refuse the registry key it is in
+    await _safeInit("auto start service", () => _awaitListened(container, autoStartNotifierProvider.future));
   }
   // phase 3 — the file is kept everywhere: after a crash, it is the only log
   // of the run that crashed, and the report sends it. Only errors reach it,
@@ -126,6 +132,15 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
   });
 
   await _init("database", () => _openDatabase(container));
+  // the widget's setting buttons, profile pick and subscription update run without the app
+  // (home_widget_background), with this build's env. Android starts them itself (WidgetTapWorker)
+  if (PlatformUtils.isAndroid || PlatformUtils.isIOS) {
+    await _safeInit("widget background", () async {
+      await useHomeWidgetAppGroup();
+      await HomeWidget.saveWidgetData<String>(homeWidgetEnvKey, env.name);
+      if (PlatformUtils.isIOS) await HomeWidget.registerInteractivityCallback(homeWidgetBackgroundCallback);
+    });
+  }
 
   await _init("profile repository", () => _awaitListened(container, profileRepositoryProvider.future));
 
@@ -138,6 +153,15 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
     "chain profile unblocker",
     () => _awaitListened(container, chainProfileNotifierProvider(ChainType.unblocker).future),
   );
+  // kept listening: a hop whose profile is deleted, or that has none yet, takes the active one as soon as that
+  // changes. With no listener they are paused, and it was so only after the next start (#3085)
+  for (final type in ChainType.values) {
+    container.listen(
+      chainProfileNotifierProvider(type),
+      (_, _) {},
+      onError: (error, stackTrace) => Logger.bootstrap.warning("[chain profile] error", error, stackTrace),
+    );
+  }
   await _safeInit("tippro-core", () => container.read(hiddifyCoreServiceProvider).init());
 
   // Eagerly listen to activeProxyNotifierProvider to force synchronous evaluation in microtasks,

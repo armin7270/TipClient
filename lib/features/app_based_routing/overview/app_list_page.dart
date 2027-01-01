@@ -6,6 +6,7 @@ import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/features/app_based_routing/data/installed_apps_list.dart';
 import 'package:hiddify/features/app_based_routing/data/selected_data_provider.dart';
 import 'package:hiddify/features/app_based_routing/model/app_package_info.dart';
 import 'package:hiddify/features/app_based_routing/model/pkg_flag.dart';
@@ -14,7 +15,7 @@ import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:installed_apps/installed_apps.dart';
+import 'package:intl/intl.dart' show Bidi;
 import 'package:material_ui/material_ui.dart';
 
 class AppListPage extends HookConsumerWidget with PresLogger {
@@ -32,16 +33,6 @@ class AppListPage extends HookConsumerWidget with PresLogger {
     }
   }
 
-  Future<Set<AppPackageInfo>> getApps(bool hideSystem) async {
-    if (!PlatformUtils.isAndroid) return {};
-    return (await InstalledApps.getInstalledApps(
-      excludeSystemApps: hideSystem,
-      excludeNonLaunchableApps: false,
-      withIcon: true,
-      detectPlatformType: false,
-    )).map((e) => AppPackageInfo(packageName: e.packageName, name: e.name, icon: e.icon)).toSet();
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
@@ -56,8 +47,8 @@ class AppListPage extends HookConsumerWidget with PresLogger {
     final searchQuery = useState("");
     final sortListener = useState(false);
 
-    final asyncApps = useFuture(useMemoized(() => getApps(false)));
-    final asyncAppsHideSys = useFuture(useMemoized(() => getApps(true)));
+    final asyncApps = useFuture(useMemoized(() => installedApps(hideSystem: false)));
+    final asyncAppsHideSys = useFuture(useMemoized(() => installedApps(hideSystem: true)));
 
     final asyncFilteredApps = hideSystemApps.value ? asyncAppsHideSys : asyncApps;
 
@@ -192,7 +183,7 @@ class AppListPage extends HookConsumerWidget with PresLogger {
         .showAppListShare(
           added: added,
           removed: removed,
-          apps: {for (final app in asyncApps.data ?? const <AppPackageInfo>{}) app.packageName: app},
+          apps: {for (final app in asyncApps.data ?? const <AppPackageInfo>[]) app.packageName: app},
         );
 
     return Scaffold(
@@ -238,7 +229,11 @@ class AppListPage extends HookConsumerWidget with PresLogger {
               bottom: chips,
             )
           : AppBar(
-              title: Text(mode?.listTitle(t) ?? t.pages.settings.routing.appBasedRouting.title),
+              // shrunk a little when the actions leave it too little room
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(mode?.listTitle(t) ?? t.pages.settings.routing.appBasedRouting.title),
+              ),
               actions: [
                 IconButton(
                   icon: const Icon(Icons.search_rounded),
@@ -345,7 +340,17 @@ class AppListPage extends HookConsumerWidget with PresLogger {
                   return CheckboxListTile.adaptive(
                     title: Row(
                       children: [
-                        Flexible(child: Text(package.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        Flexible(
+                          child: Text(
+                            package.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            // a long English name in a right-to-left list lost its start instead of its end
+                            textDirection: Bidi.detectRtlDirectionality(package.name)
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                          ),
+                        ),
                         if (flag != null && PkgFlag.autoSelection.check(flag)) ...[
                           const Gap(6),
                           Text(
@@ -358,6 +363,8 @@ class AppListPage extends HookConsumerWidget with PresLogger {
                     subtitle: Text(
                       package.packageName,
                       style: Theme.of(context).textTheme.bodySmall,
+                      textDirection: TextDirection.ltr,
+                      textAlign: Directionality.of(context) == TextDirection.rtl ? TextAlign.right : TextAlign.left,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

@@ -5,12 +5,15 @@ import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/features/chain/notifier/active_chain.dart';
+import 'package:hiddify/features/chain/notifier/chain_profile_notifier.dart';
 import 'package:hiddify/features/profile/data/profile_data_providers.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/features/profile/model/profile_protection.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_notifier.dart';
 import 'package:hiddify/features/proxy/active/ip_widget.dart';
+import 'package:hiddify/features/proxy/data/proxy_data_providers.dart';
 import 'package:hiddify/features/proxy/data/single_proxy_config.dart';
 import 'package:hiddify/features/proxy/keep_top/keep_top.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
@@ -18,6 +21,7 @@ import 'package:hiddify/features/proxy/overview/proxies_overview_notifier.dart';
 import 'package:hiddify/features/proxy/service_check/service_check_dialog.dart';
 import 'package:hiddify/features/proxy/widget/insecure_proxy.dart';
 import 'package:hiddify/features/proxy/widget/server_upgrade.dart';
+import 'package:hiddify/features/proxy/widget/transfer_check.dart';
 import 'package:hiddify/features/proxy/widget/upload_speed.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/features/settings/widget/preference_tile.dart';
@@ -27,7 +31,7 @@ import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// With keep top on for the active profile: whether this proxy stays loaded whatever its ping,
+/// With keep top on for the profile it is of, the active one or a chain hop's: whether this proxy stays loaded whatever its ping,
 /// beside the fastest. The core takes the change at once, without a restart.
 class _KeepLoaded extends HookConsumerWidget {
   const _KeepLoaded(this.proxy);
@@ -37,7 +41,13 @@ class _KeepLoaded extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
-    final profile = ref.watch(activeProfileProvider).value;
+    // one a chain hop took from another profile is kept by that hop's filter, under its tag there
+    final member = chainProfileMemberOf(proxy.tag);
+    final hop = member?.hop;
+    final tag = member?.tag ?? proxy.tag;
+    final profile = hop == null
+        ? ref.watch(activeProfileProvider).value
+        : ref.watch(chainProfileNotifierProvider(hop)).value?.asHop;
     final busy = useState(false);
     if (profile == null || !profile.keepsTop) return const SizedBox.shrink();
     final info = t.dialogs.proxyInfo;
@@ -47,13 +57,13 @@ class _KeepLoaded extends HookConsumerWidget {
         contentPadding: const EdgeInsetsDirectional.only(start: 4),
         title: Text(info.keepLoaded),
         subtitle: Text(info.keepLoadedBody),
-        value: profile.keepTopPinned.contains(proxy.tag),
+        value: profile.keepTopPinned.contains(tag),
         onChanged: busy.value
             ? null
             : (keep) async {
                 busy.value = true;
                 try {
-                  await ref.read(keepTopNotifierProvider.notifier).setPinned(profile, proxy.tag, keep: keep);
+                  await ref.read(keepTopNotifierProvider.notifier).setPinned(profile, tag, keep: keep, hop: hop);
                 } finally {
                   if (context.mounted) busy.value = false;
                 }
@@ -73,11 +83,8 @@ class _PsiphonCountry extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
-    final chain = ref.watch(ConfigOptions.chainStatus);
-    if (!chain.isUnblocker() && !chain.isExtraSecurity()) return const SizedBox.shrink();
-    final unblocker = chain.isUnblocker();
-    final mode = ref.watch(unblocker ? ConfigOptions.unblockerMode : ConfigOptions.extraSecurityMode);
-    if (mode != ChainMode.psiphon) return const SizedBox.shrink();
+    final chain = ref.watch(activeChainProvider);
+    if (chain.status.isOff() || chain.hopMode != ChainMode.psiphon) return const SizedBox.shrink();
     final isHop = ref.watch(
       mainOutboundsNotifierProvider.select((list) {
         final main = list.value;
@@ -85,7 +92,9 @@ class _PsiphonCountry extends ConsumerWidget {
       }),
     );
     if (!isHop) return const SizedBox.shrink();
-    final pref = unblocker ? ConfigOptions.unblockerPsiphonRegion : ConfigOptions.extraSecurityPsiphonRegion;
+    final pref = chain.status.isUnblocker()
+        ? ConfigOptions.unblockerPsiphonRegion
+        : ConfigOptions.extraSecurityPsiphonRegion;
     final region = ref.watch(pref);
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -142,8 +151,13 @@ class ProxyInfoDialog extends ConsumerWidget with PresLogger {
         ) ??
         outboundInfo;
     // an encrypted profile's proxies are run, never edited, shared or copied
+    bool isLocked(ProfileEntity profile) => ref.watch(profileLockProvider(profile)).value?.isProtected ?? true;
     final active = ref.watch(activeProfileProvider).value;
-    final locked = active != null && (ref.watch(profileLockProvider(active)).value?.isProtected ?? true);
+    // a proxy a chain hop took from another profile is that one's
+    final member = chainProfileMemberOf(proxy.tag);
+    final hopProfile = member == null ? null : ref.watch(chainProfileNotifierProvider(member.hop)).value;
+    final locked =
+        (active != null && isLocked(active)) || (member != null && (hopProfile == null || isLocked(hopProfile)));
     final canShare = !locked && _canShare(proxy);
     return AlertDialog(
       titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -208,23 +222,13 @@ class ProxyInfoDialog extends ConsumerWidget with PresLogger {
 
   static String _name(OutboundInfo proxy) => baseTag(proxy.tagDisplay.isNotEmpty ? proxy.tagDisplay : proxy.tag);
 
-  /// The config of [proxy] alone, from the active profile, which the running proxies come from.
-  static Future<String> _loadConfig(WidgetRef ref, OutboundInfo proxy) async {
-    final profile = await ref.read(activeProfileProvider.future);
-    if (profile == null) throw StateError('no active profile');
-    final repo = ref.read(profileRepositoryProvider).requireValue;
-    final raw = (await repo.getRawConfig(profile.id).run()).toNullable();
-    final config =
-        singleProxyConfig(proxy.tag, host: proxy.host, port: proxy.port, raw: raw) ??
-        singleProxyConfig(
-          proxy.tag,
-          host: proxy.host,
-          port: proxy.port,
-          generated: (await repo.generateConfig(profile.id).run()).toNullable(),
-        );
-    if (config == null) throw StateError('proxy [${proxy.tag}] not found in the profile');
-    return config;
-  }
+  /// The config of [proxy] alone, from the saved profile it comes from.
+  Future<String> _loadConfig(WidgetRef ref, OutboundInfo proxy) => RunningProxyConfig(
+    profiles: ref.read(profileRepositoryProvider).requireValue,
+    proxies: ref.read(proxyRepositoryProvider),
+    activeProfile: () => ref.read(activeProfileProvider.future),
+    chainProfile: (hop) => ref.read(chainProfileNotifierProvider(hop).future),
+  ).load(proxy.tag);
 
   Future<void> _share(WidgetRef ref, OutboundInfo proxy) async {
     final t = ref.read(translationsProvider).requireValue;
@@ -232,7 +236,15 @@ class ProxyInfoDialog extends ConsumerWidget with PresLogger {
         .read(dialogNotifierProvider.notifier)
         .showShareProxy(
           name: _name(proxy),
-          loadConfig: () => _loadConfig(ref, proxy),
+          loadConfig: () async {
+            try {
+              return await _loadConfig(ref, proxy);
+            } catch (e, stackTrace) {
+              // the dialog shows only that it failed
+              loggy.warning('making the config of proxy [${proxy.tag}] failed', e, stackTrace);
+              rethrow;
+            }
+          },
           title: t.pages.proxies.single.shareTitle,
           configHint: t.pages.proxies.single.configHint,
         );
@@ -392,13 +404,15 @@ class OutboundInfoWidget extends ConsumerWidget {
         ),
       if (ip.org.isNotEmpty) (Icons.business_outlined, info.organization, ip.org),
       if (server.isNotEmpty) (Icons.dns_outlined, info.server, server),
+      if (proxy.hasTransferCheck())
+        (Icons.speed_rounded, t.pages.proxies.speedCheck.title, transferCheckText(context, t, proxy.transferCheck)),
       if (proxy.tag != proxy.tagDisplay) (Icons.sell_outlined, info.fullTag, proxy.tag),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (proxy.error.isNotEmpty) ...[_FailureReason(title: info.error, reason: proxy.error), const Gap(12)],
+        if (proxy.error.isNotEmpty || proxy.fieldErrors.isNotEmpty) ...[_Errors(proxy), const Gap(12)],
         if (proxy.isNotSecure) ...[InsecureProxyNote(proxy), const Gap(12)],
         if (proxy.needsServerUpgrade) ...[ServerUpgradeNote(proxy.needsUpgrade), const Gap(12)],
         if (rows.isNotEmpty) ...[
@@ -433,24 +447,31 @@ class OutboundInfoWidget extends ConsumerWidget {
   }
 }
 
-/// The error of the proxy's last URL test, or why it is not ready, as the core reports it.
 /// The core's error when a REALITY server did not accept the client and answered as its
 /// camouflage site (hiddify-sing-box common/tls/h_reality_rejected.go): the link is out of date
 /// or the device clock is off, which users read as a certificate or DNS problem (#2729).
 bool _isRealityRejected(String error) =>
     error.contains('did not accept this client and answered as its camouflage site');
 
-class _FailureReason extends ConsumerWidget {
-  const _FailureReason({required this.title, required this.reason});
+/// What is wrong with the proxy: why its last URL test failed or it is not ready, and each field of its link
+/// that could not be read, which a proxy that works may have too.
+class _Errors extends ConsumerWidget {
+  const _Errors(this.proxy);
 
-  final String title;
-  final String reason;
+  final OutboundInfo proxy;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
+    final info = t.dialogs.proxyInfo;
     final theme = Theme.of(context);
     final s = theme.colorScheme;
+    final reason = proxy.error;
+    final items = [
+      if (reason.isNotEmpty)
+        (title: info.error, note: _isRealityRejected(reason) ? info.realityRejected : null, reason: reason),
+      for (final field in proxy.fieldErrors) (title: field.name, note: info.fieldNotRead, reason: field.reason),
+    ];
     return DecoratedBox(
       decoration: BoxDecoration(color: s.errorContainer.withValues(alpha: .6), borderRadius: BorderRadius.circular(16)),
       child: Padding(
@@ -463,7 +484,7 @@ class _FailureReason extends ConsumerWidget {
                 Icon(Icons.error_outline_rounded, size: 18, color: s.onErrorContainer),
                 const Gap(8),
                 Expanded(
-                  child: Text(title, style: theme.textTheme.labelLarge?.copyWith(color: s.onErrorContainer)),
+                  child: Text(info.errors, style: theme.textTheme.titleSmall?.copyWith(color: s.onErrorContainer)),
                 ),
                 IconButton(
                   tooltip: t.common.addToClipboard,
@@ -472,7 +493,11 @@ class _FailureReason extends ConsumerWidget {
                   color: s.onErrorContainer,
                   icon: const Icon(Icons.copy_rounded),
                   onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: reason));
+                    final text = [
+                      if (reason.isNotEmpty) reason,
+                      for (final field in proxy.fieldErrors) '${field.name}: ${field.reason}',
+                    ].join('\n');
+                    await Clipboard.setData(ClipboardData(text: text));
                     ref
                         .read(inAppNotificationControllerProvider)
                         .showSuccessToast(t.common.msg.export.clipboard.success);
@@ -480,24 +505,27 @@ class _FailureReason extends ConsumerWidget {
                 ),
               ],
             ),
-            if (_isRealityRejected(reason)) ...[
+            for (final (i, item) in items.indexed)
               Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8, bottom: 8),
-                child: Text(
-                  t.dialogs.proxyInfo.realityRejected,
-                  style: theme.textTheme.bodyMedium?.copyWith(color: s.onErrorContainer),
+                padding: EdgeInsetsDirectional.only(top: i == 0 ? 0 : 12, end: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.title, style: theme.textTheme.labelLarge?.copyWith(color: s.onErrorContainer)),
+                    if (item.note case final note?)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2, bottom: 4),
+                        child: Text(note, style: theme.textTheme.bodyMedium?.copyWith(color: s.onErrorContainer)),
+                      ),
+                    // the core's own words, left to right: they are English and full of addresses
+                    SelectableText(
+                      item.reason,
+                      textDirection: TextDirection.ltr,
+                      style: theme.textTheme.bodySmall?.copyWith(color: s.onErrorContainer, fontFamily: 'monospace'),
+                    ),
+                  ],
                 ),
               ),
-            ],
-            // the core's own words, left to right: they are English and full of addresses
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: SelectableText(
-                reason,
-                textDirection: TextDirection.ltr,
-                style: theme.textTheme.bodySmall?.copyWith(color: s.onErrorContainer, fontFamily: 'monospace'),
-              ),
-            ),
           ],
         ),
       ),

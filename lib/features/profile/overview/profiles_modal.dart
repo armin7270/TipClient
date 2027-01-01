@@ -41,34 +41,39 @@ class ProfilesModal extends HookConsumerWidget {
           expand: false,
           builder: (context, scrollController) => ScrollConfiguration(
             behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-            child: Stack(
+            child: Column(
               children: [
-                ListView.separated(
-                  // room for the add entry above the sort/update row, so the
-                  // last profile is never hidden under the buttons
-                  padding: const EdgeInsets.all(12).copyWith(bottom: 12 + 8 + 32 + (showAdd ? 64 : 0)),
-                  separatorBuilder: (context, index) => const Gap(12),
-                  controller: scrollController,
-                  itemBuilder: (context, index) => ProfileTile(key: ValueKey(data[index].id), profile: data[index]),
-                  itemCount: data.length,
-                ),
-                Positioned(
-                  bottom: 0,
-                  left: 16,
-                  right: 16,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: ProfilesSheetActions(
-                      showAddProfileEntry: showAdd,
-                      addLabel: t.pages.profiles.add,
-                      sortLabel: t.common.sort,
-                      updateLabel: t.pages.profiles.updateSubscriptions,
-                      // the same add sheet the header "+" opens: QR scan,
-                      // manual entry, clipboard and file import
-                      onAdd: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
-                      onSort: () => ref.read(dialogNotifierProvider.notifier).showSortProfiles(),
-                      onUpdate: () => startProfilesUpdate(ref),
+                // the same list as the profiles page, which a phone does not have: its handles move a profile here too
+                Expanded(
+                  child: ReorderableListView.builder(
+                    padding: const EdgeInsets.all(12),
+                    scrollController: scrollController,
+                    buildDefaultDragHandles: false,
+                    proxyDecorator: profileDragDecorator,
+                    onReorderItem: (oldIndex, newIndex) =>
+                        ref.read(profilesNotifierProvider.notifier).reorder(oldIndex, newIndex),
+                    itemBuilder: (context, index) => Padding(
+                      key: ValueKey(data[index].id),
+                      padding: EdgeInsets.only(bottom: index < data.length - 1 ? 12 : 0),
+                      child: ProfileTile(profile: data[index], dragIndex: index),
                     ),
+                    itemCount: data.length,
+                  ),
+                ),
+                // below the list, not over it: on two rows they hid the last profile (#3201);
+                // the premium add entry above sort/update, as the sheet had it
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: ProfilesSheetActions(
+                    showAddProfileEntry: showAdd,
+                    addLabel: t.pages.profiles.add,
+                    sortLabel: t.common.sort,
+                    updateLabel: t.pages.profiles.updateSubscriptions,
+                    // the same add sheet the header "+" opens: QR scan,
+                    // manual entry, clipboard and file import
+                    onAdd: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+                    onSort: () => ref.read(dialogNotifierProvider.notifier).showSortProfiles(),
+                    onUpdate: () => startProfilesUpdate(ref),
                   ),
                 ),
               ],

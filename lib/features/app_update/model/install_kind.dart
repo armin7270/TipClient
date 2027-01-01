@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:hiddify/core/model/environment.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 
 /// How this copy of the app was installed, which says how it updates itself.
 enum InstallKind {
@@ -22,7 +23,7 @@ enum InstallKind {
   /// Linux, an AppImage: the new AppImage takes the place of the running one
   linuxAppImage,
 
-  /// Linux, the Debian package: the system's package installer installs the new one
+  /// Linux, the Debian package: the app installs the new one with apt-get, as root through pkexec
   linuxDeb,
 
   /// Linux, some other way
@@ -34,10 +35,10 @@ enum InstallKind {
   /// What [release] runs as here; [appImage] is the AppImage that runs this copy, if one does.
   static InstallKind detect(Release release, {String? appImage, bool? debianPackage}) {
     if (!release.allowCustomUpdateChecker || kIsWeb) return store;
-    if (Platform.isAndroid) return androidApk;
-    if (Platform.isWindows) return Environment.isPortable ? windowsPortable : windowsSetup;
-    if (Platform.isMacOS) return macOS;
-    if (Platform.isLinux) {
+    if (PlatformUtils.isAndroid) return androidApk;
+    if (PlatformUtils.isWindows) return Environment.isPortable ? windowsPortable : windowsSetup;
+    if (PlatformUtils.isMacOS) return macOS;
+    if (PlatformUtils.isLinux) {
       if ((appImage ?? Platform.environment['APPIMAGE'] ?? '').isNotEmpty) return linuxAppImage;
       // the package's file list, which dpkg keeps for each package it installed
       if (debianPackage ?? File('/var/lib/dpkg/info/hiddify.list').existsSync()) return linuxDeb;
