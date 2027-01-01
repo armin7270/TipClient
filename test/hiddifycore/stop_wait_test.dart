@@ -104,7 +104,7 @@ class _Core extends CoreInterface {
   Stream<CoreStatus>? get managedStatus => const Stream.empty();
 
   @override
-  Future<bool> stop() async {
+  Future<bool> stop({required bool byUser}) async {
     if (stopError case final error?) throw error;
     return stopResult;
   }

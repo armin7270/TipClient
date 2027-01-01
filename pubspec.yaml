@@ -1,7 +1,7 @@
 name: hiddify
 description: Cross Platform Multi Protocol Proxy Frontend.
 publish_to: "none"
-version: 1.0.45+10045
+version: 1.0.46+10046
 
 environment:
   sdk: ^3.10.4
@@ -58,6 +58,8 @@ dependencies:
   package_info_plus: ^10.2.2
 
   url_launcher: ^6.2.5
+  # the sign-in page of a VPN server with single sign-on (features/profile/sso): Android, iOS and macOS
+  webview_flutter: ^4.14.1
   launch_at_startup: ^0.5.1
   sentry: ^10.3.0
   sentry_dart_plugin: ^2.4.1
@@ -98,6 +100,8 @@ dependencies:
   # # then add path to "environment variable" e.g. -> C:\Users\%USERPROFILE%\AppData\Local\Pub\Cache\global_packages\protoc_plugin\bin
   protobuf: ^5.0.0
   grpc: ^4.0.1
+  # the web build's files are its core's (core_files_web.dart), reached by synchronous requests
+  web: ^1.1.1
   dynamic_color: ^2.1.0
   flutter_typeahead: ^7.0.1
   # flutter_platform_widgets: ^7.0.1
@@ -127,6 +131,7 @@ dependencies:
   cupertino_ui: ^1.1.7
   zxing2: ^0.2.4
   dbus: ^0.7.15
+  home_widget: ^0.11.0
 
 dev_dependencies:
   flutter_test:
@@ -192,8 +197,10 @@ flutter:
     - assets/images/tray_icon_connected_router.png
     - assets/images/tray_icon_connected_light.png
     - assets/images/tray_icon_connected_dark.png
-    - assets/images/tray_icon_disconnected.ico
-    - assets/images/tray_icon_disconnected.png
+    - assets/images/tray_icon_pending.ico
+    - assets/images/tray_icon_pending.png
+    - assets/images/tray_icon_failed.ico
+    - assets/images/tray_icon_failed.png
     - assets/images/connect_norouz.PNG
     - assets/images/disconnect_norouz.PNG
     - assets/images/world_map.png
@@ -222,10 +229,14 @@ flutter:
           weight: 600
         - asset: assets/fonts/rubik_bold.ttf
           weight: 700
-    # the flags (Iran's as the lion and sun), the theme's fallback font (assets/fonts/emoji_source.txt)
+    # the flags (Iran's as the lion and sun), the theme's fallback font (assets/fonts/emoji_source.txt):
+    # EmojiApple on iOS and macOS, Emoji everywhere else
     - family: Emoji
       fonts:
         - asset: assets/fonts/Emoji.ttf
+    - family: EmojiApple
+      fonts:
+        - asset: assets/fonts/EmojiApple.ttf
 
 flutter_gen:
   output: lib/gen/

@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/model/environment.dart';
+import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 @JsonEnum(valueField: 'key')
@@ -24,11 +25,12 @@ enum ServiceMode {
 
   /// The Mac App Store build: its VPN is the Network Extension, and its sandbox can not set the
   /// system proxy.
-  static bool get _macAppStore => Platform.isMacOS && Release.read() == Release.appStore;
+  static bool get _macAppStore => PlatformUtils.isMacOS && Release.read() == Release.appStore;
 
-  /// VPN everywhere: on desktop it asks for administrator permission once when connecting, and
-  /// the user can switch to the system proxy from that prompt instead.
-  static ServiceMode get defaultMode => tun;
+  /// VPN everywhere there is one: on desktop it asks for administrator permission once when
+  /// connecting, and the user can switch to the system proxy from that prompt instead. A proxy where
+  /// there is none: in a browser (the core runs on its server) and in the iOS Simulator.
+  static ServiceMode get defaultMode => PlatformUtils.hasVpn ? tun : proxy;
 
   /// Linux sets the system proxy through GNOME's gsettings or KDE's kwriteconfig (hiddify-sing-box
   /// common/settings/proxy_linux.go). A desktop with neither, such as unkernel's Debian or a bare
@@ -72,15 +74,16 @@ enum ServiceMode {
 
   /// supported service mode based on platform, use this instead of [values] in UI
   static List<ServiceMode> get choices {
-    if (Platform.isLinux) {
+    if (!PlatformUtils.hasVpn) return [proxy];
+    if (PlatformUtils.isLinux) {
       return values
           .where((mode) => (mode != systemProxy || _linuxCanSetSystemProxy) && (mode != router || _linuxHasNftables))
           .toList();
-    } else if (Platform.isWindows) {
+    } else if (PlatformUtils.isWindows) {
       return [proxy, systemProxy, tun];
     } else if (_macAppStore) {
       return [proxy, tun];
-    } else if (Platform.isMacOS) {
+    } else if (PlatformUtils.isMacOS) {
       return [proxy, systemProxy, tun];
     }
     // mobile
@@ -90,7 +93,8 @@ enum ServiceMode {
   /// The mode a connection runs in: the kill switch turns the proxy modes into VPN mode
   /// (ConfigOptionRepository.withKillSwitch); router mode stays, it is a VPN for the network.
   ServiceMode effective({required bool killSwitch}) => switch (this) {
-    proxy || systemProxy when killSwitch => tun,
+    // in a browser or the iOS Simulator there is no VPN to turn it into
+    proxy || systemProxy when killSwitch && PlatformUtils.hasVpn => tun,
     _ => this,
   };
 
@@ -257,17 +261,21 @@ enum DomainStrategy {
   };
 }
 
-/// The TUN's TCP/IP stack. [sing15] is sing-tun's own stack, the default since sing-box 1.15: the
-/// core then sends no `stack` option. The others are the legacy stacks, sent as chosen, kept for a
-/// user who needs one until sing-box 1.17 removes them.
 /// What a speed test of a proxy measures: its download, its upload, or both, one after the other.
 enum SpeedTestDirection { download, upload, both }
 
+/// The TUN's TCP/IP stack. [sing15] is sing-tun's own stack, the default since sing-box 1.15: the
+/// core then sends no `stack` option. The others are the legacy stacks, sent as chosen, kept for a
+/// user who needs one until sing-box 1.17 removes them.
 enum TunImplementation {
   sing15,
   mixed,
   system,
   gvisor;
+
+  /// Whether it runs under Apple's kill switch (includeAllNetworks). The core puts [sing15] in place
+  /// of one that does not (hiddify-core `AppleKillSwitchStack`).
+  bool get worksWithAppleKillSwitch => this != mixed && this != system;
 
   String present(TranslationsEn t) => switch (this) {
     sing15 => t.pages.settings.inbound.tunImplementations.sing15,
@@ -285,7 +293,12 @@ enum ChainStatus {
 
   const ChainStatus(this.key);
 
+
   final String key;
+
+  /// The status saved as [value]: its name, or its key in an options file.
+  static ChainStatus fromStored(String value) =>
+      values.firstWhere((e) => e.name == value || e.key == value, orElse: () => off);
 
   bool isOff() => this == off;
   bool isUnblocker() => this == unblocker;
@@ -308,8 +321,9 @@ enum ChainMode {
   static const selectable = [psiphon, warp, profile];
 
   // A stored mode that is no longer selectable falls back to [fallback].
+  // [name] is the core's key in an options file.
   static ChainMode fromStored(String name, ChainMode fallback) {
-    final mode = ChainMode.values.asNameMap()[name];
+    final mode = ChainMode.values.asNameMap()[name] ?? fromKey(name);
     return mode != null && selectable.contains(mode) ? mode : fallback;
   }
 
@@ -431,6 +445,9 @@ enum PsiphonRegion {
 
   const PsiphonRegion(this.key);
 
+  /// The region stored as its name, or exported in an options file as its [key].
+  static PsiphonRegion parse(String text) => values.firstWhere((e) => e.key == text, orElse: () => values.byName(text));
+
   final String key;
 
   String present(Translations t) => switch (this) {
@@ -537,5 +554,33 @@ enum UnownedTun {
     off => t.pages.settings.routing.unownedTunModes.offDescription,
     block => t.pages.settings.routing.unownedTunModes.blockDescription,
     bypass => t.pages.settings.routing.unownedTunModes.bypassDescription,
+  };
+}
+
+/// Where the traffic no routing rule matches goes (`default-outbound`, #2979): through the proxy,
+/// or direct, so only the rules' traffic (a few apps, for example) uses the proxy, or nowhere: the
+/// core refuses it, so only the rules' traffic connects (#3079).
+@JsonEnum(valueField: 'key')
+enum DefaultOutbound {
+  proxy("proxy"),
+  direct("direct"),
+  block("block");
+
+  const DefaultOutbound(this.key);
+
+  final String key;
+
+  static DefaultOutbound fromKey(String? key) => values.firstWhere((v) => v.key == key, orElse: () => proxy);
+
+  String present(TranslationsEn t) => switch (this) {
+    proxy => t.pages.settings.routing.defaultOutboundModes.proxy,
+    direct => t.pages.settings.routing.defaultOutboundModes.direct,
+    block => t.pages.settings.routing.defaultOutboundModes.block,
+  };
+
+  String describe(TranslationsEn t) => switch (this) {
+    proxy => t.pages.settings.routing.defaultOutboundModes.proxyDescription,
+    direct => t.pages.settings.routing.defaultOutboundModes.directDescription,
+    block => t.pages.settings.routing.defaultOutboundModes.blockDescription,
   };
 }

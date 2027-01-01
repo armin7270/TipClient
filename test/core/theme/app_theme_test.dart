@@ -19,13 +19,22 @@ void main() {
       ];
       for (final style in styles) {
         expect(style.fontFamily, locale == AppLocale.fa ? FontFamily.vazirmatn : FontFamily.rubik);
-        expect(style.fontFamilyFallback, [FontFamily.vazirmatn, FontFamily.rubik, FontFamily.emoji]);
+        expect(style.fontFamilyFallback, AppTheme.fontFamilyFallback);
       }
       final cupertino = theme.cupertinoThemeData(false, null, null).textTheme;
-      expect(cupertino.textStyle.fontFamilyFallback, contains(FontFamily.emoji));
-      expect(cupertino.navTitleTextStyle.fontFamilyFallback, contains(FontFamily.emoji));
+      expect(cupertino.textStyle.fontFamilyFallback, AppTheme.fontFamilyFallback);
+      expect(cupertino.navTitleTextStyle.fontFamilyFallback, AppTheme.fontFamilyFallback);
     });
   }
+
+  test('iOS and macOS use their own flag font, the others the plain one', () {
+    expect(AppTheme.fontFamilyFallbackFor(apple: true), [
+      FontFamily.vazirmatn,
+      FontFamily.rubik,
+      FontFamily.emojiApple,
+    ]);
+    expect(AppTheme.fontFamilyFallbackFor(apple: false), [FontFamily.vazirmatn, FontFamily.rubik, FontFamily.emoji]);
+  });
 
   test('Persian uses Vazirmatn and other languages use Rubik', () {
     for (final locale in AppLocale.values) {
