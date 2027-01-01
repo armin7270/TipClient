@@ -62,8 +62,8 @@ endif
 # the chosen proxy is still connecting. Pinned by tag and SHA-256; bump
 # both together when TipCore publishes a new build. Windows keeps its own
 # TipCore pin below, untouched.
-ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.2.1-tippro.2
-ANDROID_CORE_SHA256=3639dfab91a1dbca8cf71c7e02b9b478810eaedaf8da262b4a3feea5125a67ae
+ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.2.1-tippro.4
+ANDROID_CORE_SHA256=a02cda2dca324e24e87559aa69b4d664feaa5dd4daa3fd149eeabad54d69fa8f
 
 # Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
 # AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
