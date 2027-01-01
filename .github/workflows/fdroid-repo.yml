@@ -1,0 +1,93 @@
+name: F-Droid repo
+
+# Publishes a self-hosted F-Droid repository from the signed APKs of a GitHub release.
+# Called by build.yml after the release of a prod version tag, or run by hand for a tag. Not on
+# `release: published`: releases are made with GITHUB_TOKEN, whose events start no workflow, and
+# the moving `draft` pre-release must never reach the F-Droid repo.
+# Setup (once, by a maintainer): secrets FDROID_KEYSTORE_B64 (base64 of a PKCS12 index key)
+# and FDROID_KEYSTORE_PASS; GitHub Pages enabled on the gh-pages branch.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v6.1.0
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v6.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  repo:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+      HAS_KEY: ${{ secrets.FDROID_KEYSTORE_B64 != '' }}
+      FDROID_KEY_STORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+      FDROID_KEY_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+    steps:
+      - name: Check the setup
+        run: |
+          if [[ "$TAG" == draft ]]; then echo "::error::the draft release is not published to F-Droid"; exit 1; fi
+          if [[ "$HAS_KEY" != true ]]; then echo "::warning::FDROID_KEYSTORE_B64 is not set: the F-Droid repo is not published"; fi
+
+      - uses: actions/checkout@v7
+        if: env.HAS_KEY == 'true'
+        with:
+          path: src
+
+      - name: Download the signed APKs of the release
+        if: env.HAS_KEY == 'true'
+        run: |
+          mkdir -p apks
+          for a in arm64 arm7 x86_64 universal; do
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "Hiddify-Android-$a.apk" -D apks
+          done
+          ls -la apks
+
+      - name: Install fdroidserver
+        if: env.HAS_KEY == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk-headless
+          pip install fdroidserver
+
+      - name: Build the repo index
+        if: env.HAS_KEY == 'true'
+        run: |
+          set -euo pipefail
+          work=$PWD/fdroid
+          rm -rf "$work"; mkdir -p "$work/repo/app.hiddify.com"
+          cp -r src/fdroid/config.yml src/fdroid/metadata "$work/"
+          cp apks/*.apk "$work/repo/"
+          cp -r src/fastlane/metadata/android/en-US "$work/repo/app.hiddify.com/"
+          echo "$FDROID_KEYSTORE_B64" | base64 -d > "$work/keystore.p12"
+          cd "$work"
+          fdroid update --create-metadata
+          mkdir -p "$PWD/site"
+          cp -r repo "$PWD/site/"
+        env:
+          FDROID_KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+
+      - name: Publish to gh-pages
+        if: env.HAS_KEY == 'true'
+        run: |
+          set -euo pipefail
+          site=$PWD/fdroid/site/repo
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages 2>/dev/null \
+            || { mkdir pages && cd pages && git init -q -b gh-pages && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && cd ..; }
+          rm -rf pages/fdroid/repo && mkdir -p pages/fdroid
+          cp -r "$site" pages/fdroid/repo
+          cd pages
+          git config user.name "hiddify"
+          git config user.email "114227601+hiddify-com@users.noreply.github.com"
+          git add -A
+          git commit -m "fdroid: publish repo for $TAG" || { echo "nothing new"; exit 0; }
+          git push origin HEAD:gh-pages
