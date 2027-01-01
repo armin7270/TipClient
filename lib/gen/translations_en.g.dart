@@ -1161,6 +1161,12 @@ class Translations$pages$logs$en {
 
 	/// en: 'Could not build the diagnostic report; copy the live log instead'
 	String get diagnosticFailed => 'Could not build the diagnostic report; copy the live log instead';
+
+	/// en: 'Report a problem'
+
+	/// en: 'Copy report'
+
+	/// en: 'Problem report copied'
 }
 
 // Path: pages.about
@@ -1208,10 +1214,8 @@ class Translations$pages$about$en {
 	String get privacyPolicy => 'Privacy policy';
 
 	/// en: 'Report a problem'
-	String get reportProblem => 'Report a problem';
 
 	/// en: 'Send the logs and app state to the developers'
-	String get reportProblemMsg => 'Send the logs and app state to the developers';
 
 	/// en: 'App commit'
 	String get appCommit => 'App commit';
@@ -11414,8 +11418,6 @@ extension on Translations {
 			'pages.about.telegramChannel' => 'Telegram channel',
 			'pages.about.termsAndConditions' => 'Terms and conditions',
 			'pages.about.privacyPolicy' => 'Privacy policy',
-			'pages.about.reportProblem' => 'Report a problem',
-			'pages.about.reportProblemMsg' => 'Send the logs and app state to the developers',
 			'pages.about.appCommit' => 'App commit',
 			'pages.about.coreVersion' => 'Core',
 			'pages.settings.title' => 'Settings',
@@ -11573,11 +11575,11 @@ extension on Translations {
 			'pages.settings.routing.routeRule.rule.proxyDnsTitle' => 'DNS server of this rule',
 			'pages.settings.routing.routeRule.rule.proxyDnsHint' => 'Optional. Only this server looks up the domains of this rule, through the proxies chosen above. If none of them is available, or extra security is on, the rule is blocked.',
 			'pages.settings.routing.routeRule.rule.proxyDnsInvalid' => 'Enter an address with an IP, like https://1.1.1.1/dns-query or tls://8.8.8.8',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.routing.routeRule.rule.proxyDnsNeedsFilter' => 'Choose the proxies of this rule by name first.',
 			'pages.settings.routing.routeRule.rule.proxyDnsNeedsDomain' => 'Add a domain to this rule: its DNS server only looks up the rule’s own domains.',
 			'pages.settings.routing.routeRule.rule.proxyDnsOnlyDomains' => ({required Object conditions}) => 'A rule with its own DNS server can only have domains. Remove: ${conditions}',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.routing.routeRule.rule.proxyDnsFakeDns' => 'A rule can’t have its own DNS server while fake DNS is on. Turn off fake DNS in the DNS settings.',
 			'pages.settings.routing.routeRule.rule.proxyFilterGroupBlocked' => 'Upper and lower case are the same. If none matches, the rule is blocked.',
 			'pages.settings.routing.routeRule.rule.proxyFilterMissingAllBlocked' => 'No proxy of the active profile matches, so this rule is blocked.',
@@ -12087,11 +12089,11 @@ extension on Translations {
 			'pages.leakTest.webrtc.safe' => 'WebRTC shows only your proxy’s address',
 			'pages.leakTest.webrtc.blocked' => 'No UDP gets out, so WebRTC shows no address',
 			'pages.leakTest.webrtc.blockedTip' => 'Calls in the browser may not work while UDP is blocked.',
+			_ => null,
+		} ?? switch (path) {
 			'pages.leakTest.webrtc.unsure' => 'WebRTC shows an address that isn’t your proxy’s',
 			'pages.leakTest.webrtc.leak' => 'WebRTC shows your own address',
 			'pages.leakTest.webrtc.leakCountry' => 'WebRTC shows an address in your country',
-			_ => null,
-		} ?? switch (path) {
 			'pages.leakTest.webrtc.noAnswer' => 'No answer',
 			'pages.leakTest.webrtc.unsureTip' => ({required Object org}) => 'If ${org} is your internet provider, WebRTC reveals you.',
 			'pages.leakTest.webrtc.leakTipProxy' => 'In proxy mode, UDP doesn’t go through the proxy. Use VPN mode, or turn off WebRTC in your browser.',
@@ -12601,11 +12603,11 @@ extension on Translations {
 			'dialogs.proxyInfo.keepLoadedBody' => 'It stays loaded and tested beside the fastest ones, whatever its ping.',
 			'dialogs.proxyInfo.changeCountry' => 'Change country',
 			'dialogs.proxyInfo.services' => 'Services',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.serviceCheck.title' => 'Service check',
 			'dialogs.serviceCheck.subtitle' => 'Whether these services work through this proxy, and where they place it',
 			'dialogs.serviceCheck.checkAgain' => 'Check again',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.serviceCheck.request' => 'Request another service',
 			'dialogs.serviceCheck.failed' => ({required Object error}) => 'The check could not run: ${error}',
 			'dialogs.serviceCheck.seenAs' => ({required Object ip}) => 'Seen as ${ip}',

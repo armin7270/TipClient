@@ -5,12 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 String read(String path) => File(path).readAsStringSync();
 
 void main() {
-  group('core migration to upstream 6.1.1 sing-ffi', () {
-    test('Android core pin is TipCore v6.2.1-tippro.4, Windows TipCore pin untouched', () {
+  group('core migration to upstream 6.4.0 sing-ffi', () {
+    test('Android core pin is TipCore v6.4.0-tippro.1, Windows TipCore pin untouched', () {
       final makefile = read('Makefile');
-      expect(makefile, contains('ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.2.1-tippro.4'));
+      expect(makefile, contains('ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.4.0-tippro.1'));
       expect(makefile, contains('WINDOWS_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.1.0-tippro.1'));
-      expect(read('dependencies.properties'), contains('core.version=6.1.1'));
+      expect(read('dependencies.properties'), contains('core.version=6.4.0'));
     });
 
     test('Kotlin uses sing-ffi bindings, no gomobile libbox channels', () {
@@ -33,7 +33,7 @@ void main() {
     });
   });
 
-  group('upstream 6.1.x features present', () {
+  group('upstream 6.4.x features present', () {
     test('proxy filter, highest-speed goal, profile filter, chain subscription', () {
       expect(read('lib/features/proxy/overview/proxies_overview_notifier.dart'), contains('class ProxiesFilter'));
       expect(read('assets/translations/en.i18n.json'), contains('Highest speed'));

@@ -748,14 +748,24 @@ class KeepTagsDialog extends HookConsumerWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(t.common.cancel)),
+                          // flexible, so a long label (Persian, big text) ellipsizes
+                          // on a narrow phone instead of overflowing the dialog
+                          Flexible(
+                            child: TextButton(
+                              onPressed: () => Navigator.of(context).pop(),
+                              child: Text(t.common.cancel, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ),
+                          ),
                           const Gap(8),
-                          FilledButton.icon(
-                            onPressed: n == 0
-                                ? null
-                                : () => Navigator.of(context).pop(tags.where(selected.value.contains).toList()),
-                            icon: const Icon(Icons.check_rounded, size: 18),
-                            label: Text(text.run(n: n)),
+                          Flexible(
+                            flex: 2,
+                            child: FilledButton.icon(
+                              onPressed: n == 0
+                                  ? null
+                                  : () => Navigator.of(context).pop(tags.where(selected.value.contains).toList()),
+                              icon: const Icon(Icons.check_rounded, size: 18),
+                              label: Text(text.run(n: n), maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ),
                           ),
                         ],
                       ),

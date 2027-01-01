@@ -22,14 +22,14 @@ them while the app runs: a rotated phone, a resized window, a foldable. What is 
 
   | Phone | Wider |
   |---|---|
-  | Home, Settings | Home, Profiles (with a profile), Connections, Settings, Logs, About |
+  | Home, Subscription, Configs/Proxies, Traffic (Android), Settings | Home, Profiles (with a profile), Connections, Settings, Logs, About |
 
 - Some pages are at another location in each layout:
 
   | Phone | Wider |
   |---|---|
   | `/home/connections` | `/connections` |
-  | `/home/profile-details/:id` | `/profiles/profile-details/:id` |
+  | `/subscription/profile-details/:id` | `/profiles/profile-details/:id` |
   | `/settings/logs`, `/settings/about` | `/logs`, `/about` |
   | `/home` (the profiles are a bottom sheet) | `/profiles` |
 

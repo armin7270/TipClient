@@ -626,8 +626,6 @@ class Translations$pages$about$fa extends Translations$pages$about$en {
 	@override String get telegramChannel => 'کانال تلگرام';
 	@override String get termsAndConditions => 'شرایط و ضوابط';
 	@override String get privacyPolicy => 'سیاست حفظ حریم خصوصی';
-	@override String get reportProblem => 'گزارش مشکل';
-	@override String get reportProblemMsg => 'لاگ‌ها و وضعیت برنامه را برای توسعه‌دهندگان بفرستید';
 	@override String get appCommit => 'کامیت برنامه';
 	@override String get coreVersion => 'هسته';
 }
@@ -2387,9 +2385,23 @@ class Translations$pages$configEditor$cleanUp$fa extends Translations$pages$conf
 	final TranslationsFa _root; // ignore: unused_field
 
 	// Translations
+	@override String get title => 'پاک‌سازی پروکسی‌ها';
 	@override String get duplicates => 'تکراری‌ها';
+	@override String get duplicatesHint => 'تنظیماتشان با یک پروکسی قبلی یکی است، با نامی دیگر. اولی می‌ماند.';
 	@override String duplicateOf({required Object name}) => 'همان «${name}»';
+	@override String get insecure => 'ناامن';
+	@override String get insecureHint => 'هر کسی در مسیر می‌تواند ترافیکشان را بخواند یا تغییر دهد';
+	@override String get unreadable => 'ناخوانا';
 	@override String get unreadableHint => 'پروتکل ندارند یا این برنامه پروتکلشان را نمی‌شناسد';
+	@override String get nothing => 'پروکسی تکراری، ناامن یا ناخوانایی نیست';
+	@override String remove({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count,
+		one: 'حذف ${count} پروکسی',
+		other: 'حذف ${count} پروکسی',
+	);
+	@override String removed({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count,
+		one: '${count} پروکسی حذف شد',
+		other: '${count} پروکسی حذف شد',
+	);
 }
 
 // Path: pages.configEditor.category
@@ -6312,9 +6324,17 @@ extension on TranslationsFa {
 			'pages.configEditor.deviceFields' => ({required Object fields}) => 'فایل‌ها و رابط‌های شبکهٔ این دستگاه استفاده نمی‌شوند: ${fields}. گواهی و کلید را در خود کانفیگ بنویسید.',
 			'pages.configEditor.importProtected' => 'پروفایل محافظت‌شده را نمی‌توان به پروفایل دیگری اضافه کرد.',
 			'pages.configEditor.imported' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: '${count} پروکسی افزوده شد', other: '${count} پروکسی افزوده شد', ), 
+			'pages.configEditor.cleanUp.title' => 'پاک‌سازی پروکسی‌ها',
 			'pages.configEditor.cleanUp.duplicates' => 'تکراری‌ها',
+			'pages.configEditor.cleanUp.duplicatesHint' => 'تنظیماتشان با یک پروکسی قبلی یکی است، با نامی دیگر. اولی می‌ماند.',
 			'pages.configEditor.cleanUp.duplicateOf' => ({required Object name}) => 'همان «${name}»',
+			'pages.configEditor.cleanUp.insecure' => 'ناامن',
+			'pages.configEditor.cleanUp.insecureHint' => 'هر کسی در مسیر می‌تواند ترافیکشان را بخواند یا تغییر دهد',
+			'pages.configEditor.cleanUp.unreadable' => 'ناخوانا',
 			'pages.configEditor.cleanUp.unreadableHint' => 'پروتکل ندارند یا این برنامه پروتکلشان را نمی‌شناسد',
+			'pages.configEditor.cleanUp.nothing' => 'پروکسی تکراری، ناامن یا ناخوانایی نیست',
+			'pages.configEditor.cleanUp.remove' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: 'حذف ${count} پروکسی', other: 'حذف ${count} پروکسی', ), 
+			'pages.configEditor.cleanUp.removed' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fa'))(count, one: '${count} پروکسی حذف شد', other: '${count} پروکسی حذف شد', ), 
 			'pages.configEditor.category.popular' => 'پرکاربرد',
 			'pages.configEditor.category.wireguard' => 'WireGuard، WARP و MASQUE',
 			'pages.configEditor.category.unblock' => 'برای شبکه‌های سخت‌گیر',
@@ -6447,8 +6467,6 @@ extension on TranslationsFa {
 			'pages.about.telegramChannel' => 'کانال تلگرام',
 			'pages.about.termsAndConditions' => 'شرایط و ضوابط',
 			'pages.about.privacyPolicy' => 'سیاست حفظ حریم خصوصی',
-			'pages.about.reportProblem' => 'گزارش مشکل',
-			'pages.about.reportProblemMsg' => 'لاگ‌ها و وضعیت برنامه را برای توسعه‌دهندگان بفرستید',
 			'pages.about.appCommit' => 'کامیت برنامه',
 			'pages.about.coreVersion' => 'هسته',
 			'pages.settings.title' => 'تنظیمات',
@@ -6606,6 +6624,8 @@ extension on TranslationsFa {
 			'pages.settings.routing.routeRule.rule.proxyDnsTitle' => 'سرور DNS این قانون',
 			'pages.settings.routing.routeRule.rule.proxyDnsHint' => 'اختیاری. دامنه‌های این قانون را فقط همین سرور پیدا می‌کند، از راه پروکسی‌هایی که بالا انتخاب شده‌اند. اگر هیچ‌کدام در دسترس نباشد یا امنیت بیشتر روشن باشد، این قانون مسدود می‌شود.',
 			'pages.settings.routing.routeRule.rule.proxyDnsInvalid' => 'نشانی‌ای با IP وارد کنید، مانند https://1.1.1.1/dns-query یا tls://8.8.8.8',
+			_ => null,
+		} ?? switch (path) {
 			'pages.settings.routing.routeRule.rule.proxyDnsNeedsFilter' => 'اول پروکسی‌های این قانون را با نام انتخاب کنید.',
 			'pages.settings.routing.routeRule.rule.proxyDnsNeedsDomain' => 'یک دامنه به این قانون اضافه کنید: سرور DNS آن فقط دامنه‌های خود قانون را پیدا می‌کند.',
 			'pages.settings.routing.routeRule.rule.proxyDnsOnlyDomains' => ({required Object conditions}) => 'قانونی که سرور DNS خودش را دارد فقط می‌تواند دامنه داشته باشد. این‌ها را بردارید: ${conditions}',
@@ -6617,8 +6637,6 @@ extension on TranslationsFa {
 			'pages.settings.routing.routeRule.rule.tileTitle.outbound' => 'خروجی در صورت تطابق',
 			'pages.settings.routing.routeRule.rule.tileTitle.rule_set' => 'URLset',
 			'pages.settings.routing.routeRule.rule.tileTitle.package_name' => 'نام‌های بسته',
-			_ => null,
-		} ?? switch (path) {
 			'pages.settings.routing.routeRule.rule.tileTitle.process_name' => 'نام‌های فرآیند',
 			'pages.settings.routing.routeRule.rule.tileTitle.process_path' => 'مسیرهای فرآیند',
 			'pages.settings.routing.routeRule.rule.tileTitle.network' => 'شبکه‌ها',
@@ -7120,6 +7138,8 @@ extension on TranslationsFa {
 			'pages.leakTest.webrtc.safe' => 'WebRTC فقط آدرس پروکسی شما را نشان می‌دهد',
 			'pages.leakTest.webrtc.blocked' => 'هیچ UDPای بیرون نمی‌رود، پس WebRTC آدرسی نشان نمی‌دهد',
 			'pages.leakTest.webrtc.blockedTip' => 'تا وقتی UDP بسته است، ممکن است تماس در مرورگر کار نکند.',
+			_ => null,
+		} ?? switch (path) {
 			'pages.leakTest.webrtc.unsure' => 'WebRTC آدرسی غیر از آدرس پروکسی شما نشان می‌دهد',
 			'pages.leakTest.webrtc.leak' => 'WebRTC آدرس خود شما را نشان می‌دهد',
 			'pages.leakTest.webrtc.leakCountry' => 'WebRTC آدرسی در کشور شما نشان می‌دهد',
@@ -7131,8 +7151,6 @@ extension on TranslationsFa {
 			'pages.leakTest.routing.title' => 'مسیریابی',
 			'pages.leakTest.routing.about' => 'قانون‌های مسیریابی می‌توانند برخی سایت‌ها یا برنامه‌ها را مستقیم و از کنار پروکسی بفرستند. آن سایت‌ها نشانی خود شما را می‌بینند و اینترنت‌دهندهٔ شما می‌بیند به کدام‌شان سر می‌زنید.',
 			'pages.leakTest.routing.safe' => 'همه‌چیز از پروکسی شما می‌گذرد',
-			_ => null,
-		} ?? switch (path) {
 			'pages.leakTest.routing.region' => ({required Object region}) => 'سایت‌های ${region} از کنار پروکسی شما می‌روند',
 			'pages.leakTest.routing.rules' => 'قانون‌های خود شما بخشی از ترافیک را از کنار پروکسی می‌فرستند',
 			'pages.leakTest.routing.both' => ({required Object region}) => 'سایت‌های ${region} و قانون‌های خود شما از کنار پروکسی می‌روند',
@@ -7634,6 +7652,8 @@ extension on TranslationsFa {
 			'dialogs.proxyInfo.keepLoadedBody' => 'کنار سریع‌ترین‌ها، با هر پینگی، بارگذاری‌شده می‌ماند و سنجیده می‌شود.',
 			'dialogs.proxyInfo.changeCountry' => 'تغییر کشور',
 			'dialogs.proxyInfo.services' => 'سرویس‌ها',
+			_ => null,
+		} ?? switch (path) {
 			'dialogs.serviceCheck.title' => 'بررسی سرویس‌ها',
 			'dialogs.serviceCheck.subtitle' => 'این سرویس‌ها از راه این پروکسی کار می‌کنند یا نه، و آن را در کدام کشور می‌دانند',
 			'dialogs.serviceCheck.checkAgain' => 'بررسی دوباره',
@@ -7645,8 +7665,6 @@ extension on TranslationsFa {
 			'dialogs.serviceCheck.categories.social' => 'شبکه‌های اجتماعی',
 			'dialogs.serviceCheck.categories.ipReputation' => 'اعتبار IP',
 			'dialogs.serviceCheck.status.checking' => 'در حال بررسی…',
-			_ => null,
-		} ?? switch (path) {
 			'dialogs.serviceCheck.status.available' => 'در دسترس',
 			'dialogs.serviceCheck.status.partial' => 'تا حدی',
 			'dialogs.serviceCheck.status.blocked' => 'مسدود',

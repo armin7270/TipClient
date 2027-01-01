@@ -72,12 +72,21 @@ enum ServiceMode {
     return false;
   }();
 
+  /// Whether the Linux kernel has nftables, as a test on a kernel without it
+  /// (a CI container) needs to say so to see router mode offered at all.
+  @visibleForTesting
+  static bool? debugLinuxHasNftablesOverride;
+
   /// supported service mode based on platform, use this instead of [values] in UI
   static List<ServiceMode> get choices {
     if (!PlatformUtils.hasVpn) return [proxy];
     if (PlatformUtils.isLinux) {
       return values
-          .where((mode) => (mode != systemProxy || _linuxCanSetSystemProxy) && (mode != router || _linuxHasNftables))
+          .where(
+            (mode) =>
+                (mode != systemProxy || _linuxCanSetSystemProxy) &&
+                (mode != router || (debugLinuxHasNftablesOverride ?? _linuxHasNftables)),
+          )
           .toList();
     } else if (PlatformUtils.isWindows) {
       return [proxy, systemProxy, tun];

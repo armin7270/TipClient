@@ -171,7 +171,8 @@ void main() {
   for (final (phone, wide) in [
     ('/home', '/home'),
     ('/home/connections', '/connections'),
-    ('/home/profile-details/a%2Fb', '/profiles/profile-details/a%2Fb'),
+    // TipPro: on a phone the profile page lives under the Subscription branch
+    ('/subscription/profile-details/a%2Fb', '/profiles/profile-details/a%2Fb'),
     ('/settings/general', '/settings/general'),
     ('/settings/logs', '/logs'),
     ('/settings/about', '/about'),

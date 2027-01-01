@@ -93,8 +93,12 @@ class DiagnosticsExporter {
     final crashes = appCrashFiles(_ref.read(appDirectoriesProvider).requireValue.workingDir).reversed;
     for (final crash in crashes.take(_maxAppCrashes)) {
       try {
+        // Brand only here: the core scrubs a crash as it zips it, and the readable
+        // report scrubs it the same way (scrubReportText). Pre-scrubbing with the
+        // export sanitizer first would rewrite its <domain>.com / <ipv4> forms
+        // into <package> / <ip>, losing what the core's scrubbing keeps.
         genericFiles[sanitizeExportName('app-crash-${crash.uri.pathSegments.last}')] = _tail(
-          sanitizeExportBytes(crash.uri.pathSegments.last, await crash.readAsBytes()),
+          utf8.encode(sanitizeBrandText(utf8.decode(await crash.readAsBytes(), allowMalformed: true))),
           _maxAppCrashSize,
         );
       } catch (e) {

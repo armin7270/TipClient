@@ -991,7 +991,8 @@ void pickerLayoutTests() {
               child: child!,
             ),
           ),
-          theme: ThemeData(fontFamily: 'Hiddify'),
+          // TipPro's brand font, loaded above; upstream called it 'Hiddify'
+          theme: ThemeData(fontFamily: 'Vazirmatn'),
           home: KeepTagsDialog(
             profile: _profile(userOverride: const UserOverride(keepTags: ['proxy 0'])),
             proxies: proxies,

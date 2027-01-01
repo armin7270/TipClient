@@ -79,7 +79,7 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                     onPressed: isLoading || !data.isDetailsChanged
                         ? null
                         : () async {
-                            if (!formKey.currentState!.validate()) {
+                            if (!(formKey.currentState?.validate() ?? true)) {
                               // the error is in the details, which an open search hides
                               searching.value = false;
                               return;

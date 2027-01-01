@@ -94,7 +94,10 @@ void main() {
     if (file.existsSync()) file.setLastModifiedSync(DateTime(2000));
     await container.read(ConfigOptions.region.notifier).update(region);
     final expected = RouteRule(rules: container.read(rulesNotifierProvider)).writeToBuffer();
-    for (var i = 0; i < 200; i++) {
+    // a wall-clock deadline, not a count of polls: under a loaded CI machine each poll's
+    // delay stretches, and a count would give up before the save lands
+    final deadline = DateTime.now().add(const Duration(seconds: 30));
+    while (DateTime.now().isBefore(deadline)) {
       if (file.existsSync() && file.lastModifiedSync().year > 2000 && listEquals(file.readAsBytesSync(), expected)) {
         // the content is in; give the write time to close the file
         return Future<void>.delayed(const Duration(milliseconds: 50));

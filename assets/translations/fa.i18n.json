@@ -903,9 +903,23 @@
         "other": "$count پروکسی افزوده شد"
       },
       "cleanUp": {
+        "title": "پاک‌سازی پروکسی‌ها",
         "duplicates": "تکراری‌ها",
+        "duplicatesHint": "تنظیماتشان با یک پروکسی قبلی یکی است، با نامی دیگر. اولی می‌ماند.",
         "duplicateOf": "همان «$name»",
-        "unreadableHint": "پروتکل ندارند یا این برنامه پروتکلشان را نمی‌شناسد"
+        "insecure": "ناامن",
+        "insecureHint": "هر کسی در مسیر می‌تواند ترافیکشان را بخواند یا تغییر دهد",
+        "unreadable": "ناخوانا",
+        "unreadableHint": "پروتکل ندارند یا این برنامه پروتکلشان را نمی‌شناسد",
+        "nothing": "پروکسی تکراری، ناامن یا ناخوانایی نیست",
+        "remove(plural, param=count)": {
+          "one": "حذف $count پروکسی",
+          "other": "حذف $count پروکسی"
+        },
+        "removed(plural, param=count)": {
+          "one": "$count پروکسی حذف شد",
+          "other": "$count پروکسی حذف شد"
+        }
       },
       "category": {
         "popular": "پرکاربرد",
@@ -1053,8 +1067,6 @@
       "telegramChannel": "کانال تلگرام",
       "termsAndConditions": "شرایط و ضوابط",
       "privacyPolicy": "سیاست حفظ حریم خصوصی",
-      "reportProblem": "گزارش مشکل",
-      "reportProblemMsg": "لاگ‌ها و وضعیت برنامه را برای توسعه‌دهندگان بفرستید",
       "appCommit": "کامیت برنامه",
       "coreVersion": "هسته"
     },

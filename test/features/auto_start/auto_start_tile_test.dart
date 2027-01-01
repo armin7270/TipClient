@@ -43,7 +43,13 @@ class _Core implements HiddifyCoreService {
 void main() {
   late Translations t;
 
-  setUp(() async => t = await AppLocale.en.build());
+  setUp(() async {
+    t = await AppLocale.en.build();
+    // Router mode is only offered where the kernel has nftables; a test
+    // machine without it would read the saved router mode back as VPN.
+    ServiceMode.debugLinuxHasNftablesOverride = true;
+    addTearDown(() => ServiceMode.debugLinuxHasNftablesOverride = null);
+  });
 
   Future<ProviderContainer> show(WidgetTester tester, ServiceMode mode) async {
     SharedPreferences.setMockInitialValues({'service-mode': mode.key});

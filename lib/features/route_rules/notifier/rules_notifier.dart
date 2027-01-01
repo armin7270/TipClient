@@ -391,7 +391,7 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
 
   Future<void> resetRules() async {
     final target = file;
-    await _inOrder(() async {
+    await _inOrder(target, () async {
       if (await target.exists()) await target.delete(recursive: true);
     });
     state = _withBuiltins([]);
@@ -402,7 +402,7 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     // read before the wait: this notifier can be disposed by the end of it
     final bytes = RouteRule(rules: state).writeToBuffer();
     final target = file;
-    await _inOrder(() async {
+    await _inOrder(target, () async {
       await target.parent.create(recursive: true);
       // renamed over the old file once whole: an app that ends meanwhile leaves the old rules
       final temp = File('${target.path}.tmp');
@@ -411,12 +411,17 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     });
   }
 
-  /// Kept over the notifier's rebuilds: the last change to the file, which the next one waits for.
-  static Future<void> _lastWrite = Future.value();
+  /// Kept over the notifier's rebuilds: the last change to each file, which the next change to
+  /// that file waits for. By path, so a slow write to one list never holds up another's.
+  static final _lastWriteByPath = <String, Future<void>>{};
 
-  static Future<void> _inOrder(Future<void> Function() change) {
-    final done = _lastWrite.then((_) => change());
-    _lastWrite = done.catchError((_) {});
+  static Future<void> _inOrder(File target, Future<void> Function() change) {
+    final done = (_lastWriteByPath[target.path] ?? Future<void>.value()).then((_) => change());
+    final tracked = done.catchError((_) {});
+    _lastWriteByPath[target.path] = tracked;
+    tracked.whenComplete(() {
+      if (identical(_lastWriteByPath[target.path], tracked)) _lastWriteByPath.remove(target.path);
+    });
     return done;
   }
 
