@@ -56,14 +56,11 @@ else
 endif
 
 # Android uses TipCore, TipPro's own core fork (armin7270/TipCore), synced
-# to hiddify-core v6.2.1 (the sing-ffi com.hiddify.core bindings the app
-# uses are unchanged) with the DNS group fix: a query no longer fails at
-# once with "no DNS server of dns-remote-group has a ready detour" while
-# the chosen proxy is still connecting. Pinned by tag and SHA-256; bump
+# to hiddify-core v6.4.0 with the TipPro cache-lock and IP-info 429 fixes. Pinned by tag and SHA-256; bump
 # both together when TipCore publishes a new build. Windows keeps its own
 # TipCore pin below, untouched.
-ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.2.1-tippro.4
-ANDROID_CORE_SHA256=a02cda2dca324e24e87559aa69b4d664feaa5dd4daa3fd149eeabad54d69fa8f
+ANDROID_CORE_URL=https://github.com/armin7270/TipCore/releases/download/v6.4.0-tippro.1
+ANDROID_CORE_SHA256=e84466b4f160e95170fdb1a80a8337e026f8e8cd4e9ccb5f984ea17bc1f6bdfd
 
 # Windows uses TipCore, TipPro's own core fork (armin7270/TipCore): the
 # AmneziaWG lifecycle fix and the tippro proxy username live there. Pinned by
