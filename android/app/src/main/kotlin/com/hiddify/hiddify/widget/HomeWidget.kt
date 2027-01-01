@@ -863,7 +863,7 @@ object HomeWidget {
         // the views it had
         if (fit.size == WidgetSize.Large && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val scale = if (fit.smallHi) HI_SMALL_DP / HI_LARGE_DP else 1f
-            for ((view, dp) in listOf(R.id.widget_peak_tap to HI_LARGE_DP, R.id.widget_peak to 46f, R.id.widget_chain to 32f)) {
+            for ((view, dp) in listOf(R.id.widget_peak_tap to HI_LARGE_DP, R.id.widget_peak to 46f, R.id.widget_chain to 32f, R.id.widget_chain_peak to 32f)) {
                 v.setViewLayoutWidth(view, dp * scale, android.util.TypedValue.COMPLEX_UNIT_DIP)
                 v.setViewLayoutHeight(view, dp * scale, android.util.TypedValue.COMPLEX_UNIT_DIP)
             }
@@ -882,6 +882,7 @@ object HomeWidget {
         // unblocker a door in orange; red when it failed, grey while it waits
         if (s.chain == null) {
             v.setViewVisibility(R.id.widget_chain, View.GONE)
+            v.setViewVisibility(R.id.widget_chain_peak, View.GONE)
         } else {
             val unblocker = s.chain == "unblocker"
             val glyph = when {
@@ -896,10 +897,13 @@ object HomeWidget {
                 "waiting", "off" -> COLOR_CHAIN_IDLE
                 else -> if (unblocker) COLOR_UNBLOCKER else COLOR_EXTRA
             }
-            v.setViewVisibility(R.id.widget_chain, View.VISIBLE)
-            v.setImageViewResource(R.id.widget_chain_icon, glyph)
-            v.setInt(R.id.widget_chain_icon, "setColorFilter", color)
-            v.setContentDescription(R.id.widget_chain, s.chainText)
+            // the large layouts carry the badge on both buttons; other layouts skip the peak ids
+            for ((badge, icon) in listOf(R.id.widget_chain to R.id.widget_chain_icon, R.id.widget_chain_peak to R.id.widget_chain_peak_icon)) {
+                v.setViewVisibility(badge, View.VISIBLE)
+                v.setImageViewResource(icon, glyph)
+                v.setInt(icon, "setColorFilter", color)
+                v.setContentDescription(badge, s.chainText)
+            }
 
             // the large widget names the hop over the server; the 4x2 leaves it to the badge
             if (size == WidgetSize.Large) {

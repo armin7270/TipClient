@@ -253,7 +253,7 @@
 
             <!-- the chain hop, on the rim at the top start, as on the app's button -->
             <FrameLayout
-                android:id="@+id/widget_chain"
+                android:id="@+id/widget_chain_peak"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_gravity="top|start"
@@ -261,7 +261,7 @@
                 android:visibility="gone">
 
                 <ImageView
-                    android:id="@+id/widget_chain_icon"
+                    android:id="@+id/widget_chain_peak_icon"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:importantForAccessibility="no"
