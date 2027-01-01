@@ -153,7 +153,33 @@
             </intent-filter>
         </activity>
 
-        <!-- The home screen widget. It updates only when the app or the VPN service tells it to. -->
+        <!-- The home screen widget, in four sizes (HomeWidget.kt): 4x1, 2x2, 4x2 and 4x4. They
+             update only when the app or the VPN service tells them to. -->
+        <!-- 4x1 -->
+        <receiver
+            android:name=".widget.HiddifyWidgetBar"
+            android:exported="false"
+            android:label="TipPro">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hiddify_widget_bar" />
+        </receiver>
+        <!-- 2x2 -->
+        <receiver
+            android:name=".widget.HiddifyWidgetSmall"
+            android:exported="false"
+            android:label="TipPro">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hiddify_widget_small" />
+        </receiver>
+        <!-- 4x2: the name of the one widget before 6.1, kept for the widgets added then -->
         <receiver
             android:name=".widget.HiddifyWidgetProvider"
             android:exported="false"
@@ -165,8 +191,20 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/hiddify_widget_info" />
         </receiver>
+        <!-- 4x4 -->
+        <receiver
+            android:name=".widget.HiddifyWidgetLarge"
+            android:exported="false"
+            android:label="TipPro">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hiddify_widget_large" />
+        </receiver>
 
-        <!-- a widget's settings (size, buttons): the launcher opens it when the widget is added
+        <!-- a widget's settings (its buttons): the launcher opens it when the widget is added
              and on "reconfigure"; it sets up only this app's widgets. It keeps itself through a
              rotation: its views are made in code, and a new activity would forget what was picked -->
         <activity
@@ -202,6 +240,16 @@
                 android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="true" />
         </service>
+        <!-- Only the system sends these two; the VPN comes back when it was on (BootReceiver.kt). -->
+        <receiver
+            android:name=".bg.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
         <service
             android:name=".bg.VPNService"
             android:exported="false"
@@ -229,5 +277,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- OpenGL instead of Vulkan, until the Flutter in use has flutter/flutter#196902: with Vulkan,
+             closing the app's window can abort the process, and the VPN with it (docs/platforms.md).
+             ImpellerBackend=opengles is ignored in release builds; this one is not. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
     </application>
 </manifest>

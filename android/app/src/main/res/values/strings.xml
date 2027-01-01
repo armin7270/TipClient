@@ -6,10 +6,13 @@
     <string name="shortcut_disconnect">Disconnect</string>
     <string name="status_starting">Connecting…</string>
     <string name="status_started">Connected</string>
+    <string name="status_stopping">Disconnecting…</string>
     <!-- the kill switch holds all traffic back while the core is down -->
     <string name="status_blocked">Kill switch: traffic blocked until you connect again</string>
     <string name="mode_vpn">VPN</string>
     <string name="mode_proxy">Proxy</string>
+    <!-- the channel's name in the system's notification settings -->
+    <string name="notification_channel_name">TipPro service</string>
     <!-- the core's own groups in the notification, as the app names them; the app sends them in its language -->
     <string name="group_lowest">Fastest</string>
     <string name="group_balance">Auto</string>
@@ -20,6 +23,7 @@
     <string name="widget_disconnecting">Disconnecting…</string>
     <string name="widget_on">Connected</string>
     <string name="widget_profile">Profile</string>
+    <string name="widget_close">Close</string>
     <string name="widget_proxy">Active proxy</string>
     <string name="widget_connect">Connect</string>
     <string name="widget_disconnect">Disconnect</string>
@@ -31,7 +35,6 @@
     <string name="widget_ping">Ping</string>
     <!-- the widget's buttons and its settings screen (WidgetConfigActivity); the app sends these
          in its own language too -->
-    <string name="widget_a_connect">Connect</string>
     <string name="widget_a_update">Update subscription</string>
     <string name="widget_a_profile">Choose profile</string>
     <string name="widget_a_extra">Extra security</string>
@@ -42,14 +45,6 @@
     <string name="widget_a_killswitch">Kill switch</string>
     <string name="widget_a_mode">Proxy mode</string>
     <string name="widget_c_title">Widget settings</string>
-    <string name="widget_c_size">Size</string>
-    <string name="widget_c_size_hint">Pick a size if your launcher can\'t resize widgets.</string>
-    <string name="widget_c_auto">Auto: follows the widget\'s size</string>
-    <string name="widget_c_tiny">Bar (2×1)</string>
-    <string name="widget_c_small">Small (2×2)</string>
-    <string name="widget_c_medium">Medium (4×2)</string>
-    <string name="widget_c_large">Large (4×3)</string>
-    <string name="widget_c_large_tall">Tall (4×4)</string>
     <string name="widget_c_buttons">Buttons</string>
     <string name="widget_c_buttons_hint">Shown in a row under the widget</string>
     <string name="widget_c_save">Save</string>
